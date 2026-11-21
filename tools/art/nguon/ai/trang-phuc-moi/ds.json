@@ -98,6 +98,33 @@
    "ten": "Đấu lạp hiệp khách",
    "w": 50,
    "h": 51
+  },
+  {
+   "n": 17,
+   "ten": "Nguyệt hoa tiên tử",
+   "w": 41,
+   "h": 45,
+   "bang": 2,
+   "o": 3,
+   "toi_hong": true
+  },
+  {
+   "n": 18,
+   "ten": "Lang thủ bạch phát",
+   "w": 43,
+   "h": 45,
+   "bang": 2,
+   "o": 6,
+   "toi_hong": true
+  },
+  {
+   "n": 19,
+   "ten": "Lộc giác tiên cơ",
+   "w": 43,
+   "h": 46,
+   "bang": 2,
+   "o": 16,
+   "toi_hong": true
   }
  ],
  "ngoi": {
@@ -1066,5 +1093,6 @@
    },
    "_note": ""
   }
- }
+ },
+ "k2": 0.145
 }

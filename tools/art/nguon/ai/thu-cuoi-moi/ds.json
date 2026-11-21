@@ -1,5 +1,5 @@
 {
- "_note": "Thú cưỡi mới (chủ dự án 16/11/2026): ảnh tĩnh ở tinh/NN.png, cỡ điểm game (1 điểm = 0,5333 đơn vị); chỉ xoá đúng điểm hồng (17:18); seat: chỗ chân người cưỡi trên ảnh ra (giữa mảng hồng, ngay trên mặt yên); ten: tên tả tạm; hong: số điểm hồng đã xoá (cỡ tranh).",
+ "_note": "Thú cưỡi mới (chủ dự án 16/11/2026; 17–19 từ bảng thứ hai 21/11/2026): ảnh tĩnh ở tinh/NN.png, cỡ điểm game (1 điểm = 0,5333 đơn vị); chỉ xoá đúng điểm hồng (17:18); seat: chỗ chân người cưỡi trên ảnh ra (giữa mảng hồng, ngay trên mặt yên); ten: tên tả tạm; hong: số điểm hồng đã xoá (cỡ tranh).",
  "k": 0.33,
  "thu": [
   {
@@ -177,6 +177,39 @@
     24
    ],
    "hong": 7273
+  },
+  {
+   "n": 17,
+   "ten": "Hắc lang huyết nguyệt",
+   "w": 112,
+   "h": 85,
+   "seat": [
+    61,
+    32
+   ],
+   "hong": 4588
+  },
+  {
+   "n": 18,
+   "ten": "Tượng lầu xích",
+   "w": 103,
+   "h": 92,
+   "seat": [
+    58,
+    39
+   ],
+   "hong": 4409
+  },
+  {
+   "n": 19,
+   "ten": "Kình mây tím",
+   "w": 111,
+   "h": 92,
+   "seat": [
+    61,
+    40
+   ],
+   "hong": 4491
   }
  ]
 }
