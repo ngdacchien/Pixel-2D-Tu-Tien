@@ -102,29 +102,41 @@
   {
    "n": 17,
    "ten": "Nguyệt hoa tiên tử",
-   "w": 41,
-   "h": 45,
+   "w": 43,
+   "h": 49,
    "bang": 2,
    "o": 3,
-   "toi_hong": true
+   "toi_hong": true,
+   "luoi": [
+    6.215,
+    6.105
+   ]
   },
   {
    "n": 18,
    "ten": "Lang thủ bạch phát",
-   "w": 43,
-   "h": 45,
+   "w": 46,
+   "h": 48,
    "bang": 2,
    "o": 6,
-   "toi_hong": true
+   "toi_hong": true,
+   "luoi": [
+    6.225,
+    6.245
+   ]
   },
   {
    "n": 19,
    "ten": "Lộc giác tiên cơ",
-   "w": 43,
-   "h": 46,
+   "w": 46,
+   "h": 50,
    "bang": 2,
    "o": 16,
-   "toi_hong": true
+   "toi_hong": true,
+   "luoi": [
+    6.095,
+    6.09
+   ]
   }
  ],
  "ngoi": {
@@ -1093,6 +1105,5 @@
    },
    "_note": ""
   }
- },
- "k2": 0.145
+ }
 }
