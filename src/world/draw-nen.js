@@ -16,7 +16,7 @@
 // dung nham, hồ băng, khe hư không), dat, san, gach, nui, them: [[mã hình, các ô], …] lớp phủ thêm (mặt băng, ruộng bậc thang, sàn gỗ) }.
 // Có "ky" thì mọi ô không phải tinh không đều lót nền trước (cây, đá, nhà đứng trên nền), chuyện vẽ ô theo hình cũ không còn.
 import { spriteImage } from '../render/sprites.js';
-import { traCanvas, coHinh } from '../render/canvas-kho.js';
+import { traCanvas, coHinh, dangKyDon } from '../render/canvas-kho.js';
 import { discOf } from './map.js';
 
 const FRAME = [-1, 15, 8, 9, 0, 11, 14, 7, 13, 4, 1, 10, 3, 2, 5, 6];
@@ -27,6 +27,7 @@ export const kyOf = n => ({ ...KY, ...(n.ky || {}), them: n.ky?.them || [] });
 // Ô nền của bản đồ này đã vẽ bằng bộ 15 mảnh (draw-map.js không vẽ hình khối cũ đè lên)
 export const kyPainted = n => { const k = kyOf(n); return new Set((k.nen + k.nuoc + k.dat + k.san + k.gach + k.them.map(t => t[1]).join('')).split('')); };
 let cache = { map: null, hoi: null, chunks: new Map(), hong: new Map() };
+dangKyDon(() => { for (const cv of cache.chunks.values()) traCanvas(cv); cache = { map: null, hoi: null, chunks: new Map(), hong: new Map() }; });   // rời trang: trả bộ nhớ ngay
 
 const img = (game, id) => { const s = game.data.art.sprites[id]; return s ? spriteImage(s) : null; };
 

@@ -30,6 +30,9 @@ export function createScreen(canvas, cfg, dpr = () => Math.min(window.devicePixe
   window.addEventListener('resize', resize);
   resize();
   s.resize = resize;
+  // Safari hết bộ nhớ canvas (iPhone đời cũ, nhất là ngay sau F5 khi trang trước chưa trả bộ nhớ) thì getContext trả null: không vẽ
+  // khung này, khung sau xin lại (23/11/2026, người chơi báo "F5 lại thì đen xì"; src/render/canvas-kho.js)
+  s.coVe = () => s.ctx || (s.ctx = canvas.getContext('2d'));
 
   // Rung dịu mắt (config.comfort): nhỏ lại, có trần, lắc mượt và nhỏ dần tới hết thay vì nhảy ngẫu nhiên mỗi khung
   // Hích máy quay theo hướng đòn rồi trả về (src/game/hit-feel.js): lệch (dx, dy) đơn vị, tắt dần trong time giây; cùng hệ số dịu mắt với rung

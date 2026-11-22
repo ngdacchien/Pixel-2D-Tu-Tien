@@ -1,27 +1,45 @@
 // Kho canvas tạm có giới hạn bộ nhớ (22/11/2026, người chơi báo trên iPhone: chơi lâu thì chân dung trống, bản đồ nhỏ tối, cả trên
-// máy tính). Safari giới hạn TỔNG bộ nhớ canvas của trang (khoảng 224–384 MB); quá mức thì canvas tạo mới trắng trơn. Trước đây bóng
-// đổ, chớp trắng, ám đỏ giữ một bản sao NGUYÊN TẤM hình cho mỗi hình × màu suốt phiên chơi (src/render/sprites.js), đi nhiều tinh cầu,
-// gặp nhiều quái, nhiều người là cộng dồn hàng trăm MB. Nay giữ trong hạn mức (data/config.json → perf.canvas_mb): vượt thì bỏ bản lâu
-// không dùng nhất và trả bộ nhớ ngay (đặt cỡ 0: Safari chỉ trả khi canvas có cỡ 0 hoặc đã bị dọn rác).
+// máy tính). Safari giới hạn TỔNG bộ nhớ canvas của trang (khoảng 224–384 MB, máy đời cũ thấp hơn); quá mức thì canvas tạo mới trắng
+// trơn hoặc getContext trả null. Trước đây bóng đổ, chớp trắng, ám đỏ giữ một bản sao NGUYÊN TẤM hình cho mỗi hình × màu suốt phiên
+// chơi (src/render/sprites.js), đi nhiều tinh cầu, gặp nhiều quái, nhiều người là cộng dồn hàng trăm MB. Nay giữ trong hạn mức
+// (data/config.json → perf.canvas_mb, perf.pfx_mb): vượt thì bỏ bản lâu không dùng nhất và trả bộ nhớ ngay (đặt cỡ 0: Safari chỉ trả
+// khi canvas có cỡ 0 hoặc đã bị dọn rác).
+// 23/11/2026 (iPhone iOS 16 vẫn đen màn sau khi chơi lâu, F5 lại vẫn đen): thêm kho cho tấm đổi màu hiệu ứng (src/render/vfx/pfx-pal.js,
+// trước giữ 48 cặp, bỏ mà không trả bộ nhớ) và dọn hết các kho lúc rời trang (pagehide) để lần tải lại có đủ bộ nhớ ngay.
+const khoHet = new Set(), donThem = new Set();
+
+// Mỗi mục: giá trị v (canvas hoặc vật chứa canvas), số byte b, hàm trả bộ nhớ tra(v). Mặc định là một canvas.
 export function khoCanvas(mb = 48) {
-  const m = new Map();   // khoá → canvas, thứ tự = lần dùng (cuối là mới nhất)
+  const m = new Map();   // khoá → { v, b, tra }, thứ tự = lần dùng (cuối là mới nhất)
   let bytes = 0, max = mb * 1048576;
-  const size = c => c.width * c.height * 4;
-  return {
-    get(k) { const c = m.get(k); if (c) { m.delete(k); m.set(k, c); } return c; },
-    set(k, c) {
-      const cu = m.get(k); if (cu) { bytes -= size(cu); m.delete(k); if (cu !== c) traCanvas(cu); }
-      m.set(k, c); bytes += size(c);
-      for (const [k2, c2] of m) { if (bytes <= max || m.size <= 1) break; bytes -= size(c2); m.delete(k2); traCanvas(c2); }
-      return c;
+  const bo = (k, e) => { bytes -= e.b; m.delete(k); e.tra(e.v); };
+  const kho = {
+    get(k) { const e = m.get(k); if (!e) return undefined; m.delete(k); m.set(k, e); return e.v; },
+    set(k, v, b = v.width * v.height * 4, tra = traCanvas) {
+      const cu = m.get(k); if (cu) { if (cu.v === v) { bytes -= cu.b; m.delete(k); } else bo(k, cu); }
+      m.set(k, { v, b, tra }); bytes += b;
+      for (const [k2, e] of m) { if (bytes <= max || m.size <= 1) break; bo(k2, e); }
+      return v;
     },
     han(v) { if (v > 0) max = v * 1048576; },
+    don() { for (const [k, e] of m) bo(k, e); },
     get bytes() { return bytes; }, get size() { return m.size; },
   };
+  khoHet.add(kho);
+  return kho;
 }
 
 // Trả bộ nhớ của canvas không dùng nữa ngay (không chờ dọn rác)
 export function traCanvas(c) { if (c) c.width = c.height = 0; }
+
+// Bộ nhớ đệm khác (mảng nền, bản đồ nhỏ) đăng ký hàm dọn để cùng dọn lúc rời trang
+export function dangKyDon(fn) { donThem.add(fn); }
+export function donHet() {
+  for (const k of khoHet) k.don();
+  for (const fn of donThem) { try { fn(); } catch { /* bộ nhớ đệm đã gỡ */ } }
+  boNhap();
+}
+if (typeof window !== 'undefined') window.addEventListener('pagehide', donHet);
 
 // Một canvas nháp dùng lại (đọc điểm ảnh một hình), không tạo mới mỗi lần
 let nhap = null;

@@ -181,7 +181,7 @@ async function boot() {
     last = now;
     try {
       game.update(dt);
-      if (game.manToi) { /* đang tắt màn (src/ui/man-toi.js): game vẫn chạy, không vẽ gì */ }
+      if (game.manToi || !screen.coVe()) { /* đang tắt màn (src/ui/man-toi.js) hoặc máy chưa cấp được khung vẽ: game vẫn chạy, không vẽ gì */ }
       else if (game.trip) drawTrip(game, screen);
       else { drawWorld(game, screen, now / 1000); drawOverlay(game, screen, input); }
       if (now - lastUi >= (game.manToi ? 1000 : data.config.perf.hud_ms)) { lastUi = now; ui.update(game); }   // chữ, thanh máu HUD: 15 lần mỗi giây là đủ (tắt màn: mỗi giây một lần)

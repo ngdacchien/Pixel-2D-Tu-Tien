@@ -26,6 +26,7 @@ function startFx(cfg) {
   const cv = document.createElement('canvas');
   cv.id = 'man-dau-fx'; cv.setAttribute('aria-hidden', 'true');
   const g = cv.getContext('2d');
+  if (!g) return () => {};   // máy hết bộ nhớ canvas (Safari đời cũ, ngay sau F5): bỏ cánh hoa bay, màn đầu vẫn dùng được
   let W = 0, H = 0, parts = null, last = 0, on = false;
   const fit = () => {
     W = Math.ceil(innerWidth / PX); H = Math.ceil(innerHeight / PX);

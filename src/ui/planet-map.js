@@ -1,7 +1,7 @@
 // Bản đồ tinh cầu đang đứng (tab "Tinh cầu này" trong nút Bản đồ, chủ dự án xin 28/10/2026): tinh cầu tròn vẽ mỗi ô một
 // điểm ảnh rồi phóng lên không làm mịn; đánh dấu bãi quái, cổng bí cảnh, việc truyện, NPC, người chơi. Chạm chỗ nào là
 // ngự kiếm bay tới đó (src/game/hop.js). Vẽ lên cùng canvas với tinh đồ (src/ui/world-map.js gọi drawPlanet, tapPlanet).
-import { traCanvas } from '../render/canvas-kho.js';
+import { traCanvas, dangKyDon } from '../render/canvas-kho.js';
 
 const SOLID = {
   T: '#2e6a3a', Z: '#24502c', Y: '#3e6e5a', V: '#5a4a40', '^': '#a89c86', '=': '#3a7ac0', L: '#e0502a', O: '#7ab8e0', f: '#120820',
@@ -10,6 +10,7 @@ const SOLID = {
 };
 const COL = { camp: '#ff5a4a', gate: '#b47cff', goal: '#ffd86b', npc: '#fff2d0', you: '#ffffff' };
 const cache = { id: null, cv: null };
+dangKyDon(() => { traCanvas(cache.cv); cache.id = null; cache.cv = null; });   // rời trang: trả bộ nhớ ngay
 
 export function mini(game) {
   const map = game.map;
