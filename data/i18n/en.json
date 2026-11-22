@@ -5001,5 +5001,13 @@
 "{n} nhát, {x}; nhát cuối {x2}": "{n} thrusts, {x}; final thrust {x2}",
 "Gom và kéo quái về, tổng {x} lần nhát chém": "Gathers and hauls enemies in, {x}× a slash in total",
 "{x} cả vùng, choáng {x2} giây": "{x} over the whole area, stuns {x2}s",
-"{n} nhát chia cho mục tiêu bị khoá, {x}": "{n} slashes split among locked targets, {x}"
+"{n} nhát chia cho mục tiêu bị khoá, {x}": "{n} slashes split among locked targets, {x}",
+"Chiến lợi phẩm đang về Hòm thư…": "Spoils are on their way to your Mailbox…",
+"Hôm nay đã thu đủ {n} lượt Linh Thạch đồ sát, lần này chỉ cộng điểm ma.": "You have already collected slaughter Spirit Stones {n} times today; this kill only adds demon points.",
+"{head}: {got} từ {name}.": "{head}: {got} from {name}.",
+"Chưa có chiến lợi phẩm từ {name}: họ có thể đã thoát game (vào lại là tự về Hòm thư của bạn) hoặc không còn Linh Thạch để rơi.": "No spoils from {name} yet: they may have left the game (it arrives in your Mailbox once they log back in) or have no Spirit Stones left to drop.",
+"Thiên Kiếm Tinh không dung ma khí: cứ {s} giây một đạo thiên phạt, đạo sau nặng hơn đạo trước. Rời khỏi đây!": "Heavenly Sword Star tolerates no demon qi: a bolt of heavenly punishment every {s} seconds, each heavier than the last. Leave now!",
+"Thiên phạt đánh tan thân ma. Hồn bạn bị đẩy khỏi Thiên Kiếm Tinh.": "Heavenly punishment shatters your demon form. Your soul is driven off Heavenly Sword Star.",
+"Ma khí bị Thiên Kiếm Tinh đẩy đi: hồn bạn trôi tới {name}.": "Heavenly Sword Star drives the demon qi away: your soul drifts to {name}.",
+"Hồn ma trôi tới {name}": "A demon soul drifts to {name}"
 }

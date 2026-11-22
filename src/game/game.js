@@ -305,12 +305,12 @@ export function createGame(data, screen, input, ui, audio) {
     await game.story.start();
   }
 
-  function respawn() {
+  function respawn(o) {   // o.im: không báo chữ hồi sinh (ma bị Thiên Kiếm Tinh đẩy đi đã có chữ riêng, thien-phat.js)
     game.cheer = null;   // gục thì chuỗi hạ quái tính lại
     if (!game.duel) pilotDied(game);   // gục trên đài so tài thì chỉ là thua; việc vặt ngoài trời thì tự hành đi tiếp
     const ma = maHoiSinh(game);   // đang là ma, gục trên tinh cầu ngoài trời: chỗ ngẫu nhiên xa làng (ghost.js); null: điểm vào như cũ
     if (game.trib.active) game.trib.fail();
-    else if (!(game.duel && duelFail(game))) game.toast(ma ? game.data.pvp.text.ma_hoi_sinh : 'Bạn đã gục... hồi phục ở điểm hồi sinh.', ma ? 3 : 2);
+    else if (!(game.duel && duelFail(game)) && !o?.im) game.toast(ma ? game.data.pvp.text.ma_hoi_sinh : 'Bạn đã gục... hồi phục ở điểm hồi sinh.', ma ? 3 : 2);
     downFx(game);   // hiệu ứng gục tại chỗ: hồn người chơi bay lên, bạn đồng hành ngã theo (render/draw-act-fx.js)
     const p = game.player, sp = game.map.def.spawns.vao, c = ma || game.map.center(sp[0], sp[1]);
     p.x = c.x; p.y = c.y; p.hp = p.maxHp; p.shield = 0; p.kx = p.ky = 0; p.invT = 1.5;

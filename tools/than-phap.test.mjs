@@ -73,11 +73,19 @@ function chay(G, kind, own = true) {
   assert.ok(t < 2.2, `${kind}: màn diễn dài ${t.toFixed(2)} giây (quá 2,2)`);
   return G.hit.reduce((a, [id, k]) => ((a[id] = (a[id] || 0) + k), a), {});
 }
-const MOT = {};   // tổng sát thương vào một con đứng trước mặt (lần nhát chém)
+// Tổng sát thương vào một con đứng trước mặt (lần nhát chém). Bách Thứ rải hai mươi nhát ngẫu nhiên trong nón nên số nhát trúng một con
+// đổi theo hạt của màn diễn (một lần lẻ 1,6–1,9): lấy trung bình nhiều lần, và cố định Math.random cho bài thử lần nào cũng ra cùng số
+// (22/11/2026: lấy một lần lẻ làm bài thử lúc đạt lúc trượt, CI main trượt ×1.02 ở cặp Bách Thứ + Thu Võng).
+{ let h = 20261122; Math.random = () => (h = (h * 1103515245 + 12345) & 0x7fffffff) / 0x80000000; }
+const MOT = {}, LAN = { 'bach-thu': 400 };
 for (const kind of ['xuyen', ...Object.keys(S.thuc)]) {
-  const G = san(), q = chay(G, kind).q0 || 0;
-  MOT[kind] = q;
-  assert.ok(q > 0, `${kind}: không trúng con quái đứng ngay trước mặt`);
+  let tong = 0;
+  for (let i = 0; i < (LAN[kind] || 1); i++) {
+    const G = san(), q = chay(G, kind).q0 || 0;
+    assert.ok(q > 0, `${kind}: không trúng con quái đứng ngay trước mặt`);
+    tong += q;
+  }
+  MOT[kind] = tong / (LAN[kind] || 1);
 }
 const N = S.nhat[2], A = S.thuc;
 const gan = (a, b, tol, ten) => assert.ok(Math.abs(a - b) <= tol, `${ten}: ${a.toFixed(2)} lần nhát chém, khai ${b.toFixed(2)}`);
@@ -89,10 +97,12 @@ gan(MOT['thu-vong'], A['thu-vong'].mul + A['thu-vong'].lan2 + A['thu-vong'].keo,
 gan(MOT['huyen-vuc'], A['huyen-vuc'].n * A['huyen-vuc'].mul, 0.01, 'Huyền Vực (một con: cả mười nhát vào nó)');
 assert.ok(MOT['bach-thu'] >= A['bach-thu'].cuoi + 0.5 && MOT['bach-thu'] <= A['bach-thu'].n * A['bach-thu'].mul + A['bach-thu'].cuoi + 0.01, `Bách Thứ: ${MOT['bach-thu'].toFixed(2)}`);
 // Sát thương mỗi giây vào một con, cả vòng năm nhát so với chém thường mãi (vũ khí kiếm): thêm vừa phải, không lố
+const DPS = [Infinity, 0];
 for (const a of Object.keys(A)) for (const b of Object.keys(A)) {
   if (a === b) continue;
   const thoi = kiem.cooldown * 2 + N.cd + A[a].cd + A[b].cd, sat = 1 + S.nhat[1].mul + MOT.xuyen + MOT[a] + MOT[b], k = (sat / thoi) / (1 / kiem.cooldown);
-  assert.ok(k > 1.02 && k < 1.32, `chuỗi chém-đâm-xuyên-${a}-${b}: sát thương mỗi giây ×${k.toFixed(2)} so với chém thường (cho phép 1,02–1,32)`);
+  assert.ok(k > 1.02 && k < 1.32, `chuỗi chém-đâm-xuyên-${a}-${b}: sát thương mỗi giây ×${k.toFixed(3)} so với chém thường (cho phép 1,02–1,32)`);
+  DPS[0] = Math.min(DPS[0], k); DPS[1] = Math.max(DPS[1], k);
 }
 // Đám đông: Thiên Kiếm Trấn, Khai Thiên trúng cả đám
 { const G = san({ mobs: [[150, 92], [160, 100], [150, 108], [140, 98], [165, 90]] }); const h = chay(G, 'thien-tran'); assert.ok(Object.keys(h).length >= 4, `Thiên Kiếm Trấn chỉ trúng ${Object.keys(h).length}/5 con đứng sát nhau`); }
@@ -107,4 +117,4 @@ for (const kind of Object.keys(A)) { const G = san(); chay(G, kind, false); asse
 { const G = san(), I = tpTao(G, 'thien-tran', G.player, {}, 0, true, { dmg: 1, R: 36 }); tpTick(G, 0.3); G.map = { id: 'khac', move() {} }; for (let i = 0; i < 120; i++) tpTick(G, 1 / 60);
   assert.equal(G.hit.length, 0, 'đổi bản đồ giữa thức mà vẫn trúng quái'); assert.ok(I && !G.tpFx.length, 'đổi bản đồ: màn diễn chưa dọn'); }
 
-console.log(`✅ Thân pháp: ${Object.keys(A).length} thức, chuỗi ${S.nhat.length} nhát, một con: ${Object.entries(MOT).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(', ')}`);
+console.log(`✅ Thân pháp: ${Object.keys(A).length} thức, chuỗi ${S.nhat.length} nhát, một con: ${Object.entries(MOT).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(', ')}; cả vòng so với chém thường ×${DPS[0].toFixed(2)}–${DPS[1].toFixed(2)}`);

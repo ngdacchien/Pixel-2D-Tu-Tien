@@ -148,6 +148,11 @@ try {
     for (const m of [b, ...(b.moons || [])]) if (m.map) { need(!smMaps.has(m.map) && maps[m.map] && sm.kinds[m.kind], `starmap/${m.map}: trùng hoặc không có`); smMaps.add(m.map); }
   }
   for (const [id, m] of Object.entries(maps)) need(!m.world || smMaps.has(id), `maps/${id}: có world nhưng không có trên tinh đồ (starmap.json)`);
+  // Vòng pháp trận an toàn (data/pvp.json → server.safe): điểm vào game / hồi sinh (spawns.vao), điểm tới bằng cổng bay và từ tháp, đài nằm TRONG vòng,
+  // chừa 12 cho người đứng lệch tâm ô (chủ dự án 22/11/2026 11:29: hồi sinh, đăng nhập ở dưới pháp trận nên bị ma đánh mãi; tools/the-gioi/tk_moi.py)
+  { const z = read('pvp.json').server.safe, M = maps[z.map], T = read('config.json').tile, toi = new Set(['vao', 'tu-thap', 'tu-luan-vo']);
+    for (const m of Object.values(maps)) for (const pt of m.portals || []) if (pt.to === z.map && pt.fly) toi.add(pt.spawn || 'vao');
+    for (const k of toi) { const at = M?.spawns[k]; need(at && Math.hypot((at[0] + 0.5) * T - z.x, (at[1] + 0.5) * T - z.y) <= z.r - 12, `maps/${z.map}: điểm ${k} ${at} nằm ngoài vòng pháp trận an toàn`); } }
   for (const [id, f] of Object.entries(read('fashion.json').list)) need(!f.from.elite || (maps[f.from.elite.map]?.spawners.some(sp => sp.mul > 1) && f.from.elite.n > 0), `fashion/${id}: tinh cầu không có bãi quái nhiễm ma khí`);
   need(Object.values(read('techniques.json').list).every(t => elements[t.el]), 'techniques: mỗi công pháp phải có hệ (el) hợp lệ');   // Đạo Vận mới
   { const MK = read('planets.json').makhi;   // vùng ma khí
@@ -418,6 +423,17 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
 {
   const r = spawnSync(process.execPath, [join('tools', 'ma-hoi-sinh.test.mjs')], { encoding: 'utf8' });
   if (r.status !== 0) errors.push(`ma-hoi-sinh: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+
+// Thiên phạt (src/game/thien-phat.js, 22/11/2026): ma trên Thiên Kiếm Tinh cứ 10 giây một đạo; ma gục ở đó hồi sinh ở tinh cầu khác
+{
+  const r = spawnSync(process.execPath, [join('tools', 'thien-phat.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`thien-phat: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+// Thu chiến lợi phẩm sau khi hạ người (src/game/pvp-thu.js, 22/11/2026): báo lúc hạ, nhận thư người gục trả, báo của ai, hết lượt, không có thư
+{
+  const r = spawnSync(process.execPath, [join('tools', 'pvp-thu.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`pvp-thu: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
 
 // Thân pháp (src/game/than-phap*.js, data/than-phap.json): chuỗi năm nhát, ô khảm, mở thức, mỗi thức trúng đúng số khai, chuỗi không làm sát thương lố tay

@@ -8,6 +8,7 @@ import { goHome } from './friends.js';
 import { pilotOpt } from './pilotopt.js';
 import { toiMa } from './pvp-ma.js';
 import { choMa } from './ma-hoi-sinh.js';
+import { maNoiDen, maDayDi } from './thien-phat.js';
 
 // Gục ngoài trời: không phải đài so tài, độ kiếp, bí cảnh, tháp, trong nhà, động phủ
 const ngoai = game => !game.duel && !game.trib?.active && !game.dungeon && !game.map.def.tower && !game.map.def.indoor && !(game.map.def.rooms || []).length
@@ -47,8 +48,11 @@ export function ghostTick(game, dt) {
   return g.ask ? 'home' : 'here';
 }
 
-// Hồi sinh như cũ, chọn về động phủ thì bay về sau đó
+// Hồi sinh như cũ, chọn về động phủ thì bay về sau đó. Ma gục trên Thiên Kiếm Tinh (chủ dự án 22/11/2026 11:4x: "ma nhân không còn hồi sinh
+// trên Thiên Kiếm Tinh nữa"): hồi sinh rồi bay hồn tới một tinh cầu khác đã mở cho mình, đứng chỗ ngẫu nhiên xa làng (thien-phat.js)
 export function afterGhost(game, choice, respawn) {
-  respawn();
-  if (choice === 'home') goHome(game);
+  const di = maNoiDen(game);   // tính trước khi hồi sinh (lúc đó còn biết đang là ma, đang ở đâu)
+  respawn(di ? { im: true } : undefined);
+  if (di) maDayDi(game, di, maHoiSinh);
+  else if (choice === 'home') goHome(game);
 }

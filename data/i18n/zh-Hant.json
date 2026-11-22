@@ -5000,5 +5000,13 @@
 "{n} nhát, {x}; nhát cuối {x2}": "{n} 刺，{x}；最後一刺 {x2}",
 "Gom và kéo quái về, tổng {x} lần nhát chém": "攏住並拉回敵人，合計 {x} 倍普斬",
 "{x} cả vùng, choáng {x2} giây": "{x} 整片範圍，暈眩 {x2} 秒",
-"{n} nhát chia cho mục tiêu bị khoá, {x}": "{n} 斬分給被鎖定的目標，{x}"
+"{n} nhát chia cho mục tiêu bị khoá, {x}": "{n} 斬分給被鎖定的目標，{x}",
+"Chiến lợi phẩm đang về Hòm thư…": "戰利品正送往信箱…",
+"Hôm nay đã thu đủ {n} lượt Linh Thạch đồ sát, lần này chỉ cộng điểm ma.": "今日已收足{n}次屠殺靈石，這次只加魔值。",
+"{head}: {got} từ {name}.": "{head}：{got}，來自{name}。",
+"Chưa có chiến lợi phẩm từ {name}: họ có thể đã thoát game (vào lại là tự về Hòm thư của bạn) hoặc không còn Linh Thạch để rơi.": "尚未收到{name}的戰利品：對方可能已離開遊戲（重新登入後會自動送到你的信箱），或已沒有靈石可掉落。",
+"Thiên Kiếm Tinh không dung ma khí: cứ {s} giây một đạo thiên phạt, đạo sau nặng hơn đạo trước. Rời khỏi đây!": "天劍星不容魔氣：每{s}秒降下一道天罰，一道比一道重。快離開！",
+"Thiên phạt đánh tan thân ma. Hồn bạn bị đẩy khỏi Thiên Kiếm Tinh.": "天罰擊潰魔身。你的魂魄被逐出天劍星。",
+"Ma khí bị Thiên Kiếm Tinh đẩy đi: hồn bạn trôi tới {name}.": "天劍星驅散魔氣：你的魂魄飄往{name}。",
+"Hồn ma trôi tới {name}": "魔魂飄往{name}"
 }

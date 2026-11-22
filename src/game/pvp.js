@@ -11,6 +11,8 @@ import { itemName } from './items.js';
 import { matInfo } from './cave.js';
 import { canTrade } from './market.js';
 import { danhDuoc, toiMa, maPkToi, maPkNguoi, maPd, maTra } from './pvp-ma.js';   // hóa ma (22/11/2026)
+import { thuSauHa, nhanChienLoi } from './pvp-thu.js';   // thu chiến lợi phẩm sau khi hạ người (22/11/2026 11:09)
+import { thienPhatTick } from './thien-phat.js';   // ma đứng trên Thiên Kiếm Tinh: cứ 10 giây một đạo thiên phạt (22/11/2026 11:4x)
 
 const P = game => game.data.pvp;
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
@@ -22,6 +24,7 @@ export const pvpMap = game => !!P(game) && !game.trip;   // đánh nhau được
 
 export function createPvp(game) {
   game.pvp = { off: false, cd: 0, wasSwing: false, map: null, at: 0, ask: 0, safe: null, ma: 0 };   // at: lúc tắt khiên / giao chiến cuối (ms); ma: điểm ma của mình (pvp-ma.js)
+  game.chienLoi = (m, lines) => nhanChienLoi(game, m, lines);   // thư chiến lợi phẩm nhận ở đường nào cũng báo (src/game/market.js claimMail)
   setTimeout(() => settle(game), 20000);   // nợ cũ (gục rồi thoát game)
 }
 
@@ -52,6 +55,7 @@ export function pvpTryHit(game) {
 export function updatePvp(game, dt) {
   const s = game.pvp, p = game.player;
   if (!s || !p) return;
+  thienPhatTick(game, dt);
   if (s.map !== game.map?.id) s.map = game.map?.id;   // đổi bản đồ: máy chủ phòng báo lại khiên (pk) lúc vào phòng mới
   s.cd = Math.max(0, s.cd - dt);
   // Ra đòn thường: vung đòn (swingT), hoặc đòn của thú cưỡi. Đòn của thú (player.js mountSwing) không đặt swingT, nên trước đợt sửa đêm 20/11/2026 người
@@ -103,7 +107,11 @@ export function onPvp(game, m) {
       if (m.loot) setTimeout(() => settle(game), 800);
     } else {
       if (o) { o.pk = 0; o.pvpR = 1; addFx(game, { type: 'puff', x: o.x, y: o.y, life: 0.5, r: 14, color: '#ff5a5a' }); }
-      if (m.from === me) game.toast(fill(T.kill, { name: o?.def?.name || 'Đạo hữu' }), 2.5);
+      if (m.from === me) {
+        const ten = o?.def?.name || 'Đạo hữu';
+        game.toast(fill(T.kill, { name: ten }) + (m.loot ? ' ' + T.thu_cho : ''), 3);
+        if (m.loot) thuSauHa(game, ten);   // chiến lợi phẩm về Hòm thư khi máy người gục trả nợ: hỏi Hòm thư vài lần, nhận xong báo (pvp-thu.js)
+      }
     }
   }
 }

@@ -42,8 +42,11 @@ Ba nhát đầu: Chém (đường cũ, 1 lần), Đâm (tầm × 1,45, cung hẹ
 "Số" là lần sát thương so với một nhát chém thường (một lần trúng đi qua đúng đường đòn thường: bạo kích, Liên Kích, Bạo Nộ, quái chung đều như cũ).
 Liên Kích tính một cho mỗi nhát của chuỗi dù thức trúng bao nhiêu lần.
 
-**Cân bằng.** Cả vòng năm nhát với kiếm (hồi 0,62 giây) vào MỘT con thêm khoảng 10–20% sát thương mỗi giây so với chém thường mãi, tuỳ cặp thức
-(`tools/than-phap.test.mjs` chặn trong khoảng 1,02–1,32 lần). Đánh đám đông thì hơn nhiều (Thiên Kiếm Trấn, Khai Thiên, Vạn Ảnh trúng cả đám; Thu Võng gom quái).
+**Cân bằng.** Cả vòng năm nhát với kiếm (hồi 0,62 giây) vào MỘT con thêm khoảng 5–11% sát thương mỗi giây so với chém thường mãi, tuỳ cặp thức
+(đo 22/11/2026; thấp nhất là cặp Bách Thứ + Thu Võng, cao nhất Khai Thiên + Huyền Vực; `tools/than-phap.test.mjs` chặn trong khoảng 1,02–1,32 lần).
+Bách Thứ rải hai mươi nhát ngẫu nhiên trong nón nên một lần vào một con trúng 1,6–1,9 lần nhát chém (trung bình 1,79); bài thử lấy trung bình 400 lần
+với Math.random cố định (bản đầu lấy một lần lẻ, cứ khoảng bốn lần chạy thì trượt một lần). Đánh đám đông thì hơn nhiều (Thiên Kiếm Trấn, Khai Thiên,
+Vạn Ảnh trúng cả đám; Thu Võng gom quái).
 Muốn mạnh hơn hoặc yếu đi: sửa `mul`, `cd` trong `data/than-phap.json`, chạy bài thử. Cùng với Kỹ năng (ba kỹ năng dùng đều tay thêm khoảng 40%), nên đo lại quái
 bằng Tự đánh thật như đợt 16/11 trước khi đưa lên (việc 4 bên dưới).
 

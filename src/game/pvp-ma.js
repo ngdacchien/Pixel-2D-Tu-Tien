@@ -5,6 +5,7 @@
 // Điểm ma của mình: game.pvp.ma (phòng báo qua tin pk). Của người khác: o.ma (chuỗi số trong hồ sơ phòng gắn, data/dong-bo.json), o.bm: người mới được che.
 import { addFx } from './combat.js';
 import { totalLayer, realmLabel } from './stats.js';
+import { thuSauHa } from './pvp-thu.js';
 
 const P = game => game.data.pvp;
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
@@ -82,12 +83,17 @@ export function maPd(game, m, me, o) {
     }
     return true;
   }
-  if (m.from === me) {   // mình hạ người
-    if (m.k === 'giet') { game.pvp.ma = Math.max(game.pvp.ma || 0, m.ma | 0); game.toast(fill(T.ma_kill, { name: ten, n: game.pvp.ma }), 3); game.sfx?.('roar'); }
-    else {
+  if (m.from === me) {   // mình hạ người. loot: phòng đã ghi nợ, Linh Thạch của người gục sắp về Hòm thư mình (src/game/pvp-thu.js báo lúc tới)
+    if (m.k === 'giet') {
+      const cu = game.pvp.ma || 0, tinh = (m.ma | 0) > cu;   // điểm ma tăng: lần đồ sát này được tính; tính mà không ghi nợ là đã hết lượt thu hôm nay
+      game.pvp.ma = Math.max(cu, m.ma | 0);
+      game.toast(fill(T.ma_kill, { name: ten, n: game.pvp.ma }) + (m.loot ? ' ' + T.thu_cho : tinh ? ' ' + fill(T.thu_het, { n: P(game).ma.lt_ngay }) : ''), 4);
+      game.sfx?.('roar');
+    } else {
       game.chuLon?.({ ky: true, cau: [fill(T.diet_chu, { name: ten }), T.diet_chu2], mau: '#ffd98a', giu: 1.4 });
-      game.sfx?.('chuong'); game.toast(fill(T.ma_diet, { name: ten }), 3);
+      game.sfx?.('chuong'); game.toast(fill(T.ma_diet, { name: ten }) + (m.loot ? ' ' + T.thu_cho : ''), 3.5);
     }
+    if (m.loot) thuSauHa(game, ten);
   }
   if (o) { o.pvpR = 1; if (o.x !== null) addFx(game, { type: 'puff', x: o.x, y: o.y, life: 0.6, r: 16, color: m.k === 'diet' ? P(game).ma.mau_dam : '#ff5a5a' }); }
   return true;
