@@ -8,8 +8,8 @@ import assert from 'node:assert/strict';
 import { chepCloud } from './nap.mjs';
 
 const dir = chepCloud('quai-');
-// bãi 0: 2 con, hồi 4 giây, máu 100, ở (100, 100), có thể dị chủng; bãi 2: 3 con, hồi 2 giây, máu 1 triệu, ở (500, 500)
-const BANG = { tam: 480, dps_k: 5, bud_s: 10, own_ms: 1500, dong: [3, 5], hiem: [0.5, 3], maps: { thu: { v: 'chu-ky', s: [[0, 2, 4000, 100, 100, 100, 1], [2, 3, 2000, 1e6, 500, 500, 0]] } } };
+// bãi 0: 2 con, hồi 4 giây (cả bãi: mỗi ô hồi sau 4 × 2 = 8 giây khi một người đánh), máu 100, ở (100, 100), có thể dị chủng; bãi 2: 3 con, hồi 2 giây, máu 1 triệu, ở (500, 500)
+const BANG = { tam: 480, dps_k: 5, bud_s: 10, own_ms: 1500, dong: [1, 5], hiem: [0.5, 3], maps: { thu: { v: 'chu-ky', s: [[0, 2, 4000, 100, 100, 100, 1], [2, 3, 2000, 1e6, 500, 500, 0]] } } };
 writeFileSync(join(dir, 'quai-cfg.js'), `export const QUAI = ${JSON.stringify(BANG)};\n`);
 
 globalThis.WebSocketRequestResponsePair = class { constructor(a, b) { this.a = a; this.b = b; } };
@@ -109,7 +109,8 @@ const lo = w => { tick(); return cuoi(w, 'b'); };
   const a = await vao('a', 1e6);
   await gui(a, { t: 'q', n: 1, x: 100, y: 100, h: [[0, 100]] });
   assert.equal(cuoi(a, 'qk').ra, 1);
-  T += 4000;
+  assert.equal(cuoi(a, 'qk').r, 8000, 'một người đánh: ô hồi sau giờ hồi × số con của bãi (cả bãi như quái riêng)');
+  T += 8000;
   await gui(a, { t: 'q', n: 2, x: 100, y: 100, h: [[0, 100]] });
   assert.deepEqual(cuoi(a, 'qa').h, [[0, 200]], 'dị chủng: máu 100 × 3');
   const c = await vao('c');
@@ -179,16 +180,25 @@ const lo = w => { tick(); return cuoi(w, 'b'); };
   assert.equal(cuoi(b, 'b').q?.some(g => g[0] === 'a'), undefined);
 }
 
-// 8. Tuyến đông thì quái hồi nhanh: giờ hồi chia cho (số người / ref), nhanh nhất max lần
+// 8. Nhịp hồi theo người cùng đánh bãi (sửa 22/11/2026): người đứng chơi chỗ khác không làm quái hồi nhanh; nhiều người cùng đánh một bãi
+//    thì nhanh theo số người đó (ref 1), tối đa max lần; người thôi đánh quá 20 giây thì không tính nữa
 {
   const { vao, gui } = phongMoi();
-  const a = await vao('a');
-  for (let i = 0; i < 8; i++) await vao('n' + i);   // 9 người, ref 3: nhanh gấp 3
+  const a = await vao('a', 1e6);
+  for (let i = 0; i < 30; i++) await vao('n' + i);   // 31 người trong tuyến nhưng chỉ a đánh
   await gui(a, { t: 'q', n: 1, x: 100, y: 100, h: [[0, 100]] });
-  assert.equal(cuoi(a, 'qk').r, Math.round(4000 / 3));
-  for (let i = 8; i < 30; i++) await vao('n' + i);   // 31 người: chạm trần max 5
-  await gui(a, { t: 'q', n: 2, x: 100, y: 100, h: [[1, 100]] });
-  assert.equal(cuoi(a, 'qk').r, 800);
+  assert.equal(cuoi(a, 'qk').r, 8000, 'người đứng chơi chỗ khác không làm quái hồi nhanh (trước: 800)');
+  const ds = [a];
+  for (let i = 0; i < 2; i++) ds.push(await vao('d' + i, 1e6));
+  for (const [i, w] of ds.entries()) await gui(w, { t: 'q', n: 2 + i, x: 100, y: 100, h: [[1, 34]] });   // 3 người cùng đánh ô 1 (máu 100)
+  assert.equal(cuoi(a, 'qk').r, Math.round(8000 / 3), '3 người cùng đánh bãi: nhanh gấp 3, mỗi người chừng như một mình');
+  for (let i = 2; i < 8; i++) ds.push(await vao('d' + i, 1e6));
+  T += 8000;
+  for (const [i, w] of ds.entries()) await gui(w, { t: 'q', n: 10 + i, x: 100, y: 100, h: [[0, 12]] });   // 9 người: chạm trần 5
+  assert.equal(cuoi(a, 'qk').r, 1600);
+  T += 21000;   // mọi người thôi đánh quá 20 giây, chỉ a quay lại
+  await gui(a, { t: 'q', n: 30, x: 100, y: 100, h: [[1, 100]] });
+  assert.equal(cuoi(a, 'qk').r, 8000, 'người đã thôi đánh không còn tính');
 }
 
 // 9. Dữ liệu lạ: không ném lỗi, không đổi gì; tin dài bị cắt còn 24 mục
