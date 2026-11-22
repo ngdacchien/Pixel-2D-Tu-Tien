@@ -421,6 +421,54 @@ S['pb.dong_bang'] = {'to': -23.5, 'jit': 1.5, 'gap': 0.15, 'rev': 0.3, 'L': [
     ice_ticks(0.22, 0.8, rate=0.03), glass(DO * 4, 0.28, 0.14, 0.01, i=1.5), glass(SOL * 2, 0.34, 0.1, 0.04, i=1.3), *thump(180, 90, 0.1, 0.2)]}
 
 
+# ============ THÂN PHÁP: chuỗi liên hoàn đánh thường (chủ dự án 22/11/2026 04:28: "nghe thấy hay, nhìn thấy thích, ấn đánh cảm thấy sướng";
+# data/than-phap.json, src/game/than-phap*.js gọi game.sfx('tp.*')). Nhát thường kêu nhỏ (lặp nhiều), thức khảm kêu to dần tới thức lớn.
+S['tp.dam'] = {'to': -24, 'jit': 1.5, 'gap': 0.05, 'rev': 0.1, 'L': [   # đâm: xé gió ngắn, "phập" trầm ở mũi
+    crack(0.35, 0.0, 0.02, 1400), swish(0.1, 2600, 900, 1.0, q=1.4, a=0.004), *thump(190, 80, 0.12, 0.35, 0.05)]}
+S['tp.xuyen'] = {'to': -24.5, 'jit': 2, 'gap': 0.06, 'rev': 0.12, 'L': [   # xuyên: một lượt vút đi, vút về
+    swish(0.12, 700, 2400, 1.0, q=1.8, a=0.02), N(0.06, 0.2, 0.04, hp=2200, lp=5000, a=0.004)]}
+S['tp.tach'] = {'to': -22, 'jit': 0.8, 'rev': 0.35, 'L': [   # Vạn Ảnh: vũ khí tách thành sáu bản sao, ngân trong như ngọc va
+    swish(0.3, 600, 1700, 0.7, q=1.2, a=0.12), *[F(f, 0.6, 0.16, 0.03 + k * 0.035, r=2.76, i=1.2, c=2.4) for k, f in enumerate([DO * 2, MI * 2, SOL * 2, LA * 2])],
+    N(0.25, 0.12, 0.05, hp=1800, lp=3600, crackle=0.03, a=0.02)]}
+S['tp.phong'] = {'to': -27, 'jit': 2.5, 'gap': 0.03, 'rev': 0.08, 'L': [   # một bản sao lao đi
+    swish(0.09, 1100, 2600, 1.0, q=2.0, a=0.01)]}
+S['tp.vong_tung'] = {'to': -22, 'jit': 1, 'rev': 0.2, 'L': [   # Thu Võng: quăng lưới, dây vụt
+    swish(0.26, 450, 1500, 1.0, q=1.1, a=0.04), O(520, 0.22, 0.12, w='tri', f2=260, g=0.2, c=2.2)]}
+S['tp.vong_bung'] = {'to': -21.5, 'jit': 0.8, 'rev': 0.35, 'L': [   # lưới bung: tiếng nước toé, ánh sao ngân
+    N(0.3, 0.8, hp=900, lp=3800, crackle=0.02, a=0.006, c=1.8), swish(0.22, 1600, 600, 0.6, q=1.0, a=0.01),
+    *[F(f, 0.5, 0.12, 0.04 + k * 0.05, r=2.0, i=1.0) for k, f in enumerate([SOL * 2, LA * 2, DO * 4])]]}
+S['tp.vong_keo'] = {'to': -22, 'jit': 0.6, 'rev': 0.2, 'L': [   # kéo lưới: nặng tay, nước rít
+    N(0.55, 0.9, lp=500, lp2=1400, hp=150, a=0.15, c=1.4), rumble(0.5, 0.5, 0.05, am=12, top=800), swish(0.5, 400, 1100, 0.4, q=0.9, a=0.2, c=1.5)]}
+S['tp.vong_thu'] = {'to': -19.5, 'jit': 0.6, 'rev': 0.3, 'L': [   # thu lưới: dứt dây, nện, nước bắn
+    crack(0.5), *boom(0.0, 0.45, 0.9), N(0.35, 0.5, 0.02, hp=1000, lp=4200, crackle=0.025, a=0.005, c=1.8)]}
+S['tp.tran_len'] = {'to': -22, 'jit': 0.5, 'rev': 0.3, 'L': [   # Thiên Kiếm Trấn: kiếm vút lên trời
+    swish(0.32, 500, 2300, 1.0, q=1.6, a=0.03, c=1.6), O(330, 0.3, 0.18, w='saw', f2=990, g=0.28, lp=1600, c=1.8)]}
+S['tp.tran_ha'] = {'to': -21, 'jit': 0.4, 'rev': 0.25, 'L': [   # kiếm khổng lồ lao xuống: gió rít trầm dần
+    O(1300, 0.2, 0.3, w='sine', f2=180, g=0.19, c=1.2), swish(0.2, 2200, 500, 1.0, q=1.3, a=0.08, c=1.2)]}
+S['tp.tran_no'] = {'to': -16, 'jit': 0.4, 'rev': 0.5, 'L': [   # cắm xuống: nổ lớn, đất nứt, đá vụn rơi, rền dài
+    crack(0.8, 0.0, 0.03, 900), *boom(0.0, 1.45, 1.0), rumble(1.3, 0.6, 0.05, am=7, top=900), gravel(0.6, 0.35, 0.08),
+    F(DO / 2, 1.4, 0.25, 0.0, r=1.41, i=3.0, c=1.6)]}
+S['tp.thu'] = {'to': -30, 'jit': 3, 'gap': 0.02, 'rev': 0.05, 'L': [   # Bách Thứ: một nhát đâm trong hai mươi nhát
+    N(0.035, 1.0, bp=2200, bp2=1200, bq=1.4, a=0.002, c=2.0), O(240, 0.04, 0.4, f2=120, c=2.5)]}
+S['tp.thu_cuoi'] = {'to': -19.5, 'jit': 0.6, 'rev': 0.25, 'L': [   # nhát cuối xuyên thấu
+    crack(0.6), swish(0.18, 3000, 700, 1.0, q=1.5, a=0.003), *boom(0.02, 0.5, 0.8)]}
+S['tp.vuc_nem'] = {'to': -24, 'jit': 1, 'rev': 0.15, 'L': [   # Huyền Vực: ném vũ khí xoay tít
+    N(0.22, 1.0, bp=900, bp2=1700, bq=1.3, am=34, amd=0.8, a=0.03, c=1.6)]}
+S['tp.vuc_mo'] = {'to': -20.5, 'jit': 0.3, 'rev': 0.5, 'L': [   # hắc khí bung: hút ngược rồi rền tối, tiếng ù trầm
+    N(0.35, 0.9, lp=300, lp2=2000, a=0.3, c=0.6), O(62, 0.9, 0.5, w='saw', f2=48, lp=520, dist=3, am=7, amd=0.5, a=0.05, c=1.4),
+    O(93, 0.9, 0.3, w='saw', f2=70, lp=700, am=5, amd=0.4, a=0.08, c=1.5), rumble(0.8, 0.4, 0.1, am=9, top=700)]}
+S['tp.vuc_chem'] = {'to': -26.5, 'jit': 2.5, 'gap': 0.04, 'rev': 0.18, 'L': [   # một nhát chém trong vùng tối
+    swish(0.08, 800, 2100, 1.0, q=1.6, a=0.004), O(140, 0.08, 0.35, w='saw', f2=70, lp=600, dist=2, c=2.2)]}
+S['tp.vuc_dong'] = {'to': -20, 'jit': 0.4, 'rev': 0.4, 'L': [   # vùng tối sập lại: hút vào, bùng
+    N(0.2, 0.9, lp=400, lp2=2600, a=0.18, c=0.5), *boom(0.18, 0.6, 0.8)]}
+S['tp.khai_tu'] = {'to': -21, 'jit': 0.3, 'rev': 0.35, 'L': [   # Khai Thiên: tụ lực, kiếm lớn dần, tiếng ngân dâng
+    O(130, 0.36, 0.5, w='saw', f2=390, g=0.34, lp=1400, dist=1.5, a=0.05, c=0.8), N(0.36, 0.6, bp=500, bp2=2000, bq=1.2, a=0.3, c=0.7),
+    F(SOL, 0.4, 0.15, 0.05, r=2.0, i=1.5, a=0.2, c=1.2)]}
+S['tp.khai_chem'] = {'to': -16, 'jit': 0.4, 'rev': 0.45, 'L': [   # vầng kiếm quang xẻ trời: xé gió rộng, nện, đuôi rít
+    crack(0.7, 0.0, 0.03, 1200), swish(0.4, 400, 3000, 1.0, q=0.9, a=0.02, c=1.4), *boom(0.02, 1.0, 0.9),
+    swish(0.5, 2400, 900, 0.35, 0.12, q=1.2, a=0.05, c=1.8)]}
+
+
 BY = {
     'kiem-khi': {'c': 'sk.kiem_khi', 'h': 'sk.h_kiem'},
     'van-kiem': {'c': 'sk.van_kiem', 'h': 'sk.h_kiem'},

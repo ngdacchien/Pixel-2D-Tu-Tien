@@ -150,6 +150,11 @@ for (const k of truongGui.filter(k => H[k].kieu === 'chon')) for (const gt of H[
     await new Promise(r => setTimeout(r, 300));
   }
   ok('dien("tu-linh") gọi một lần: máy A diễn, máy B cũng thấy', !!cuaA && !!cuaB, `máy A ${cuaA ? 'có' : 'không'}, máy B ${cuaB ? 'có' : 'không'}`);
+  // Thân pháp (src/game/than-phap.js, tin hu-tp-<thức>): A diễn một thức → máy B dựng lại đúng thức ấy quanh A, chỉ để nhìn (không phải màn của chính B)
+  const tpB = () => B.p.evaluate(() => (window.__game.tpFx || []).filter(I => !I.own).map(I => I.kind));
+  await A.p.evaluate(() => window.__thu.tpDien(window.__game, 'thien-tran'));
+  const thayTp = await cho(async () => (await tpB()).includes('thien-tran'), 3000);
+  ok('Thân pháp: A ra Thiên Kiếm Trấn, máy B thấy đúng thức ấy (chỉ để nhìn)', !!thayTp, String(await tpB()));
 }
 
 // 4b. PvP qua phòng (cloud/src/pvp.js chạy thật, lõi Mang giả): cả hai tắt khiên thì nhịp gửi vị trí của A phải chuyển sang nhịp giao chiến

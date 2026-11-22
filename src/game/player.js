@@ -19,6 +19,7 @@ import { usePill } from './cave.js';
 import { rideSpeed, toggleRide } from './pets.js';
 import { toggleFly, updateFly, flyMove } from './fly.js';
 import { comboSwing } from './juice.js';
+import { tpNhat, tpRa, tpTick } from './than-phap.js';
 import { drawKiemKhi } from '../render/draw-kiem-khi.js';
 import { dailyEvent } from './daily.js';
 import { autoStep } from './auto.js';
@@ -92,6 +93,8 @@ function swing(game) {
     p.face = { x: Math.cos(a), y: Math.sin(a) };
   }
   const ang = Math.atan2(p.face.y, p.face.x), shot = w.attack === 'shot', half = shot ? 0 : w.arc / 2 * Math.PI / 180;
+  const tp = tpNhat(game, w);   // Thân pháp (src/game/than-phap.js): nhát thứ mấy của chuỗi liên hoàn; nhát đâm, xuyên, hai ô khảm do tệp đó ra đòn
+  if (tp?.ra) return tpRa(game, tp, { w, dmg, ang, half, R: shot ? w.range : reachW(game, w), target });
   const t = startStrike(game, shot ? 'shot' : 'arc', ang, shot ? w.range : reachW(game, w), half);   // chém: vũ khí bay tới đúng tầm vệt chém (chủ dự án 16/11/2026 23:35)
   p.hitQ = { t, ang, half, w, dmg, move: p.fw.act.move };
   p.swingT = 0.18;
@@ -127,7 +130,7 @@ function strike(game, q) {
     game.sfx('shoot', 0.6);
     return;
   }
-  const R = reachW(game, w), cx = p.x, cy = p.y - 8, tip = { x: cx + ca * R, y: cy + sa * R };
+  const R = q.R || reachW(game, w), cx = p.x, cy = p.y - 8, tip = { x: cx + ca * R, y: cy + sa * R };   // q.R: nhát đâm của Thân pháp đâm xa hơn
   // Vệt chém vẽ mượt, nổi trên mọi thứ (src/game/slash-fx.js, chủ dự án xin 29/10/2026); bổ và đâm thêm tia lửa ở chỗ trúng
   const hit = q.move === 'bo' ? { x: cx + ca * R * 0.8, y: cy + sa * R * 0.8 } : tip;
   if (q.move !== 'thu' && heroLook(game).trail?.style !== 'kiem') weaponSlash(game, p, w, q.move, q.ang, hit);
@@ -158,6 +161,7 @@ export function updatePlayer(game, dt) {
   const p = game.player, inp = game.input, cfg = game.data.config;
   p.invT -= dt; p.flash -= dt; p.atkCd -= dt; p.swingT -= dt; p.dashT -= dt; p.tuLinhT = (p.tuLinhT || 0) - dt;
   p.skillCd = p.skillCd.map(c => c - dt);
+  tpTick(game, dt);   // màn diễn Thân pháp của mình và người khác (src/game/than-phap.js)
   if (p.shieldT > 0 && (p.shieldT -= dt) <= 0) p.shield = 0;
   if (p.buffT > 0) p.buffT -= dt;
   if ((p.chain && chainStep(game, p, dt)) || (p.domain && domainHold(game, p)) || (p.charge && chargeHold(game, p, dt))) { updateFlyWeapon(game, dt); manaTick(game, dt); return; }   // đang lướt Thiểm Ảnh (skill-chain.js), giữ lĩnh vực (skill-domain.js), tụ lực Phá Thiên (skill-charge.js): bỏ đi lại, đánh

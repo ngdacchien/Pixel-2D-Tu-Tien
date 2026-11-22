@@ -47,6 +47,7 @@ import { drawDuelist } from './draw-duel.js';
 import { drawDummy } from './draw-dummy.js';
 import { drawMang } from './draw-mang.js';
 import { duelFoes } from '../game/duel.js';
+import { drawThanPhap } from './draw-than-phap.js';   // Thân pháp: chuỗi liên hoàn đánh thường (src/game/than-phap.js)
 import { drawVfx } from './vfx/draw-vfx.js'; import { drawPxGround } from './vfx/draw-pfx.js';
 import { vfxOf } from '../game/vfx.js';
 import { drawTele, drawStrikeMarks } from './draw-tele.js'; import { drawMobFx } from './draw-mob-fx.js';   // khung đỏ báo đòn boss; đòn quái, dấu chấm than
@@ -278,7 +279,7 @@ export function drawWorld(game, screen, t) {
   drawBloom(ctx, game, screen, lights);
   screen.worldTransform(); game.topPass = 1; for (const m of game.mobs) if (!m.dead && m.jolt && game.time - m.jolt.t < (game.data.juice.hit2?.top_t || 0)) drawMob(ctx, m, t, game); for (const c of game.corpses || []) if (c.wait && game.time - c.t0 < c.wait + 0.1) drawCorpse(ctx, game, c); game.topPass = 0;   // vệt chém nổi trên mọi thứ, nhát sau chồng lên nhát trước; quái vừa trúng đòn của mình vẽ lại đè lên vũ khí và vệt chém trong top_t giây (src/game/hit-feel.js)
   drawVfx(ctx, game, t); screen.worldTransform(); drawMobFx(ctx, game); drawKdFront(ctx, game, t);
-  drawSlashes(ctx, game); drawFlyWeapon(ctx, game, 'top'); screen.screenTransform();   // vệt chém và vũ khí đang ra đòn trên cùng, trên cả hiệu ứng chiêu (chủ dự án 16/11/2026 23:35)   // hiệu ứng chiêu: lớp trên cùng, đè nhà cửa, người (quy tắc chiêu 05/11/2026); đòn quái, dấu chấm than (draw-mob-fx.js)
+  drawThanPhap(ctx, game); drawSlashes(ctx, game); drawFlyWeapon(ctx, game, 'top'); screen.screenTransform();   // vệt chém và vũ khí đang ra đòn trên cùng, trên cả hiệu ứng chiêu (chủ dự án 16/11/2026 23:35)   // hiệu ứng chiêu: lớp trên cùng, đè nhà cửa, người (quy tắc chiêu 05/11/2026); đòn quái, dấu chấm than (draw-mob-fx.js)
   if (game.flashT > 0) {   // chớp dịu (config.comfort): màu ấm, không trắng toát cả màn
     const c = game.data.config.comfort || {};
     ctx.fillStyle = `rgba(${c.flash_rgb || '255,255,255'},${Math.min(1, game.flashT / 0.35) * (c.flash_max ?? 1)})`; ctx.fillRect(0, 0, screen.w, screen.h);

@@ -10,6 +10,8 @@
 //   la    vài chiếc lá rơi lắc lư xuống vai (Cây mẹ)
 //   vong  vòng sáng nở dưới chân (đá linh căn, đột phá)
 //   chuong ba vòng sóng lan xa dần từ một chỗ (gióng chuông, đánh trống)
+//   tuyet  một cơn gió tuyết cuộn ngang qua (tới Hàn Băng)
+//   bang  lớp băng nứt, vỡ thành mảnh, tan thành hơi (Băng Quật: băng tan khỏi người đứng gác)
 // Chỉ là hình và tiếng ở máy đang làm nhiệm vụ, không đổi luật chơi. Lặng một nhịp dùng game.hitstop: quái đứng yên nên người đang đọc không bị đánh lén.
 import { addFx } from './combat.js';
 
@@ -77,8 +79,38 @@ const VE = {
     }
     ctx.restore();
   },
+  tuyet(ctx, f) {   // một cơn gió tuyết cuộn ngang qua (Hàn Băng: "gió ở đây không thổi, nó cứa"): bông tuyết trắng, vệt gió mảnh
+    ctx.save();
+    for (let i = 0; i < 110; i++) {
+      const life = f.life * 0.55, a = f.t - rnd(f.seed + i) * f.life * 0.45;
+      if (a < 0 || a > life) continue;
+      const q = a / life, x = f.x - 200 + 400 * q + Math.sin(a * 5 + i) * 8, y = f.y - 80 + rnd(f.seed + i * 2.7) * 130 + Math.sin(a * 3 + i * 1.3) * 10 + 24 * q, al = Math.min(1, q * 5) * (1 - q);
+      ctx.globalAlpha = al * 0.95; ctx.fillStyle = i % 3 ? '#ffffff' : f.color; px(ctx, x, y, i % 7 ? 1 : 2);
+      if (i % 4 === 0) { ctx.globalAlpha = al * 0.35; ctx.fillRect(Math.round(x - 7), Math.round(y), 7, 1); }
+    }
+    ctx.restore();
+  },
+  bang(ctx, f) {   // lớp băng nứt dần, vỡ thành mảnh văng, tan thành hơi lạnh bốc lên (Băng Quật: băng tan, lộ ra người đứng gác)
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const k = f.t / f.life, X = Math.round(f.x), Y = Math.round(f.y);
+    if (k < 0.45) {
+      const al = k < 0.35 ? 0.6 : 0.6 * (1 - (k - 0.35) / 0.1), n = Math.floor(Math.min(1, k / 0.35) * 8);
+      ctx.globalAlpha = al * 0.45; ctx.fillStyle = f.color; ctx.beginPath(); ctx.moveTo(X, Y - 38); ctx.lineTo(X + 15, Y - 14); ctx.lineTo(X + 11, Y + 4); ctx.lineTo(X - 11, Y + 4); ctx.lineTo(X - 15, Y - 14); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = al; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); for (let i = 0; i < n; i++) { const a = rnd(f.seed + i) * TAU, l = 6 + rnd(f.seed + i * 3) * 12; ctx.moveTo(X, Y - 16); ctx.lineTo(X + Math.cos(a) * l, Y - 16 + Math.sin(a) * l * 1.3); } ctx.stroke();
+    }
+    if (k > 0.35) for (let i = 0; i < 28; i++) {
+      const q = (k - 0.35) / 0.65, an = rnd(f.seed + i * 5.1) * TAU, v = 30 + rnd(f.seed + i * 1.7) * 52;
+      ctx.globalAlpha = (1 - q) * 0.9; ctx.fillStyle = i % 3 ? f.color : '#ffffff'; px(ctx, X + Math.cos(an) * v * q, Y - 16 + Math.sin(an) * v * q * 0.7 + 60 * q * q, i % 4 ? 2 : 3);
+    }
+    if (k > 0.45) for (let i = 0; i < 30; i++) {
+      const a = (k - 0.45) / 0.55 - rnd(f.seed + i * 2.2) * 0.5; if (a < 0 || a > 0.5) continue;
+      const q = a / 0.5; ctx.globalAlpha = Math.min(1, q * 4) * (1 - q) * 0.35; ctx.fillStyle = '#e8f6ff'; px(ctx, X + (rnd(f.seed + i * 7.3) - 0.5) * 36 + Math.sin(q * 6 + i) * 3 - 2, Y - 8 - 52 * q, 4);
+    }
+    ctx.restore();
+  },
 };
-const DOI = { dom: { life: 3.4, color: '#ffe9a8' }, tia: { life: 3.8, color: '#bfe4ff' }, khoi: { life: 3.2, color: '#c05af0' }, la: { life: 4.2, color: '#8cf09a' } };
+const DOI = { dom: { life: 3.4, color: '#ffe9a8' }, tia: { life: 3.8, color: '#bfe4ff' }, khoi: { life: 3.2, color: '#c05af0' }, la: { life: 4.2, color: '#8cf09a' }, tuyet: { life: 2.8, color: '#bfe4ff' }, bang: { life: 2.9, color: '#9fdcff' } };
 export const CANH_FX = [...Object.keys(VE), 'vong', 'chuong'];
 
 export async function dan(game, d) {

@@ -613,6 +613,20 @@ Thiết kế, số và việc còn chờ ở `docs/15-TIEM-NANG-KY-NANG.md`. Lu�
 - Sách kỹ năng do máy khách giữ (`save.knSach`), máy chủ kiểm tổng sách khi lưu (trigger `p2d_kiem_tiem_kn`, migration `20261122030000_p2d_tiem_ky_nang.sql`).
 - Điểm tiềm năng tính theo cảnh giới cao nhất từng đạt (`save.tiem.max`, máy chủ `p2d_nhan_vat.canh_max`; hóa ma 22/11/2026): ma bị diệt có thể tụt cảnh giới mà không mất điểm.
 
+## Thân pháp (`data/than-phap.json`, chủ dự án 22/11/2026 04:25)
+
+Thiết kế, số, chỗ code, việc còn chờ ở `docs/17-THAN-PHAP.md`. Luật phải giữ khi sửa:
+
+- Đánh thường đi qua `tpNhat` (player.js swing): nhát nào không phải chém thì `tpRa` ra đòn. Đòn vào người chơi khác vẫn là nhát chém thường (`p.swingT`); thức không
+  gọi `pvpTryHit`, máy chủ phòng không phải đổi.
+- Một lần trúng của thức đi qua `danh` (`src/game/than-phap-cu.js`) → `hitMob` với `normal: true`: bạo kích, Liên Kích, quái chung như đòn thường. Liên Kích tính
+  một mỗi nhát của chuỗi. Không thêm khựng hình (chủ dự án 16/11 17:15).
+- Màn diễn chỉ để nhìn của người khác dựng bằng `hieuUng('tp-<thức>')` (`src/game/dien.js`); `I.own` sai thì không bao giờ trừ máu. Thêm thức mới: một khối trong
+  `than-phap-thuc*.js` (bat / nhip), một hàm vẽ trong `draw-than-phap*.js`, số trong `data/than-phap.json`, tiếng `tp.*` trong `tools/sfx_chieu.py`, chạy
+  `node tools/than-phap.test.mjs` (tổng sát thương vào một con phải khớp số khai, chuỗi không lố tay).
+- Vũ khí trong mọi thức là hình vũ khí người diễn đang cầm (`hoSoSprite`, hồ sơ), không vẽ hình vũ khí riêng cho thức.
+- Kéo quái (Thu Võng) chỉ kéo quái riêng của máy mình: không kéo trùm, quái chung (`m.qc`), quái của đội trưởng (`m.remote`), Mộc Nhân, đầu Thôn Thiên Mãng.
+
 ## Hóa ma (`data/pvp.json` → `ma`, `server.ma`, chủ dự án 22/11/2026 01:54)
 
 Luật, số, ai làm gì, thứ tự đưa lên, bài thử ở `docs/16-HOA-MA.md`. Luật phải giữ khi sửa:

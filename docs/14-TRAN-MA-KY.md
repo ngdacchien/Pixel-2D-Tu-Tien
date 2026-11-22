@@ -335,9 +335,10 @@ Từ đó Hệ Thống đổi luật: không cho không nữa. Ký chủ phải 
 
 **Trong game (phần B) bảy quyển này KHÔNG hiện thành chương.** Chủ dự án 21/11/2026 08:49: "không phải phân theo từng chương, nhưng có thể phân theo nhiệm vụ từ 1
 đến N". Bảy quyển chỉ là bản đồ để người viết biết truyện đang ở đâu; người chơi chỉ thấy nhiệm vụ nối nhiệm vụ. Thứ tự các nhịp đi theo cổng thật của game
-(`data/realms.json` → `map_open`, tính bằng tổng số tầng): Xích Diễm mở ngay sau phần mở đầu, Hàn Băng ở Luyện Khí tầng 9, Hắc Phong ở Trúc Cơ tầng 4, Thanh Mộc ở Trúc
-Cơ tầng 9, Thiên Kim ở Kim Đan tầng 6, Hậu Thổ ở Kim Đan tầng 9, Ngoại Vực Vết Nứt ở Nguyên Anh tầng 3. Vì thế lễ Trúc Cơ rơi vào GIỮA quyển hai (sau Hàn Băng, trước Hắc
-Phong) chứ không kết quyển; "Kết hạt" và "Làng còn không" cũng đứng ở cửa tinh cầu mà cảnh giới ấy mở ra. Khai Hoang trong game mở từ Trúc Cơ (tông chủ), truyện chỉ
+(`data/realms.json` → `map_open`, tính bằng tổng số tầng, 0 = Luyện Khí tầng 1; sửa 22/11/2026: bản trước đọc lệch một tầng): Xích Diễm mở ngay sau phần mở
+đầu, Hàn Băng ở Trúc Cơ tầng 1, Hắc Phong ở Trúc Cơ tầng 5, Thanh Mộc ở Kim Đan tầng 1, Thiên Kim ở Kim Đan tầng 7, Hậu Thổ ở Nguyên Anh tầng 1, Ngoại Vực Vết Nứt
+ở Nguyên Anh tầng 4. Vì thế lễ Trúc Cơ rơi vào GIỮA quyển hai (sau Xích Diễm, trước Hàn
+Băng) chứ không kết quyển; "Kết hạt" và "Làng còn không" cũng đứng ở cửa tinh cầu mà cảnh giới ấy mở ra. Khai Hoang trong game mở từ Trúc Cơ (tông chủ), truyện chỉ
 cho nó thêm nghĩa ở quyển bảy. Năm người mang linh căn thuần gọi là năm "chìa khoá sống" (Tiểu Hỏa là chìa Hỏa nên bị bắt đầu tiên); "người giữ rễ" chỉ còn dùng cho
 người canh rễ như Thực Mộc Ma Hậu thuở trước.
 
@@ -477,9 +478,10 @@ Bài học ghi lại cho lần sau: **truyện không phải thứ để đọc 
 | **Hỏi đáp** | Câu "Thẻ Nhiệm vụ ở góc trái màn hình là gì?" (nhóm Bắt đầu, điều khiển) | `data/faq.json` |
 | Nghi lễ đột phá, mừng mạnh lên | Giữ từ bản thứ nhất (xem cuối phần này) | `src/game/len-tang.js`, `src/ui/mung-them.js` |
 
-## 27 nhiệm vụ đang có
+## 39 nhiệm vụ đang có (27 bản 21/11, thêm 28–39 ngày 22/11)
 
-Nhiệm vụ 1 → 14 là phần mở đầu sẵn có (chặng leo bậc và năm việc của người dẫn đường), nay có số và tên trên thẻ; lời thoại đã viết lại theo bản thiết lập từ
+Nhiệm vụ 28 → 39 (22/11/2026, chủ dự án 04:05: "tiếp tục thiết kế nội dung và cốt truyện nhiệm vụ như kịch bản chúng ta đã bàn") cũng không phát thưởng,
+đọc kỹ đoạn "Hàn Băng" bên dưới bảng. Nhiệm vụ 1 → 14 là phần mở đầu sẵn có (chặng leo bậc và năm việc của người dẫn đường), nay có số và tên trên thẻ; lời thoại đã viết lại theo bản thiết lập từ
 bản thứ nhất, nhịp và phần thưởng không đổi. Nhiệm vụ 15 → 27 là phần viết mới, **không phát thưởng** (thưởng do máy chủ quản, chờ chủ dự án).
 
 | Số | Tên | Việc | Điều xảy ra khi xong |
@@ -500,15 +502,38 @@ bản thứ nhất, nhịp và phần thưởng không đổi. Nhiệm vụ 15 �
 | 24 | Vật rơi lại | Ra bàn lễ, lấy lại thẻ tên (việc tay) | Cây nến trước tấm khắc tên A Lực tự sáng. **Trấn Ma Kỷ chép:** "A Lực, thợ săn Xích Diễm. Đã về." |
 | 25 | Dấu búa | Đưa con dao cho Lão Thiết xem | "Dấu búa này của lão." "Ma tộc không giết thợ săn làng ta. Chúng giữ lại, rồi dùng." Chuôi dao có hai chữ: Hắc Phong |
 | 26 | Người ở lại | Mang con dao tới cho Lão Than | "Nhà cháy rồi ta vẫn không đi. Sợ nó về, không thấy ai." "Giờ nó về rồi. …Đêm nay ta ngủ được." |
-| 27 | Đường tới Hắc Phong | Tu luyện tới Luyện Khí tầng 9 | "Đủ sức chịu lạnh rồi. …Hàn Băng Tinh chờ ký chủ đấy. Bổn hệ thống đang chép tiếp, đừng đi đâu xa." |
+| 27 | Đường tới Hắc Phong | Tu luyện tới Luyện Khí tầng 9 | "Đủ chín tầng rồi. Nhưng ký chủ, Hàn Băng không lạnh ở da thịt. Nó lạnh tới rễ." |
+| 28 | Cắm rễ | Độ kiếp, đột phá Trúc Cơ | "Rễ xuống đất rồi. Gió Hàn Băng không thổi bay được ký chủ nữa." |
+| 29 | Lạnh tới rễ | Qua pháp trận, bay tới Hàn Băng Tinh | Gió tuyết cuộn ngang (dàn cảnh mới `tuyet`): "Gió ở đây không thổi. Nó cứa." |
+| 30 | Người chài trên băng | Tìm trưởng làng Lão Ngư | "Áo trắng, kiếm sau lưng. Lâu lắm rồi mới có người Thiên Kiếm tới đây." Tinh hải đóng băng ba năm, chỉ còn một lỗ câu |
+| 31 | Lỗ câu | Đục băng, thả lưới ở hồ sau làng (việc tay "Thả lưới") | Lưới kéo lên một cái vòng cổ da có quả chuông rỉ: "…Tuyết Cầu." Con sói đầu đàn từng kéo xe cho lão. Lão Ngư dạy **Tinh Hải Thu Võng** (Thân pháp, nhân vật diễn thử ngay) |
+| 32 | Cái vòng cổ | Tiễn 6 con tuyết lang nhiễm ma khí | Con cuối nằm xuống tuyết, một đốm sáng bay về phía làng. "Bổn hệ thống không biết tên chúng. Lão Ngư thì biết." |
+| 33 | Tiễn một đoạn | Về làng gặp Lão Ngư | Ba năm trước một người áo trắng vào Băng Quật, không nói tên, "gác xong sẽ nói"; tháo vòng cổ Tuyết Cầu ném xuống hồ đuổi nó về, con sói không về. Lão thắp đèn cửa quật một năm thì hết dầu |
+| 34 | Ngọn đèn | Thắp đèn ở cửa Băng Quật (việc tay "Thắp đèn") | Ngọn đèn sáng mãi ở cửa quật (dấu truyện `den-cua-quat`). "Trong ấy có thứ gì đang đứng. Rất lâu rồi chưa nhúc nhích." |
+| 35 | Người đứng gác | Vào Băng Quật, hạ Hàn Hồn Ma Tướng | (chờ người chơi xem đồ rơi) Băng tan (dàn cảnh mới `bang`): áo trắng Thiên Kiếm bạc màu, mũi kiếm vẫn chĩa về phía ma khí, lưng quay về làng; dưới chân một con tuyết lang cổ không vòng. **Trấn Ma Kỷ chép:** "Lâm Uyên, đệ tử Thiên Kiếm. Đã gác xong." Thế kiếm cuối cùng truyền qua tay: **Thiên Kiếm Trấn** |
+| 36 | Mũi kiếm chỉ ra ngoài | Mang tên người ấy về cho Lão Ngư | "Lâm Uyên. …Cậu ấy bảo gác xong sẽ nói. Giờ thì lão biết rồi." Lão đọc khẽ **Quy Căn Quyết** (chữ lớn, lệnh Quy 歸), đốm sáng bay lên từ cửa quật. Hệ Thống: "Hoá ra ai ở tinh hệ này cũng thuộc. Chỉ bổn hệ thống là vừa mới học." |
+| 37 | Quy Căn | Về Thiên Kiếm Tinh báo trưởng lão Vân Hạc | "Ba năm trước lão sai nó đi gác Hàn Băng… Lão tưởng nó bỏ trốn. …Lão đã gạch tên nó khỏi sổ đệ tử." "Kiếm cắm rồi thì không rút." |
+| 38 | Sổ đệ tử | Gióng chuông cho Lâm Uyên (việc tay) | **Trấn Ma Kỷ chép:** "Chuông ngân tiếng thứ hai. Người đứng gác đã về." Trưởng lão viết lại cái tên đã gạch, nét chữ run |
+| 39 | Tiếng chuông thứ hai | Tu luyện tới Trúc Cơ tầng 5 | "Mạch tới Hắc Phong Tinh mở ở Trúc Cơ tầng năm. Người bị giữ được đưa tới đó." (người đã thấy cảnh mở đầu: "Thằng bé tóc đỏ cũng ở đó.") Hết: "Trúc Cơ tầng năm rồi. …Hắc Phong Tinh đang chờ." |
 
 Đoạn 15 → 27 khớp bản thiết lập thế nào: luật nhịp 3 "thắng không trọn" (Huyết Nha từng là một thợ săn bị giữ), luật 5 "vật nhỏ giữ chuyện lớn" (con dao đi qua bốn
 tay: Hệ Thống, bàn lễ, Lão Thiết, Lão Than; tấm thẻ đặt xuống rồi lấy lại), luật 6 "nói ít hơn một câu" (Lão Than). Mô-típ Tên (thẻ tên, dòng chép), ánh sáng do
 người thắp (ngọn nến), hai chữ "Ở lại" (tên nhiệm vụ 15 là lời của bàn tay, nhiệm vụ 26 là người cha ở lại chờ). Câu thoại sẵn có của Lão Than "đất ở đây ấm, ta
 không đi đâu cả" nay có nghĩa. Ý nghĩa tồn tại "có nơi để về và có người đợi mình về" nằm ngay trong tiếng chuông đầu tiên.
 
-**Lệch so với phần A, theo cổng thật của game:** Hàn Băng Tinh mở ở Luyện Khí tầng 9 và Hắc Phong Tinh mở ở Trúc Cơ tầng 4 (`data/realms.json` → `map_open`), nên đoạn
-này kết ở "tu tới tầng 9 để chịu được cái lạnh Hàn Băng", chưa phải lễ Trúc Cơ. Chặng kế (Hàn Băng: Lão Ngư, Hàn Hồn Ma Tướng đứng gác) nối vào đây.
+**Lệch so với phần A, theo cổng thật của game:** Hàn Băng Tinh mở ở Trúc Cơ tầng 1 và Hắc Phong Tinh ở Trúc Cơ tầng 5 (`data/realms.json` → `map_open`: 9 và 13
+tổng tầng). Bản 21/11 đọc lệch một tầng nên nhiệm vụ 27 viết "tu tới Luyện Khí tầng 9 là chịu được lạnh"; 22/11 sửa lời và thêm nhiệm vụ 28 "Cắm rễ" (độ kiếp lên
+Trúc Cơ) trước khi tới Hàn Băng. Lễ Trúc Cơ vì thế đứng giữa Xích Diễm và Hàn Băng.
+
+**Đoạn Hàn Băng (28 → 39) khớp bản thiết lập thế nào:** khoảnh khắc 3 "Mũi kiếm chỉ ra ngoài" và Quy Căn Quyết đúng như phần A (Lão Ngư, một dân chài, đọc khẽ:
+"hoá ra ai ở tinh hệ này cũng thuộc"). Thêm ba vật nhỏ giữ chuyện lớn (luật nhịp 5): cái vòng cổ có quả chuông rỉ (người áo trắng tháo ra để con sói được tự do, con
+sói vẫn ở lại: hai chữ "Ở lại" mang nghĩa thứ ba, ở lại vì thương), ngọn đèn hết dầu sau một năm (ánh sáng do người thắp; người chơi thắp lại), sổ đệ tử có cái tên bị
+gạch (Vân Hạc tưởng đệ tử bỏ trốn: thắng không trọn, luật 3). Thời gian là một nhân vật (luật 4): ba năm đóng băng, ba mùa đông kéo xe, một năm thắp đèn. Lâm Uyên
+mang linh căn Thủy thuần: gieo trước "năm chìa khoá sống" của quyển 4, chưa nói ra. Tiếng chuông thứ hai nối với tiếng chuông đầu ở nhiệm vụ 16.
+Hai thức Thân pháp gắn vào truyện: Lão Ngư dạy Tinh Hải Thu Võng (quăng lưới, kéo về), thế kiếm cuối của Lâm Uyên thành Thiên Kiếm Trấn (vút lên, cắm xuống, không
+lùi: Luật Trấn, "kiếm cắm xuống đất làm mốc"); diễn thử ngay sau khi học (`docs/17-THAN-PHAP.md`).
+Máy chủ: số nhiệm vụ mới làm đổi bảng mốc sách trống (`p2d_ky_cfg` dòng `tn`), migration `20261122060000_p2d_tn_han_bang.sql` phải áp TRƯỚC khi gộp bản này.
+Người đã xong nhiệm vụ 27 (đang ở bước cuối cũ) sang thẳng nhiệm vụ 28 "Cắm rễ", không nghe lại lời; ai đã Trúc Cơ thì nhiệm vụ 28 xong ngay.
 
 ## Hai bản lời: người đã thấy cảnh mở đầu và người chơi cũ
 
@@ -618,7 +643,7 @@ giây, bài hai máy 27/27.
 3. **Thẻ nhiệm vụ đảo một phần quyết định 12/11 11:05** (bỏ khung "Việc đang làm" và nút Dẫn đường của truyện cũ vì trùng nhiệm vụ Hệ Thống; `story_ui: false` vẫn giữ,
    khung `#goal` cũ vẫn tắt). Thẻ mới chỉ hiện nhiệm vụ chính của truyện, không trùng 110 nhiệm vụ Hệ Thống.
 4. **Thưởng cho nhiệm vụ chính 15+** (và nhiệm vụ Hệ Thống mới gắn theo truyện): cần bảng trên máy chủ, chưa làm.
-5. **Viết tiếp tới N**: Hàn Băng (Lão Ngư, Hàn Hồn Ma Tướng đứng gác), Hắc Phong (Mặc Ảnh và bát canh cá, cứu Tiểu Hỏa), Thanh Mộc, Thiên Kim, Hậu Thổ, Vết Nứt. NPC
+5. **Viết tiếp tới N**: Hàn Băng đã viết (nhiệm vụ 28–39, 22/11/2026). Còn Hắc Phong (Mặc Ảnh và bát canh cá, cứu Tiểu Hỏa), Thanh Mộc, Thiên Kim, Hậu Thổ, Vết Nứt. NPC
    Tiểu Hỏa đang đứng sẵn ở Ngoại Vực Vết Nứt (dấu của truyện cũ): viết tới Hắc Phong thì phải dời.
 6. Các việc đụng máy chủ, phần thưởng hoặc tiền từ bản thứ nhất vẫn chờ: thọ nguyên là chỉ số thật và cấm kỵ thành chiêu chơi được; sự kiện cả máy chủ "vá Thiên
    Mạch"; thành tựu "Vá Thiên Mạch" (cờ `het-game`, có thưởng); hình minh hoạ SpriteCook cho cảnh lớn; tên tông môn thứ hai; tên game trên màn đăng nhập và cửa hàng;

@@ -1753,7 +1753,7 @@
       ],
       [
        "he-thong",
-       "Mạch dẫn tới đấy chạy qua Hàn Băng Tinh. Cái lạnh ở đó, Luyện Khí tầng chín mới chịu nổi."
+       "Mạch dẫn tới đấy chạy qua Hàn Băng Tinh. Cái lạnh ở đó, phải cắm được rễ mới chịu nổi. Trước hết, Luyện Khí tầng chín."
       ]
      ]
     }
@@ -1764,6 +1764,655 @@
    }
   },
   {
+   "id": "nv-cam-re",
+   "once": true,
+   "ten": "Cắm rễ",
+   "do": [
+    {
+     "say": [
+      [
+       "he-thong",
+       "Đủ chín tầng rồi. Nhưng ký chủ, Hàn Băng không lạnh ở da thịt. Nó lạnh tới rễ."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Rễ chưa cắm xuống đất thì gió ở đó thổi bay. Độ kiếp đi."
+      ]
+     ]
+    }
+   ],
+   "goal": "Độ kiếp, đột phá Trúc Cơ",
+   "until": {
+    "realm": 1
+   }
+  },
+  {
+   "id": "nv-han-bang",
+   "once": true,
+   "ten": "Lạnh tới rễ",
+   "do": [
+    {
+     "canh": {
+      "fx": "vong",
+      "mau": "#bfe4ff",
+      "tieng": "sparkle",
+      "cho": 0.8
+     }
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Rễ xuống đất rồi. Gió Hàn Băng không thổi bay được ký chủ nữa."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Mạch tới Hắc Phong chạy qua đó. Qua pháp trận, đi thôi."
+      ]
+     ]
+    }
+   ],
+   "goal": "Qua pháp trận, bay tới Hàn Băng Tinh",
+   "until": {
+    "map": "dao-han-bang"
+   }
+  },
+  {
+   "id": "nv-nguoi-chai",
+   "once": true,
+   "ten": "Người chài trên băng",
+   "do": [
+    {
+     "canh": {
+      "fx": "tuyet",
+      "tieng": [
+       "wind_cast",
+       0.8
+      ],
+      "cho": 1.4
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Gió ở đây không thổi. Nó cứa."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Làng chài ở ngay sau pháp trận. Trưởng làng là một ông lão, người ta gọi là Lão Ngư."
+      ]
+     ]
+    }
+   ],
+   "goal": "Tìm trưởng làng Lão Ngư",
+   "target_map": "dao-han-bang",
+   "until": {
+    "talk": "lao-ngu"
+   }
+  },
+  {
+   "id": "nv-lo-cau",
+   "once": true,
+   "ten": "Lỗ câu",
+   "do": [
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "Áo trắng, kiếm sau lưng. Lâu lắm rồi mới có người Thiên Kiếm tới đây."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "Tinh hải đóng băng ba năm nay. Thuyền nằm trên băng như cá chết. Lão chỉ còn câu được ở một cái lỗ, sau làng."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "Giúp lão một tay. Đục băng, thả lưới, rồi chờ."
+      ]
+     ]
+    }
+   ],
+   "goal": "Đục băng, thả lưới ở hồ sau làng",
+   "target_map": "dao-han-bang",
+   "target": [
+    21,
+    37
+   ],
+   "until": {
+    "reach": [
+     21,
+     37
+    ],
+    "r": 2,
+    "nut": "Thả lưới"
+   }
+  },
+  {
+   "id": "nv-vong-co",
+   "once": true,
+   "ten": "Cái vòng cổ",
+   "do": [
+    {
+     "canh": {
+      "tieng": "tp.vong_bung",
+      "fx": "chuong",
+      "tai": [
+       21,
+       34.8
+      ],
+      "mau": "#9fdcff",
+      "cho": 1.0
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Lưới chìm xuống lỗ băng. Một lúc lâu sau kéo lên, chỉ có một vật: cái vòng cổ da, gắn quả chuông nhỏ đã rỉ."
+      ]
+     ]
+    },
+    {
+     "canh": {
+      "cho": 0.8
+     }
+    },
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "...Tuyết Cầu."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "Con đầu đàn tuyết lang của làng. Nó kéo xe cho lão ba mùa đông. Ngày trước con nào cũng hiền, con nào cũng có tên."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "Quăng lưới không cần sức, cần biết lúc nào kéo về. Nhìn lão làm một lần."
+      ]
+     ]
+    },
+    {
+     "than_phap": "thu-vong"
+    },
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "Ngoài rừng còn mấy con đang đau. Ma khí trong người chúng, chúng không tự về được. Ngươi tiễn chúng một đoạn."
+      ]
+     ]
+    }
+   ],
+   "goal": "Tiễn những con tuyết lang nhiễm ma khí ({n}/6)",
+   "target_map": "dao-han-bang",
+   "until": {
+    "kill": "tuyet-lang",
+    "n": 6
+   }
+  },
+  {
+   "id": "nv-tien-soi",
+   "once": true,
+   "ten": "Tiễn một đoạn",
+   "do": [
+    {
+     "canh": {
+      "fx": "dom",
+      "mau": "#bfe4ff",
+      "tieng": "sparkle",
+      "cho": 1.6
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Con sói cuối cùng nằm xuống tuyết. Ma khí trong nó tan ra, còn một đốm sáng nhỏ bay về phía làng."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Bổn hệ thống không biết tên chúng. Lão Ngư thì biết."
+      ]
+     ]
+    }
+   ],
+   "goal": "Về làng gặp Lão Ngư",
+   "target_map": "dao-han-bang",
+   "until": {
+    "talk": "lao-ngu"
+   }
+  },
+  {
+   "id": "nv-ngon-den",
+   "once": true,
+   "ten": "Ngọn đèn",
+   "do": [
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "Ba năm trước, có một người áo trắng như ngươi tới đây. Không nói tên, bảo gác xong sẽ nói."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "Trước khi vào Băng Quật, cậu ấy tháo vòng cổ Tuyết Cầu ném xuống hồ, đuổi nó về làng. Con sói không về."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "Lão thắp đèn ở cửa quật mỗi tối. Được một năm thì hết dầu."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "Dầu đây. Thắp ở cửa quật giùm lão. Đèn còn sáng là lão biết trong ấy còn người."
+      ]
+     ]
+    }
+   ],
+   "goal": "Thắp đèn ở cửa Băng Quật",
+   "target_map": "dao-han-bang",
+   "target": [
+    43,
+    33
+   ],
+   "until": {
+    "reach": [
+     43,
+     33
+    ],
+    "r": 2,
+    "nut": "Thắp đèn"
+   }
+  },
+  {
+   "id": "nv-nguoi-gac",
+   "once": true,
+   "ten": "Người đứng gác",
+   "do": [
+    {
+     "flag": "den-cua-quat"
+    },
+    {
+     "canh": {
+      "tieng": "sparkle",
+      "fx": "vong",
+      "tai": [
+       44.2,
+       32.2
+      ],
+      "mau": "#ffd98a",
+      "cho": 0.9
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Ngọn đèn bắt lửa. Ánh vàng hắt lên miệng quật, lên những cột băng rủ xuống như răng."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Trong ấy có thứ gì đang đứng. Rất lâu rồi chưa nhúc nhích."
+      ]
+     ]
+    }
+   ],
+   "goal": "Vào Băng Quật, hạ Hàn Hồn Ma Tướng",
+   "target_map": "dao-han-bang",
+   "target": [
+    46,
+    31
+   ],
+   "until": {
+    "kill": "han-hon-ma-tuong",
+    "n": 1,
+    "in": "han-bang-quat"
+   }
+  },
+  {
+   "id": "nv-mui-kiem",
+   "once": true,
+   "ten": "Mũi kiếm chỉ ra ngoài",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.45,
+      "cho": 0.9
+     }
+    },
+    {
+     "canh": {
+      "fx": "bang",
+      "tieng": "sk.h_bang",
+      "mau": "#9fdcff",
+      "cho": 1.6
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Lớp băng trên người Ma Tướng nứt ra, rơi từng mảng. Bên dưới là một bộ áo trắng của Thiên Kiếm Tông, đã bạc màu."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "",
+       "Người ấy vẫn đứng. Mũi kiếm vẫn chĩa về phía ma khí, lưng quay về làng. Dưới chân, một con tuyết lang nằm cuộn tròn, cổ không có vòng."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "...Trên thân kiếm có khắc tên."
+      ]
+     ]
+    },
+    {
+     "chu": {
+      "ky": true,
+      "cau": [
+       "Lâm Uyên, đệ tử Thiên Kiếm.",
+       "Đã gác xong."
+      ],
+      "mau": "#bfe4ff",
+      "giu": 2.6,
+      "cho": 3.6
+     }
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Linh căn Thủy, thuần. Hèn gì chúng giữ người này lâu như vậy."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "",
+       "Bạn chạm vào chuôi kiếm. Thế kiếm cuối cùng của người ấy truyền qua tay bạn: vút lên, rồi cắm xuống, không lùi."
+      ]
+     ]
+    },
+    {
+     "than_phap": "thien-tran"
+    }
+   ],
+   "goal": "Mang tên người ấy về cho Lão Ngư",
+   "target_map": "dao-han-bang",
+   "until": {
+    "talk": "lao-ngu"
+   }
+  },
+  {
+   "id": "nv-quy-can",
+   "once": true,
+   "ten": "Quy Căn",
+   "do": [
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "Lâm Uyên."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "lao-ngu",
+       "Cậu ấy bảo gác xong sẽ nói. ...Giờ thì lão biết rồi."
+      ]
+     ]
+    },
+    {
+     "canh": {
+      "toi": 0.35,
+      "cho": 0.8
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Ông lão quay về phía Băng Quật, đọc rất khẽ, như sợ đánh thức ai."
+      ]
+     ]
+    },
+    {
+     "chu": {
+      "cau": [
+       "Đường về hơi xa,",
+       "ta tiễn một đoạn.",
+       "Tên ngươi, ta nhớ thay.",
+       "Về đi."
+      ],
+      "lenh": "Quy",
+      "han": "歸",
+      "mau": "#bfe4ff",
+      "giu": 3.0,
+      "cho": 4.4
+     }
+    },
+    {
+     "canh": {
+      "fx": "dom",
+      "tai": [
+       46,
+       31
+      ],
+      "mau": "#bfe4ff",
+      "tieng": "sparkle",
+      "cho": 2.0
+     }
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "...Một ông chài cũng thuộc Quy Căn Quyết."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Hoá ra ai ở tinh hệ này cũng thuộc. Chỉ bổn hệ thống là vừa mới học."
+      ]
+     ]
+    }
+   ],
+   "goal": "Về Thiên Kiếm Tinh báo trưởng lão Vân Hạc",
+   "target_map": "thien-kiem-phong",
+   "until": {
+    "talk": "van-hac"
+   }
+  },
+  {
+   "id": "nv-so-de-tu",
+   "once": true,
+   "ten": "Sổ đệ tử",
+   "do": [
+    {
+     "say": [
+      [
+       "van-hac",
+       "Lâm Uyên."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "van-hac",
+       "Ba năm trước lão sai nó đi gác Hàn Băng. Không thấy về, cũng không thấy thư. Lão tưởng nó bỏ trốn."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "van-hac",
+       "...Lão đã gạch tên nó khỏi sổ đệ tử."
+      ]
+     ]
+    },
+    {
+     "canh": {
+      "cho": 1.1
+     }
+    },
+    {
+     "say": [
+      [
+       "van-hac",
+       "Thanh kiếm cứ để đó. Kiếm cắm rồi thì không rút."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "van-hac",
+       "Ngươi gióng chuông giùm lão một tiếng. Tay lão hôm nay không gióng được."
+      ]
+     ]
+    }
+   ],
+   "goal": "Gióng chuông cho Lâm Uyên",
+   "target_map": "thien-kiem-phong",
+   "target": [
+    58,
+    49
+   ],
+   "until": {
+    "reach": [
+     58,
+     49
+    ],
+    "r": 2,
+    "nut": "Gióng chuông"
+   }
+  },
+  {
+   "id": "nv-hac-phong",
+   "once": true,
+   "ten": "Tiếng chuông thứ hai",
+   "do": [
+    {
+     "canh": {
+      "tieng": "chuong",
+      "rung": 2,
+      "fx": "chuong",
+      "tai": [
+       56,
+       47.3
+      ],
+      "mau": "#bfe4ff",
+      "cho": 0.9
+     }
+    },
+    {
+     "chu": {
+      "ky": true,
+      "cau": [
+       "Chuông ngân tiếng thứ hai.",
+       "Người đứng gác đã về."
+      ],
+      "mau": "#bfe4ff",
+      "giu": 2.4,
+      "cho": 3.3
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Trong sổ đệ tử, cạnh một cái tên đã gạch, trưởng lão viết lại cái tên ấy. Nét chữ run."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Mạch tới Hắc Phong Tinh mở ở Trúc Cơ tầng năm. Người bị giữ được đưa tới đó."
+      ]
+     ]
+    },
+    {
+     "neu": "mat-tieu-hoa",
+     "say": [
+      [
+       "he-thong",
+       "...Thằng bé tóc đỏ cũng ở đó. Chuôi dao của A Lực khắc đúng hai chữ ấy."
+      ]
+     ]
+    }
+   ],
+   "goal": "Tu luyện tới Trúc Cơ tầng 5",
+   "until": {
+    "total": 13
+   }
+  },
+  {
    "id": "con-tiep",
    "once": true,
    "do": [
@@ -1771,7 +2420,7 @@
      "say": [
       [
        "he-thong",
-       "Đủ sức chịu lạnh rồi. ...Hàn Băng Tinh chờ ký chủ đấy. Bổn hệ thống đang chép tiếp, đừng đi đâu xa."
+       "Trúc Cơ tầng năm rồi. ...Hắc Phong Tinh đang chờ. Bổn hệ thống đang chép tiếp, đừng đi đâu xa."
       ]
      ]
     }
@@ -1807,6 +2456,16 @@
    ],
    "kieu": "nen",
    "mau": "#ffb060"
+  },
+  {
+   "co": "den-cua-quat",
+   "map": "dao-han-bang",
+   "at": [
+    44.2,
+    32.2
+   ],
+   "kieu": "nen",
+   "mau": "#ffd98a"
   }
  ]
 }

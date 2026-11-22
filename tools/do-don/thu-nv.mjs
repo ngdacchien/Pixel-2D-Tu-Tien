@@ -5,12 +5,13 @@
 //   CU=1      bản lưu người chơi cũ (chưa thấy cảnh mở đầu: không có cờ người thân bị giữ, Tiểu Hỏa bị bắt) → phải ra bản lời thứ hai
 //   KQ=thoat  bấm Thoát ở bảng kết quả bí cảnh · KQ=dong đóng bảng · mặc định không ai bấm (Tự hành chờ 14 giây rồi tự dọn bảng)
 //   CHON=n    lựa chọn thứ n (0…2) ở câu hỏi của Vân Hạc
+//   START=mã  bắt đầu ở bước này thay vì cuối phần mở đầu (chạy nhanh một đoạn truyện viết sau, vd START=nv-tang-chin; cảnh giới tự đủ cho bước đó)
 //   THAT=1    người mới THẬT từ giây đầu: chơi cả phần mở đầu rồi tới chuỗi, không sửa máu, không tua tu luyện (đo độ khó và thời gian thật; chừng 12 phút)
 // In ra: mỗi lần sang bước một dòng trạng thái, cuối cùng là mọi câu thoại đã hiện theo thứ tự và các cờ truyện đã bật. Không gọi máy chủ thật.
 import { mkdirSync } from 'node:fs';
 import { serve } from './may-chu.mjs';
 const { chromium } = await import('playwright'); const E = process.env, PORT = +(E.PORT || 8797), stop = serve(PORT);
-const out = process.argv[2] || 'thu-nv', THAT = !!E.THAT, MAX = +(process.argv[3] || (THAT ? 1300 : 420)), CU = !!E.CU, KQ = E.KQ || (THAT ? 'thoat' : ''), CHON = +(E.CHON || 0);
+const out = process.argv[2] || 'thu-nv', THAT = !!E.THAT, START = E.START || '', MAX = +(process.argv[3] || (THAT ? 1300 : 420)), CU = !!E.CU, KQ = E.KQ || (THAT ? 'thoat' : ''), CHON = +(E.CHON || 0);
 mkdirSync(out, { recursive: true });
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: THAT ? 1 : 2, hasTouch: true, isMobile: true, locale: 'vi-VN' });
@@ -23,16 +24,17 @@ const ev = (f, a) => p.evaluate(f, a), cho = ms => new Promise(r => setTimeout(r
 const vao = async () => { await p.waitForSelector('#btn-guest:not([disabled])', { timeout: 30000 }); await cho(600); await p.click('#btn-guest'); await p.waitForFunction(() => window.__game?.save && window.__game.map, null, { timeout: 30000 }); };
 await p.goto(`http://localhost:${PORT}/?thu=1`); await vao(); await cho(1500);
 if (!THAT) {
-  await ev(async cu => {
+  await ev(async ([cu, start]) => {
     const g = window.__game, wait = ms => new Promise(r => setTimeout(r, ms)), s = g.save;
     for (let i = 0; i < 40 && !s.gioi; i++) { document.querySelector('#dlg-choices .choice')?.click(); await wait(100); }
-    const md = g.data.story.steps.findIndex(x => x.id === g.data.story.mo_dau);
+    const md = g.data.story.steps.findIndex(x => x.id === g.data.story.mo_dau), st = start ? g.data.story.steps.findIndex(x => x.id === start) : -1;
     Object.assign(s, { step: md, stepDone: true, storyV: 2, element: 'hoa', realm: 0, layer: 5, qi: 0, map: 'thien-kiem-phong', spawn: 'vao', weapon: 'kiem' });
+    if (st > md) { Object.assign(s, { step: st, stepDone: false, layer: 8 }); for (const x of ['kn-pha-van', 'kn-linh-nhan', 'kn-liep-phong', 'da-giong-chuong', 'a-luc-ve', 'dao-ve-cha']) s.flags[x] = true; }
     s.root ||= 'pham'; (s.ht ??= {}).intro = 1; s.visited = { 'thanh-khe': true, 'thien-kiem-phong': true };
     Object.assign(s.flags, { 'bac-mo-danh': true, 'bac-mo-hanh': true });
     if (!cu) Object.assign(s.flags, { 'lac-tuyet-vang': true, 'bac-xong': true, 'leo-bac': true, 'mat-tieu-hoa': true });
     g.persist();
-  }, CU);
+  }, [CU, START]);
   await cho(400); await p.reload(); await vao(); await cho(3500);
   await ev(async () => { const g = window.__game, wait = ms => new Promise(r => setTimeout(r, ms)); for (let i = 0; i < 50; i++) { const c = document.querySelector('#dlg-choices .choice'); if (c) c.click(); else if (g.dialog.open) { g.dialog.skip(); g.dialog.skip(); } await wait(60); } });
   await cho(800);
@@ -62,11 +64,13 @@ while ((Date.now() - t0) / 1000 < MAX) {
   const k = `${s.step}/${s.bac}/${(s.goal || '').replace(/\d+\/\d+\)?$/, '')}`;
   if (k !== key) { key = k; console.log(T, JSON.stringify({ ...s, dlg: undefined, chu: undefined })); await cho(700); await chup(s.id); }
   if (!THAT && s.done && s.goal?.includes('tầng 9') && !seen.has('t9')) { seen.add('t9'); await cho(1500); await ev(() => { window.__game.save.layer = 9; }); }   // nhiệm vụ cuối chờ tu luyện: cho đủ tầng để nghe câu kết
+  if (!THAT && s.done && s.goal?.includes('đột phá Trúc Cơ') && !seen.has('tc')) { seen.add('tc'); await cho(1500); await ev(() => { const g = window.__game; Object.assign(g.save, { realm: 1, layer: 1, qi: 0 }); g.refreshStats?.(); }); }   // độ kiếp Trúc Cơ: cho thẳng cảnh giới (bài này soát truyện, không soát kiếp)
+  if (!THAT && s.done && s.goal?.includes('Trúc Cơ tầng 5') && !seen.has('tc5')) { seen.add('tc5'); await cho(1500); await ev(() => { const g = window.__game; Object.assign(g.save, { realm: 1, layer: 5 }); g.refreshStats?.(); }); }
   if (s.id === cuoi && s.done) { await cho(1000); break; }
   await cho(250);
 }
 if (cur) lines.push(`[${curId}] ${cur}`);
-const s = await tt(), co = await ev(() => Object.keys(window.__game.save.flags).filter(k => /^(vi-ai|da-giong|dat-the|a-luc|dao-ve)/.test(k)));
+const s = await tt(), co = await ev(() => Object.keys(window.__game.save.flags).filter(k => /^(vi-ai|da-giong|dat-the|a-luc|dao-ve|den-cua|tp-)/.test(k)));
 console.log('--- lời đã hiện ---\n' + lines.join('\n'));
 console.log(`cuối ${((Date.now() - t0) / 1000).toFixed(0)}s: bước ${s.id}${s.done ? ' (xong)' : ''}, cảnh giới ${s.canh}, lực chiến ${s.lc}, gục ${s.chet} lần · cờ: ${co.join(', ')} · ${errs.length} lỗi JavaScript`);
 await p.screenshot({ path: `${out}/99-cuoi.png` }).catch(() => {});

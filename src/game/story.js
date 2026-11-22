@@ -2,6 +2,7 @@
 import { rollRoot, rootOf, totalLayer } from './stats.js';
 import { leToc } from './le-toc.js';
 import { hocKyNang } from './ky-nang.js';
+import { tpHoc } from './than-phap.js';
 import { pbGive } from './phap-bao-grant.js';
 import { scaleMobBy } from './mobs.js';
 import { dan, hetCanh } from './dan-canh.js';
@@ -135,6 +136,7 @@ export function createStory(game) {
     }
     else if (a.choose_element) await chooseElement(g);
     else if (a.ky_nang) { if (hocKyNang(g, a.ky_nang).length) await new Promise(r => setTimeout(r, 2200)); }   // truyện dạy một Kỹ năng (data/ky-nang.json → hoc): hàng chữ lớn báo tên chiêu, đứng một nhịp cho người chơi nhìn nút mới
+    else if (a.than_phap) { if (tpHoc(g, a.than_phap)) await new Promise(r => setTimeout(r, 2600)); }   // truyện dạy một thức Thân pháp (data/than-phap.json): chữ lớn báo tên, nhân vật diễn thử ngay
     else if (a.le_toc) await leToc(g, a.le_toc);   // Cây Thế Giới gọi tên huyết mạch (Tiềm năng, src/game/le-toc.js); giá trị là người đứng lễ
     else if (a.pickups) for (const [x, y] of dsNhat(a)) g.addPickup(a.pickups, x, y);
     else if (a.canh) { seen.canh = 1; await dan(g, a.canh); }   // dàn cảnh giữa các câu: tối, rung, chớp, tiếng, hiệu ứng, nhịp lặng (src/game/dan-canh.js)

@@ -420,6 +420,12 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   if (r.status !== 0) errors.push(`ma-hoi-sinh: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
 
+// Thân pháp (src/game/than-phap*.js, data/than-phap.json): chuỗi năm nhát, ô khảm, mở thức, mỗi thức trúng đúng số khai, chuỗi không làm sát thương lố tay
+{
+  const r = spawnSync(process.execPath, [join('tools', 'than-phap.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`than-phap: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+
 if (errors.length) {
   console.error('❌ Kiểm tra thất bại:\n' + errors.map(e => ' - ' + e).join('\n'));
   process.exit(1);

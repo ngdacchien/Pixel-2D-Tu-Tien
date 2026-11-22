@@ -10,7 +10,7 @@ import { CANH_FX } from '../src/game/dan-canh.js';
 const read = f => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8'));
 const S = read('story'), T = read('tran-ma-ky'), npcs = read('npcs'), mobs = read('mobs'), items = read('items'), realms = read('realms'), PB = read('phap-bao'), tiles = read('tiles').types, cfg = read('config');
 const KN = read('ky-nang'), skills = read('skills'), elements = read('elements');
-const sounds = read('sounds').sfx, maps = Object.fromEntries(cfg.maps.map(id => [id, read('maps/' + id)]));
+const sounds = { ...read('sounds').sfx, ...read('tieng-chieu').sfx }, maps = Object.fromEntries(cfg.maps.map(id => [id, read('maps/' + id)]));
 const both = v => String(v).match(/^\{([^|{}]*)\|([^|{}]*)\}$/)?.slice(1) || [v];   // chữ theo giới {nam|nữ}: soát cả hai vế
 const mob = id => (mobs.list || mobs)[id];
 const di = (m, x, y) => { const c = maps[m].grid[Math.floor(y)]?.[Math.floor(x)]; return c != null && !tiles[c]?.solid && !tiles[c]?.void; };
@@ -40,7 +40,7 @@ function soat(u, at, noiMap) {
     }
     if (a.canh) {
       for (const k of Object.keys(a.canh)) assert.ok(['toi', 'rung', 'chop', 'tieng', 'fx', 'mau', 'tai', 'cho'].includes(k), `${at}: dàn cảnh có khoá lạ "${k}"`);
-      if (a.canh.tieng) assert.ok(sounds[[].concat(a.canh.tieng)[0]], `${at}: tiếng "${a.canh.tieng}" không có trong sounds.json`);
+      if (a.canh.tieng) assert.ok(sounds[[].concat(a.canh.tieng)[0]], `${at}: tiếng "${a.canh.tieng}" không có trong sounds.json / tieng-chieu.json`);
       if (a.canh.fx) assert.ok(CANH_FX.includes(a.canh.fx), `${at}: hiệu ứng "${a.canh.fx}" không có trong src/game/dan-canh.js`);
       if (a.canh.cho != null) assert.ok(a.canh.cho > 0 && a.canh.cho <= 2, `${at}: nhịp lặng ${a.canh.cho} giây ngoài khoảng 0–2`);
       if (a.canh.tai) assert.ok(map && maps[map]?.grid[Math.floor(a.canh.tai[1])]?.[Math.floor(a.canh.tai[0])] != null, `${at}: chỗ đặt hiệu ứng ${a.canh.tai} nằm ngoài bản đồ ${map}`);
