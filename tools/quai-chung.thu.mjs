@@ -152,8 +152,11 @@ const dB = await danh(B, O1, 6);
   ok('Đồ rơi về người góp nhiều nhất (A), B không được đồ', ha?.cong?.top === true && hb?.cong?.top === false);
   const sau = [await soQuai(A), await soQuai(B)], duB = phanB >= CFG.quai_chung.min_cong;
   ok(`Đếm hạ quái: A được tính; B góp ${Math.round(phanB * 100)}% thì ${duB ? 'cũng được tính' : 'không được tính (dưới min_cong)'}`, sau[0].ke === truoc[0].ke + 1 && sau[1].ke === truoc[1].ke + (duB ? 1 : 0), `A ${truoc[0].ke}→${sau[0].ke}, B ${truoc[1].ke}→${sau[1].ke}`);
-  // 6. Tới giờ thì mọc lại trên cả hai máy, cùng chỗ, cùng là dị chủng hay không
-  const moc = await cho(async () => { const [x, y] = [await soQuai(A), await soQuai(B)]; return x.song[O1] && y.song[O1] ? [x.song[O1], y.song[O1]] : null; }, bai1[2] + 5000);
+  // 6. Tới giờ thì mọc lại trên cả hai máy, cùng chỗ, cùng là dị chủng hay không. Nhịp hồi cả bãi như quái riêng (cloud/src/quai.js, #759):
+  // respawn × số con, chia số người góp đòn vào bãi trong 20 giây; chờ trường hợp chậm nhất (còn một người) cộng 5 giây, kẻo trượt sát nút
+  // (23/11/2026 01:11: chờ respawn + 5 giây đúng bằng lúc hai người cùng đánh, trượt chừng hai phần ba số lần).
+  const hoiMax = Math.max(500, Math.round(bai1[2] * bai1[1]));
+  const moc = await cho(async () => { const [x, y] = [await soQuai(A), await soQuai(B)]; return x.song[O1] && y.song[O1] ? [x.song[O1], y.song[O1]] : null; }, hoiMax + 5000);
   ok('Tới giờ hồi: mọc lại trên cả hai máy, cùng chỗ, cùng loại (thường / dị chủng), đầy máu', !!moc && moc[0][0] === moc[1][0] && moc[0][1] === moc[1][1] && moc[0][4] === moc[1][4] && moc[0][2] === moc[0][3], moc ? `(${moc[0][0]}, ${moc[0][1]})${moc[0][4] ? ' dị chủng' : ''}` : 'chưa mọc');
 }
 
