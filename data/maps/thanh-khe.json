@@ -48,7 +48,7 @@
  ],
  "spawns": {"vao": [18, 23]},
  "portals": [],
- "npcs": [{"id": "truong-thon", "at": [16, 17]}, {"id": "tieu-hoa", "at": [20, 20], "unless": "mat-tieu-hoa"}],
+ "npcs": [{"id": "truong-thon", "at": [16, 17]}, {"id": "tieu-hoa", "at": [20, 20], "unless": "mat-tieu-hoa"}, {"id": "tieu-hoa", "at": [20, 20], "need": "tieu-hoa-ve-lang"}],
  "spawners": [],
  "rooms": [],
  "hoi": {"bay_tu": 1, "do": [

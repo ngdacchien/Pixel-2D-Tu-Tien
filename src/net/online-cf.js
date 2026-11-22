@@ -39,6 +39,7 @@ export function createOnline(me, handlers, opts = {}) {
     //  nên máy người xem giữ mãi giá trị cũ: thấy người kia cưỡi thú / bay / ngồi / mờ mãi tới khi vào lại tinh cầu. Bài thử hai máy bắt được.)
     else if (m.t === 'l' && people.delete(m.id)) push();
     else if (m.t === 'bx') handlers.onBoss?.(m);   // bảng sát thương boss thế giới (cloud/src/mang.js)
+    else if (m.t === 'tp' || m.t === 'ltn' || m.t === 'lt-' || m.t === 'ltx' || m.t === 'ltm') handlers.onPvp?.(m);   // thiên phạt, túi Linh Thạch (cloud/src/thien-phat.js, tui.js)
     else if (m.t === 'pk' || m.t === 'ph' || m.t === 'pd' || m.t === 'pe') {   // PvP Ngoại Vực (cloud/src/pvp.js)
       let cu = 0;   // hóa ma (cloud/src/ma.js): tin pk mang điểm ma; hồ sơ giữ dạng chuỗi số như máy chủ phòng gắn (data/dong-bo.json ma)
       if (m.t === 'pk' && people.has(m.id)) { const u = people.get(m.id); cu = +u.ma || 0; u.pk = m.on; if ('ma' in m) u.ma = m.ma > 0 ? String(m.ma) : null; push(); }
@@ -83,11 +84,14 @@ export function createOnline(me, handlers, opts = {}) {
   function pvpHit(to, p) { conn?.send({ t: 'h', to, ...(p ? { x: Math.round(p.x), y: Math.round(p.y) } : {}) }); }
   // Hóa ma (22/11/2026, cloud/src/ma.js): kèm chỗ đang đứng như lúc tắt khiên. false: chưa nối được phòng
   function pvpMa(p) { if (!conn?.ready()) return false; conn.send({ t: 'mh', ...(p ? { x: Math.round(p.x), y: Math.round(p.y) } : {}) }); return true; }
+  // Túi Linh Thạch (22/11/2026, cloud/src/tui.js): nhặt túi id kèm chỗ mình đứng (phòng gửi lõi Mang ký, Supabase xét gần đủ chưa); báo túi mới cho người khác
+  function ltNhat(id, p) { if (!conn?.ready()) return false; conn.send({ t: 'lt', id, x: Math.round(p.x), y: Math.round(p.y) }); return true; }
+  function ltMoi() { conn?.send({ t: 'ltm' }); }
   // Quái chung: quái mình đang giữ (m) và đòn mình đánh (h), kèm số thứ tự tin n và chỗ mình đứng (phòng xét tầm theo đó). false: chưa nối được
   function quai(body, p) { return !!(conn?.ready() && conn.send({ t: 'q', x: Math.round(p.x), y: Math.round(p.y), ...body })); }
   function rename(name) { me.name = name; conn?.send({ t: 'p', p: { name, ...prof } }); }
   function setProfile(p) { prof = { ...prof, ...p }; conn?.send({ t: 'p', p: { name: me.name, ...prof } }); }
   const line = () => conn?.line() || 0;
 
-  return { me, join, leave, send, say, cast, bossDmg, pvpOff, pvpHit, pvpMa, quai, rename, setProfile, line };
+  return { me, join, leave, send, say, cast, bossDmg, pvpOff, pvpHit, pvpMa, ltNhat, ltMoi, quai, rename, setProfile, line };
 }

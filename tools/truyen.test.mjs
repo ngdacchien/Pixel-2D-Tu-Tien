@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CANH_FX } from '../src/game/dan-canh.js';
+import { DAU_KIEU } from '../src/game/dau-truyen.js';
 
 const read = f => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8'));
 const S = read('story'), T = read('tran-ma-ky'), npcs = read('npcs'), mobs = read('mobs'), items = read('items'), realms = read('realms'), PB = read('phap-bao'), tiles = read('tiles').types, cfg = read('config');
@@ -66,6 +67,9 @@ function soat(u, at, noiMap) {
     assert.ok(ok, `${at}: quanh ô đích ${un.reach} không có ô nào đi được trên ${map}`); }
   if (un.nut) assert.ok(un.reach && u.target && u.target_map, `${at}: việc tay "${un.nut}" phải có ô tới (until.reach), ô chỉ đường (target) và target_map`);
   if (un.realm != null) assert.ok(un.realm > 0 && un.realm < realms.names.length, `${at}: cảnh giới ${un.realm} không có`);
+  if (un.phut != null) assert.ok(un.phut > 0 && un.in && maps[un.in], `${at}: nhiệm vụ đánh theo phút (until.phut) cần số phút > 0 và bản đồ in`);
+  const dem = un.phut || (un.kill || un.collect ? un.n : 0);   // việc có đếm: chữ việc phải có ({n}/N) đúng số, thẻ nhiệm vụ cắt phần ấy và hiện số riêng
+  if (dem > 1 && u.goal) assert.ok(u.goal.endsWith(`({n}/${dem})`), `${at}: việc đếm tới ${dem} mà chữ việc không kết thúc bằng "({n}/${dem})"`);
   if (u.goal) assert.ok(u.ten, `${at}: nhiệm vụ có việc (goal) mà chưa có tên (ten) cho thẻ nhiệm vụ`);
 }
 let n = 0, noi = null;
@@ -78,9 +82,14 @@ steps.forEach((s, i) => {
 });
 for (const d of S.dau || []) {
   assert.ok(co.has(d.co), `dấu truyện "${d.co}": không bước nào đặt cờ này`);
-  assert.ok(maps[d.map] && ['nen', 'the'].includes(d.kieu) && d.at?.length === 2, `dấu truyện "${d.co}": bản đồ, kiểu hoặc chỗ đặt sai`);
+  assert.ok(maps[d.map] && DAU_KIEU.includes(d.kieu) && d.at?.length === 2, `dấu truyện "${d.co}": bản đồ, kiểu hoặc chỗ đặt sai`);
 }
 for (const f of coTat) assert.ok(co.has(f), `cờ "${f}" bị tắt (unflag) mà không bước nào bật`);
+// Lời thường của NPC đổi theo truyện (data/npcs.json → lines_neu, src/game/interact.js linesOf): cờ phải do truyện bật, mục nào cũng có câu
+for (const [id, d] of Object.entries(npcs)) for (const e of d.lines_neu || []) {
+  assert.ok(e.co && e.lines?.length && e.lines.every(x => typeof x === 'string' && x.length > 0 && x.length <= 200), `NPC ${id}: lines_neu thiếu cờ hoặc câu, hoặc câu dài quá 200 chữ`);
+  for (const f of both(e.co.replace(/^!/, ''))) assert.ok(co.has(f), `NPC ${id}: lines_neu dựa vào cờ "${f}" mà không bước truyện nào bật`);
+}
 // Điều kiện neu chỉ được dựa vào cờ mà phần mở đầu đặt (người đã thấy cảnh ấy hay chưa), và mỗi cờ phải có cả câu cho người có lẫn người chưa có
 const moDau = new Set(); steps.slice(0, md + 1).forEach(s => { for (const u of [...(S.bac?.truoc?.[s.id] || []), s, { do: S.bac?.thay?.[s.id] || [] }]) for (const a of u.do || []) if (a.flag) for (const f of both(a.flag)) moDau.add(f); });
 for (const f of neu) assert.ok(moDau.has(f), `điều kiện neu dùng cờ "${f}" không do phần mở đầu đặt`);

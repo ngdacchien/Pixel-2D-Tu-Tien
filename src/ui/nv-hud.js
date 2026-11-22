@@ -47,7 +47,7 @@ export function createNvHud(game) {
       soCu.textContent = lan ? so0 : ''; soCu.hidden = !lan; soMoi.textContent = G.so;
       key = k; so0 = G.so; n = G.n; inT = game.time; xong = false; box.classList.remove('xong');
       name.textContent = G.ten || ''; name.hidden = !G.ten;
-      goal.textContent = (G.goc || G.text || '').replace(/\s*\(\{n\}\/\d+\)\s*$/, '');
+      goal.textContent = (G.goc || G.text || '').replace(/\s*[(（]\{n\}\/\d+[)）]\s*$/, '');
       fit = false;   // đo lại ở khung hình đầu thẻ hiện (hàm paint)
       // món sẽ nhận (chỉ các bậc của chặng mở đầu có): mã gốc trang bị, hoặc { pb: loại pháp bảo } (hình là một khung trong tấm hình nhiều khung: vẽ lên canvas)
       const A = game.data.art.sprites, th = game.story.rung?.()?.u?.thuong, pb = th?.pb && game.data['phap-bao']?.types[th.pb], spr = typeof th === 'string' && (A['ui.vk-' + th] || A['ui.ic-' + game.data.items.bases[th]?.slot]);

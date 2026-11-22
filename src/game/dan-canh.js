@@ -12,6 +12,9 @@
 //   chuong ba vòng sóng lan xa dần từ một chỗ (gióng chuông, đánh trống)
 //   tuyet  một cơn gió tuyết cuộn ngang qua (tới Hàn Băng)
 //   bang  lớp băng nứt, vỡ thành mảnh, tan thành hơi (Băng Quật: băng tan khỏi người đứng gác)
+//   gio-den  một cơn gió đen cuộn ngang, mang tro xám và đốm than (tới Hắc Phong)
+//   hoi   hơi nóng bốc lên uốn lượn rồi tan (nồi canh, bát canh cá)
+//   xich  vòng xích quanh cổ chân căng ra rồi đứt, mắt xích văng rơi, tia lửa toé (Hắc Phong Động: Ma Quân gục)
 // Chỉ là hình và tiếng ở máy đang làm nhiệm vụ, không đổi luật chơi. Lặng một nhịp dùng game.hitstop: quái đứng yên nên người đang đọc không bị đánh lén.
 import { addFx } from './combat.js';
 
@@ -110,7 +113,49 @@ const VE = {
     ctx.restore();
   },
 };
-const DOI = { dom: { life: 3.4, color: '#ffe9a8' }, tia: { life: 3.8, color: '#bfe4ff' }, khoi: { life: 3.2, color: '#c05af0' }, la: { life: 4.2, color: '#8cf09a' }, tuyet: { life: 2.8, color: '#bfe4ff' }, bang: { life: 2.9, color: '#9fdcff' } };
+Object.assign(VE, {
+  'gio-den'(ctx, f) {   // một cơn gió đen cuộn ngang qua, mang tro và đốm than (Hắc Phong: "gió thổi về từ những tinh cầu đã mất")
+    ctx.save();
+    for (let i = 0; i < 120; i++) {
+      const life = f.life * 0.5, a = f.t - rnd(f.seed + i) * f.life * 0.5;
+      if (a < 0 || a > life) continue;
+      const q = a / life, x = f.x + 220 - 440 * q + Math.sin(a * 4 + i) * 10, y = f.y - 90 + rnd(f.seed + i * 2.9) * 140 + Math.sin(a * 2.6 + i * 1.7) * 12 - 18 * q, al = Math.min(1, q * 5) * (1 - q);
+      if (i % 5 === 0) { ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = al * 0.35; ctx.fillStyle = '#1a1424'; ctx.fillRect(Math.round(x), Math.round(y), 22 + (i % 3) * 8, 2); }   // dải gió sẫm
+      else if (i % 7 === 0) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = al; ctx.fillStyle = '#ff9a5a'; px(ctx, x, y, 2); }   // đốm than
+      else { ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = al * 0.8; ctx.fillStyle = i % 2 ? f.color : '#4a4456'; px(ctx, x, y, i % 4 ? 1 : 2); }   // tro
+    }
+    ctx.restore();
+  },
+  hoi(ctx, f) {   // hơi nóng bốc lên từ nồi canh, bát canh: những sợi hơi trắng uốn lượn rồi tan
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 36; i++) {
+      const life = f.life * 0.55, a = f.t - rnd(f.seed + i) * f.life * 0.45;
+      if (a < 0 || a > life) continue;
+      const q = a / life, x = f.x + (rnd(f.seed + i * 3.7) - 0.5) * 12 + Math.sin(a * 3 + i) * (3 + 6 * q), y = f.y - 4 - 46 * q;
+      ctx.globalAlpha = Math.min(1, q * 4) * (1 - q) * 0.55; ctx.fillStyle = i % 3 ? '#fff4e0' : f.color; px(ctx, x, y, i % 4 ? 2 : 3);
+    }
+    ctx.restore();
+  },
+  xich(ctx, f) {   // vòng xích quanh cổ chân căng rung rồi đứt: mắt xích văng ra, rơi xuống, tia lửa toé lúc đứt
+    ctx.save();
+    const k = f.t / f.life, X = Math.round(f.x), Y = Math.round(f.y) + 2, N = 14, dut = 0.22;
+    for (let i = 0; i < N; i++) {
+      const an = i / N * TAU, ngang = i % 2 === 0;
+      let x = X + Math.cos(an) * 15, y = Y + Math.sin(an) * 6;
+      if (k > dut) { const q = (k - dut) / (1 - dut), v = 40 + rnd(f.seed + i) * 50; x += Math.cos(an) * v * q; y += Math.sin(an) * v * q * 0.6 - 30 * q + 70 * q * q; }
+      const al = k > dut ? 1 - (k - dut) / (1 - dut) : 1, run = k < dut && Math.sin(f.t * 60 + i) > 0 ? 1 : 0;
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = al; ctx.fillStyle = '#2a2430'; ctx.fillRect(Math.round(x) - 2 + run, Math.round(y) - 1, ngang ? 5 : 3, ngang ? 3 : 5);
+      ctx.fillStyle = f.color; ctx.fillRect(Math.round(x) - 1 + run, Math.round(y), ngang ? 3 : 1, ngang ? 1 : 3);
+    }
+    if (k > dut - 0.02 && k < dut + 0.35) {
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 22; i++) { const q = (k - dut + 0.02) / 0.37, an = rnd(f.seed + i * 4.3) * TAU, v = 20 + rnd(f.seed + i * 1.9) * 60; ctx.globalAlpha = (1 - q) * 0.9; ctx.fillStyle = i % 3 ? '#ffe9a8' : '#ffffff'; px(ctx, X + Math.cos(an) * v * q, Y - 4 + Math.sin(an) * v * q * 0.7, i % 4 ? 1 : 2); }
+    }
+    ctx.restore();
+  },
+});
+const DOI = { dom: { life: 3.4, color: '#ffe9a8' }, tia: { life: 3.8, color: '#bfe4ff' }, khoi: { life: 3.2, color: '#c05af0' }, la: { life: 4.2, color: '#8cf09a' }, tuyet: { life: 2.8, color: '#bfe4ff' }, bang: { life: 2.9, color: '#9fdcff' },
+  'gio-den': { life: 3.0, color: '#8a8494' }, hoi: { life: 2.6, color: '#ffd98a' }, xich: { life: 2.2, color: '#9aa0b0' } };
 export const CANH_FX = [...Object.keys(VE), 'vong', 'chuong'];
 
 export async function dan(game, d) {

@@ -118,7 +118,7 @@ export function tnCfg(read) {
 export function maCfg(read) {
   const P = read('pvp.json'), R = read('realms.json'), can = [];
   for (let r = 0; r < R.names.length; r++) for (let l = 1; l <= R.layers; l++) can.push(qiNeed({ realm: r, layer: l }, R));
-  return { diem: P.ma.diem, mat: P.ma.mat, lt_ngay: P.ma.lt_ngay, nghi_cap: P.ma.nghi_cap, min_tl: P.server.ma.min_tl, tang: R.layers, can };
+  return { diem: P.ma.diem, mat: P.ma.mat, lt_ngay: P.ma.lt_ngay, nghi_cap: P.ma.nghi_cap, min_tl: P.server.ma.min_tl, tang: R.layers, can, tui: P.ma.tui };   // tui: túi Linh Thạch (22/11/2026 16:14, p2d_lt_nhat)
 }
 
 // So hai giá trị JSON không kể thứ tự khoá

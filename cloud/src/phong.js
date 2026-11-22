@@ -6,6 +6,8 @@ import { DurableObject } from 'cloudflare:workers';
 import { HEAD, NEAR } from './mang-cfg.js';
 import { pvpToggle, pvpHit, pvpLoad, pvpTrack } from './pvp.js';
 import { ganHoSo, pvpMa } from './ma.js';
+import { tpTin } from './thien-phat.js';   // thiên phạt: ma ở Thiên Kiếm Tinh, phòng làm trọng tài (22/11/2026 16:14)
+import { ltNhat, ltMoi } from './tui.js';   // túi Linh Thạch trên đất: nhặt qua lõi Mang, báo túi mới
 import { nhipVao, nhipGom } from './nhip.js';
 import { quaiChao, quaiTin, quaiLo, quaiRoi } from './quai.js';
 import { laKh, khNap } from './quai-kh.js';
@@ -50,6 +52,7 @@ export class Phong extends DurableObject {
     server.serializeAttachment(att);
     if (att.ma > 0) this.maAt = at;
     if (att.pk) server.send(JSON.stringify({ t: 'pk', id: uid, on: 1, ma: att.ma || 0 }));   // máy mình biết đang tắt khiên / đang là ma
+    if (kind === 'dao') tpTin(this, server, att, at);   // ma vào Thiên Kiếm Tinh: bắt đầu đếm thiên phạt (đang miễn thì chờ hết miễn)
     const q = kind === 'dao' ? quaiChao(this, map, at) : undefined;   // quái chung của bản đồ (src/quai.js): chữ ký bảng + ô nào đang chết, mất máu
     server.send(JSON.stringify({ t: 'w', me: uid, at, l: here.map(m => ({ id: m.a.id, joined: m.a.at, ...m.a.p, ...(this.pos.has(m.a.id) ? xy(this.pos.get(m.a.id)) : {}) })), q }));
     return new Response(null, { status: 101, webSocket: client, headers: { 'Sec-WebSocket-Protocol': 'p2d' } });
@@ -67,6 +70,7 @@ export class Phong extends DurableObject {
     let msg;
     try { msg = JSON.parse(raw); } catch { return; }
     if (!msg || typeof msg !== 'object') return;
+    if (a.kind === 'dao') tpTin(this, ws, a, now);   // ma ở Thiên Kiếm Tinh: đặt mốc / hẹn lại giờ thiên phạt (thien-phat.js)
     switch (msg.t) {
       case 'p': {   // hồ sơ hiển thị (tên, cảnh giới, hình dáng, thời trang, thú cưỡi, linh thú)
         a.p = cleanProf(msg.p); if (a.nm) a.p.name = a.nm; ganHoSo(a);   // tên thật từ Supabase khi có (không cho giả tên người khác); khiên, điểm ma, người mới do phòng giữ (src/pvp.js, src/ma.js)
@@ -79,7 +83,9 @@ export class Phong extends DurableObject {
       case 'k': { const c = cleanCast(msg); if (c) { this.casts.push([a.id, c]); this.later(); } break; }
       case 'n': { if (a.kind === 'dao') await nhipVao(this, ws, a, msg.ph); break; }   // nhịp sống (src/nhip.js)
       case 'bv': { if (a.kind === 'dao') await pvpToggle(this, ws, a, !!msg.off, msg.off ? this.kem(a, msg) : null); break; }   // PvP: tắt / bật bảo vệ (src/pvp.js); tắt thì kèm chỗ đang đứng
-      case 'mh': { if (a.kind === 'dao') await pvpMa(this, ws, a, this.kem(a, msg)); break; }   // hóa ma (src/ma.js), kèm chỗ đang đứng như lúc tắt khiên
+      case 'mh': { if (a.kind === 'dao') { await pvpMa(this, ws, a, this.kem(a, msg)); tpTin(this, ws, ws.deserializeAttachment() || a, Date.now()); } break; }
+      case 'lt': { if (a.kind === 'dao') await ltNhat(this, ws, a, msg.id, this.kem(a, msg)); break; }   // nhặt túi Linh Thạch (src/tui.js), kèm chỗ đang đứng
+      case 'ltm': { if (a.kind === 'dao') ltMoi(this, ws); break; }   // máy người gục vừa trả nợ ra túi trên bản đồ này: người khác hỏi lại danh sách   // hóa ma (src/ma.js), kèm chỗ đang đứng như lúc tắt khiên
       case 'h': {   // đòn PvP. Máy khách từ đợt sửa đêm 20/11/2026 gửi kèm vị trí mình lúc ra đòn (x, y): phòng xét tầm theo đó, khỏi dùng vị trí cũ
         if (a.kind !== 'dao') break;
         const mv = this.kem(a, msg);

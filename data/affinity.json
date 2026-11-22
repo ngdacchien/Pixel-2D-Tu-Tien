@@ -24,7 +24,7 @@
   {"pts": 100, "name": "Tâm đầu ý hợp"}
  ],
  "scenes": {
-  "tieu-hoa": {"50": [["tieu-hoa", "Hồi ở làng, tớ hay trèo lên mái nhà ngắm mây. Giờ thì được bay giữa mây thật rồi."], ["tieu-hoa", "Cảm ơn cậu đã tới cứu tớ. Hai lần lận."]],
+  "tieu-hoa": {"50": [["tieu-hoa", "Hồi ở làng, tớ hay trèo lên mái nhà ngắm mây. Giờ thì được bay giữa mây thật rồi."], ["tieu-hoa", "Cảm ơn cậu đã tới cứu tớ. Tớ biết cậu sẽ nghe thấy mà."]],
                "100": [["tieu-hoa", "Từ giờ ai đụng vào cậu thì phải qua tớ trước. Lửa của tớ không đùa đâu!"]]},
   "lac-tuyet": {"50": [["lac-tuyet", "...Hồi nhỏ ta cũng ở một làng ven biển. Ma tộc tới, chỉ mình ta sống sót."], ["lac-tuyet", "Sư phụ nhặt ta về. Từ đó ta chỉ biết luyện kiếm."]],
                 "80": [["lac-tuyet", "{Đệ|Muội} tiến bộ nhanh hơn ta nghĩ. Nhanh hơn cả ta năm đó."], ["lac-tuyet", "Đừng có cười. Ta khen thật đấy."]],

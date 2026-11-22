@@ -2413,6 +2413,847 @@
    }
   },
   {
+   "id": "nv-gio-den",
+   "once": true,
+   "ten": "Gió đen",
+   "do": [
+    {
+     "say": [
+      [
+       "he-thong",
+       "Trúc Cơ tầng năm rồi. Mạch tới Hắc Phong Tinh đã mở."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Thằng bé tóc đỏ đợi lâu rồi. Đi thôi, ký chủ."
+      ]
+     ]
+    }
+   ],
+   "goal": "Qua pháp trận, bay tới Hắc Phong Tinh",
+   "until": {
+    "map": "hac-phong-dao"
+   }
+  },
+  {
+   "id": "nv-trai-tan-tu",
+   "once": true,
+   "ten": "Trại tán tu",
+   "do": [
+    {
+     "canh": {
+      "fx": "gio-den",
+      "tieng": [
+       "wind_cast",
+       0.9
+      ],
+      "toi": 0.25,
+      "cho": 1.4
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Gió đen quất ngang mặt. Trong gió có mùi tro, như vừa thổi qua một cái làng cháy."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Gió này thổi về từ những tinh cầu đã mất. Người ở đây gọi nó là Hắc Phong."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Bên đường có một khoảnh đất trống, cọc lều gãy nằm ngổn ngang. Có người ngồi đó."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Tin từ Thanh Khê: thằng bé tóc đỏ hay hát ở sân đá mất tích mấy hôm nay. Người làng thấy ma tộc dắt một tốp trẻ con về phía này."
+      ]
+     ],
+     "neu": "!mat-tieu-hoa"
+    }
+   ],
+   "goal": "Tìm trại trưởng tán tu",
+   "target_map": "hac-phong-dao",
+   "target": [
+    20,
+    24
+   ],
+   "until": {
+    "talk": "trai-truong"
+   }
+  },
+  {
+   "id": "nv-dep-gio",
+   "once": true,
+   "ten": "Dẹp gió quanh trại",
+   "do": [
+    {
+     "say": [
+      [
+       "trai-truong",
+       "Trại này dựng ba lần, đổ ba lần. Phong yêu theo gió đen tới, xé lều, kéo người đi."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "trai-truong",
+       "Áo trắng, kiếm sau lưng... người Thiên Kiếm à? Dẹp bớt yêu ma giùm. Bọn ta dựng lại lần thứ tư."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Ba nghìn con. Bổn hệ thống đếm giùm, ký chủ cứ chém. Thoát game giữa chừng cũng không mất số."
+      ]
+     ]
+    },
+    {
+     "flag": "mat-tieu-hoa"
+    }
+   ],
+   "goal": "Hạ yêu ma trên Hắc Phong Tinh ({n}/3000)",
+   "target_map": "hac-phong-dao",
+   "until": {
+    "kill": "*",
+    "n": 3000,
+    "in": "hac-phong-dao"
+   }
+  },
+  {
+   "id": "nv-canh-cua",
+   "once": true,
+   "ten": "Người canh cửa",
+   "do": [
+    {
+     "flag": "trai-dung"
+    },
+    {
+     "canh": {
+      "fx": "vong",
+      "tai": [
+       17,
+       22.9
+      ],
+      "mau": "#ffb060",
+      "tieng": "anvil",
+      "cho": 1.0
+     }
+    },
+    {
+     "chu": {
+      "ky": true,
+      "cau": [
+       "Trại dựng lần thứ tư.",
+       "Lần này có người đứng gác."
+      ],
+      "mau": "#ffd98a",
+      "giu": 2.4,
+      "cho": 3.2
+     }
+    },
+    {
+     "say": [
+      [
+       "trai-truong",
+       "Mỗi tháng ma tộc dắt một tốp người qua đây vào động. Toàn trẻ con."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "trai-truong",
+       "Có một thằng bé tóc đỏ hát suốt đường đi, hát tới khản tiếng. Ta nấp sau đá, không dám ra."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "trai-truong",
+       "Cửa động có một tên ma tộc ngồi canh. Lạ lắm. Chưa thấy hắn đánh ai bao giờ."
+      ]
+     ]
+    },
+    {
+     "flag": "bat-sach"
+    }
+   ],
+   "goal": "Tới cửa Hắc Phong Động",
+   "target_map": "hac-phong-dao",
+   "target": [
+    24,
+    16
+   ],
+   "until": {
+    "talk": "mac-anh"
+   }
+  },
+  {
+   "id": "nv-cai-bat",
+   "once": true,
+   "ten": "Cái bát",
+   "do": [
+    {
+     "flag": "gap-mac-anh"
+    },
+    {
+     "canh": {
+      "toi": 0.3,
+      "cho": 0.8
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Tên ma tộc ngồi xếp bằng trước cửa động. Trước mặt hắn là một cái bát mẻ, rửa sạch tới mức sáng lên."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "mac-anh",
+       "Muốn vào thì cứ vào. Ta chỉ canh."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "...Ma tộc rửa bát?"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "mac-anh",
+       "Sáng nào cũng rửa. Ta không biết vì sao ta giữ nó."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Đáy bát đóng một lớp muối mỏng. Từng đựng canh cá. ...Trại tán tu có bếp, ký chủ."
+      ]
+     ]
+    }
+   ],
+   "goal": "Xin trại trưởng ít cá",
+   "target_map": "hac-phong-dao",
+   "target": [
+    20,
+    24
+   ],
+   "until": {
+    "talk": "trai-truong"
+   }
+  },
+  {
+   "id": "nv-ca-kho",
+   "once": true,
+   "ten": "Cá khô",
+   "do": [
+    {
+     "say": [
+      [
+       "trai-truong",
+       "Cá à? Còn ít cá khô Lão Ngư gửi sang mùa trước. Năm nào lão cũng gửi, sợ trại đói."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "trai-truong",
+       "Bếp ở giữa trại. Nồi hơi móp, nấu vẫn được."
+      ]
+     ]
+    }
+   ],
+   "goal": "Nấu canh cá ở bếp trại",
+   "target_map": "hac-phong-dao",
+   "target": [
+    17,
+    23
+   ],
+   "until": {
+    "reach": [
+     17,
+     23
+    ],
+    "r": 2,
+    "nut": "Nấu canh"
+   }
+  },
+  {
+   "id": "nv-noi-canh",
+   "once": true,
+   "ten": "Nồi canh",
+   "do": [
+    {
+     "canh": {
+      "fx": "hoi",
+      "tai": [
+       17,
+       22.7
+      ],
+      "tieng": "brew",
+      "cho": 1.6
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Nồi canh sôi lăn tăn. Gió đen thổi qua bếp, mùi cá vẫn bay xa."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Bổn hệ thống không ăn được. Nhưng thơm."
+      ]
+     ]
+    }
+   ],
+   "goal": "Mang canh tới cho Mặc Ảnh",
+   "target_map": "hac-phong-dao",
+   "target": [
+    24,
+    16
+   ],
+   "until": {
+    "talk": "mac-anh"
+   }
+  },
+  {
+   "id": "nv-gio-yeu",
+   "once": true,
+   "ten": "Gió yếu",
+   "do": [
+    {
+     "unflag": "bat-sach"
+    },
+    {
+     "flag": "bat-canh"
+    },
+    {
+     "canh": {
+      "fx": "hoi",
+      "tai": [
+       24.55,
+       16.1
+      ],
+      "cho": 1.0
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Bạn rót canh vào cái bát mẻ. Hơi nóng bốc lên trước mặt tên ma tộc."
+      ]
+     ]
+    },
+    {
+     "canh": {
+      "toi": 0.4,
+      "cho": 1.2
+     }
+    },
+    {
+     "say": [
+      [
+       "mac-anh",
+       "...Nó chia cho ta nửa bát."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "mac-anh",
+       "Hai đứa bị xích cạnh nhau. Ta không ăn. Nó bảo: \"Canh cá làng tớ ngon hơn cơ, chú ăn thử đi.\""
+      ]
+     ]
+    },
+    {
+     "chu": {
+      "ky": true,
+      "cau": [
+       "Ma khí ăn mất nhiều thứ.",
+       "Không ăn được một bát canh."
+      ],
+      "mau": "#ffd98a",
+      "giu": 2.6,
+      "cho": 3.6
+     }
+    },
+    {
+     "flag": "nho-bat-canh"
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Ma vẫn còn nhớ được. ...Vậy {sư tỷ|sư huynh} cũng còn nhớ được."
+      ]
+     ],
+     "neu": "{lac-tuyet-vang|tieu-dao-vang}"
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Ma vẫn còn nhớ được. Bổn hệ thống chép lại điều này."
+      ]
+     ],
+     "neu": "!{lac-tuyet-vang|tieu-dao-vang}"
+    },
+    {
+     "say": [
+      [
+       "mac-anh",
+       "Nó ở phòng trong cùng, xích của Ma Quân. Nhưng Ma Quân hút gió đen mà hồi sức: gió còn mạnh thế này, chém bao nhiêu hắn liền lại bấy nhiêu. Đánh cho gió yếu đi đã."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Một giờ đánh trên Hắc Phong Tinh. Đứng yên thì gió không yếu đi: bổn hệ thống chỉ đếm lúc ký chủ đang chém."
+      ]
+     ]
+    }
+   ],
+   "goal": "Đánh quái trên Hắc Phong Tinh 60 phút cho gió yếu đi ({n}/60)",
+   "target_map": "hac-phong-dao",
+   "until": {
+    "phut": 60,
+    "in": "hac-phong-dao"
+   }
+  },
+  {
+   "id": "nv-xich-ma-quan",
+   "once": true,
+   "ten": "Xích của Ma Quân",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.15,
+      "cho": 0.9
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Gió đen thưa dần. Lần đầu tiên từ lúc tới đây, nghe được tiếng mình thở."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Một giờ đứng giữa gió đen. Bổn hệ thống đếm đủ."
+      ]
+     ]
+    },
+    {
+     "unflag": "bat-canh"
+    },
+    {
+     "flag": "bat-sach"
+    },
+    {
+     "say": [
+      [
+       "",
+       "Bát canh trước mặt Mặc Ảnh đã cạn, rửa sạch, úp ngay ngắn. Hắn ăn lúc nào, không ai thấy."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "mac-anh",
+       "Gió yếu rồi. Đi đi."
+      ]
+     ]
+    }
+   ],
+   "goal": "Vào Hắc Phong Động, hạ Hắc Phong Ma Quân",
+   "target_map": "hac-phong-dao",
+   "target": [
+    25,
+    15
+   ],
+   "until": {
+    "kill": "hac-phong-ma-quan",
+    "n": 1,
+    "in": "hac-phong-dong"
+   }
+  },
+  {
+   "id": "nv-tieng-hat",
+   "once": true,
+   "ten": "Tiếng hát",
+   "do": [
+    {
+     "canh": {
+      "fx": "xich",
+      "tieng": "metal_hit",
+      "chop": 1,
+      "rung": 2,
+      "cho": 1.2
+     }
+    },
+    {
+     "flag": "cuu-tieu-hoa"
+    },
+    {
+     "flag": "tieu-hoa-ve"
+    },
+    {
+     "npc_add": "tieu-hoa",
+     "near_player": true
+    },
+    {
+     "say": [
+      [
+       "",
+       "Ma Quân gục. Ở phòng tận cùng, sợi xích trên cổ chân một thằng bé tóc đỏ đứt làm đôi."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "tieu-hoa",
+       "...Cậu tới thật à?"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "tieu-hoa",
+       "Tớ hát suốt. Trưởng thôn bảo hát to thì người đi xa tìm được đường."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "...Nghe thấy rồi."
+      ]
+     ]
+    }
+   ],
+   "goal": "Đưa Tiểu Hỏa ra gặp Mặc Ảnh",
+   "target_map": "hac-phong-dao",
+   "target": [
+    24,
+    16
+   ],
+   "until": {
+    "talk": "mac-anh"
+   }
+  },
+  {
+   "id": "nv-duong-ve",
+   "once": true,
+   "ten": "Đường về",
+   "do": [
+    {
+     "say": [
+      [
+       "tieu-hoa",
+       "Chú bát canh! Chú còn giữ cái bát à?"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "mac-anh",
+       "...Còn. Rửa sạch rồi."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "mac-anh",
+       "Ma tộc khoá người bằng thức này. Ngươi lấy nó mà khoá ma."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Thức của ma tộc. Ký chủ chắc chưa?"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "mac-anh",
+       "Ma công bắt kẻ khác trả giá. Thức này thì không, chừng nào ngươi còn nhớ mình chém vì ai."
+      ]
+     ]
+    },
+    {
+     "than_phap": "huyen-vuc"
+    },
+    {
+     "say": [
+      [
+       "mac-anh",
+       "Ta ở lại. Trước ta canh cho không ai ra. Giờ ta canh cho không ai bị đưa vào nữa."
+      ]
+     ]
+    },
+    {
+     "flag": "giay-cho"
+    },
+    {
+     "mo_bay": "thanh-khe"
+    }
+   ],
+   "goal": "Đưa Tiểu Hỏa về Mảnh Vỡ Thanh Khê (bay bằng Tinh đồ)",
+   "until": {
+    "map": "thanh-khe"
+   }
+  },
+  {
+   "id": "nv-chiec-giay",
+   "once": true,
+   "ten": "Chiếc giày",
+   "do": [
+    {
+     "npc_add": "tieu-hoa",
+     "near_player": true
+    },
+    {
+     "flag": "tieu-hoa-ve-lang"
+    },
+    {
+     "canh": {
+      "cho": 1.0
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Mảnh Thanh Khê trôi lặng lẽ gần Linh Nhật. Ở mép sân đá, một chiếc giày nhỏ nằm ngay ngắn, mũi giày quay ra đường."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "tieu-hoa",
+       "Giày của tớ..."
+      ]
+     ]
+    }
+   ],
+   "goal": "Gặp trưởng thôn",
+   "target_map": "thanh-khe",
+   "target": [
+    16,
+    17
+   ],
+   "until": {
+    "talk": "truong-thon"
+   }
+  },
+  {
+   "id": "nv-chuong-ba",
+   "once": true,
+   "ten": "Tiếng chuông thứ ba",
+   "do": [
+    {
+     "unflag": "giay-cho"
+    },
+    {
+     "say": [
+      [
+       "truong-thon",
+       "Về rồi à."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "",
+       "Ông nhặt chiếc giày, xỏ vào chân thằng bé, rồi chỉnh lại cổ áo nó như đã làm cả trăm lần."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "truong-thon",
+       "Giày để mũi quay ra đường thì người đi xa biết lối về. Lệ làng ta đấy."
+      ]
+     ]
+    },
+    {
+     "chu": {
+      "ky": true,
+      "cau": [
+       "Thằng bé tóc đỏ đã về,",
+       "đủ cả hai chiếc giày."
+      ],
+      "mau": "#ffb060",
+      "giu": 2.6,
+      "cho": 3.6
+     }
+    },
+    {
+     "say": [
+      [
+       "truong-thon",
+       "Con cũng vậy. Mệt thì về."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "..."
+      ]
+     ]
+    }
+   ],
+   "goal": "Về Thiên Kiếm Tinh gióng chuông",
+   "target_map": "thien-kiem-phong",
+   "target": [
+    58,
+    49
+   ],
+   "until": {
+    "reach": [
+     58,
+     49
+    ],
+    "r": 2,
+    "nut": "Gióng chuông"
+   }
+  },
+  {
+   "id": "nv-ket-hat",
+   "once": true,
+   "ten": "Kết hạt",
+   "do": [
+    {
+     "flag": "chuong-ba"
+    },
+    {
+     "canh": {
+      "tieng": "chuong",
+      "rung": 2,
+      "fx": "chuong",
+      "tai": [
+       56,
+       47.3
+      ],
+      "mau": "#ffb060",
+      "cho": 0.9
+     }
+    },
+    {
+     "chu": {
+      "ky": true,
+      "cau": [
+       "Chuông ngân tiếng thứ ba.",
+       "Người về còn hát được."
+      ],
+      "mau": "#ffb060",
+      "giu": 2.4,
+      "cho": 3.3
+     }
+    },
+    {
+     "say": [
+      [
+       "van-hac",
+       "Ba tiếng chuông rồi. ...Còn một người."
+      ]
+     ],
+     "neu": "{lac-tuyet-vang|tieu-dao-vang}"
+    },
+    {
+     "say": [
+      [
+       "van-hac",
+       "Ba tiếng chuông rồi. Còn nhiều người chưa về lắm."
+      ]
+     ],
+     "neu": "!{lac-tuyet-vang|tieu-dao-vang}"
+    },
+    {
+     "say": [
+      [
+       "van-hac",
+       "Mạch tới Thanh Mộc Tinh mở khi ngươi kết đan. Ở đó có một cái cây biết nghe."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Kết đan. ...Trang sau của Trấn Ma Kỷ ở Thanh Mộc."
+      ]
+     ]
+    }
+   ],
+   "goal": "Tu luyện tới Kim Đan",
+   "until": {
+    "realm": 2
+   }
+  },
+  {
    "id": "con-tiep",
    "once": true,
    "do": [
@@ -2420,7 +3261,7 @@
      "say": [
       [
        "he-thong",
-       "Trúc Cơ tầng năm rồi. ...Hắc Phong Tinh đang chờ. Bổn hệ thống đang chép tiếp, đừng đi đâu xa."
+       "Kim Đan rồi. ...Thanh Mộc Tinh đang chờ. Bổn hệ thống đang chép tiếp, đừng đi đâu xa."
       ]
      ]
     }
@@ -2466,6 +3307,76 @@
    ],
    "kieu": "nen",
    "mau": "#ffd98a"
+  },
+  {
+   "co": "trai-dung",
+   "map": "hac-phong-dao",
+   "at": [
+    17.0,
+    22.9
+   ],
+   "kieu": "bep",
+   "mau": "#ffb060"
+  },
+  {
+   "co": "trai-dung",
+   "map": "hac-phong-dao",
+   "at": [
+    14.6,
+    24.1
+   ],
+   "kieu": "nen",
+   "mau": "#ffd98a"
+  },
+  {
+   "co": "trai-dung",
+   "map": "hac-phong-dao",
+   "at": [
+    21.3,
+    22.5
+   ],
+   "kieu": "nen",
+   "mau": "#ffd98a"
+  },
+  {
+   "co": "trai-dung",
+   "map": "hac-phong-dao",
+   "at": [
+    19.3,
+    25.7
+   ],
+   "kieu": "nen",
+   "mau": "#ffd98a"
+  },
+  {
+   "co": "bat-sach",
+   "map": "hac-phong-dao",
+   "at": [
+    24.55,
+    16.25
+   ],
+   "kieu": "bat",
+   "mau": "#c8c0e0"
+  },
+  {
+   "co": "bat-canh",
+   "map": "hac-phong-dao",
+   "at": [
+    24.55,
+    16.25
+   ],
+   "kieu": "bat-canh",
+   "mau": "#ffd98a"
+  },
+  {
+   "co": "giay-cho",
+   "map": "thanh-khe",
+   "at": [
+    19.6,
+    18.15
+   ],
+   "kieu": "giay",
+   "mau": "#ff7a3a"
   }
  ]
 }

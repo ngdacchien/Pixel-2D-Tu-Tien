@@ -478,7 +478,7 @@ Bài học ghi lại cho lần sau: **truyện không phải thứ để đọc 
 | **Hỏi đáp** | Câu "Thẻ Nhiệm vụ ở góc trái màn hình là gì?" (nhóm Bắt đầu, điều khiển) | `data/faq.json` |
 | Nghi lễ đột phá, mừng mạnh lên | Giữ từ bản thứ nhất (xem cuối phần này) | `src/game/len-tang.js`, `src/ui/mung-them.js` |
 
-## 39 nhiệm vụ đang có (27 bản 21/11, thêm 28–39 ngày 22/11)
+## 53 nhiệm vụ đang có (27 bản 21/11, thêm 28–39 và 40–53 ngày 22/11)
 
 Nhiệm vụ 28 → 39 (22/11/2026, chủ dự án 04:05: "tiếp tục thiết kế nội dung và cốt truyện nhiệm vụ như kịch bản chúng ta đã bàn") cũng không phát thưởng,
 đọc kỹ đoạn "Hàn Băng" bên dưới bảng. Nhiệm vụ 1 → 14 là phần mở đầu sẵn có (chặng leo bậc và năm việc của người dẫn đường), nay có số và tên trên thẻ; lời thoại đã viết lại theo bản thiết lập từ
@@ -515,6 +515,20 @@ bản thứ nhất, nhịp và phần thưởng không đổi. Nhiệm vụ 15 �
 | 37 | Quy Căn | Về Thiên Kiếm Tinh báo trưởng lão Vân Hạc | "Ba năm trước lão sai nó đi gác Hàn Băng… Lão tưởng nó bỏ trốn. …Lão đã gạch tên nó khỏi sổ đệ tử." "Kiếm cắm rồi thì không rút." |
 | 38 | Sổ đệ tử | Gióng chuông cho Lâm Uyên (việc tay) | **Trấn Ma Kỷ chép:** "Chuông ngân tiếng thứ hai. Người đứng gác đã về." Trưởng lão viết lại cái tên đã gạch, nét chữ run |
 | 39 | Tiếng chuông thứ hai | Tu luyện tới Trúc Cơ tầng 5 | "Mạch tới Hắc Phong Tinh mở ở Trúc Cơ tầng năm. Người bị giữ được đưa tới đó." (người đã thấy cảnh mở đầu: "Thằng bé tóc đỏ cũng ở đó.") Hết: "Trúc Cơ tầng năm rồi. …Hắc Phong Tinh đang chờ." |
+| 40 | Gió đen | Qua pháp trận, bay tới Hắc Phong Tinh | Gió đen cuộn ngang màn (dàn cảnh mới `gio-den`): "Trong gió có mùi tro, như vừa thổi qua một cái làng cháy." Bên đường một khoảnh đất trống, cọc lều gãy |
+| 41 | Trại tán tu | Tìm trại trưởng tán tu | "Trại này dựng ba lần, đổ ba lần. Phong yêu theo gió đen tới, xé lều, kéo người đi." "Dẹp bớt yêu ma giùm. Bọn ta dựng lại lần thứ tư." |
+| 42 | Dẹp gió quanh trại | **Hạ 3 000 yêu ma trên Hắc Phong Tinh** (nhiệm vụ farm, số lưu trong bản lưu) | Bếp lửa giữa trại bùng lên (dấu truyện `bep`). **Trấn Ma Kỷ chép:** "Trại dựng lần thứ tư. Lần này có người đứng gác." Mỗi tháng ma tộc dắt một tốp trẻ con vào động; một thằng bé tóc đỏ hát suốt đường đi |
+| 43 | Người canh cửa | Tới cửa Hắc Phong Động | Mặc Ảnh ngồi xếp bằng, trước mặt là cái bát mẻ rửa sạch tới mức sáng lên (dấu `bat`): "Muốn vào thì cứ vào. Ta chỉ canh." "Sáng nào cũng rửa. Ta không biết vì sao ta giữ nó." Đáy bát đóng muối: từng đựng canh cá |
+| 44 | Cái bát | Xin trại trưởng ít cá | Cá khô Lão Ngư gửi sang mỗi mùa, sợ trại đói (nối với Hàn Băng) |
+| 45 | Cá khô | Nấu canh ở bếp trại (việc tay "Nấu canh") | Nồi canh sôi, hơi bốc lên (dàn cảnh mới `hoi`). Hệ Thống: "Bổn hệ thống không ăn được. Nhưng thơm." |
+| 46 | Nồi canh | Mang canh tới cho Mặc Ảnh | Bát có canh (dấu `bat-canh`). "…Nó chia cho ta nửa bát." **Trấn Ma Kỷ chép:** "Ma khí ăn mất nhiều thứ. Không ăn được một bát canh." Hệ Thống: "Ma vẫn còn nhớ được. …Vậy {sư tỷ / sư huynh} cũng còn nhớ được." Ma Quân hút gió đen mà hồi sức: phải đánh cho gió yếu đi |
+| 47 | Gió yếu | **Đánh quái trên Hắc Phong Tinh đủ 60 phút** (nhiệm vụ farm, chỉ đếm lúc đang chém) | Gió đen thưa dần, "nghe được tiếng mình thở". Bát canh đã cạn, rửa sạch, úp ngay ngắn: "Gió yếu rồi. Đi đi." |
+| 48 | Xích của Ma Quân | Vào Hắc Phong Động, hạ Hắc Phong Ma Quân | Xích đứt (dàn cảnh mới `xich`). Tiểu Hỏa: "…Cậu tới thật à? Tớ hát suốt. Trưởng thôn bảo hát to thì người đi xa tìm được đường." Hệ Thống: "…Nghe thấy rồi." |
+| 49 | Tiếng hát | Đưa Tiểu Hỏa ra gặp Mặc Ảnh | "Chú bát canh! Chú còn giữ cái bát à?" "…Còn. Rửa sạch rồi." Mặc Ảnh dạy **Huyền Vực Tỏa Hồn**: "Ma tộc khoá người bằng thức này. Ngươi lấy nó mà khoá ma." "Ta ở lại. Giờ ta canh cho không ai bị đưa vào nữa." |
+| 50 | Đường về | Đưa Tiểu Hỏa về Mảnh Vỡ Thanh Khê (bay bằng Tinh đồ) | Ở mép sân đá một chiếc giày nhỏ, mũi quay ra đường (dấu `giay`). "Giày của tớ…" |
+| 51 | Chiếc giày | Gặp trưởng thôn | "Về rồi à." Ông xỏ giày cho thằng bé, chỉnh cổ áo. "Giày để mũi quay ra đường thì người đi xa biết lối về." **Trấn Ma Kỷ chép:** "Thằng bé tóc đỏ đã về, đủ cả hai chiếc giày." "Con cũng vậy. Mệt thì về." |
+| 52 | Tiếng chuông thứ ba | Về Thiên Kiếm Tinh gióng chuông (việc tay) | **Trấn Ma Kỷ chép:** "Chuông ngân tiếng thứ ba. Người về còn hát được." Vân Hạc: "Ba tiếng chuông rồi. …Còn một người." (người chơi cũ: "Còn nhiều người chưa về lắm"). "Mạch tới Thanh Mộc Tinh mở khi ngươi kết đan. Ở đó có một cái cây biết nghe." |
+| 53 | Kết hạt | Tu luyện tới Kim Đan | "Kim Đan rồi. …Thanh Mộc Tinh đang chờ." (cuối phần đã viết) |
 
 Đoạn 15 → 27 khớp bản thiết lập thế nào: luật nhịp 3 "thắng không trọn" (Huyết Nha từng là một thợ săn bị giữ), luật 5 "vật nhỏ giữ chuyện lớn" (con dao đi qua bốn
 tay: Hệ Thống, bàn lễ, Lão Thiết, Lão Than; tấm thẻ đặt xuống rồi lấy lại), luật 6 "nói ít hơn một câu" (Lão Than). Mô-típ Tên (thẻ tên, dòng chép), ánh sáng do
@@ -534,6 +548,27 @@ Hai thức Thân pháp gắn vào truyện: Lão Ngư dạy Tinh Hải Thu Võng
 lùi: Luật Trấn, "kiếm cắm xuống đất làm mốc"); diễn thử ngay sau khi học (`docs/17-THAN-PHAP.md`).
 Máy chủ: số nhiệm vụ mới làm đổi bảng mốc sách trống (`p2d_ky_cfg` dòng `tn`), migration `20261122060000_p2d_tn_han_bang.sql` phải áp TRƯỚC khi gộp bản này.
 Người đã xong nhiệm vụ 27 (đang ở bước cuối cũ) sang thẳng nhiệm vụ 28 "Cắm rễ", không nghe lại lời; ai đã Trúc Cơ thì nhiệm vụ 28 xong ngay.
+
+**Đoạn Hắc Phong (40 → 53, 22/11/2026)** khớp bản thiết lập thế nào: quyển 2 của phần A (Mặc Ảnh, bát canh cá, cứu Tiểu Hỏa) và khoảnh khắc 4 "Bát canh cá".
+Mặc Ảnh là bằng chứng ma vẫn nhớ được, tức là người thân bị giữ còn cứu được (Hệ Thống nói thẳng ở nhiệm vụ 46). Vật nhỏ giữ chuyện lớn: cái bát (rửa sạch,
+có canh, cạn và úp ngay ngắn: ba trạng thái là ba dấu truyện), chiếc giày nhỏ quay mũi ra đường (Tiểu Hỏa mất giày ở nhiệm vụ 6, nay được xỏ lại), tiếng hát
+(trưởng thôn dạy "hát to thì người đi xa tìm được đường", nối với tiếng chuông). "Ở lại" mang nghĩa thứ tư: Mặc Ảnh ở lại canh cửa động, nay để không ai bị đưa
+vào. Thắng không trọn: Vân Hạc "…Còn một người" (người thân của người chơi chưa về). Tiếng chuông thứ ba nối chuỗi chuông ở nhiệm vụ 16 và 38.
+**Ai dạy Huyền Vực Tỏa Hồn:** Mặc Ảnh, ở nhiệm vụ 49 (cờ `tp-huyen-vuc`; trước đó thức này tự mở ở Trúc Cơ tầng 5). Ai đã tới Trúc Cơ tầng 5 trước bản này giữ
+thức đã có (`src/game/doi-moi.js` xét một lần, cờ `tp-hv-xet`).
+**Hai nhiệm vụ farm** (chủ dự án 10:24: "xây mấy nhiệm vụ farm lâu một xíu… farm vài tiếng ở một vùng hoặc mấy ngàn con quái"): nhiệm vụ 42 hạ 3 000 yêu ma
+(`until.kill: "*"`, `n`, `in`), nhiệm vụ 47 đánh đủ 60 phút (`until.phut`, `in`; chỉ đếm phút có chém trúng quái). Số đếm lưu ở `save.nvDem` (đường lưu chậm),
+thoát game, tải lại trang không mất; thẻ nhiệm vụ hiện "2990/3000", "59/60". Đo thật 3 ngày gần nhất: Trúc Cơ hạ trung vị khoảng 2 000 quái mỗi giờ chơi, nên
+hai nhiệm vụ mất khoảng 2–3 giờ với người Trúc Cơ. Có lý do trong truyện: trại tán tu cần người dẹp yêu để dựng lại; Ma Quân hút gió đen mà hồi sức. Không chèn
+vào chuỗi 28–39 đang chạy (bản lưu ghi số thứ tự bước). Tự hành: farm theo phút đánh con gần nhất trên bản đồ; tắt màn treo máy vẫn farm tiếp (việc khác của
+truyện thì chờ người xem); đích không có cổng nào nối tới (Mảnh Vỡ Thanh Khê) thì bay như người chơi chạm tinh cầu trên Tinh đồ, cùng luật chặn (`src/game/pilot.js`).
+**NPC dời:** Mặc Ảnh và Tiểu Hỏa thôi đứng ở Ngoại Vực Vết Nứt (truyện cũ); Tiểu Hỏa về lại sân đá Thanh Khê sau nhiệm vụ 50 (cờ `tieu-hoa-ve-lang`).
+**Máy chủ:** số nhiệm vụ mới làm đổi mốc sách trống 40, 45, 50 (`p2d_ky_cfg` dòng `tn`, `kn.nv`): migration `20261122110000_p2d_tn_hac_phong.sql` phải áp TRƯỚC
+khi gộp bản này (sinh bằng `node tools/ky-cfg.mjs tn`, `tools/check.mjs` so với dữ liệu).
+**Soát:** `node tools/do-don/thu-nv.mjs` với `START=nv-gio-den CANH=1.5` chạy 40 → 52 bằng Tự hành, 0 gục, 0 lỗi JavaScript; hai nhiệm vụ farm đánh vài giây cho
+thấy số chạy, ghi số gần đủ vào bản lưu, tải lại trang, số còn nguyên rồi đánh nốt; `START=nv-chuong-ba` chạy 52 → cuối (Kim Đan). Bài soát cho quái yếu và người
+không trúng đòn bằng mã chạy trong trang mỗi 0,1 giây (bản trước chỉnh từ vòng ngoài mỗi 0,3–0,5 giây: người thử trần trụi 264 máu bị quái Hắc Phong đánh hai
+nhát trong khe đó là gục).
 
 ## Hai bản lời: người đã thấy cảnh mở đầu và người chơi cũ
 
@@ -643,8 +678,8 @@ giây, bài hai máy 27/27.
 3. **Thẻ nhiệm vụ đảo một phần quyết định 12/11 11:05** (bỏ khung "Việc đang làm" và nút Dẫn đường của truyện cũ vì trùng nhiệm vụ Hệ Thống; `story_ui: false` vẫn giữ,
    khung `#goal` cũ vẫn tắt). Thẻ mới chỉ hiện nhiệm vụ chính của truyện, không trùng 110 nhiệm vụ Hệ Thống.
 4. **Thưởng cho nhiệm vụ chính 15+** (và nhiệm vụ Hệ Thống mới gắn theo truyện): cần bảng trên máy chủ, chưa làm.
-5. **Viết tiếp tới N**: Hàn Băng đã viết (nhiệm vụ 28–39, 22/11/2026). Còn Hắc Phong (Mặc Ảnh và bát canh cá, cứu Tiểu Hỏa), Thanh Mộc, Thiên Kim, Hậu Thổ, Vết Nứt. NPC
-   Tiểu Hỏa đang đứng sẵn ở Ngoại Vực Vết Nứt (dấu của truyện cũ): viết tới Hắc Phong thì phải dời.
+5. **Viết tiếp tới N**: Hàn Băng (nhiệm vụ 28–39) và Hắc Phong (40–53: Mặc Ảnh và bát canh cá, cứu Tiểu Hỏa) đã viết ngày 22/11/2026. Còn Thanh Mộc, Thiên Kim, Hậu Thổ, Vết Nứt. Mặc Ảnh,
+   Tiểu Hỏa đứng ở Ngoại Vực Vết Nứt từ truyện cũ đã dời theo truyện Hắc Phong.
 6. Các việc đụng máy chủ, phần thưởng hoặc tiền từ bản thứ nhất vẫn chờ: thọ nguyên là chỉ số thật và cấm kỵ thành chiêu chơi được; sự kiện cả máy chủ "vá Thiên
    Mạch"; thành tựu "Vá Thiên Mạch" (cờ `het-game`, có thưởng); hình minh hoạ SpriteCook cho cảnh lớn; tên tông môn thứ hai; tên game trên màn đăng nhập và cửa hàng;
    dịch tên tám pháp bảo.

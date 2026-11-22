@@ -33,23 +33,45 @@ const TRAN = {   // Thiên Kiếm Trấn: vũ khí vút lên trời, hoá lớn 
   },
 };
 
-const THU = {   // Liệp Phong Bách Thứ: hai mươi nhát đâm nhanh dồn vào vùng phía trước, nhát cuối xuyên thấu
+// Bách Thứ khoá con mồi: con mục tiêu của nhát chém nếu còn trong tầm đâm, không thì con gần nhất trước mặt (lệch hướng mặt tối đa 60°)
+const lechGoc = a => Math.atan2(Math.sin(a), Math.cos(a));
+function khoaMoi(game, I) {
+  const d = I.d, x = I.e.x, y = I.e.y - 8, tam = d.tam * (d.khoa || 1.15);
+  const trong = m => m && !m.dead && Math.hypot(m.x - x, m.y - y) <= tam + (m.r || 0);
+  if (trong(I.tg0)) return I.tg0;
+  return gan(game, x, y, tam, 8).find(m => Math.abs(lechGoc(Math.atan2(m.y - y, m.x - x) - I.dir)) <= 1.05) || null;
+}
+// Ngắm một nhát vào con đang khoá (theo chỗ nó lúc nhát ấy đâm ra): mũi đâm lệch ngang quanh nó trong ±lech lần nửa bề rộng trúng,
+// nên khoảng chín phần mười số nhát trúng dù nó đứng gần hay xa (docs/17-THAN-PHAP.md). Con khoá đã gục, chạy khỏi tầm: giữ góc rải đã bốc.
+function ngam(I, n, dai) {
+  const d = I.d, m = I.moi;
+  if (!m || m.dead) return;
+  const x = I.e.x, y = I.e.y - 8, D = Math.hypot(m.x - x, m.y - y);
+  if (D > d.tam * (d.khoa || 1.15) + (m.r || 0)) return;
+  const b = Math.atan2(m.y - y, m.x - x), u = (rnd(I) - 0.5) * 2 * (6 + (m.r || 6)) * (d.lech || 1.12);
+  n.a = b + Math.atan2(u, Math.max(D, 8)); n.L = Math.max(d.tam * 0.6, D + dai);
+  I.huong = b;
+}
+
+const THU = {   // Liệp Phong Bách Thứ: hai mươi nhát đâm nhanh dồn vào con mồi đang khoá, nhát cuối xuyên thấu
   bat(game, I) {
     const d = I.d, g = d.goc * Math.PI / 180;
-    I.nhat = [];
+    I.nhat = []; I.moi = khoaMoi(game, I); I.huong = I.dir;
     for (let j = 0; j < d.n; j++) {
-      const t = 0.1 + j * 0.029, a = I.dir + (rnd(I) - 0.5) * 2 * g, L = d.tam * (0.7 + 0.3 * rnd(I));
-      I.nhat.push({ t, a, L });
-      ev(I, t, () => tieng(game, I, 'tp.thu', 0.5));
-      ev(I, t + 0.02, () => { const ex = I.e.x + Math.cos(a) * L, ey = I.e.y - 8 + Math.sin(a) * L; for (const m of tren(game, I.e.x, I.e.y - 8, ex, ey, 6)) danh(game, I, m, d.mul, { soft: true }); });
+      const t = 0.1 + j * 0.029, n = { t, a: I.dir + (rnd(I) - 0.5) * 2 * g, L: d.tam * (0.7 + 0.3 * rnd(I)) };   // không có con nào để khoá: rải hình nón trước mặt
+      I.nhat.push(n);
+      ev(I, t, () => { tieng(game, I, 'tp.thu', 0.5); ngam(I, n, 10 + rnd(I) * 14); });
+      ev(I, t + 0.02, () => { const ex = I.e.x + Math.cos(n.a) * n.L, ey = I.e.y - 8 + Math.sin(n.a) * n.L; for (const m of tren(game, I.e.x, I.e.y - 8, ex, ey, 6)) danh(game, I, m, d.mul, { soft: true }); });
     }
     const tc = 0.1 + d.n * 0.029 + 0.05;
     I.cuoi = { t: tc, a: I.dir, L: d.tam * 1.12 };
     ev(I, tc, () => {
+      const c = I.cuoi, m = I.moi;
+      if (m && !m.dead) { const x = I.e.x, y = I.e.y - 8, D = Math.hypot(m.x - x, m.y - y); if (D <= d.tam * (d.khoa || 1.15) + (m.r || 0)) { c.a = Math.atan2(m.y - y, m.x - x); c.L = Math.max(c.L, D + 24); I.huong = c.a; } }
       tieng(game, I, 'tp.thu_cuoi', 0.95); rung(game, I, 2.4, 0.16);
-      const ex = I.e.x + I.ca * I.cuoi.L, ey = I.e.y - 8 + I.sa * I.cuoi.L;
-      for (const m of tren(game, I.e.x, I.e.y - 8, ex, ey, 10)) danh(game, I, m, d.cuoi, {});
-      for (let i = 0; i < 12; i++) { const a = I.dir + (rnd(I) - 0.5) * 2.2, v = 70 + rnd(I) * 120; hat(I, ex, ey, Math.cos(a) * v, Math.sin(a) * v, 0.32, i % 2 ? I.mau : '#fff', i % 3 ? 1 : 2, 0, 4); }
+      const ex = I.e.x + Math.cos(c.a) * c.L, ey = I.e.y - 8 + Math.sin(c.a) * c.L;
+      for (const q of tren(game, I.e.x, I.e.y - 8, ex, ey, 10)) danh(game, I, q, d.cuoi, {});
+      for (let i = 0; i < 12; i++) { const a = c.a + (rnd(I) - 0.5) * 2.2, v = 70 + rnd(I) * 120; hat(I, ex, ey, Math.cos(a) * v, Math.sin(a) * v, 0.32, i % 2 ? I.mau : '#fff', i % 3 ? 1 : 2, 0, 4); }
     });
     Object.assign(I, { T: tc + 0.3, an: Math.min(I.an || 0.85, tc + 0.08), va: I.dir });
   },

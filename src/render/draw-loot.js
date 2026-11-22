@@ -28,6 +28,26 @@ export function drawLoot(ctx, game, t) {
     if (ic) { drawIcon(ctx, ic, x, y, C.icon, lootColor(game, l)); continue; }
     gem(ctx, x, y, lootColor(game, l), t);   // chưa có hình (hoặc hình chưa tải): viên ngọc thoi như cũ
   }
+  drawTui(ctx, game, t, C);
+}
+
+// Túi Linh Thạch trên đất (src/game/tui-lt.js; chủ dự án 22/11/2026): hình Linh Thạch, cột sáng màu theo năm bậc Linh Thạch của triệu hồi (cao hơn
+// cột đồ rơi một chút), số Linh Thạch hiện khi mình đứng trong 120 đơn vị.
+const GAN = 120;
+function drawTui(ctx, game, t, C) {
+  const ds = game.tui?.map === game.map?.id ? game.tui.ds : null;
+  if (!ds?.length) return;
+  const I = C?.icon || { px: 28, size: 12 }, B = C?.beam, p = game.player, spr = game.data.art.sprites['ui.ic-linh-thach'], ic = spr && iconOf(spr, I);
+  for (const k of ds) {
+    const x = Math.round(k.x), y = Math.round(k.y), mau = /^#[0-9a-f]{6}$/i.test(k.color) ? k.color : '#c9ced8';   // màu hỏng: bậc Thường, không làm vỡ khung vẽ
+    if (B) beam(ctx, x, y, mau, t, { ...B, h: B.h * 1.2 }, { t: 1 });
+    if (ic) drawIcon(ctx, ic, x, y, I, mau); else gem(ctx, x, y, mau, t);
+    if (!p || Math.hypot(p.x - x, p.y - y) > GAN) continue;
+    const s = Math.round(k.so).toLocaleString('vi-VN'), ny = y - (ic ? I.size : 6) - 3;
+    ctx.save(); ctx.font = 'bold 8px "Unifont VN", system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.strokeText(s, x, ny); ctx.fillStyle = mau === '#c9ced8' ? '#ffe9a8' : mau; ctx.fillText(s, x, ny);
+    ctx.restore();
+  }
 }
 
 // Icon món trên đất (chủ dự án 17/11/2026 11:55: "trang bị vật liệu rơi ra mặt đất biến thành hình icon chứ không phải một đốm ánh sáng").
@@ -38,7 +58,9 @@ function lootIcon(game, l, I) {
   const S = game.data.art.sprites, p = l.payload;
   const spr = l.kind === 'item' ? (S['ui.vk-' + p.base] || S['ui.ic-' + (game.data.items.bases[p.base]?.slot || '')])
     : l.kind === 'gem' ? S['gem.' + String(p).replace(':', '-')] : S['ui.vk-' + (l.kind === 'mat' ? p.id : 'tay-luyen-thach')];
-  if (!spr) return null;
+  return spr ? iconOf(spr, I) : null;
+}
+function iconOf(spr, I) {
   const key = spr.file + '|' + I.px;
   let c = small.get(key);
   if (c) return c;

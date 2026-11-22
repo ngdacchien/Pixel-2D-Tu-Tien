@@ -63,7 +63,10 @@ export const VE2 = {
       vuKhi(ctx, game, I, ox - I.ca * 8 * k, oy - I.sa * 8 * k, I.dir, 1, 1, I.mau, 0.6);
       return;
     }
-    if (t < I.cuoi.t + 0.1) vong(ctx, ox, oy, d.tam, 1, I.mau, 0.14, 0.62, I.dir - d.goc * Math.PI / 180 * 1.2, I.dir + d.goc * Math.PI / 180 * 1.2);
+    if (t < I.cuoi.t + 0.1) {   // quạt gió phía trước: khoá được con mồi thì hẹp lại, quay theo hướng nó
+      const h = I.huong ?? I.dir, w = d.goc * Math.PI / 180 * (I.moi && !I.moi.dead ? 0.6 : 1.2);
+      vong(ctx, ox, oy, d.tam, 1, I.mau, 0.14, 0.62, h - w, h + w);
+    }
     let cur = null;
     for (const n of I.nhat) {   // mỗi nhát đâm: vệt sáng vụt ra, bóng vũ khí ở mũi tắt dần
       const a = t - n.t; if (a < 0 || a > 0.16) continue;

@@ -64,15 +64,24 @@ export function talkTo(game, npc) {
   if (npc.home || npc.visit) { talkHome(game, npc); return; }
   if (canInvite(game, npc.id)) { talkCompanion(game, npc); return; }
   if (goodsOf(game.data, npc.id)) { talkGoods(game, npc); return; }   // mỗi NPC một món riêng (thay linh thực, data/shop.json → npc_goods)
-  const lines = npc.def.lines;
+  const lines = linesOf(game, npc.def);
   game.dialog.say([[npc.def.name, lines[Math.floor(Math.random() * lines.length)]]]);
+}
+
+// Lời thường của NPC đổi theo truyện (data/npcs.json → lines_neu: [{ co: 'cờ' hoặc '!cờ', lines: [...] }], 22/11/2026: Tiểu Hỏa về làng thì không
+// còn hỏi "cho tớ đi cùng"): mục cuối cùng khớp cờ trong save.flags thắng, không mục nào khớp thì dùng lines
+export function linesOf(game, def) {
+  const f = game.save?.flags || {};
+  let L = def.lines;
+  for (const e of def.lines_neu || []) { const no = e.co[0] === '!', k = no ? e.co.slice(1) : e.co; if (!!f[k] !== no && e.lines?.length) L = e.lines; }
+  return L;
 }
 
 // Người bán ở sạp phố hội: chỉ bán hàng (món riêng của người đó, Chủ Chợ Phiên mở chợ), không dính truyện
 function talkStall(game, npc) {
   if (npc.id === game.data.market.npc) { game.openMarket?.(); return; }
   if (goodsOf(game.data, npc.id)) { talkGoods(game, npc); return; }
-  const lines = npc.def.lines;
+  const lines = linesOf(game, npc.def);
   game.dialog.say([[npc.def.name, lines[Math.floor(Math.random() * lines.length)]]]);
 }
 

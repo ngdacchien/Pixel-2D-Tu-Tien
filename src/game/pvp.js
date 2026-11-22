@@ -12,7 +12,8 @@ import { matInfo } from './cave.js';
 import { canTrade } from './market.js';
 import { danhDuoc, toiMa, maPkToi, maPkNguoi, maPd, maTra } from './pvp-ma.js';   // hóa ma (22/11/2026)
 import { thuSauHa, nhanChienLoi } from './pvp-thu.js';   // thu chiến lợi phẩm sau khi hạ người (22/11/2026 11:09)
-import { thienPhatTick } from './thien-phat.js';   // ma đứng trên Thiên Kiếm Tinh: cứ 10 giây một đạo thiên phạt (22/11/2026 11:4x)
+import { thienPhatTick, tpTin } from './thien-phat.js';   // ma ở Thiên Kiếm Tinh: thiên phạt, phòng làm trọng tài (22/11/2026 11:4x, 16:14)
+import { tuiTick, tuiTin, tuiMoi } from './tui-lt.js';   // túi Linh Thạch trên đất (22/11/2026 16:14)
 
 const P = game => game.data.pvp;
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
@@ -56,6 +57,7 @@ export function updatePvp(game, dt) {
   const s = game.pvp, p = game.player;
   if (!s || !p) return;
   thienPhatTick(game, dt);
+  tuiTick(game);
   if (s.map !== game.map?.id) s.map = game.map?.id;   // đổi bản đồ: máy chủ phòng báo lại khiên (pk) lúc vào phòng mới
   s.cd = Math.max(0, s.cd - dt);
   // Ra đòn thường: vung đòn (swingT), hoặc đòn của thú cưỡi. Đòn của thú (player.js mountSwing) không đặt swingT, nên trước đợt sửa đêm 20/11/2026 người
@@ -78,6 +80,8 @@ export const pvpLeft = game => (!game.pvp?.off || pvpNgoai(game) || toiMa(game))
 export function onPvp(game, m) {
   const T = P(game)?.text, me = game.online?.me?.id, p = game.player;
   if (!T || !p) return;
+  if (m.t === 'tp') { tpTin(game, m); return; }   // một đạo thiên phạt chưa gục (cloud/src/thien-phat.js)
+  if (m.t === 'ltn' || m.t === 'lt-' || m.t === 'ltx' || m.t === 'ltm') { tuiTin(game, m); return; }   // túi Linh Thạch (cloud/src/tui.js)
   if (m.t === 'pe') { if (m.e === 'wait_on' && game.pvp.ask) { game.pvp.at = Date.now() - S(game).reshield_s * 1000 + m.s * 1000; return; } game.toast(fill(T[m.e] || T.offline, { s: m.s, n: m.n }), 2.4); return; }
   if (m.t === 'pk') {
     if (m.id !== me) { maPkNguoi(game, game.others.list.get(m.id), m); return; }
@@ -125,7 +129,11 @@ export async function settle(game) {
     const T = P(game).text, s = game.save, lines = [];
     await game.cloud.run(() => settlePvp(), r => {
       for (const x of r?.mat || []) {
-        if (x.noi === 'ma_giet' || x.noi === 'ma_diet') { if (x.lt > 0) addCoins(game, -x.lt, 'pvp'); lines.push(maTra(game, x)); continue; }   // hóa ma: Linh Thạch, tu vi
+        if (x.noi === 'ma_giet' || x.noi === 'ma_diet' || x.noi === 'ma_tp') {   // hóa ma: Linh Thạch, tu vi; ma gục thì Linh Thạch rơi thành túi (x.tui)
+          if (x.lt > 0) addCoins(game, -x.lt, 'pvp');
+          lines.push(maTra(game, x)); if (x.tui) tuiMoi(game, x.tui);
+          continue;
+        }
         let item = '';
         if (x.lt > 0) addCoins(game, -x.lt, 'pvp');
         if (x.item_uid != null) {

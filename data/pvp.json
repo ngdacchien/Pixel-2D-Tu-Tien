@@ -21,13 +21,15 @@
   },
   "reshield_s": 600,
   "ma": {
+   "tp": {"chu_ky": 10, "dao": 3},
    "min_tl": 4
   }
  },
  "mail": {
   "pvp_ha": "Chiến lợi phẩm PvP",
   "ma_ha": "Linh Thạch đồ sát (Hóa ma)",
-  "ma_diet": "Chiến lợi phẩm diệt ma"
+  "ma_diet": "Chiến lợi phẩm diệt ma",
+  "lt_nhat": "Túi Linh Thạch nhặt được"
  },
  "text": {
   "on": "Còn khiên: không ai đánh được bạn",
@@ -62,7 +64,10 @@
   "ma_kill": "Đồ sát {name}! Điểm ma {n}.",
   "thu_cho": "Chiến lợi phẩm đang về Hòm thư…",
   "thien_phat_bao": "Thiên Kiếm Tinh không dung ma khí: cứ {s} giây một đạo thiên phạt, đạo sau nặng hơn đạo trước. Rời khỏi đây!",
-  "thien_phat_guc": "Thiên phạt đánh tan thân ma. Hồn bạn bị đẩy khỏi Thiên Kiếm Tinh.",
+  "thien_phat_guc": "Thiên phạt đánh tan thân ma. Điểm ma còn {n}.",
+  "lt_roi_dat": "Linh Thạch của ma rơi xuống đất, ai nhặt được là của người đó.",
+  "lt_nhat": "Nhặt được túi {so} Linh Thạch.",
+  "ma_lost_dat": "Mất {lt} Linh Thạch (rơi xuống đất)",
   "ma_bi_day": "Ma khí bị Thiên Kiếm Tinh đẩy đi: hồn bạn trôi tới {name}.",
   "ma_bi_day_bay": "Hồn ma trôi tới {name}",
   "thu_het": "Hôm nay đã thu đủ {n} lượt Linh Thạch đồ sát, lần này chỉ cộng điểm ma.",
@@ -109,7 +114,9 @@
    "nguoi_lt": 0.02
   },
   "lt_ngay": 10,
-  "thien_phat": {"chu_ky": 10, "pct": 0.25, "tang": 0.5, "_": "Chủ dự án 22/11/2026 11:4x: ma đứng trên Thiên Kiếm Tinh (server.safe.map) cứ chu_ky giây một đạo thiên phạt; đạo thứ n mất pct × (1 + tang × (n − 1)) máu tối đa (không trừ phòng ngự, trong vòng pháp trận cũng bị; AI chọn tăng dần để ma đứng lì uống đan không trụ lâu được: khoảng 30 giây là gục); ma gục ở đó hồi sinh ở tinh cầu khác (src/game/thien-phat.js, ghost.js afterGhost)."},
+  "tui": {"r": 64},
+  "_tui": "Túi Linh Thạch trên đất (chủ dự án 22/11/2026 11:4x, 16:14): ma gục vì bị diệt hoặc vì thiên phạt thì 1% Linh Thạch (mat.ma_lt) rơi thành túi ở chỗ gục, ai nhặt được là của người đó, không ai nhặt thì nằm mãi. r: người nhặt đứng cách túi không quá r đơn vị bản đồ (máy chủ phòng gửi chỗ đứng, Supabase p2d_lt_nhat xét; máy khách tự nhặt khi tới gần hơn nhiều). Màu cột sáng theo năm bậc Linh Thạch của triệu hồi (he-thong.json pool, bac), src/game/tui-lt.js.",
+  "thien_phat": {"pct": 0.25, "tang": 0.5, "_": "Từ 22/11/2026 16:14 máy chủ phòng làm trọng tài (server.ma.tp: cứ chu_ky giây một đạo, đạo thứ dao là gục, cloud/src/thien-phat.js); máy khách nghe tin 'tp' vẽ sét, đạo chưa gục trừ pct × (1 + tang × (n − 1)) máu tối đa nhưng không làm gục. Bản trước: Chủ dự án 22/11/2026 11:4x: ma đứng trên Thiên Kiếm Tinh (server.safe.map) cứ chu_ky giây một đạo thiên phạt; đạo thứ n mất pct × (1 + tang × (n − 1)) máu tối đa (không trừ phòng ngự, trong vòng pháp trận cũng bị; AI chọn tăng dần để ma đứng lì uống đan không trụ lâu được: khoảng 30 giây là gục); ma gục ở đó hồi sinh ở tinh cầu khác (src/game/thien-phat.js, ghost.js afterGhost)."},
   "nghi_cap": 5,
   "mau": "#ff4040",
   "mau_dam": "#5a0a14",

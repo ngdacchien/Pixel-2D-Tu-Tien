@@ -33,20 +33,27 @@ Mỗi thức gắn với một người dạy trong truyện, mở theo nhiệm 
 |---|---|---|---|
 | Vạn Ảnh Liên Hoàn | Tự lĩnh ngộ · mở sẵn | Vũ khí tách sáu bản sao linh quang, xoè thành vòng trên đầu, lần lượt lao vào kẻ địch quanh mình, vỡ thành mảnh sáng | 6 lần × 0,32 |
 | Khai Thiên Nhất Trảm | Vân Hạc · nhiệm vụ 18 (cờ `kn-pha-van`) | Vũ khí vút lên trên đầu, lớn gấp ba trong một nhịp tụ lực, quét một cung, phóng vầng kiếm quang hình lưỡi liềm lan 210 đơn vị, để lại vết chém trên đất | 2,5, mọi con trên dải chém |
-| Liệp Phong Bách Thứ | A Lực · nhiệm vụ 26 (cờ `kn-liep-phong`) | Rút vũ khí lấy đà, 20 nhát đâm trong 0,6 giây toả hình quạt hẹp, nhát cuối thẳng, xuyên thấu, vòng nổ ở mũi | 20 × 0,1 + 0,4 |
+| Liệp Phong Bách Thứ | A Lực · nhiệm vụ 26 (cờ `kn-liep-phong`) | Rút vũ khí lấy đà, 20 nhát đâm trong 0,6 giây dồn vào con mồi đang khoá (lệch ngang quanh nó, không có con nào thì toả hình quạt hẹp), nhát cuối xuyên thấu, vòng nổ ở mũi | 20 × 0,1 + 0,4 |
 | Tinh Hải Thu Võng | Lão Ngư · nhiệm vụ 32 (cờ `tp-thu-vong`) | Quăng vũ khí xoay tít, bung thành lưới sao tám bản sao, gom quái trong lưới rồi kéo cả về trước mặt, chém dọc đường kéo | 0,6 + 0,45 + 1,0; kéo quái thường (không kéo trùm, quái chung, quái của đội trưởng) |
 | Thiên Kiếm Trấn | Lâm Uyên · nhiệm vụ 36 (cờ `tp-thien-tran`) | Vũ khí vút lên trời, ấn trận hiện ở chỗ đông quái nhất, trời tối lại, kiếm khổng lồ (4,4 lần) lao xuống có bóng nối đuôi, nổ: vòng sóng, vết nứt sáng, đá vụn, bụi, cắm lại làm mốc rồi tan thành đốm sáng | 2,4 cả vùng bán kính 50, choáng 0,4 giây |
-| Huyền Vực Tỏa Hồn | Tự lĩnh ngộ · Trúc Cơ tầng 5 (`tong` 13, cùng cổng Hắc Phong) | Ném vũ khí, hắc khí bung thành vùng tối có vành tím, vành đỏ thẫm xoay; dấu khoá trên từng mục tiêu; vũ khí chém xuyên qua lại 10 lần, dải hắc khí, dấu chém chéo; vùng sập lại, bùng sáng | 10 × 0,25 chia cho mục tiêu bị khoá |
+| Huyền Vực Tỏa Hồn | Mặc Ảnh, ma tộc canh cửa Hắc Phong Động · nhiệm vụ chính 49 (cờ `tp-huyen-vuc`; trước 22/11 đợt Hắc Phong là tự mở ở Trúc Cơ tầng 5, ai đã tới tầng 5 lúc đổi giữ thức) | Ném vũ khí, hắc khí bung thành vùng tối có vành tím, vành đỏ thẫm xoay; dấu khoá trên từng mục tiêu; vũ khí chém xuyên qua lại 10 lần, dải hắc khí, dấu chém chéo; vùng sập lại, bùng sáng | 10 × 0,25 chia cho mục tiêu bị khoá |
 
 Ba nhát đầu: Chém (đường cũ, 1 lần), Đâm (tầm × 1,45, cung hẹp 18°, 1 lần), Xuyên (vũ khí đi tới, đi về, đi tới trên đường dài tầm × 1,75; 3 × 0,42).
 "Số" là lần sát thương so với một nhát chém thường (một lần trúng đi qua đúng đường đòn thường: bạo kích, Liên Kích, Bạo Nộ, quái chung đều như cũ).
 Liên Kích tính một cho mỗi nhát của chuỗi dù thức trúng bao nhiêu lần.
 
-**Cân bằng.** Cả vòng năm nhát với kiếm (hồi 0,62 giây) vào MỘT con thêm khoảng 5–11% sát thương mỗi giây so với chém thường mãi, tuỳ cặp thức
-(đo 22/11/2026; thấp nhất là cặp Bách Thứ + Thu Võng, cao nhất Khai Thiên + Huyền Vực; `tools/than-phap.test.mjs` chặn trong khoảng 1,02–1,32 lần).
-Bách Thứ rải hai mươi nhát ngẫu nhiên trong nón nên một lần vào một con trúng 1,6–1,9 lần nhát chém (trung bình 1,79); bài thử lấy trung bình 400 lần
-với Math.random cố định (bản đầu lấy một lần lẻ, cứ khoảng bốn lần chạy thì trượt một lần). Đánh đám đông thì hơn nhiều (Thiên Kiếm Trấn, Khai Thiên,
-Vạn Ảnh trúng cả đám; Thu Võng gom quái).
+**Cân bằng.** Cả vòng năm nhát với kiếm (hồi 0,62 giây) vào MỘT con thêm khoảng 6–15% sát thương mỗi giây so với chém thường mãi, tuỳ cặp thức
+(đo 22/11/2026 sau khi Bách Thứ dồn trúng: thấp nhất là cặp Vạn Ảnh + Thu Võng, các cặp có Bách Thứ +11–15%, cao nhất Bách Thứ + Khai Thiên;
+`tools/than-phap.test.mjs` chặn trong khoảng 1,02–1,32 lần). Đánh đám đông thì hơn nhiều (Thiên Kiếm Trấn, Khai Thiên, Vạn Ảnh trúng cả đám;
+Thu Võng gom quái).
+
+**Bách Thứ dồn trúng** (chủ dự án chọn 22/11/2026 10:10; bản đầu rải 20 nhát trong nón ±`goc` nên vào một con chỉ trúng ~14 nhát, cặp Bách Thứ + Thu Võng
+chỉ +5%): lúc ra thức khoá con mồi (con mục tiêu của nhát chém nếu còn trong tầm `tam × khoa`, không thì con gần nhất trước mặt, lệch hướng mặt tối đa 60°);
+mỗi nhát đâm ngắm theo chỗ con ấy lúc nhát đâm ra, mũi lệch ngang quanh nó trong ±`lech` lần nửa bề rộng trúng nên khoảng chín phần mười số nhát trúng dù
+nó đứng sát hay xa (trung bình 2,24 lần nhát chém, ~18/20 nhát); nhát cuối cũng xuyên qua nó; con mồi gục hoặc chạy khỏi tầm thì các nhát còn lại rải nón
+như cũ; quạt gió vẽ hẹp lại, quay theo hướng con mồi. Không có con nào để khoá thì rải nón như bản đầu. Số ở `data/than-phap.json → thuc.bach-thu`
+(`khoa` 1,15, `lech` 1,12). Bài thử lấy trung bình nhiều lần với Math.random cố định (bản đầu lấy một lần lẻ, cứ khoảng bốn lần chạy thì trượt một lần),
+và chặn trung bình ít nhất 16/20 nhát vào con đang khoá ở ba chỗ đứng: sát, xa, lệch hướng mặt.
 Muốn mạnh hơn hoặc yếu đi: sửa `mul`, `cd` trong `data/than-phap.json`, chạy bài thử. Cùng với Kỹ năng (ba kỹ năng dùng đều tay thêm khoảng 40%), nên đo lại quái
 bằng Tự đánh thật như đợt 16/11 trước khi đưa lên (việc 4 bên dưới).
 
@@ -90,6 +97,6 @@ người chơi.
 1. **Xem clip, chấm từng thức** (hình, màu, tiếng, nhịp). Muốn đổi thức nào thì nói tên thức.
 2. **Đẩy lên**: nói "đẩy lên" thì mới đẩy nhánh và mở một PR; đợt này đi chung với truyện Hàn Băng (nhiệm vụ 28–39), mà truyện cần áp migration
    `20261122060000_p2d_tn_han_bang.sql` TRƯỚC khi gộp (mốc sách theo nhiệm vụ mới, `docs/14-TRAN-MA-KY.md` phần B).
-3. Huyền Vực Tỏa Hồn đang mở ở Trúc Cơ tầng 5, chưa có người dạy: khi viết truyện Hắc Phong có thể để Mặc Ảnh dạy (thức hắc khí của một ma tộc còn nhớ).
+3. Huyền Vực Tỏa Hồn: đã cho Mặc Ảnh dạy ở nhiệm vụ 49 (truyện Hắc Phong, 22/11/2026): "Ma tộc khoá người bằng thức này. Ngươi lấy nó mà khoá ma."
 4. Đo lại quái bằng Tự đánh thật sau khi có cả Kỹ năng và Thân pháp.
 5. Hình ảnh mẫu GPT cho thức nào muốn đẹp hơn nữa (chỉ làm mẫu, hiệu ứng vẫn vẽ bằng code theo luật "ai làm hình gì").

@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 const read = f => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8'));
 const src = f => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8');
 const { TP, tpThuc, tpO, tpDat, tpChuoi, tpNhat, tpTao, tpTick } = await import('../src/game/than-phap.js');
+const { doiMoi } = await import('../src/game/doi-moi.js');
 
 const D = { 'than-phap': read('than-phap'), realms: read('realms'), elements: read('elements'), heroes: read('heroes'), story: read('story'), 'ky-nang': read('ky-nang') };
 const S = TP(D), T = read('tieng-chieu').sfx;
@@ -44,8 +45,11 @@ assert.deepEqual(tpO(g), ['khai-thien', 'anh-kiem'], 'khảm thức đang ở ô
 assert.ok(!tpDat(g, 1, 'thu-vong'), 'thức chưa mở không khảm được');
 g.save.tpO = ['huyen-vuc', 'huyen-vuc'];
 assert.deepEqual(tpO(g), ['anh-kiem', 'khai-thien'], 'bản lưu sửa tay (thức chưa mở, trùng ô) không ăn');
-g = game({ realm: 1, layer: 4 }); assert.ok(!tpThuc(g).includes('huyen-vuc'), 'Huyền Vực chưa mở ở Trúc Cơ tầng 4');
-g = game({ realm: 1, layer: 5 }); assert.ok(tpThuc(g).includes('huyen-vuc'), 'Huyền Vực mở ở Trúc Cơ tầng 5 (tong 13, như cổng Hắc Phong)');
+g = game({ realm: 1, layer: 5 }); assert.ok(!tpThuc(g).includes('huyen-vuc'), 'Huyền Vực không tự mở ở Trúc Cơ tầng 5 nữa: Mặc Ảnh dạy (22/11/2026)');
+g = game({ realm: 1, layer: 5, flags: { 'tp-huyen-vuc': true } }); assert.ok(tpThuc(g).includes('huyen-vuc'), 'Huyền Vực mở khi Mặc Ảnh dạy (cờ tp-huyen-vuc)');
+{ const hv = game({ realm: 1, layer: 5 }); hv.data = { ...D, items: { bag: [] }, pets: { mounts: {} } }; doiMoi(hv); assert.ok(hv.save.flags['tp-huyen-vuc'], 'bản lưu đã tới Trúc Cơ tầng 5 trước đợt đổi: giữ Huyền Vực');
+  const moi = game({ realm: 1, layer: 4 }); moi.data = hv.data; doiMoi(moi); assert.ok(!moi.save.flags['tp-huyen-vuc'] && moi.save.flags['tp-hv-xet'], 'chưa tới Trúc Cơ tầng 5: không được tặng, đánh dấu đã xét');
+  moi.save.layer = 5; doiMoi(moi); assert.ok(!moi.save.flags['tp-huyen-vuc'], 'lên Trúc Cơ tầng 5 sau đợt đổi: phải theo truyện'); }
 // nhịp chuỗi
 g = game({ flags: { 'kn-pha-van': true } }); g.player = { x: 0, y: 0 };
 const kiem = { attack: 'arc', cooldown: 0.62 }, cung = { attack: 'shot', cooldown: 0.8 };
@@ -96,6 +100,11 @@ gan(MOT['thien-tran'], A['thien-tran'].mul, 0.01, 'Thiên Kiếm Trấn');
 gan(MOT['thu-vong'], A['thu-vong'].mul + A['thu-vong'].lan2 + A['thu-vong'].keo, 0.01, 'Thu Võng');
 gan(MOT['huyen-vuc'], A['huyen-vuc'].n * A['huyen-vuc'].mul, 0.01, 'Huyền Vực (một con: cả mười nhát vào nó)');
 assert.ok(MOT['bach-thu'] >= A['bach-thu'].cuoi + 0.5 && MOT['bach-thu'] <= A['bach-thu'].n * A['bach-thu'].mul + A['bach-thu'].cuoi + 0.01, `Bách Thứ: ${MOT['bach-thu'].toFixed(2)}`);
+// Bách Thứ dồn trúng con đang khoá (chủ dự án chọn 22/11/2026 10:10): trung bình ít nhất 16/20 nhát vào nó dù đứng sát, đứng xa hay lệch hướng mặt
+{ const B = A['bach-thu'], tb = (mob, lan = 200) => { let s = 0; for (let i = 0; i < lan; i++) s += chay(san({ mobs: [mob] }), 'bach-thu').q0 || 0; return s / lan; };
+  for (const [mob, ten] of [[[150, 92], 'đứng sát'], [[185, 92], 'đứng xa'], [[140, 122], 'lệch hướng mặt']]) {
+    const b = tb(mob); assert.ok(b >= B.cuoi + 16 * B.mul, `Bách Thứ ${ten}: trung bình ${b.toFixed(2)} lần nhát chém, dưới 16/20 nhát trúng con đang khoá`);
+  } }
 // Sát thương mỗi giây vào một con, cả vòng năm nhát so với chém thường mãi (vũ khí kiếm): thêm vừa phải, không lố
 const DPS = [Infinity, 0];
 for (const a of Object.keys(A)) for (const b of Object.keys(A)) {

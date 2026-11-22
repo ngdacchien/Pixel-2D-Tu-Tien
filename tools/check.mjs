@@ -297,6 +297,7 @@ try {
       if (a.say) for (const [w] of a.say) for (const who of both(w)) need(!who || who === 'he-thong' || npcs[who], `story/${s.id}: NPC "${who}" không có`);
       if (a.spawn && !a.fly) need(mobs[a.spawn], `story/${s.id}: quái "${a.spawn}" không có`);
       if (a.fly) need(maps[a.fly], `story/${s.id}: bản đồ "${a.fly}" không có`);
+      if (a.mo_bay) need(maps[a.mo_bay], `story/${s.id}: mở đường bay tới bản đồ "${a.mo_bay}" không có`);
       if (a.weapon) for (const w of both(a.weapon)) need(weapons[w], `story/${s.id}: vũ khí "${w}" không có`);
       if (a.npc_add) for (const n of both(a.npc_add)) need(npcs[n], `story/${s.id}: NPC "${n}" không có`);
       for (const b of (a.gear || []).flatMap(both)) need(items.bases[b], `story/${s.id}: trang bị "${b}" không có`);
@@ -308,7 +309,7 @@ try {
       if (a.technique) need(techs.list[a.technique], `story/${s.id}: công pháp "${a.technique}" không có`);
     }
     if (s.until.talk) for (const n of both(s.until.talk)) need(npcs[n], `story/${s.id}: NPC "${n}" không có`);
-    if (s.until.kill) need(mobs[s.until.kill], `story/${s.id}: quái "${s.until.kill}" không có`);
+    if (s.until.kill && s.until.kill !== '*') need(mobs[s.until.kill], `story/${s.id}: quái "${s.until.kill}" không có`);   // '*': con nào cũng tính (nhiệm vụ farm)
   }
 } catch (e) {
   errors.push(`Kiểm tra tham chiếu lỗi — ${e.message}`);
@@ -382,6 +383,8 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   if (qc.status !== 0) { const out = (qc.stderr || qc.stdout).trim().split('\n'); errors.push(`cloud: bài thử trọng tài quái chung trượt — ${(out.filter(l => /Error|at file/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
   const qk = spawnSync(process.execPath, [join('tools', 'cloud', 'quai-kh.test.mjs')], { encoding: 'utf8' });   // quái chung tinh cầu tông môn (cloud/src/quai-kh.js, src/game/kh-bai.js)
   if (qk.status !== 0) { const out = (qk.stderr || qk.stdout).trim().split('\n'); errors.push(`cloud: bài thử quái chung tinh cầu tông môn trượt — ${(out.filter(l => /Error|at file/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
+  const tp = spawnSync(process.execPath, [join('tools', 'cloud', 'thien-phat.test.mjs')], { encoding: 'utf8' });   // thiên phạt, túi Linh Thạch (cloud/src/thien-phat.js, tui.js; 22/11/2026)
+  if (tp.status !== 0) { const out = (tp.stderr || tp.stdout).trim().split('\n'); errors.push(`cloud: bài thử thiên phạt / túi Linh Thạch trượt — ${(out.filter(l => /Error|at file|message/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
   const n = spawnSync(process.execPath, [join('tools', 'cloud', 'nhip.test.mjs')], { encoding: 'utf8' });   // nhịp sống qua phòng (cloud/src/nhip.js)
   if (n.status !== 0) errors.push(`cloud: bài thử nhịp sống trượt — ${(n.stderr || n.stdout).trim().split('\n').slice(0, 3).join(' | ')}`);
   // Ba trận giả trên ĐÚNG mã máy chủ phòng (tools/cloud/tai-chien.mjs), có mạng giả (trễ, chập chờn) và mắt máy khách giả (hình người khác đi
@@ -425,10 +428,15 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   if (r.status !== 0) errors.push(`ma-hoi-sinh: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
 
-// Thiên phạt (src/game/thien-phat.js, 22/11/2026): ma trên Thiên Kiếm Tinh cứ 10 giây một đạo; ma gục ở đó hồi sinh ở tinh cầu khác
+// Thiên phạt phía máy khách (src/game/thien-phat.js, 22/11/2026): báo trước, đạo theo tin phòng không tự làm gục; ma gục ở đó hồi sinh ở tinh cầu khác
 {
   const r = spawnSync(process.execPath, [join('tools', 'thien-phat.test.mjs')], { encoding: 'utf8' });
   if (r.status !== 0) errors.push(`thien-phat: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+// Túi Linh Thạch trên đất (src/game/tui-lt.js, 22/11/2026 16:14): năm màu như triệu hồi, nhặt khi chạy qua, hỏi lại khi có túi mới, trả lời muộn không đè
+{
+  const r = spawnSync(process.execPath, [join('tools', 'tui-lt.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`tui-lt: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
 // Thu chiến lợi phẩm sau khi hạ người (src/game/pvp-thu.js, 22/11/2026): báo lúc hạ, nhận thư người gục trả, báo của ai, hết lượt, không có thư
 {

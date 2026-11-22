@@ -5,7 +5,10 @@
 // PvP theo tài khoản trong bộ nhớ, không ghi hạ gục, không gom nhịp, không tính boss; nên PvP qua phòng (tắt khiên, đòn, máu) chạy đúng
 // mã cloud/src/pvp.js, còn boss thế giới và nhịp sống thì im lặng.
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { chepCloud } from './nap.mjs';
+
+const TUI_R = JSON.parse(readFileSync(new URL('../../data/pvp.json', import.meta.url), 'utf8')).ma.tui.r;   // tầm nhặt túi Linh Thạch như p2d_lt_nhat
 
 // khDs: danh sách tinh cầu tông môn giả (dạng p2d_kh_ds) cho bài thử quái chung trên tinh cầu tông môn (cloud/src/quai-kh.js đọc qua fetch);
 // không truyền thì phòng không có địa chỉ Supabase, tinh cầu tông môn không có quái chung, không gọi mạng
@@ -33,16 +36,19 @@ export async function taoPhongGia({ khDs } = {}) {
   const phong = new Map();   // tên phòng → { room, ctx }
   const khien = new Map();   // uid → { off, immune, at, ma }: như mang.js pk
   // Hóa ma (cloud/src/ma.js): Supabase giả giữ điểm ma, công đức như p2d_ma_ghi; không ghi nợ (no: false) vì không có Supabase để trả nợ
-  const maDb = new Map(), cdDb = new Map();
+  const maDb = new Map(), cdDb = new Map(), tui = new Map();
   const giuMa = (u, m) => khien.set(u, { ...(khien.get(u) || { immune: 0, at: 0 }), off: m > 0 || (m === undefined && !!khien.get(u)?.off), ma: m || 0 });
   const mang = { pkGet: async u => khien.get(u) || { off: false, immune: 0, at: 0, ma: 0 },
     pkSet: async (u, off, immune, at, ma) => { khien.set(u, { off: !!off, immune: immune || 0, at: at || 0, ma: typeof ma === 'number' ? ma : khien.get(u)?.ma || 0 }); },
     ma: async (e, ke, nan) => {
       if (e === 'hoa') { const m = Math.max(maDb.get(ke) || 0, 1); maDb.set(ke, m); giuMa(ke, m); return { ma: m }; }
       if (e === 'giet') { const m = (maDb.get(ke) || 0) + 3; maDb.set(ke, m); giuMa(ke, m); return { ma: m, no: false }; }
+      if (e === 'tp') { const m = Math.max(0, (maDb.get(ke) || 0) - 1); maDb.set(ke, m); giuMa(ke, m); return { ma: m, no: false }; }   // thiên phạt gục ma (22/11/2026 16:14)
       const m = Math.max(0, (maDb.get(nan) || 0) - 1); maDb.set(nan, m); giuMa(nan, m); cdDb.set(ke, (cdDb.get(ke) || 0) + 1);
       return { ma: m, cd: cdDb.get(ke), no: false };
     },
+    // túi Linh Thạch (cloud/src/tui.js): như p2d_lt_nhat, cùng tinh cầu, đủ gần, ai tới trước; bài thử tự đặt túi vào `tui`
+    ltNhat: async (u, id, m, x, y) => { const t = tui.get(id); if (!t || t.nhat) return { loi: 'het' }; if (t.map !== m || Math.hypot(t.x - x, t.y - y) > TUI_R) return { loi: 'xa' }; t.nhat = u; return { so: t.so }; },
     pvp: async () => false, nhipGop: async () => null, add: async () => ({ top: [], n: 0, total: 0, ranks: {}, lt: {}, mo: 0 }) };
   const MANG_GIA = { MANG: { idFromName: () => 'cuu-dau', get: () => mang }, ...(khDs ? { SUPABASE_URL: 'https://gia.invalid', SUPABASE_KEY: 'gia' } : {}) };
   const lay = ten => {
@@ -84,5 +90,6 @@ export async function taoPhongGia({ khDs } = {}) {
       for (const m of cho.splice(0)) xuLy(m);
     });
   }
-  return { noi, dem, phong, P };
+  const datMa = (u, m) => { maDb.set(u, m); giuMa(u, m); };   // bài thử đặt điểm ma (như Supabase đã có sẵn), có hiệu lực từ lần vào phòng sau
+  return { noi, dem, phong, P, tui, datMa, dir };   // dir: bản chép mã phòng (bài thử nạp dir/mang-cfg.js để đổi nhịp cho nhanh)
 }

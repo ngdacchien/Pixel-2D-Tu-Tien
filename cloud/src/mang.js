@@ -199,22 +199,39 @@ export class Mang extends DurableObject {
 
   // Hóa ma (src/ma.js): báo Supabase một sự kiện, ký bằng cùng khoá; Supabase là nơi giữ điểm ma, công đức (bảng p2d_ma_hoa) và trả lại
   // điểm mới: e 'hoa' (ke hóa ma) → { ma } hoặc { ma: 0, loi }; 'giet' (ma ke đồ sát người nan) → { ma: điểm ma của ke, no: có ghi nợ Linh Thạch };
-  // 'diet' (người ke diệt ma nan) → { ma: điểm ma còn lại của nan, cd: công đức của ke, no }. Lỗi mạng: null (phòng không đổi điểm ai).
-  async ma(e, ke, nan, noi = 'thuong') {
-    if (!this.env.SUPABASE_URL || !['hoa', 'giet', 'diet'].includes(e) || typeof ke !== 'string' || (e !== 'hoa' && typeof nan !== 'string')) return null;
+  // 'diet' (người ke diệt ma nan) → { ma: điểm ma còn lại của nan, cd: công đức của ke, no }; 'tp' (ma ke gục vì thiên phạt, 22/11/2026 16:14)
+  // → { ma: điểm ma còn lại, no }. 'diet', 'tp' kèm chỗ gục (m: bản đồ, p: [x, y]): Supabase ghi vào nợ, lúc trả nợ Linh Thạch rơi thành túi ở đó.
+  // Lỗi mạng: null (phòng không đổi điểm ai).
+  async ma(e, ke, nan, noi = 'thuong', m, p) {
+    if (!this.env.SUPABASE_URL || !['hoa', 'giet', 'diet', 'tp'].includes(e) || typeof ke !== 'string' || ((e === 'giet' || e === 'diet') && typeof nan !== 'string')) return null;
     const khoa = await this.khoa();
     if (!khoa) return null;
-    const ts = Date.now(), ds = JSON.stringify(e === 'hoa' ? { e, u: ke } : { e, k: ke, v: nan, n: noi === 'ngoai' ? 'ngoai' : 'thuong' });
+    const n = noi === 'ngoai' ? 'ngoai' : 'thuong';
+    const cho = (e === 'diet' || e === 'tp') && typeof m === 'string' && Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])
+      ? { m, x: Math.round(p[0]), y: Math.round(p[1]) } : {};
+    const ts = Date.now(), ds = JSON.stringify(e === 'hoa' ? { e, u: ke } : e === 'tp' ? { e, u: ke, n, ...cho } : { e, k: ke, v: nan, n, ...cho });
     const r = await this.rpc('p2d_ma_ghi', { p_ts: ts, p_ds: ds, p_ky: await sign(khoa, `${ts}.${ds}`) });
     if (!r.ok) { console.log('ma_ghi', r.status, (await r.text().catch(() => '')).slice(0, 200)); return null; }
     const j = await r.json().catch(() => null);
     if (!j || typeof j.ma !== 'number') return null;
-    const id = e === 'diet' ? nan : ke, x = this.pk.get(id);   // giữ điểm mới ngay ở đây: người đó đổi phòng là phòng mới biết liền
-    this.pk.set(id, { off: j.ma > 0 || (e !== 'diet' && !!x?.off), immune: x?.immune || 0, at: x?.at || 0, ma: Math.max(0, j.ma) });   // ma tan hết: khiên bật lại
+    const chet = e === 'diet' || e === 'tp', id = e === 'diet' ? nan : ke, x = this.pk.get(id);   // giữ điểm mới ngay ở đây: người đó đổi phòng là phòng mới biết liền
+    this.pk.set(id, { off: j.ma > 0 || (!chet && !!x?.off), immune: x?.immune || 0, at: x?.at || 0, ma: Math.max(0, j.ma) });   // ma tan hết: khiên bật lại
     this.changed = true;
     const now = Date.now(), at = await this.ctx.storage.getAlarm();   // hẹn lưu như pkSet (khỏi mất điểm ma nếu lõi khởi động lại)
     if (!at || at > now + SAVE_MS) await this.ctx.storage.setAlarm(now + SAVE_MS);
     return j;
+  }
+
+  // Nhặt túi Linh Thạch (src/tui.js, 22/11/2026 16:14): ký cùng khoá, gửi Supabase p2d_lt_nhat người nhặt u, túi id, chỗ người đó đang đứng (m, x, y)
+  // theo phòng. Trả { so, id } (nhặt được, Linh Thạch vào Hòm thư người nhặt) hoặc { loi: 'het' | 'xa' | 'chua_luu' | 'co_do' }; lỗi mạng: null.
+  async ltNhat(u, id, m, x, y) {
+    if (!this.env.SUPABASE_URL || typeof u !== 'string' || !Number.isSafeInteger(id) || typeof m !== 'string' || !Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const khoa = await this.khoa();
+    if (!khoa) return null;
+    const ts = Date.now(), ds = JSON.stringify({ u, id, m, x: Math.round(x), y: Math.round(y) });
+    const r = await this.rpc('p2d_lt_nhat', { p_ts: ts, p_ds: ds, p_ky: await sign(khoa, `${ts}.${ds}`) });
+    if (!r.ok) { console.log('lt_nhat', r.status, (await r.text().catch(() => '')).slice(0, 200)); return null; }
+    return await r.json().catch(() => null);
   }
 
   // Nhịp sống gom của một phòng (src/nhip.js): ký cùng khoá, gửi Supabase p2d_nhip_gop; trả { khac: [uid] } hoặc null khi lỗi

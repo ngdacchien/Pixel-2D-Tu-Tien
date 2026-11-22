@@ -36,7 +36,7 @@ export function renderTasks(game, body, api) {
   if (nv?.so || ds.some(u => u.xong)) {
     const card = el('div', 'ht-nv');
     if (nv?.so) {
-      card.append(el('small', null, fill(X.nv_head, { so: nv.so })), el('b', null, nv.ten || nv.text), el('p', 'ht-line', nv.of ? `${(nv.goc || nv.text).replace(/\s*\(\{n\}\/\d+\)\s*$/, '')}  ${nv.n}/${nv.of}` : nv.text));
+      card.append(el('small', null, fill(X.nv_head, { so: nv.so })), el('b', null, nv.ten || nv.text), el('p', 'ht-line', nv.of ? `${(nv.goc || nv.text).replace(/\s*[(（]\{n\}\/\d+[)）]\s*$/, '')}  ${nv.n}/${nv.of}` : nv.text));
     } else card.append(el('p', 'ht-line ht-muted', X.nv_het));
     const row = el('div', 'ht-nv-row');
     if (nv?.so) {

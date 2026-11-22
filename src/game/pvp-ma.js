@@ -69,21 +69,23 @@ function maNo(game, x, y, k) {
   addFx(game, { type: 'puff', x, y: y - 8, life: 0.8, r: 18 * k, color: M.mau_dam });
 }
 
-// Tin gục trong trận có ma (m.k 'giet': ma đồ sát người; 'diet': người diệt ma). Trả true nếu đã xử lý.
+// Tin gục trong trận có ma (m.k 'giet': ma đồ sát người; 'diet': người diệt ma; 'tp': ma gục vì thiên phạt ở Thiên Kiếm Tinh, không có người diệt,
+// 22/11/2026 16:14). Ma gục (diet, tp): Linh Thạch rơi thành túi ở chỗ gục lúc máy ma trả nợ (pvp.js settle → tui-lt.js). Trả true nếu đã xử lý.
 export function maPd(game, m, me, o) {
-  if (m.k !== 'giet' && m.k !== 'diet') return false;
+  if (m.k !== 'giet' && m.k !== 'diet' && m.k !== 'tp') return false;
   const T = P(game).text, p = game.player, ten = o?.def?.name || 'Đạo hữu';
   if (m.to === me) {   // mình gục
     p.hp = 0;   // game.js tự hồi sinh ở điểm hồi sinh
     if (m.k === 'giet') { game.pvp.off = false; game.toast(fill(T.ma_killed, { name: m.by }), 3.5); }
     else {
       game.pvp.ma = Math.max(0, m.ma | 0); game.pvp.off = game.pvp.ma > 0; lop(game);
-      game.toast(fill(T.ma_bi_diet, { name: m.by, n: game.pvp.ma }), 3.5);
+      game.toast(m.k === 'tp' ? fill(T.thien_phat_guc, { n: game.pvp.ma }) : fill(T.ma_bi_diet, { name: m.by, n: game.pvp.ma }), 3.5);
       if (!game.pvp.ma) setTimeout(() => { game.chuLon?.({ ky: true, cau: T.ve_nguoi_chu, mau: '#bfe8ff', giu: 1.4 }); game.sfx?.('chime'); game.toast(T.ma_het, 4); }, 1600);
     }
     return true;
   }
-  if (m.from === me) {   // mình hạ người. loot: phòng đã ghi nợ, Linh Thạch của người gục sắp về Hòm thư mình (src/game/pvp-thu.js báo lúc tới)
+  if (m.k === 'tp') { if (o && o.x !== null) { o.pvpR = 1; addFx(game, { type: 'puff', x: o.x, y: o.y, life: 0.6, r: 16, color: P(game).ma.mau_dam }); } return true; }   // người khác gục vì thiên phạt: chỉ vẽ
+  if (m.from === me) {   // mình hạ người. loot: phòng đã ghi nợ. Đồ sát: Linh Thạch về Hòm thư mình (pvp-thu.js báo lúc tới); diệt ma: rơi xuống đất
     if (m.k === 'giet') {
       const cu = game.pvp.ma || 0, tinh = (m.ma | 0) > cu;   // điểm ma tăng: lần đồ sát này được tính; tính mà không ghi nợ là đã hết lượt thu hôm nay
       game.pvp.ma = Math.max(cu, m.ma | 0);
@@ -91,9 +93,9 @@ export function maPd(game, m, me, o) {
       game.sfx?.('roar');
     } else {
       game.chuLon?.({ ky: true, cau: [fill(T.diet_chu, { name: ten }), T.diet_chu2], mau: '#ffd98a', giu: 1.4 });
-      game.sfx?.('chuong'); game.toast(fill(T.ma_diet, { name: ten }) + (m.loot ? ' ' + T.thu_cho : ''), 3.5);
+      game.sfx?.('chuong'); game.toast(fill(T.ma_diet, { name: ten }) + (m.loot ? ' ' + T.lt_roi_dat : ''), 3.5);
     }
-    if (m.loot) thuSauHa(game, ten);
+    if (m.loot && m.k === 'giet') thuSauHa(game, ten);
   }
   if (o) { o.pvpR = 1; if (o.x !== null) addFx(game, { type: 'puff', x: o.x, y: o.y, life: 0.6, r: 16, color: m.k === 'diet' ? P(game).ma.mau_dam : '#ff5a5a' }); }
   return true;
@@ -102,7 +104,7 @@ export function maPd(game, m, me, o) {
 // Một dòng kết quả trả nợ (p2d_pvp_tra) kiểu hóa ma: sửa bản lưu trong máy y như máy chủ, trả chữ báo. x.tv: tu vi bị trừ (ma bị diệt).
 export function maTra(game, x) {
   const T = P(game).text, s = game.save, R = game.data.realms;
-  let line = fill(T.ma_lost, { lt: x.lt || 0 });
+  let line = fill(x.tui ? T.ma_lost_dat : T.ma_lost, { lt: x.lt || 0 });   // ma gục: Linh Thạch rơi thành túi trên đất (nợ ghi trước 22/11/2026 16:14 thì vẫn qua Hòm thư)
   if (x.tv && Number.isFinite(x.tv.realm) && Number.isFinite(x.tv.layer) && Number.isFinite(x.tv.qi)) {
     if (s.tiem?.toc) s.tiem.max = Math.max(s.tiem.max | 0, s.realm | 0);   // cảnh giới cao nhất từng đạt: điểm tiềm năng không mất (máy chủ giữ canh_max)
     if (x.tv.tut && s.mocT) s.mocT.m = Math.max(s.mocT.m | 0, s.mocT.l | 0);   // quà mỗi 10% tầng không tặng lại khi lên lại tầng đã qua (moc-tang.js)

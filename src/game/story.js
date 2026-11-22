@@ -84,10 +84,17 @@ export function createStory(game) {
   const GIVE = ['reward', 'gem', 'mats', 'pills', 'item', 'phap_bao'];
   const paid = s => (game.save.stepPaid?.s === s.id ? game.save.stepPaid : (game.save.stepPaid = { s: s.id, k: {} })).k;
 
+  // Nhiệm vụ farm dài (chủ dự án 22/11/2026 10:24: "để họ farm vài tiếng ở 1 vùng hoặc mấy ngàn con quái"): số đếm của nhiệm vụ đang làm (quái đã
+  // hạ, giây đã đánh) ghi vào save.nvDem = { s: mã bước, c: { khoá: số } } để thoát game, tải lại trang không mất. Chỉ số đổi nên đi nhịp lưu chậm
+  // (src/net/save-diff.js). until.phut + in: đánh quái trên bản đồ in đủ chừng ấy phút; chỉ tính lúc vừa hạ một con trong DANH_S giây trước (treo
+  // máy đứng yên không tính, Tự đánh thì tính).
+  const DANH_S = 30;
+  const luuDem = (u, k) => { game.save.nvDem = { s: u.id, c: { [k]: Math.floor(st.counters[k] || 0) } }; };
   async function runStep() {
     const s = step(), u = unit();
     if (!s) return;
-    st.counters = {}; st.events = {}; st.xong = st.lang = null;
+    const dem = game.save.nvDem;
+    st.counters = dem?.s === u.id && dem.c ? { ...dem.c } : {}; st.events = {}; st.xong = st.lang = null; st.tPhut = null;
     if (s.map && game.map.id !== s.map && !game.save.stepDone) await game.travel(s.map, null, false);
     if (!game.save.stepDone) {
       st.busy = true;
@@ -169,6 +176,7 @@ export function createStory(game) {
     else if (a.npc_remove) g.npcs = g.npcs.filter(n => n.id !== a.npc_remove);
     else if (a.flag) g.save.flags[a.flag] = true;
     else if (a.unflag) delete g.save.flags[a.unflag];
+    else if (a.mo_bay) (g.save.visited ??= {})[a.mo_bay] = true;   // mở đường bay tới tinh cầu trên Tinh đồ (nơi không cổng nào nối tới, như Mảnh Vỡ Thanh Khê)
     else if (a.shake) g.screen.shake(a.shake, 0.6);
     else if (a.weapon) { g.save.weapon = a.weapon; g.refreshStats(); g.checkUnlocks(); }
     else if (a.gear) g.giveGear(a.gear);
@@ -193,6 +201,7 @@ export function createStory(game) {
     if (u.reach) { const c = g.map.center(u.reach[0], u.reach[1]), gan = Math.hypot(p.x - c.x, p.y - c.y) < (u.r || 1) * g.map.T; return u.nut ? gan && !!st.events.lam : gan; }   // nut: tới nơi rồi còn phải tự tay làm (bấm nút việc tay)
     if (u.collect) return (st.counters[u.collect] || 0) >= u.n;
     if (u.kill) return (st.counters['kill:' + u.kill] || 0) >= u.n;
+    if (u.phut) return (st.counters.phut || 0) >= u.phut * 60;
     if (u.realm) return g.save.realm >= u.realm;
     if (u.total) return totalLayer(g.save, g.data.realms) >= u.total;
     if (u.kill_all) return !g.mobs.some(m => m.story && !m.dead);
@@ -208,6 +217,7 @@ export function createStory(game) {
     const s = step(), P = pre(s);
     if (P && subI(s) < P.length) { game.save.bac = { s: s.id, i: subI(s) + 1 }; game.save.flags['leo-bac'] = true; }   // xong một bậc: sang bậc kế, hết bậc thì tới chính bước truyện
     else { delete game.save.flags['xong-' + s.id]; game.save.step += 1; }
+    delete game.save.nvDem;
     game.save.stepDone = false;
     game.checkUnlocks?.();   // mốc theo bước truyện (Linh Châu rơi sau boss đầu, src/game/phap-bao-grant.js)
     game.persist();
@@ -230,6 +240,14 @@ export function createStory(game) {
     update() {
       const s = unit();
       if (!s || st.busy || !game.save.stepDone || game.traveling) return;
+      if (s.until?.phut && st.xong == null) {   // nhiệm vụ đánh quái theo phút: cộng giây lúc đang đứng trên bản đồ ấy và vừa hạ quái
+        const now = game.time || 0, dt = Math.min(1, Math.max(0, now - (st.tPhut ?? now)));
+        st.tPhut = now;
+        if (game.map.id === s.until.in && now - (st.danhT ?? -1e9) < DANH_S) {
+          st.counters.phut = (st.counters.phut || 0) + dt;
+          if (now - (st.luuPhut || 0) > 5) { st.luuPhut = now; luuDem(s, 'phut'); }
+        }
+      }
       if (st.xong == null) {
         const co = 'xong-' + s.id;   // cờ ghi "việc của nhiệm vụ này đã xong, đang chờ màn lặng": thoát game lúc bảng kết quả bí cảnh còn mở thì vào lại không phải hạ trùm lần nữa
         if (!game.save.flags[co] && (!dungCho(s) || !check(s.until))) return;
@@ -250,8 +268,14 @@ export function createStory(game) {
       advance();
     },
     notify(type, id) {
+      const u = unit(), un = u?.until;
       if (type === 'collect') st.counters[id] = (st.counters[id] || 0) + 1;
-      else if (type === 'kill') { const at = unit()?.until?.in; if (at && game.map.id !== at) return; st.counters['kill:' + id] = (st.counters['kill:' + id] || 0) + 1; st.counters['kill:*'] = (st.counters['kill:*'] || 0) + 1; }   // until.kill '*': con nào cũng tính; until.in: chỉ tính quái hạ ở bản đồ đó (bậc "Dọn hai phòng quái": lỡ ra ngoài hạ quái bãi thì không tính)
+      else if (type === 'kill') {   // until.kill '*': con nào cũng tính; until.in: chỉ tính quái hạ ở bản đồ đó (bậc "Dọn hai phòng quái": lỡ ra ngoài hạ quái bãi thì không tính)
+        if (un?.in && game.map.id !== un.in) return;
+        st.danhT = game.time || 0;   // nhiệm vụ đánh theo phút: vừa hạ một con
+        st.counters['kill:' + id] = (st.counters['kill:' + id] || 0) + 1; st.counters['kill:*'] = (st.counters['kill:*'] || 0) + 1;
+        if (un?.kill && un.n >= 20 && game.save.stepDone && st.xong == null) luuDem(u, 'kill:' + un.kill);   // nhiệm vụ farm nhiều con: số đã hạ ghi vào bản lưu
+      }
       else st.events[type + (id ? ':' + id : '')] = true;
       if (type === 'boss') st.events.boss_dead = true;
       if (type === 'enter') restorePickups();
@@ -260,10 +284,10 @@ export function createStory(game) {
     goal() {
       const s = unit();
       if (!s || !game.save.stepDone || !s.goal || s.until.never) return null;   // hết truyện (cày bí cảnh + nhiệm vụ): không còn khung nhiệm vụ truyện, chỉ còn cột nhiệm vụ ngày
-      const key = s.until.collect || (s.until.kill && 'kill:' + s.until.kill);
-      const n = key ? Math.min(st.counters[key] || 0, s.until.n) : 0;
       const u = s.until;   // talk, collect, hunt: cho mũi tên chỉ đường (src/game/guide.js) khi bước không có ô đích: gặp ai, nhặt gì, hay dọn quái / hạ trùm
-      return { so: s.nv || 0, ten: tenCua(s), goc: s.goal, xong: st.xong != null, text: s.goal.replace('{n}', n), target: (s.target_map || s.map || step().map) === game.map.id ? s.target : null, kill: u.kill || null, talk: u.talk || null, collect: u.collect || null, hunt: !!(u.boss_dead || u.kill_all), n, of: key ? u.n : 0 };
+      const key = u.collect || (u.kill && 'kill:' + u.kill);
+      const n = key ? Math.min(st.counters[key] || 0, u.n) : u.phut ? Math.min(Math.floor((st.counters.phut || 0) / 60), u.phut) : 0;   // phut: số phút đã đánh
+      return { so: s.nv || 0, ten: tenCua(s), goc: s.goal, xong: st.xong != null, text: s.goal.replace('{n}', n), target: (s.target_map || s.map || step().map) === game.map.id ? s.target : null, kill: u.kill || (u.phut ? '*' : null), talk: u.talk || null, collect: u.collect || null, hunt: !!(u.boss_dead || u.kill_all), n, of: key ? u.n : u.phut || 0 };
     },
     // Bậc đang leo của chặng leo bậc: { i: bậc thứ mấy, n: tổng số bậc, u: bậc (goal, until, thuong) }, null khi không ở chặng này. Đang leo bậc thì chưa dùng
     // Tự hành, Tự đánh (người chơi tự tay đánh): src/game/pilot.js, auto.js hỏi game.story.rung()
@@ -273,7 +297,7 @@ export function createStory(game) {
       const cur = unit(), so = cur?.nv || (game.save.step >= steps.length - 1 ? nvN + 1 : 0);
       // Người chơi cũ được chuyển thẳng tới cuối phần mở đầu (chưa có cờ mo_dau_co: chưa thấy cảnh mở đầu) thì Hành trình bắt đầu từ nhiệm vụ đầu tiên họ thật sự làm
       const tu = game.save.step >= MD && game.data.story.mo_dau_co && !game.save.flags[game.data.story.mo_dau_co] ? steps[MD].nv || 1 : 1;
-      return ds.filter(u => u.nv >= tu).map(u => ({ so: u.nv, ten: tenCua(u), goal: (u.goal || '').replace(/\s*\(\{n\}\/\d+\)\s*$/, ''), xong: !!so && u.nv < so, dang: u.nv === so }));
+      return ds.filter(u => u.nv >= tu).map(u => ({ so: u.nv, ten: tenCua(u), goal: (u.goal || '').replace(/\s*[(（]\{n\}\/\d+[)）]\s*$/, ''), xong: !!so && u.nv < so, dang: u.nv === so }));
     },
     // Bước đang chạy và đã tới phần chờ điều kiện chưa (cho tự hành)
     current() { return game.save.stepDone ? unit() : null; },
