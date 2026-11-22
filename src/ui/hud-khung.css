@@ -4,7 +4,9 @@
    (--s = điểm CSS cho mỗi điểm ảnh gốc), các nút, thanh, ảnh đặt đúng vào ô vẽ sẵn theo số đo trên ảnh gốc (khung_kg.py).
    Vị trí phần còn lại ở src/ui/hud-bang.css (nạp trước). Thay bản khung SpriteCook 02:1x (chủ dự án chê không giống). */
 html body.hud-bang {
-  --pw: calc(100vw - var(--sl) - var(--sr) - 8px);   /* bề ngang bảng trên */
+  /* bề ngang bảng trên: theo bề ngang màn điện thoại; máy tính / màn ngang cao thì chặn (tối đa 640, cao không quá ~22% màn), trước co theo
+     cả bề ngang nên trên máy tính 1517 × 683 bảng trên che nửa màn, che cả cờ Trận Kỳ cắm phía trên (góp ý #182, 23/11/2026) */
+  --pw: min(calc(100vw - var(--sl) - var(--sr) - 8px), 640px, calc(100vh * .9));
   --s: calc(var(--pw) / 1585);   /* ảnh gốc bảng trên rộng 1585 */
   --L: calc(var(--sl) + 4px); --T: calc(var(--st) + 2px);   /* góc trái trên của tấm (điểm 23, 3 trên ảnh gốc) */
   --tren-h: calc(var(--s) * 387);

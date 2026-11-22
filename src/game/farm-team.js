@@ -4,7 +4,7 @@
 // nhận lại danh sách tổ đội trên tinh cầu này cùng tổ đội của mình; đổi bản đồ thì gửi ngay. Mất nhịp quá 60 giây (thoát game,
 // tắt màn hình lâu) thì máy chủ tự cho rời đội. Thưởng Linh Thạch / linh khí hạ quái: game.farmTeamMul (gọi ở shop.js coinDrop
 // và combat.js killMob), chỉ khi đang ở thế giới mở; hạn mức ngày của máy chủ vẫn giữ nguyên.
-import { every } from '../core/ticker.js';   // trang ẩn thì bỏ lượt
+import { every } from '../core/ticker.js';
 import { teamOthers, teamMul, teamPct } from './farm-team-bonus.js';
 import { cleanText } from './social.js';
 
@@ -36,8 +36,13 @@ export function startFarmTeam(game, onChange) {
   // Trước 20/11/2026 ai đã đăng nhập cũng gọi máy chủ poll_s = 12 giây một lần: 4,4 lệnh gọi máy chủ dữ liệu mỗi phút mỗi người online, mà hàm
   // p2d_doi_nhip lại giữ một khoá chung của cả máy chủ (thiết kế máy chủ 1 000 người: 1 000 người là khoá bận 70%).
   const gap = () => (view.st?.toi || view.st?.ds?.some(d => d.xin) ? c.poll_s : c.idle_s || c.poll_s);
+  // Trang ẩn mà đang trong tổ đội vẫn gửi nhịp (góp ý #185, #186 ngày 22/11/2026, máy tính: "liên tục bị out khỏi tổ đội"; nhật ký máy chủ
+  // thấy người báo cứ ẩn cửa sổ game 70–340 giây là quá 60 giây không nhịp, máy chủ cho rời đội, mở lại phải vào lại. Chrome trên Windows
+  // coi cửa sổ bị cửa sổ khác che kín là ẩn). Chưa có tổ đội thì lúc ẩn không đọc danh sách (đỡ lệnh gọi máy chủ).
+  // Chrome ẩn quá 5 phút thì hẹn giờ chỉ chạy 1 lần / phút: lúc đó vẫn có thể bị cho rời đội.
   every(() => {
     if (!teamOn(game)) { if (view.st) { view.st = null; onChange?.(); } return; }
+    if (document.hidden && !view.st?.toi) return;
     const id = game.map?.id;
     if (id !== lastMap) { lastMap = id; next = 0; }
     if (Date.now() >= next) beat();
