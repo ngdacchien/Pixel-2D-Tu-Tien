@@ -32,6 +32,7 @@ import { startStrike, updateFlyWeapon, weaponPoint } from './flyweapon.js';
 import { mobTake } from './he-chien.js';
 import { luotNhanh, tiemTick } from './tiem-nang.js';
 import { knOn, knO, knDef } from './ky-nang.js';
+import { pvpUuTien } from './pvp.js';   // ma tu / người đánh được: chiêu, đòn thường quay về phía họ trước (23/11/2026)
 
 export function createPlayer(game, x, y) {
   const cfg = game.data.config.player;
@@ -69,7 +70,7 @@ export function autoAim(game, skillId) {
   const s = game.data.skills[skillId], p = game.player;
   const reach = s.range || s.dist || ((s.offset || 0) + (s.radius || 0)) || 0;
   if (!reach) return null;
-  const m = nearestMob(game, reach + 30);
+  const m = pvpUuTien(game, reach + 30) || nearestMob(game, reach + 30);   // ma tu / người đánh được trong tầm: ngắm họ trước (chủ dự án 23/11/2026)
   if (!m) return null;
   const a = Math.atan2(m.y - p.y, m.x - p.x);
   return { x: Math.cos(a), y: Math.sin(a) };
@@ -86,8 +87,9 @@ export function basicMul(game) {
 function swing(game) {
   const p = game.player, w = game.data.weapons[weaponId(game.save, game.data)], dmg = p.atk * basicMul(game);
   // Tự quay về phía quái gần nhất (dễ đánh trên điện thoại)
-  const target = nearestMob(game, reachW(game, w) + 24);
+  const nguoi = pvpUuTien(game, reachW(game, w) + 24), target = nguoi ? null : nearestMob(game, reachW(game, w) + 24);   // ma tu / người đánh được trong tầm: quay về họ trước
   p.dmgRef = dmg * mobTake(p.st.atk, target);   // mốc so cỡ số sát thương (src/render/draw-numbers.js); luật mới: đã trừ Thủ của quái
+  if (nguoi) { const a = Math.atan2(nguoi.y - p.y, nguoi.x - p.x); p.face = { x: Math.cos(a), y: Math.sin(a) }; }
   if (target) {
     const a = Math.atan2(target.y - p.y, target.x - p.x);
     p.face = { x: Math.cos(a), y: Math.sin(a) };
@@ -107,9 +109,10 @@ function swing(game) {
 function mountSwing(game) {
   const p = game.player, c = game.data.pets.ride, dmg = p.atk * basicMul(game), id = game.save.mount, spr = game.data.art.sprites['mount.' + id];
   const w = { range: c.reach, arc: c.arc, attack: 'arc', color: game.data.pets.mounts[id]?.accent || '#ffffff' };
-  const target = nearestMob(game, c.reach + 24);
+  const nguoi = pvpUuTien(game, c.reach + 24), target = nguoi ? null : nearestMob(game, c.reach + 24);   // ma tu / người đánh được trong tầm trước
   p.dmgRef = dmg * mobTake(p.st.atk, target);
-  if (target) { const a = Math.atan2(target.y - p.y, target.x - p.x); p.face = { x: Math.cos(a), y: Math.sin(a) }; }
+  const ai = nguoi || target;
+  if (ai) { const a = Math.atan2(ai.y - p.y, ai.x - p.x); p.face = { x: Math.cos(a), y: Math.sin(a) }; }
   const ang = Math.atan2(p.face.y, p.face.x), hitF = spr?.atk ? Math.max(1, spr.atk.indexOf(spr.hit)) : 3;
   p.mountAtkT = performance.now() / 1000;   // cùng đồng hồ với lúc vẽ (main.js drawWorld)
   p.hitQ = { t: hitF / 10, ang, half: c.arc / 2 * Math.PI / 180, w, dmg, move: 'thu' };

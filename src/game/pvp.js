@@ -10,7 +10,7 @@ import { addCoins } from './shop.js';
 import { itemName } from './items.js';
 import { matInfo } from './cave.js';
 import { canTrade } from './market.js';
-import { danhDuoc, toiMa, maPkToi, maPkNguoi, maPd, maTra } from './pvp-ma.js';   // hóa ma (22/11/2026)
+import { danhDuoc, toiMa, maCua, maPkToi, maPkNguoi, maPd, maTra } from './pvp-ma.js';   // hóa ma (22/11/2026)
 import { thuSauHa, nhanChienLoi } from './pvp-thu.js';   // thu chiến lợi phẩm sau khi hạ người (22/11/2026 11:09)
 import { thienPhatTick, tpTin } from './thien-phat.js';   // ma ở Thiên Kiếm Tinh: thiên phạt, phòng làm trọng tài (22/11/2026 11:4x, 16:14)
 import { tuiTick, tuiTin, tuiMoi } from './tui-lt.js';   // túi Linh Thạch trên đất (22/11/2026 16:14)
@@ -52,6 +52,25 @@ export function pvpTryHit(game) {
   s.cd = P(game).server.gap_s;
   game.online.pvpHit(best.id, p);
 }
+
+// Mục tiêu người ưu tiên (chủ dự án 23/11/2026 03:05: "khi thấy ma tu và bật auto hoặc dùng kỹ năng thì ưu tiên tìm đánh người hóa ma
+// trước, người hóa ma auto cũng vậy"): mình là người thường thì ma tu mình đánh được; mình là ma thì người mình đánh được (không phải ma,
+// không phải người mới). Gần nhất trong R (hoặc trong khung đang nhìn: view), ngoài vòng pháp trận an toàn; mình đứng trong vòng thì không có.
+// Tự đánh (auto.js) đuổi tới, chiêu và đòn thường (player.js) quay về phía người này.
+export function pvpUuTien(game, R = Infinity, view = null) {
+  const p = game.player;
+  if (!game.pvp || !p || !pvpMap(game) || !game.others?.list || pvpSafe(game, p.x, p.y)) return null;
+  const ma = toiMa(game);
+  let best = null, bd = R;
+  for (const o of game.others.list.values()) {
+    if (o.x == null || (!ma && !maCua(o)) || !danhDuoc(game, o) || pvpSafe(game, o.x, o.y)) continue;
+    if (view && (o.x < view.x0 || o.x > view.x1 || o.y < view.y0 || o.y > view.y1)) continue;
+    const d = Math.hypot(o.x - p.x, o.y - p.y);
+    if (d < bd) { bd = d; best = o; }
+  }
+  return best;
+}
+export const pvpTam = game => P(game)?.server?.range || 40;
 
 export function updatePvp(game, dt) {
   const s = game.pvp, p = game.player;

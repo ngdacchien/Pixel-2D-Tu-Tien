@@ -114,11 +114,12 @@ export function lootColor(game, l) {
 
 // Tự đánh / Tự hành: quanh mình không còn quái đang đánh mình (trong busy đơn vị) thì đi nhặt món gần nhất trong seek đơn vị.
 // Trả về hướng đi, hoặc null nếu không có gì để nhặt.
-export function lootStep(game) {
+// o.seek: tầm tìm (mặc định C.seek; Tự đánh dùng cả khung đang nhìn); o.busy: bán kính "đang bị đánh" (mặc định C.busy)
+export function lootStep(game, o = {}) {
   const C = game.data.config.loot, p = game.player;
   if (!C?.walk || !game.loot.length || !p) return null;
-  if (game.mobs.some(m => !m.dead && m.aggro && !m.dummy && Math.hypot(m.x - p.x, m.y - p.y) < C.busy)) return null;
-  let best = null, bd = C.seek;
+  if (game.mobs.some(m => !m.dead && m.aggro && !m.dummy && Math.hypot(m.x - p.x, m.y - p.y) < (o.busy ?? C.busy))) return null;
+  let best = null, bd = o.seek ?? C.seek;
   for (const l of game.loot) { if (l.t < 0.45 || (l.seek || 0) > C.give_up || (l.nl && (game.pilot || nlCapped(game)))) continue; const d = Math.hypot(l.x - p.x, l.y - p.y); if (d < bd) { bd = d; best = l; } }
   if (!best) return null;
   best.seek = (best.seek || 0) + (game.dt || 1 / 60);   // đi mãi không tới (kẹt sau vật cản) thì thôi, rời bản đồ vẫn tự vào túi

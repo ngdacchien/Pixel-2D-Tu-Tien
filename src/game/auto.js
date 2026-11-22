@@ -11,6 +11,7 @@ import { weaponId } from './stats.js';
 import { unstuck } from './unstuck.js';
 import { findPath, leoBac } from './pilot.js';
 import { lootStep } from './loot.js';
+import { pvpUuTien, pvpTam } from './pvp.js';
 
 // Trong nhà không tự đánh, trừ động phủ có Mộc Nhân (góp ý #114: tự đánh Mộc Nhân để đo sát thương/giây, game/dummy.js)
 const indoorOk = game => !game.map.def.indoor || (game.map.id === game.data.home.map && game.mobs.some(m => m.dummy));
@@ -35,26 +36,39 @@ export function autoStep(game, ax, dt = 0) {
   // Thiên Kim Tinh nhân vật chạy về một góc thay vì đánh quái gần, vì còn nhớ chỗ săn ở tinh cầu trước)
   if (game.autoHomeMap !== game.map.id) { game.autoHomeMap = game.map.id; game.autoHome = { x: p.x, y: p.y }; game.autoTgt = null; game.autoPath = null; }
   const home = game.autoHome ??= { x: p.x, y: p.y };   // bật từ chỗ khác chưa ghi chỗ săn thì lấy chỗ đang đứng
-  const lootDir = lootStep(game);   // đồ rơi chạy qua mới nhặt: hết quái đang đánh mình thì đi nhặt trước (src/game/loot.js)
-  if (lootDir) return { ax: lootDir, atk: false };
+  // Thứ tự ưu tiên (chủ dự án 23/11/2026 03:05, góp ý #177 và "gặp quái trong tầm nhìn mà không đánh, lại đi tìm con ở xa"; bảng chọn "Đánh
+  // trước, nhặt sau"): 1 ma tu / người đánh được trên màn hình, 2 quái đang đánh mình, 3 boss (bật cạnh boss), 4 quái gần mình nhất trên màn hình
+  // (trước đây chỉ quái cách CHỖ BẬT tối đa radius, lệch một chút là bỏ con ngay cạnh), 5 hết quái trên màn hình thì nhặt đồ trên màn hình,
+  // 6 tìm xa far. Đồ rơi sát chân (auto.loot_gan) nhặt luôn khi không có quái đang đánh mình (trước đây quái vây thì không bao giờ đi nhặt).
+  const view = game.screen?.viewRect?.(), onV = o => !view || (o.x >= view.x0 && o.x <= view.x1 && o.y >= view.y0 && o.y <= view.y1);
+  const nguoi = pvpUuTien(game, Infinity, view);
+  if (nguoi) return pvpStep(game, nguoi, dt);
+  const ganChan = lootStep(game, { seek: cfg.loot_gan ?? 40 });
+  if (ganChan) return { ax: ganChan, atk: false };
   const dun = (game.map.def.rooms || []).length > 0;   // góp ý #110: trong bí cảnh đánh mọi quái kể cả boss, không giới hạn vùng săn (phòng nối nhau)
   let R = cfg.radius;
-  const ok = m => m && !m.dead && m.hp > 0 && !m.story && (!m.remote || m.qc != null) && (dun || game.autoBoss || !isBoss(m)) && game.mobs.includes(m) && !((m.skipUntil || 0) > Date.now()) && (dun || m.dummy || Math.hypot(m.x - home.x, m.y - home.y) <= ((m.def.ai === 'boss' || m.wboss) ? cfg.boss_radius ?? R : R));   // Mộc Nhân: đánh ở đâu trong động phủ cũng được
-  let tgt = null, bd = Infinity, boss = null;
+  const ok = m => m && !m.dead && m.hp > 0 && !m.story && (!m.remote || m.qc != null) && (dun || game.autoBoss || !isBoss(m)) && game.mobs.includes(m) && !((m.skipUntil || 0) > Date.now()) && (dun || m.dummy || (!isBoss(m) && onV(m)) || Math.hypot(m.x - home.x, m.y - home.y) <= ((m.def.ai === 'boss' || m.wboss) ? cfg.boss_radius ?? R : R));   // Mộc Nhân: đánh ở đâu trong động phủ cũng được
+  let tgt = null, bd = Infinity, boss = null, danh = null, dd = Infinity;
   const pick = () => { for (const m of game.mobs) {
     if (!ok(m)) continue;
     if (isBoss(m)) { if (!boss || m.maxHp > boss.maxHp) boss = m; continue; }
     const d = dist(m, p); if (d < bd) { bd = d; tgt = m; }
+    if (m.aggro && !m.dummy && onV(m) && d < dd) { dd = d; danh = m; }   // quái đang đánh mình
   } };
   pick();
   // Chủ dự án 09/11/2026 12:29: bấm Tự đánh mà quanh chỗ bật không có quái thì nhân vật đi lung tung (lên trên) chứ không tìm con gần.
   // Không có con nào trong radius thì tìm xa hơn (far), có thì dời chỗ săn tới đó.
+  if (!tgt && !boss && !dun && view) {   // 5) không còn quái nào trên màn hình: nhặt đồ trên màn hình
+    const l = lootStep(game, { seek: Math.hypot(view.x1 - view.x0, view.y1 - view.y0) / 2 });
+    if (l) return { ax: l, atk: false };
+  }
   if (!tgt && !boss && !dun && cfg.far) { R = cfg.far; pick(); if (tgt) game.autoHome = { x: tgt.x, y: tgt.y }; }
-  if (boss) { bd = dist(boss, p); tgt = boss; }   // boss máu cao nhất trước, không đổi sang quái con
+  if (boss && !danh) { bd = dist(boss, p); tgt = boss; }   // boss máu cao nhất trước, không đổi sang quái con (trừ quái con đang đánh mình)
+  if (danh) { tgt = danh; bd = dd; }
   // Bám một con tới khi chết (báo lỗi #87: chọn lại con gần nhất mỗi khung nên hai con cách gần bằng nhau thì chạy lên chạy xuống);
-  // chỉ đổi khi có con khác gần hơn hẳn (dưới một nửa khoảng cách)
+  // chỉ đổi khi có con khác gần hơn hẳn (dưới một nửa khoảng cách); con đang bám không đánh mình mà có con khác đang đánh mình thì đổi
   const cur = game.autoTgt;
-  if (!boss && ok(cur) && tgt !== cur && bd > dist(cur, p) * 0.5) tgt = cur;
+  if ((!boss || danh) && ok(cur) && tgt !== cur && bd > dist(cur, p) * 0.5 && (!danh || cur.aggro)) tgt = cur;
   game.autoTgt = tgt;
   const r = tgt ? pathStep(game, tgt, ax, dt) : { ax: !dun && Math.hypot(home.x - p.x, home.y - p.y) > 8 ? toward(p, home.x, home.y) : ax, atk: false };   // bí cảnh hết quái: đứng chờ
   // Chống kẹt (báo lỗi #102, #117): đuổi mãi sau nhà, cây, cột đá mà không nhích thì bỏ con này một lúc (skipUntil, tự hành cũng tránh),
@@ -91,16 +105,28 @@ const keepCfg = game => { const K = game.data.config.auto?.keep; return K?.on ? 
 export const reachOf = (game, tgt) => { const K = keepCfg(game), w = game.player?.riding ? { range: game.data.pets.ride.reach, attack: 'arc' } : game.data.weapons[weaponId(game.save, game.data)]; return w.range * (w.attack === 'shot' ? K?.shot ?? 0.7 : (K?.slash ?? 0.6) * (game.data.config.slash?.far || 1)) + tgt.r; };
 export function fightStep(game, tgt, ax = { x: 0, y: 0 }) {
   const p = game.player, bd = dist(tgt, p), reach = reachOf(game, tgt), see = clearShot(game, p, tgt);
-  const slots = pbOn(game) ? pbWorn(game) : skillSlots(game);   // hệ pháp bảo mới: tự đánh bấm 3 nút pháp bảo
-  if (bd < reach + 30 && see) {
-    for (let i = 0; i < 3; i++) if (slots[i] && p.skillCd[i] <= 0) game.input.pressed.add('s' + i);
-    if ((p.artCd || 0) <= 0) game.input.pressed.add('art');   // góp ý #111: chiêu pháp bảo đã hồi thì tự dùng (không có pháp bảo thì nút không làm gì)
-    if (knOn(game)) knO(game).forEach((id, i) => {   // Kỹ năng đã hồi thì tự dùng; chiêu hồi máu chờ lúc máu dưới 70%
-      if (id && (p.knCd?.[i] ?? 0) <= 0 && !(game.data.skills[id].type === 'heal' && p.hp > p.maxHp * 0.7)) game.input.pressed.add('sk' + i);
-    });
-  }
+  if (bd < reach + 30 && see) bamChieu(game);
   if (bd > reach || !see) { p.keepOut = null; return { ax: toward(p, tgt.x, tgt.y), atk: false }; }
   return keepStep(game, tgt, bd, reach, ax);
+}
+// Bấm mọi chiêu, pháp bảo, kỹ năng đã hồi (chiêu hồi máu chờ lúc máu dưới 70%)
+function bamChieu(game) {
+  const p = game.player, slots = pbOn(game) ? pbWorn(game) : skillSlots(game);   // hệ pháp bảo mới: tự đánh bấm 3 nút pháp bảo
+  for (let i = 0; i < 3; i++) if (slots[i] && p.skillCd[i] <= 0) game.input.pressed.add('s' + i);
+  if ((p.artCd || 0) <= 0) game.input.pressed.add('art');   // góp ý #111: chiêu pháp bảo đã hồi thì tự dùng (không có pháp bảo thì nút không làm gì)
+  if (knOn(game)) knO(game).forEach((id, i) => {
+    if (id && (p.knCd?.[i] ?? 0) <= 0 && !(game.data.skills[id].type === 'heal' && p.hp > p.maxHp * 0.7)) game.input.pressed.add('sk' + i);
+  });
+}
+// Đuổi đánh ma tu / người đánh được (pvp.js pvpUuTien): tới trong tầm máy chủ phòng (server.range × 0,8) thì đứng đánh, bấm chiêu đã hồi;
+// mỗi đòn, mỗi chiêu tự báo máy chủ phòng (pvpTryHit), phòng làm trọng tài
+function pvpStep(game, o, dt) {
+  const p = game.player, d = Math.hypot(o.x - p.x, o.y - p.y), R = pvpTam(game) * 0.8;
+  game.autoTgt = null; game.autoPath = null; p.keepOut = null;
+  const face = toward(p, o.x, o.y);
+  if (d > R) return unstuck(game, { ax: face, atk: false }, dt, () => {});
+  bamChieu(game);
+  return { ax: { x: 0, y: 0 }, atk: true, face };
 }
 
 // Giữ khoảng cách (chủ dự án 16/11/2026 18:1x: "khi auto luôn duy trì khoảng cách vừa đủ tầm chém thường với quái và vừa đủ tầm chém
