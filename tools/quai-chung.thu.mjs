@@ -150,8 +150,10 @@ const dB = await danh(B, O1, 6);
   const ka = ha?.cong?.k || 0, kb = hb?.cong?.k || 0, phanB = dB / MAX;
   ok('Công chia theo sát thương: phần của A + phần của B = 1, phần B đúng bằng sát thương B góp', Math.abs(ka + kb - 1) < 0.002 && Math.abs(kb - phanB) < 0.002, `A ${ka}, B ${kb} (B góp ${dB} / ${MAX})`);
   ok('Đồ rơi về người góp nhiều nhất (A), B không được đồ', ha?.cong?.top === true && hb?.cong?.top === false);
-  const sau = [await soQuai(A), await soQuai(B)], duB = phanB >= CFG.quai_chung.min_cong;
-  ok(`Đếm hạ quái: A được tính; B góp ${Math.round(phanB * 100)}% thì ${duB ? 'cũng được tính' : 'không được tính (dưới min_cong)'}`, sau[0].ke === truoc[0].ke + 1 && sau[1].ke === truoc[1].ke + (duB ? 1 : 0), `A ${truoc[0].ke}→${sau[0].ke}, B ${truoc[1].ke}→${sau[1].ke}`);
+  // Được tính hay không theo phần công phòng gửi (làm tròn 3 số trên tổng sát thương, như máy khách xét m.cong.bo), không theo dB / MAX tự tính:
+  // sát ngưỡng min_cong hai số lệch nhau (CI 23/11/2026 01:3x, bản kh: tự tính B dưới 10% (hiện tròn 10%) mà phòng tính đủ ngưỡng, B được tính).
+  const sau = [await soQuai(A), await soQuai(B)], duB = kb >= CFG.quai_chung.min_cong;
+  ok(`Đếm hạ quái: A được tính; B góp ${Math.round(kb * 1000) / 10}% (phòng tính) thì ${duB ? 'cũng được tính' : 'không được tính (dưới min_cong)'}`, sau[0].ke === truoc[0].ke + 1 && sau[1].ke === truoc[1].ke + (duB ? 1 : 0), `A ${truoc[0].ke}→${sau[0].ke}, B ${truoc[1].ke}→${sau[1].ke}`);
   // 6. Tới giờ thì mọc lại trên cả hai máy, cùng chỗ, cùng là dị chủng hay không. Nhịp hồi cả bãi như quái riêng (cloud/src/quai.js, #759):
   // respawn × số con, chia số người góp đòn vào bãi trong 20 giây; chờ trường hợp chậm nhất (còn một người) cộng 5 giây, kẻo trượt sát nút
   // (23/11/2026 01:11: chờ respawn + 5 giây đúng bằng lúc hai người cùng đánh, trượt chừng hai phần ba số lần).
