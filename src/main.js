@@ -106,6 +106,7 @@ async function boot() {
   const audio = createAudio(data.sounds, data['tieng-chieu']?.sfx);   // tiếng chung + tiếng riêng từng chiêu (data/tieng-chieu.json)
   const ui = createHud(audio, data.config.dialog);
   const game = createGame(data, screen, input, ui, audio);
+  game.perf = perf;   // Menu → Tiết kiệm pin (src/ui/side-nav.js), số quầng sáng (src/render/draw-lights.js)
   createBag(game);
   createSkillsPanel(game);
   createCavePanel(game);

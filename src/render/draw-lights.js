@@ -65,7 +65,7 @@ export function gatherLights(game, t) {
     out.push({ x: fw.x, y: fw.y, r: fw.act ? G.fly.strike : G.fly.r, c, a: fw.act ? 1 : 0.5 });
     for (const s of fw.trail || []) out.push({ x: s.x, y: s.y, r: G.fly.r, c, a: 0.35 });
   }
-  const max = game.data.config.perf?.max_lights || 40;   // đánh đông quái nhiều chiêu: giữ số quầng vừa phải
+  const max = game.perf?.lights?.() ?? (game.data.config.perf?.max_lights || 40);   // Tiết kiệm pin: ít quầng hơn (src/core/perf.js)   // đánh đông quái nhiều chiêu: giữ số quầng vừa phải
   return out.length > max ? out.slice(0, max) : out;
 }
 

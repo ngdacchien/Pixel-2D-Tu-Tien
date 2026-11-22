@@ -217,6 +217,15 @@
      "pilot": true
     },
     {
+     "id": "tiet-kiem",
+     "label": "Tiết kiệm pin",
+     "pin": true,
+     "on": "Đang tiết kiệm pin: 30 khung mỗi giây, vẽ ít điểm ảnh hơn (bằng một nửa), ít quầng sáng. Máy mát hơn, đỡ tụt pin.",
+     "off": "Đang vẽ đủ nét (×3) và mượt (tới 45 khung khi chạy). Máy yếu hay nóng thì bật Tiết kiệm pin.",
+     "btn_on": "Bật tiết kiệm",
+     "btn_off": "Tắt tiết kiệm"
+    },
+    {
      "id": "sound",
      "label": "Âm thanh",
      "sound": true,
