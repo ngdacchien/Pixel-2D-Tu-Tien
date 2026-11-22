@@ -247,7 +247,7 @@ export function pilotStep(game, ax, dt) {
 function pilotMove(game, ax, dt) {
   const p = game.player, none = { ax, atk: false };
   if (Math.hypot(ax.x, ax.y) > 0.3) { stopPilot(game, 'Tắt tự hành'); return none; }   // tự tay kéo cần chạy là tắt tự hành (chủ dự án 02/11/2026: không còn nút tắt)
-  if ((game.pilot.aeT = (game.pilot.aeT || 0) - dt) <= 0) { game.pilot.aeT = 2; if (pilotOpt(game, 'mac')) autoEquip(game); if (pilotOpt(game, 'cuong')) autoEnhance(game); if (pilotOpt(game, 'ngoc')) autoGem(game); if (pilotOpt(game, 'dan')) autoPills(game); autoClaim(game); }
+  if ((game.pilot.aeT = (game.pilot.aeT || 0) - dt) <= 0) { game.pilot.aeT = 2; if (pilotOpt(game, 'mac')) autoEquip(game); if (pilotOpt(game, 'cuong')) autoEnhance(game); { const kham = pilotOpt(game, 'ngoc'), ghep = pilotOpt(game, 'ghep-ngoc'); if (kham || ghep) autoGem(game, kham, ghep); } if (pilotOpt(game, 'dan')) autoPills(game); autoClaim(game); }
   if (game.trib.active) { game.pilot.job = null; return none; }   // người chơi tự độ kiếp: tự hành đứng yên, nhường người chơi né
   const pick = lootStep(game);   // đồ rơi chạy qua mới nhặt (src/game/loot.js)
   if (pick) return { ax: pick, atk: false };

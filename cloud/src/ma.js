@@ -21,12 +21,13 @@ export function quyen(a, b) {
   return a.pk && b.pk ? 'pvp' : null;
 }
 
-// Hồ sơ phát cho người khác: khiên, điểm ma, người mới (dữ liệu do phòng gắn, máy khách không tự khai được; data/dong-bo.json ai: may-chu)
+// Hồ sơ phát cho người khác: khiên, điểm ma, người mới, tên tông môn (dữ liệu do phòng gắn, máy khách không tự khai được; data/dong-bo.json ai: may-chu)
 export function ganHoSo(a) {
   if (!a.p) a.p = {};
   a.p.pk = a.pk ? 1 : 0;
   if (laMa(a)) a.p.ma = String(a.ma); else delete a.p.ma;
   if (moi(a)) a.p.bm = 1; else delete a.p.bm;
+  if (a.tg) a.p.tong = a.tg; else delete a.p.tong;
 }
 export function datMa(a, n) { a.ma = Math.max(0, n | 0); if (a.ma > 0) a.pk = true; ganHoSo(a); }
 

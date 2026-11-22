@@ -81,8 +81,17 @@ export function drawNguoi(ctx, game, e, h, t) {
     }
     if (e.swingT > 0 && !hero) { const a = Math.atan2(e.face.y, e.face.x); ctx.globalAlpha = A * e.swingT / 0.18; ring(ctx, e.x, e.y - 3, 22, '#c8f6ff', a - 1.1, a + 1.1, 2); ctx.globalAlpha = A; }   // chưa có hình: vệt vung đòn
     ty = ny - 8 * q;
+    if (h.tong) {   // tên tông môn « … » giữa tên và danh hiệu, màu riêng của mỗi tông (góp ý #195, chủ dự án chọn kiểu A 23/11/2026)
+      ctx.font = `bold ${5 * q}px system-ui`; const txt = `« ${h.tong} »`;
+      ctx.strokeText(txt, e.x, ty); ctx.fillStyle = mauTong(h.tong); ctx.fillText(txt, e.x, ty);
+      ty -= 7 * q;
+    }
   }
   drawTitle(ctx, game, e, h.title && D.status.titles?.[h.title], ty);
   while (luu-- > 0) ctx.restore();
   ctx.globalAlpha = 1;
 }
+
+// Màu tên tông môn: cùng tên luôn cùng màu (băm tên ra một màu trong bảng sáng, đọc được trên nền cỏ, đá, tuyết)
+const MAU_TONG = ['#ffd86b', '#8fd8ff', '#ff9a6a', '#b6f07a', '#e4a8ff', '#ffb3c8', '#7af0d8', '#f0e0a0'];
+function mauTong(ten) { let n = 0; for (const c of ten) n = (n * 31 + c.codePointAt(0)) >>> 0; return MAU_TONG[n % MAU_TONG.length]; }

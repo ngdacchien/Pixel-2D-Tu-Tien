@@ -20,6 +20,7 @@
   "title": {"kieu": "ma", "bang": "status.titles", "_": "danh hiệu đang đeo"},
   "pk": {"kieu": "co", "ai": "may-chu", "_": "đang tắt khiên PvP; máy chủ phòng giữ"},
   "ma": {"kieu": "so", "dai": 6, "ai": "may-chu", "_": "điểm ma khi đang hóa ma (data/pvp.json → ma; chữ số, không có là người thường); máy chủ phòng giữ (cloud/src/ma.js)"},
+  "tong": {"kieu": "ten", "dai": 20, "ai": "may-chu", "_": "tên tông môn (góp ý #195, chủ dự án chọn kiểu A 23/11/2026): máy chủ phòng đọc từ Supabase (p2d_bang_ten_toi), không cho tự khai; vẽ « tên » giữa danh hiệu và tên"},
   "bm": {"kieu": "co", "ai": "may-chu", "_": "người mới được che khỏi ma (tổng tầng tu dưới data/pvp.json → server.ma.min_tl, máy chủ phòng đọc từ Supabase); ma thấy tên người này mờ, không đánh được"}
  },
  "hieu_ung": {

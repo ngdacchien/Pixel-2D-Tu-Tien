@@ -31,6 +31,7 @@ export class Phong extends DurableObject {
     const uid = req.headers.get('x-uid'), kind = req.headers.get('x-kind'), cap = Number(req.headers.get('x-cap')) || 40;
     const map = req.headers.get('x-map') || '';
     const nm = req.headers.get('x-name') ? decodeURIComponent(req.headers.get('x-name')) : '', pw = Number(req.headers.get('x-power')) || 0, co = req.headers.get('x-co') === '1';
+    const tg = req.headers.get('x-tong') ? decodeURIComponent(req.headers.get('x-tong')).slice(0, 20) : '';   // tên tông môn thật (Supabase), src/ma.js ganHoSo gắn vào hồ sơ
     const tlh = req.headers.get('x-tl'), tl = tlh != null && tlh !== '' && Number.isFinite(+tlh) ? +tlh : undefined;   // tổng tầng tu (Supabase), che người mới khỏi ma (src/ma.js)
     if (!uid || !kind) return new Response('thiếu', { status: 400 });
     // cùng tài khoản vào lại (mở hai thẻ, mạng chập chờn): đóng kết nối cũ
@@ -47,7 +48,7 @@ export class Phong extends DurableObject {
     if (kind === 'dao') await khNap(this, map, Date.now());   // tinh cầu tông môn: đọc bảng quái chung trước khi chào (src/quai-kh.js)
     this.ctx.acceptWebSocket(server, [uid]);
     const at = Date.now();   // giờ vào phòng: tổ đội lấy người vào sớm nhất làm đội trưởng
-    const att = { id: uid, kind, at, ip: req.headers.get('cf-connecting-ip') || '', nm, pw, co, map, tl, ma: pk?.ma || 0, pk: !!pk?.off || (pk?.ma || 0) > 0, immune: pk?.immune || 0, pvpAt: pk?.at || 0, p: { name: nm || 'Đạo hữu' } };
+    const att = { id: uid, kind, at, ip: req.headers.get('cf-connecting-ip') || '', nm, pw, co, map, tl, tg, ma: pk?.ma || 0, pk: !!pk?.off || (pk?.ma || 0) > 0, immune: pk?.immune || 0, pvpAt: pk?.at || 0, p: { name: nm || 'Đạo hữu' } };
     ganHoSo(att);   // khiên, điểm ma, người mới vào hồ sơ phát cho người khác
     server.serializeAttachment(att);
     if (att.ma > 0) this.maAt = at;
