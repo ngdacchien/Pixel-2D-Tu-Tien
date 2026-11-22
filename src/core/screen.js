@@ -12,6 +12,8 @@ const snapZ = (cfg, want, d) => {
   const z = want * d, k = Math.max(1, Math.round(z));
   return cfg.pixel_snap && Math.abs(k - z) / z <= (cfg.snap_tol ?? 0.08) ? k / d : want;
 };
+import { onXoay } from './xoay.js';
+
 export function createScreen(canvas, cfg, dpr = () => Math.min(window.devicePixelRatio || 1, 2)) {
   const s = {
     canvas, ctx: canvas.getContext('2d'),
@@ -20,14 +22,16 @@ export function createScreen(canvas, cfg, dpr = () => Math.min(window.devicePixe
   };
 
   function resize() {
-    s.dpr = dpr();
-    s.w = window.innerWidth; s.h = window.innerHeight;
+    const d = dpr(), w = window.innerWidth, h = window.innerHeight;
+    if (d === s.dpr && w === s.w && h === s.h && canvas.width) return;   // gọi lại muộn sau khi xoay (core/xoay.js): cỡ không đổi thì thôi, khỏi xoá khung vẽ
+    s.dpr = d;
+    s.w = w; s.h = h;
     canvas.width = Math.round(s.w * s.dpr); canvas.height = Math.round(s.h * s.dpr);
     canvas.style.width = s.w + 'px'; canvas.style.height = s.h + 'px';
     const ngang = s.w > s.h && s.h < 520 && cfg.view_tiles_ngang;   // điện thoại cầm ngang (chủ dự án 19/11/2026: Galaxy S22 780 × 360): nhân vật cùng cỡ như cầm dọc
     s.base = snapZ(cfg, ngang ? s.h / (cfg.tile * cfg.view_tiles_ngang) : Math.min(s.w, s.h * 0.75) / (cfg.tile * cfg.view_tiles), s.dpr); s.zoom = s.mul === 1 ? s.base : snapZ(cfg, s.base * s.mul, s.dpr);
   }
-  window.addEventListener('resize', resize);
+  onXoay(resize);   // resize, xoay máy, khung nhìn đổi: đo lại ngay và đo lại muộn (Safari báo cỡ cũ lúc vừa xoay, src/core/xoay.js)
   resize();
   s.resize = resize;
   // Safari hết bộ nhớ canvas (iPhone đời cũ, nhất là ngay sau F5 khi trang trước chưa trả bộ nhớ) thì getContext trả null: không vẽ
