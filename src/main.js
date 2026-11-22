@@ -1,5 +1,6 @@
 // Khởi động: nạp dữ liệu, dựng màn hình, vòng lặp khung hình.
-import './core/host-guard.js';   // chỉ chạy ở tên miền chính, địa chỉ khác chuyển về www.pixel2dtutien.com
+import './core/host-guard.js';
+import { laKhungNgoai } from './core/khung-doc.js';   // máy tính: trang ngoài chỉ là khung dọc ở giữa, game chạy trong khung (23/11/2026)   // chỉ chạy ở tên miền chính, địa chỉ khác chuyển về www.pixel2dtutien.com
 import './core/clock.js';   // đồng hồ tin được: phải nạp trước mọi thứ dùng Date
 import { loadData } from './core/data.js';
 import { createScreen } from './core/screen.js';
@@ -193,7 +194,7 @@ async function boot() {
   requestAnimationFrame(frame);
 }
 
-boot().catch(async e => {
+if (!laKhungNgoai) boot().catch(async e => {
   console.error(e);
   if (await recoverStale()) return;
   document.getElementById('loading').textContent = 'Lỗi tải game: ' + e.message;
