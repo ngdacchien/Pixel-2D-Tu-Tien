@@ -54,6 +54,9 @@ jobs:
       # Phong hào trên bảng xếp hạng, tên tông môn trên đầu mình (23/11/2026 23:45–23:51): cùng luật như trên đầu, máy chủ cũ không đoán tộc
       - run: node ../tools/kiem/phong-hao-bxh.thu.mjs
         working-directory: _site
+      # Gục, hồi sinh, vào game (24/11/2026 00:28): chờ 5 giây thân hoá đen, về pháp trận tông môn / Thiên Kiếm Tinh, tải lại cùng thẻ giữ chỗ cũ
+      - run: node ../tools/kiem/hoi-sinh.thu.mjs
+        working-directory: _site
       # Quái chung (đã bật 21/11/2026): hai máy cùng tinh cầu qua phòng giả chạy đúng mã cloud/src/quai.js: máu chung, chia công, hồi sinh
       - run: node ../tools/quai-chung.thu.mjs
         working-directory: _site

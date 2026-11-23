@@ -18,13 +18,25 @@ import { tpDien } from './than-phap.js';   // bài thử hai máy: A diễn mộ
 import { tranCua, trongTran, batDauTruyen } from './truyen-tong.js';   // bài thử pháp trận truyền tống (tools/kiem/truyen-tong.thu.mjs)
 import { guideTarget } from './guide.js';   // bài thử pháp trận: truyện bảo sang tinh cầu khác thì mũi tên trỏ trận
 import { docBang, phongHaoNguoi, phongHaoToi } from './phong-hao.js';   // bài thử hai máy: phong hào người khác trước tên (bảng xếp hạng giả)
+import { veBiHa } from '../render/draw-ghost.js';   // bài thử hồi sinh (tools/kiem/hoi-sinh.thu.mjs): thân bị hạ vẽ ra khung riêng, đo độ đen
+import { drawHero } from '../render/draw-hero.js';
 
 export function mocThu() {
   const q = new URLSearchParams(location.search);
   if (!q.has('thu')) return;
   window.__thu = { togglePilot, dropLoot, updateLoot, phat, kiepWave, dien, cacHieuUng, demXem, hoSoCuaToi, epHoSo, togglePvp, hoaMa, hitMob, khState, khRebuild, tpDien, tranCua, trongTran, batDauTruyen, guideTarget,
     phongHaoThu: (luc, ma) => { window.__game.phongHao = { luc: docBang(luc), ma: docBang(ma) }; }, phongHaoNguoi, phongHaoToi,
-    veNhan: (ctx, game, o) => drawNameShield(ctx, game, o, 20, 1, '#000', '#fff') };
+    veNhan: (ctx, game, o) => drawNameShield(ctx, game, o, 20, 1, '#000', '#fff'),
+    // Thân mình vẽ vào khung riêng 96 × 96 (không nền, không đèn): k = null thân thường, k = 0..1 thân bị hạ; trả độ sáng trung bình các điểm có màu
+    veThan: (game, k) => {
+      const c = document.createElement('canvas'); c.width = c.height = 96;
+      const x = c.getContext('2d'), p = game.player, e = { x: 0, y: 0, face: { x: 1, y: 0 }, lookX: 1, top: p.top || 24, r: p.r };
+      x.setTransform(2, 0, 0, 2, 48, 88);
+      if (k == null) drawHero(x, game, e, 0, false, game.hoSo); else veBiHa(x, game, e, game.hoSo, k, 0);
+      const d = x.getImageData(0, 0, 96, 96).data; let s = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { n++; s += 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; }
+      return { diem: n, sang: n ? s / n : null };
+    } };
   // ?thu=1&phong=<mã>: khách này vào phòng người chơi như người đã đăng nhập, mang mã và tên thử (bài thử hai máy tools/hai-may.mjs dựng
   // phòng giả trong máy bằng đúng mã cloud/src/phong.js). Vé gửi đi là chính mã thử nên máy chủ phòng thật từ chối: không thêm quyền gì.
   const id = q.get('phong');

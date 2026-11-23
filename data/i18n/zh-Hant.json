@@ -5374,5 +5374,12 @@
 "Ma Hoàng": "魔皇",
 "Ma Vương": "魔王",
 "Ma Hầu": "魔侯",
-"Ma Sĩ": "魔士"
+"Ma Sĩ": "魔士",
+"Hồi sinh ở pháp trận tông môn.": "在宗門星球的傳送法陣復活。",
+"Hồi sinh ở pháp trận Thiên Kiếm Tinh.": "在天劍星的傳送法陣復活。",
+"Gục ngoài trời thì hồi sinh ở điểm hồi sinh của tinh cầu đang đứng (cả lúc Tự đánh). Tắt thì về pháp trận tinh cầu tông môn, chưa có thì pháp trận Thiên Kiếm Tinh.": "在野外倒下時，於所在星球的復活點復活（自動戰鬥時也是）。關閉則回到宗門星球的傳送法陣，沒有則回天劍星的傳送法陣。",
+"Gục thì cả người hoá đen, héo lại 5 giây rồi hồi sinh ở pháp trận tinh cầu tông môn (chưa có thì pháp trận Thiên Kiếm Tinh). Bật Menu → Tự động → Gục thì hồi sinh tại chỗ thì hồi sinh ở tinh cầu đang đứng. Không mất đồ (trừ khi bị người khác hạ trong PvP).": "倒下時全身變黑、枯萎5秒，之後在宗門星球的傳送法陣復活（沒有則在天劍星的傳送法陣）。開啟 選單 → 自動 → 倒下時原地復活，則在所在星球復活。不會掉東西（除非在PvP中被別人擊倒）。",
+"Vào game: tải lại vì bản mới hay mất mạng (cùng thẻ, hoặc vào lại trong 5 phút) thì đứng đúng chỗ cũ; mở game lần mới thì hiện ở pháp trận tông môn.": "進入遊戲：因新版本或斷線而重新載入（同一分頁，或5分鐘內回來）會站在原處；重新開啟遊戲則出現在宗門的傳送法陣。",
+"Lập tinh cầu mới cần tông môn có ít nhất {n} thành viên (hiện có {co}).": "建立新星球需要宗門至少有{n}名成員（目前{co}名）。",
+"Tông môn cần ít nhất {n} thành viên mới lập hoặc chiếm tinh cầu.": "宗門至少需要{n}名成員才能建立或佔領星球。"
 }

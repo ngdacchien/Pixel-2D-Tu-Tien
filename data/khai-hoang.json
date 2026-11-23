@@ -4,6 +4,8 @@
  "ring": 10,
  "per_ring": 8,
  "ten_max": 16,
+ "tv_lap": 10,
+ "_tv_lap": "Tông môn phải có ít nhất tv_lap thành viên mới lập tinh cầu mới (mở trận Khai Tinh cấp 1) hoặc khiêu chiến chiếm tinh cầu bỏ trống (chủ dự án 24/11/2026 00:29, bảng chọn \"Cả lập mới lẫn chiếm\"); tông môn đã có tinh cầu thì giữ và nâng cấp như cũ. Máy chủ kiểm ở p2d_kh_mo_tran, p2d_kh_khieu_chien (bảng p2d_kh_cfg).",
  "mob_in": 0.25,
  "mob_out": 0.5,
  "lose_wait": 120,
@@ -245,6 +247,7 @@
   ]
  },
  "text": {
+  "need_tv": "Lập tinh cầu mới cần tông môn có ít nhất {n} thành viên (hiện có {co}).",
   "tab": "Tinh cầu",
   "body_kind": "Tinh cầu tông môn",
   "body_desc": "Tinh cầu khai hoang của {bang}, cấp {cap}. Ai cũng tới farm được.",
@@ -327,6 +330,7 @@
   "no_guild": "Khai hoang tinh cầu là việc của tông môn. Vào một tông môn (hoặc tự lập từ Kim Đan) ở tab Tìm tông môn, cùng đồng môn góp Mảnh Vỡ Tinh Cầu và Linh Thạch, tông chủ mở trận Khai Tinh để giành một tinh cầu ở Vành Khai Hoang."
  },
  "err": {
+  "it_thanh_vien": "Tông môn cần ít nhất {n} thành viên mới lập hoặc chiếm tinh cầu.",
   "khong_co": "Bạn chưa vào tông môn.",
   "khong_phai_chu": "Chỉ tông chủ làm được việc này.",
   "chua_du_canh_gioi": "Tông chủ chưa đủ cảnh giới.",

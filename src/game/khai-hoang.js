@@ -13,7 +13,7 @@ export const khState = game => (game.kh ??= { list: [], mine: undefined, fight: 
 
 export function khErr(game, e) {
   const m = String(e?.message || ''), E = K(game).err;
-  return E[Object.keys(E).find(k => m.includes(k))] || E.other;
+  return (E[Object.keys(E).find(k => m.includes(k))] || E.other).replace('{n}', K(game).tv_lap ?? '');   // {n}: số thành viên tối thiểu (it_thanh_vien)
 }
 
 // Đưa một tinh cầu (hoặc bản đồ trận) vào game: bản đồ, mức lực chiến quái

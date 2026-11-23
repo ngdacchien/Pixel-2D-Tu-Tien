@@ -5375,5 +5375,12 @@
 "Ma Hoàng": "Demon Sovereign",
 "Ma Vương": "Demon King",
 "Ma Hầu": "Demon Marquis",
-"Ma Sĩ": "Demon Warrior"
+"Ma Sĩ": "Demon Warrior",
+"Hồi sinh ở pháp trận tông môn.": "Revived at your sect planet's teleportation array.",
+"Hồi sinh ở pháp trận Thiên Kiếm Tinh.": "Revived at the Heavenly Sword Star teleportation array.",
+"Gục ngoài trời thì hồi sinh ở điểm hồi sinh của tinh cầu đang đứng (cả lúc Tự đánh). Tắt thì về pháp trận tinh cầu tông môn, chưa có thì pháp trận Thiên Kiếm Tinh.": "When you fall outdoors, revive at the respawn point of the planet you are on (also during Auto-Fight). Off: you return to your sect planet's teleportation array, or the Heavenly Sword Star array if your sect has none.",
+"Gục thì cả người hoá đen, héo lại 5 giây rồi hồi sinh ở pháp trận tinh cầu tông môn (chưa có thì pháp trận Thiên Kiếm Tinh). Bật Menu → Tự động → Gục thì hồi sinh tại chỗ thì hồi sinh ở tinh cầu đang đứng. Không mất đồ (trừ khi bị người khác hạ trong PvP).": "When you fall, your whole body turns black and withers for 5 seconds, then you revive at your sect planet's teleportation array (or the Heavenly Sword Star array if your sect has none). Turn on Menu → Automation → Revive on the spot when you fall to revive on the planet you are on. You lose nothing (unless someone else takes you down in PvP).",
+"Vào game: tải lại vì bản mới hay mất mạng (cùng thẻ, hoặc vào lại trong 5 phút) thì đứng đúng chỗ cũ; mở game lần mới thì hiện ở pháp trận tông môn.": "Entering the game: if the page reloads for a new version or a lost connection (same tab, or back within 5 minutes) you stand exactly where you were; a fresh start puts you at your sect's teleportation array.",
+"Lập tinh cầu mới cần tông môn có ít nhất {n} thành viên (hiện có {co}).": "Founding a new planet needs at least {n} sect members (you have {co}).",
+"Tông môn cần ít nhất {n} thành viên mới lập hoặc chiếm tinh cầu.": "A sect needs at least {n} members to found or claim a planet."
 }

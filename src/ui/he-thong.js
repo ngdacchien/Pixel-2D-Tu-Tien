@@ -224,7 +224,7 @@ export function createHeThong(game) {
   // Bảng khác hiện lên khi Hệ Thống đang mở: thu nhỏ Hệ Thống (nó nổi trên cùng, không thu thì che mất bảng vừa mở)
   new MutationObserver(ms => {
     if (!open || typing) return;
-    if (ms.some(m => m.target !== back && !m.target.hidden && m.target.matches?.('.panel, #bag, #dialog, .death-ask, .pvp-ask, .bay-kho'))) minimize();
+    if (ms.some(m => m.target !== back && !m.target.hidden && m.target.matches?.('.panel, #bag, #dialog, .pvp-ask, .bay-kho'))) minimize();
   }).observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true });
   game.openTangThu = id => { show(); pick(id); };   // bảng khác mở thẳng một mục Tàng Thư: game.openTangThu('mob:hoa-lang')
 }

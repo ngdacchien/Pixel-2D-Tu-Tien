@@ -199,7 +199,7 @@ try {
   need(gcfg && gkeys.every(k => JSON.stringify(gcfg[k]) === JSON.stringify(gdd[k])), `guild: số khác bảng p2d_bang_cfg trên máy chủ (${gkeys.filter(k => !gcfg || JSON.stringify(gcfg[k]) !== JSON.stringify(gdd[k])).join(', ')}); đổi số thì thêm migration mới`);
   // Khai Hoang Tinh Cầu: số trong data/khai-hoang.json phải khớp bảng p2d_kh_cfg trên máy chủ
   const khd = read('khai-hoang.json'), khm = lastWith(/insert into public\.p2d_kh_cfg/).match(/values \('cfg', '(\{[^']*\})'::jsonb\)/);
-  const khc = khm ? JSON.parse(khm[1]) : null, khk = ['mat', 'ring', 'per_ring', 'ten_max', 'lose_wait', 'fight_min', 'fight_max', 'idle_days', 'empty_days', 'levels'];
+  const khc = khm ? JSON.parse(khm[1]) : null, khk = ['mat', 'ring', 'per_ring', 'ten_max', 'tv_lap', 'lose_wait', 'fight_min', 'fight_max', 'idle_days', 'empty_days', 'levels'];
   need(khc && khk.every(k => JSON.stringify(khc[k]) === JSON.stringify(khd[k])) && JSON.stringify(khc.dat) === JSON.stringify(Object.keys(khd.grounds))
     && JSON.stringify(khc.ct) === JSON.stringify(Object.fromEntries(Object.entries(khd.ct).map(([k, v]) => [k, { lt: v.lt, loai: v.loai }])))
     && JSON.stringify(khc.do) === JSON.stringify(khd.do) && khc.do_lt === khd.do_lt && khc.kc_wait === khd.kc_wait

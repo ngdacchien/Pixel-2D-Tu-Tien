@@ -292,7 +292,7 @@ export function createGame(data, screen, input, ui, audio) {
     game.story = createStory(game);
     game.trib = createTribulation(game);
     game.checkUnlocks = () => checkUnlocks(game);
-    viTriVao(game, loadMap);   // chỗ vừa thoát trên máy này nếu có (src/game/vi-tri.js), không thì chỗ mặc định
+    await viTriVao(game, loadMap);   // chỗ vừa thoát (cùng phiên / vừa rời: src/game/vi-tri.js), không thì trận tông môn hoặc chỗ mặc định
     game.refreshStats(); game.player.hp = game.player.maxHp;
     game.checkUnlocks(); // bản lưu cũ: ghi nhận chiêu đã có, không báo
     if (game.pendingTech) { learnTech(game, game.pendingTech); game.pendingTech = null; }
@@ -390,7 +390,7 @@ export function createGame(data, screen, input, ui, audio) {
     for (const n of game.npcs) n.bob += dt * 3;
     game.story.update();
     if (game.player.hp <= 0 && !game.ghost) startGhost(game);
-    const gk = ghostTick(game, dt); if (gk) afterGhost(game, gk, respawn);   // 'home': về động phủ (bảng hỏi src/ui/death-ask.js)
+    const gk = ghostTick(game, dt); if (gk) afterGhost(game, gk, respawn);   // 've': về pháp trận tông môn (src/game/diem-ve.js)
     if ((game.stampT = (game.stampT ?? 30) - dt) <= 0) { game.stampT = 30; game.persist(); } // mốc giờ cho bế quan khi vắng
     camFollow(game, screen, dt);
   };

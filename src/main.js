@@ -9,7 +9,6 @@ import { createPerf } from './core/perf.js';
 import { createInput } from './core/input.js';
 import { createGame } from './game/game.js';
 import { startBayCanh } from './ui/bay-canh-start.js';
-import { startDeathAsk } from './ui/death-ask.js';
 import { createFrameDim } from './ui/frame-dim.js';
 import { createManToi } from './ui/man-toi.js';
 import { createRewardShow } from './ui/reward-show.js';
@@ -173,7 +172,6 @@ async function boot() {
   createChuLon(game); createDauTruyen(game);   // Trấn Ma Kỷ đi theo nhiệm vụ chính: hàng chữ lớn bên trái màn cho khẩu quyết và khoảnh khắc truyện (src/ui/chu-lon.js), dấu việc đã làm để lại trên bản đồ (src/game/dau-truyen.js)
   createLeTocUI(game); createLeToc(game);   // Tiềm năng: lễ Cây Thế Giới gọi tên huyết mạch, một đời một lượt (src/game/le-toc.js, màn lễ src/ui/le-toc.js)
   createMung(game); createMungCanh(game); createMungThem(game);   // màn mừng mạnh lên: cường hoá, tẩy luyện… (src/ui/mung.js); lên tầng, đột phá cảnh giới (src/ui/mung-canh.js); linh thú, động phủ, ngọc, công pháp (src/ui/mung-them.js); docs/10-CAI-HON.md việc 4b
-  startDeathAsk(game);   // gục ngoài trời: hỏi hồi sinh tại đây hay về động phủ (src/ui/death-ask.js)
   startBayCanh(game);   // bố cục đồ chủ dự án tự bày (máy chủ), nút Bày cho người có quyền (src/ui/bay-canh*.js)
   startAnalyticsHook(game);   // đo người chơi bằng PostHog (data/config.json → analytics), bọc game.begin nên đặt trước màn đăng nhập
   watchTuVao(game);   // trang tự tải lại (bản mới, mất kết nối lâu) thì vào lại game, bật lại Tự đánh / Tự hành (src/ui/tu-vao.js)

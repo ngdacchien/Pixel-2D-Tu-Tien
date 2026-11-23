@@ -8,6 +8,7 @@
 // dụng màn hình chính bị tắt); mở lại trong SONG_MAX_MS mà còn phiên đăng nhập thì cũng tự vào. Đăng xuất thì không còn phiên nên không tự vào.
 import { toggleAuto } from '../game/auto.js';
 import { togglePilot } from '../game/pilot.js';
+import { quenPhien } from '../game/vi-tri.js';   // dấu "cùng thẻ" giữ chỗ cũ lúc tải lại (24/11/2026)
 
 const KEY = 'p2d-tu-vao', MAX_MS = 5 * 60 * 1000, SONG = 'p2d-dang-choi', SONG_GAP_MS = 5000, SONG_MAX_MS = 30 * 60 * 1000;
 const mark = game => JSON.stringify({ t: Date.now(), auto: !!game.auto, pilot: !!game.pilot });
@@ -23,8 +24,8 @@ export function watchTuVao(game) {
   }, SONG_GAP_MS);
 }
 
-// Đổi tài khoản, đăng xuất: bỏ dấu đang chơi (src/ui/side-nav.js, src/ui/login.js)
-export function boDauChoi() { try { localStorage.removeItem(SONG); } catch { /* không sao */ } }
+// Đổi tài khoản, đăng xuất: bỏ dấu đang chơi (src/ui/side-nav.js, src/ui/login.js); lần vào sau là đăng nhập (về trận tông môn, không giữ chỗ cũ)
+export function boDauChoi() { try { localStorage.removeItem(SONG); } catch { /* không sao */ } quenPhien(); }
 
 function take(store, key, max) {
   try { const s = JSON.parse(store.getItem(key) || 'null'); store.removeItem(key); return s && Date.now() - s.t <= max ? s : null; } catch { return null; }

@@ -19,7 +19,7 @@ export function renderKh(ctx, redraw) {
   if (!km) { list.append(el('div', 'empty', K.err.other)); return; }
   // việc gọi máy chủ: lỗi đổi thành câu của khai-hoang.json
   const act = (fn, ok) => ctx.run(async () => { try { return fill(ok, await fn() || {}); } catch (e) { return khErr(game, e); } }, r => r);
-  const chu = km.chuc === 'chu', p = km.tinh, G = K.grounds;
+  const chu = km.chuc === 'chu', p = km.tinh, G = K.grounds, soTv = m.tv?.length ?? 0;   // soTv: số thành viên (lập / chiếm tinh cầu cần đủ K.tv_lap)
 
   // tinh cầu: sang bằng pháp trận như mọi tinh cầu khác (chủ dự án 23/11/2026 21:41 "Bỏ bay ở Tinh hệ"; src/game/tran-sang.js)
   const sang = p && nutTong(game, p);
@@ -42,6 +42,7 @@ export function renderKh(ctx, redraw) {
     const box = card('#b0503a', p ? fill(T.open_up, { cap: next.cap }) : T.open, [
       fill(T.need, { cap: next.cap, manh: fmt(next.manh), lt: fmt(next.lt), realm: game.data.realms.names[next.realm], boss, cp: fmt(next.boss_cp) }),
       km.cho > 0 ? fill(T.lost_wait, { s: km.cho }) : '', km.tran ? T.fight_note : '', chu ? '' : T.only_chu,
+      !p && soTv < K.tv_lap ? fill(T.need_tv, { n: K.tv_lap, co: soTv }) : '',   // lập tinh cầu mới cần đủ thành viên (24/11/2026)
     ].filter(Boolean));
     const row = el('div', 'card-acts wrap');
     if (km.tran) {
@@ -60,7 +61,7 @@ export function renderKh(ctx, redraw) {
         }
         list.append(wrap);
       }
-      const ready = km.kho.manh >= next.manh && km.kho.lt >= next.lt && (game.save.realm || 0) >= next.realm && !(km.cho > 0);
+      const ready = km.kho.manh >= next.manh && km.kho.lt >= next.lt && (game.save.realm || 0) >= next.realm && !(km.cho > 0) && (p || soTv >= K.tv_lap);
       row.append(mini(p ? fill(T.open_up, { cap: next.cap }) : T.open, () => {
         if (!p && (pick.name.trim().length < 2 || !pick.ground)) { game.toast(pick.ground ? K.err.ten_sai : K.err.dat_sai, 2.4); return; }   // tên, mặt đất kiểm lúc bấm
         document.getElementById('guild-close')?.click();
@@ -84,8 +85,8 @@ export function renderKh(ctx, redraw) {
 
   // tinh cầu bỏ trống: tông chủ chưa có tinh cầu khiêu chiến tông chủ cũ để chiếm (kh-act.js)
   if (chu && !p) for (const t of khState(game).list.filter(x => x.trong)) {
-    list.append(card('#b0503a', fill(T.planet, { ten: t.ten, cap: t.cap, ground: G[t.mat_dat]?.name || '' }), [fill(T.body_empty, { chu: t.chu_ten || '?', cap: t.cap })],
-      mini(T.kc, () => { document.getElementById('guild-close')?.click(); khChallenge(game, t); })));
+    list.append(card('#b0503a', fill(T.planet, { ten: t.ten, cap: t.cap, ground: G[t.mat_dat]?.name || '' }), [fill(T.body_empty, { chu: t.chu_ten || '?', cap: t.cap }), soTv < K.tv_lap ? khErr(game, { message: 'it_thanh_vien' }) : ''].filter(Boolean),
+      mini(T.kc, () => { document.getElementById('guild-close')?.click(); khChallenge(game, t); }, soTv < K.tv_lap)));
   }
   renderKhMore(ctx, redraw, km);
 }

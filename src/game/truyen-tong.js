@@ -120,20 +120,28 @@ export function ttTick(game, dt) {
 
 // Sang nơi mới: bản đồ đã tải sẵn nên không phủ màn Đang tải; đứng đúng giữa trận bên kia, cột sáng giáng xuống
 function sang(game) {
-  const st = game.tt, C = ttCfg(game), p = game.player;
+  const st = game.tt;
   game.tt = null; game.ttFx = [];
   game.ttLan = { to: st.to, t: Math.round(st.t * 100) / 100, td: st.td };   // lần truyền tống vừa rồi (bài thử, đo)
   game.khongChe = st.to;
   Promise.resolve(game.travel(st.to, 'phap-tran', false, { force: true })).catch(() => {});   // nhánh không bay chạy đồng bộ: tới đây đã ở nơi mới
   if (game.map.id !== st.to) { game.traveling = false; return; }
-  const tr = tranCua(game);
-  if (tr && !game.map.blocked(tr.x, tr.y, p.r || 5)) { p.x = tr.x; p.y = tr.y; game.screen.snap?.(p.x, p.y); }
+  hienTaiTran(game);
+}
+
+// Hiện ra giữa trận của bản đồ đang đứng, cột sáng giáng xuống: tới nơi bằng trận; vào game, gục rồi về trận tông môn (src/game/diem-ve.js).
+// khoa: đứng trong cột sáng C.khoa giây rồi mới đi được (truyện chờ một chút); lúc vào game thì không khoá.
+export function hienTaiTran(game, { khoa = true } = {}) {
+  const C = ttCfg(game), p = game.player, tr = tranCua(game);
+  if (!p || !game.map) return false;
+  if (tr && !game.map.blocked(tr.x, tr.y, p.r || 5)) { p.x = tr.x; p.y = tr.y; game.screen?.snap?.(p.x, p.y); }
   p.face = { x: 0, y: 1 };
   veDen(game, p);   // máy mình diễn ngay; tin cho người ở nơi mới gửi khi đã nối phòng (ttTick)
   game.ttCho = { gui: game.time + 1, het: game.time + 6 };
   game.flashT = Math.max(game.flashT || 0, 0.3);
-  game.screen.shake?.(1.2, 0.2);
-  game.tt = { den: 1, t: 0, het: C.khoa }; game.traveling = true;   // hiện hình trong cột sáng rồi mới đi được, truyện chờ một chút
+  game.screen?.shake?.(1.2, 0.2);
+  if (khoa) { game.tt = { den: 1, t: 0, het: C.khoa }; game.traveling = true; }   // hiện hình trong cột sáng rồi mới đi được
+  return true;
 }
 
 // Trận tan (gục, bị đưa đi): cột sáng tắt dần, người khác cũng thấy tắt (tin tt-bay không kèm bùng: b = 1)

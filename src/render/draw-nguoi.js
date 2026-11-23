@@ -29,7 +29,7 @@ import { drawKdBack } from './draw-ket-dan.js';
 import { drawPhapTuong } from './draw-phap-tuong.js';
 import { textQ } from './draw-focus.js';
 import { drawNameShield } from './draw-pvp-tag.js';
-import { drawGhost } from './draw-ghost.js';
+import { drawGhost, veBiHa, mucHeo } from './draw-ghost.js';
 import { domainVis } from './draw-domain.js';
 import { ring } from './pixel-shapes.js';
 import { drawFlyWeapon, drawOtherWeapon } from './draw-flyweapon.js';
@@ -48,7 +48,9 @@ export function drawNguoi(ctx, game, e, h, t) {
   }
   const lk = heroLook(game, h), md = e.riding ? D.pets.mounts[h.mount] : null;
   const el = (h.element && D.elements[h.element]?.color) || '#e6ebf7';
-  const A = !toi && h.st === 'guc' ? 0.45 : 1;   // độ đậm nền: người khác đang gục chờ hồi sinh thì mờ
+  const guc = !toi && h.st === 'guc';   // người khác đang gục chờ hồi sinh: thân hoá đen, héo lại như máy họ thấy (draw-ghost.js; trước 24/11/2026 là mờ đi)
+  if (guc) e.gucT0 ??= game.time; else e.gucT0 = null;
+  const A = 1;   // độ đậm nền
   let luu = 0;   // số lần ctx.save() còn phải trả
   if (!toi && e.swingNew) { const L = lk.attacks || []; if (L.length) e.heroAnim = { name: L[e.atkN++ % L.length], t0: game.time }; e.swingNew = false; }   // họ vừa vung đòn: động tác đánh kế tiếp của nhân vật
   if (A !== 1) ctx.globalAlpha = A;
@@ -62,17 +64,17 @@ export function drawNguoi(ctx, game, e, h, t) {
   if (e.kd) { drawKdBack(ctx, game, e, t); ctx.save(); luu++; ctx.translate(e.kdDx || 0, -(e.kdLift || 0)); }   // kết đan: lơ lửng, nửa sau vòng khói vẽ trước thân
   if (e.meditating) { ctx.globalAlpha = A * (0.5 + 0.3 * Math.sin(t * 3)); ring(ctx, e.x, e.y - 6, 12 + Math.sin(t * 2) * 2, el); ctx.globalAlpha = A; }   // đả tọa: vòng linh khí màu hệ
   const ma = toi ? game.pvp?.ma || 0 : maCua(e);
-  if (ma > 0) drawMaKhi(ctx, game, e, t, A);   // đang hóa ma: vũng ma khí, đốm đỏ bốc lên (draw-ma.js)
-  drawAura(ctx, game, e, t, +h.ri || 0, A);   // hào quang cảnh giới
-  if (toi) drawFlyWeapon(ctx, game, 'back'); else drawOtherWeapon(ctx, game, e, t, false, h);   // vũ khí treo sau lưng vẽ trước thân người
-  const hero = drawHero(ctx, game, e, t, e.flash > 0, h);
+  if (ma > 0 && !guc) drawMaKhi(ctx, game, e, t, A);   // đang hóa ma: vũng ma khí, đốm đỏ bốc lên (draw-ma.js)
+  if (!guc) drawAura(ctx, game, e, t, +h.ri || 0, A);   // hào quang cảnh giới
+  if (toi) drawFlyWeapon(ctx, game, 'back'); else if (!guc) drawOtherWeapon(ctx, game, e, t, false, h);   // vũ khí treo sau lưng vẽ trước thân người
+  const hero = guc ? veBiHa(ctx, game, e, h, mucHeo(game, game.time - e.gucT0), t) : drawHero(ctx, game, e, t, e.flash > 0, h);
   if (!hero) {   // hình nhân vật chưa tải xong: hình khối, màu theo thời trang, đai lưng màu hệ, vũ khí cầm tay vẽ bằng code
     const f = D.fashion.list[curOutfit(game, h)], w = D.weapons[h.vkl];
     drawPerson(ctx, e, f.robe, f.hair, t, e.flash > 0, e.face);
     ctx.fillStyle = f.sash || el; ctx.fillRect(e.x - 4, e.y - 6, 8, 1.5);
     if (w?.look) drawWeapon(ctx, e, w);
   }
-  if (toi) drawFlyWeapon(ctx, game, 'front'); else drawOtherWeapon(ctx, game, e, t, true, h);
+  if (toi) drawFlyWeapon(ctx, game, 'front'); else if (!guc) drawOtherWeapon(ctx, game, e, t, true, h);
   if (e.shield > 0 && !vfxOf(game, e.shieldSk)) { ctx.globalAlpha = A * 0.7; ring(ctx, e.x, e.y - 6, 10, e.shieldColor); }   // khiên có hiệu ứng mới: vẽ ở lớp trên (src/render/vfx/)
   if (e.buffT > 0 && !vfxOf(game, e.buffSk)) { ctx.fillStyle = e.buffColor; ctx.globalAlpha = A * 0.25; circle(ctx, e.x, e.y - 6, 10); }
   drawMaKhiNgoi(ctx, game, e, t, ma);

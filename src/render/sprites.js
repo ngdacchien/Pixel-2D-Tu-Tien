@@ -102,6 +102,16 @@ export function drawShadowFrame(ctx, spr, im, f) {
 
 // Vẽ khung f của hình kèm hiệu ứng trúng đòn: nửa đầu chớp trắng hẳn, nửa sau ám đỏ mờ dần (docs/02).
 // hit: 0 là không trúng, 1 là vừa trúng.
+// Thân hoá đen lúc bị hạ (src/render/draw-ghost.js, chủ dự án 24/11/2026 00:28): phủ hình một màu lên đúng khung đang vẽ, a là độ đậm
+export function drawDenFrame(ctx, spr, im, f, a, mau = '#07050b') {
+  const t = a > 0 && tintedImage(spr, im, mau);
+  if (!t) return;
+  const g = ctx.globalAlpha;
+  ctx.globalAlpha = g * Math.min(1, a);
+  ctx.drawImage(t, f * spr.w, 0, spr.w, spr.h, -spr.anchor[0], -spr.anchor[1], spr.w, spr.h);
+  ctx.globalAlpha = g;
+}
+
 export function drawHitFrame(ctx, spr, im, f, hit, solid) {
   const sx = f * spr.w, ax = -spr.anchor[0], ay = -spr.anchor[1];
   const lo = hit > 0.5 && solid && flashImage(spr, im);

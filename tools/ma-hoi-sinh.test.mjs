@@ -66,20 +66,24 @@ for (const def of tinhCau) {
   if (W >= 90) assert.ok(can >= H.xa - 1e-6, `${def.id}: tinh cầu rộng mà chỉ cách làng ${can.toFixed(1)} ô`);
 }
 
-// ghost.js: đang là ma thì không hỏi Về động phủ và hồi sinh ở chỗ của ma; về làm người thì như cũ; trong nhà, đài so tài, độ kiếp như cũ
+// ghost.js (24/11/2026 00:28, bảng chọn): gục ngoài trời mà không bật "Gục thì hồi sinh tại chỗ" thì cả người thường lẫn ma về trận tông môn
+// ('ve', src/game/diem-ve.js), chờ đúng ghost.sec (5 giây); bật thì như cũ: ma hồi sinh ở chỗ của ma; trong nhà, đài so tài, độ kiếp như cũ
 {
   const def = read('maps/thien-kiem-phong.json'), map = buildMap(def, data.tiles, T, data);
   const vao = map.center(def.spawns.vao[0], def.spawns.vao[1]);
-  const gia = ma => ({ data, map, save: { flags: { 'dong-phu': true } }, player: { x: vao.x, y: vao.y, r: R }, pvp: { ma }, spawners: def.spawners, trib: { active: false } });
-  const g = gia(3);
-  startGhost(g);
-  assert.equal(g.ghost.ask, false, 'đang là ma mà gục vẫn hỏi Về động phủ');
-  assert.equal(g.ghost.sec, data.config.ghost.sec, 'đang là ma: bong bóng phải chờ đúng ghost.sec rồi hồi sinh');
-  const n = gia(0);
-  startGhost(n);
-  assert.equal(n.ghost.ask, !!data.config.ghost.ask, 'người thường có động phủ gục ngoài trời phải được hỏi như cũ');
-  const c = maHoiSinh(gia(3));
-  assert.ok(c && Math.hypot(c.x - vao.x, c.y - vao.y) / T >= H.xa - 1e-6, 'ma gục ở Thiên Kiếm Tinh phải hồi sinh xa điểm vào');
+  const gia = (ma, tuHoi) => ({ data, map, save: { flags: { 'dong-phu': true }, pilotOpt: tuHoi ? { 'hoi-sinh': true } : {} }, player: { x: vao.x, y: vao.y, r: R }, pvp: { ma }, spawners: def.spawners, trib: { active: false } });
+  assert.equal(data.config.ghost.sec, 5, 'bị hạ phải chờ 5 giây (chủ dự án 24/11/2026: kể cả tự hồi sinh)');
+  for (const [ma, tuHoi, ve, ten] of [[3, false, true, 'ma, không bật tự hồi sinh'], [0, false, true, 'người thường, không bật tự hồi sinh'], [3, true, false, 'ma, bật tự hồi sinh'], [0, true, false, 'người thường, bật tự hồi sinh']]) {
+    const g = gia(ma, tuHoi);
+    startGhost(g);
+    assert.equal(g.ghost.ve, ve, `${ten}: ${ve ? 'phải về trận tông môn' : 'phải hồi sinh tại chỗ như cũ'}`);
+    assert.equal(g.ghost.sec, data.config.ghost.sec, `${ten}: phải chờ đúng ghost.sec rồi hồi sinh`);
+    assert.ok(!('ask' in g.ghost), `${ten}: bảng hỏi Về động phủ đã bỏ`);
+  }
+  for (const [k, v] of [['duel', {}], ['dungeon', {}], ['trib', { active: true }]]) { const g = { ...gia(0), [k]: v }; startGhost(g); assert.equal(g.ghost.ve, false, `${k}: hồi sinh như cũ`); }
+  { const g = { ...gia(0), save: { flags: {} } }; startGhost(g); assert.equal(g.ghost.ve, false, 'chưa có động phủ (đang đi truyện đầu): hồi sinh như cũ'); }
+  const c = maHoiSinh(gia(3, true));
+  assert.ok(c && Math.hypot(c.x - vao.x, c.y - vao.y) / T >= H.xa - 1e-6, 'ma (bật tự hồi sinh) gục ở Thiên Kiếm Tinh phải hồi sinh xa điểm vào');
   assert.equal(maHoiSinh(gia(0)), null, 'người thường phải hồi sinh ở điểm vào như cũ');
   assert.equal(maHoiSinh({ ...gia(3), duel: {} }), null, 'đài so tài phải như cũ');
   assert.equal(maHoiSinh({ ...gia(3), trib: { active: true } }), null, 'độ kiếp phải như cũ');
