@@ -123,6 +123,13 @@ M = {
       'dung', ' while its crystal wings shift slightly',
       'bo', '', 'legs',
       'rears up, then strikes forward with its two big front pincers'),
+ 17: ('The black demon wolf',
+      'the black wolf body with dark red stripes and red glowing markings, the spiky black and dark red mane around its head, the fierce face with a '
+      'red eye and long white fangs, the big black wispy tail curling up behind it, the pale claws, the dark red saddle with a gold rim on its back, '
+      'the gold harness with a red teardrop jewel and a gold crescent moon ornament hanging at its chest and the small purple gem on its hind leg',
+      'dung', ' while its wispy black tail sways slowly and the red jewel swings a little',
+      'phi', ', its wispy black tail streaming behind it and the gold ornaments swinging', None,
+      'crouches back, then lunges forward and swipes with one front claw'),
 }
 MATTE = {2: '#ff00ff', 13: '#0000ff'}
 CENTER = {8, 9, 12}

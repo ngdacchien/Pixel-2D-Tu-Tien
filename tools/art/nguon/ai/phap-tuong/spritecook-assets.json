@@ -266,6 +266,24 @@
    "file": "sc/16.webp",
    "sha12": "997955f54e7e",
    "size": "160x160x16"
+  },
+  {
+   "n": 17,
+   "kind": "tinh",
+   "asset_id": "48afaab2-76ad-4e71-88a9-bee10921317c",
+   "file": "tinh/17.png",
+   "sha12": "f68f8431818e",
+   "size": "91x86"
+  },
+  {
+   "n": 17,
+   "kind": "dong",
+   "asset_id": "e3db03eb-eec8-4c5a-a1df-9e40bb2710d2",
+   "file": "sc/17.webp",
+   "sha12": "4beb8c33da6b",
+   "size": "108x108x16",
+   "check": "ok",
+   "job_id": "cef2a670-663b-4e23-b747-8dec16b8958a"
   }
  ],
  "jobs": [
@@ -413,6 +431,17 @@
    "status": "xong",
    "asset_id": "c67be334-34cf-42e5-b87b-1c37c65f2b2e",
    "prompt": "A glowing night sky emblem floating in the air, front view: a round deep blue night sky full of small stars, framed by soft white clouds on both sides and below, with a big bright four-pointed star at the top center. Seamless looping animation of glowing spiritual energy: the clouds drift and billow slowly, the small stars twinkle one after another, the big star pulses and flashes its rays, and tiny star sparkles drift upward and fade out. The emblem keeps the same overall shape, size and position in every frame, and the last frame flows smoothly back into the first."
+  },
+  {
+   "n": 17,
+   "job_id": "cef2a670-663b-4e23-b747-8dec16b8958a",
+   "credits": 20,
+   "matte": "#00ff00",
+   "status": "xong",
+   "negative_prompt": "background, sky, ground, shadow, person, character, creature, face, text, border, frame, smoke, rotation, camera movement, zoom, shape change, blur",
+   "prompt": "A glowing pale silver moon emblem floating in the air, front view and symmetrical: two great silver white angel wings rise on both sides around an empty round center, joined at the top by a silver arch that holds a silver crescent moon with a small point below it, and soft lavender wisps of mist curl outward at the bottom of both wings. Seamless looping animation of glowing spiritual energy: the feathers of both wings shimmer as soft waves of pale moonlight run along them from the bottom up to the tips, the crescent moon glows brighter and softer and flashes a small four-pointed white star sparkle, the lavender wisps at the bottom curl and drift gently, and tiny pale silver motes float upward around the emblem and fade out. The emblem keeps the same overall shape, size, symmetry and position in every frame, the center stays empty, and the last frame flows smoothly back into the first.",
+   "asset_id": "e3db03eb-eec8-4c5a-a1df-9e40bb2710d2",
+   "check": "ok"
   }
  ]
 }

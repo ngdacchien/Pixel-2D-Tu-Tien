@@ -90,6 +90,12 @@ M = {
           'the long dark navy hair', 'the blue eyes', 'the white robe with wide sleeves over a dark navy under-robe',
           'the small gold brooch at the chest'],
          'the veil, the long hair and the wide sleeves', 'the veil, the long hair and the sleeves'),
+    17: ('The chibi cultivator in a black and gold robe',
+         ['the long dark plum black hair with a high bun that flows down behind the back', 'the gold leaf hair ornament with a gold crescent moon on top of the head',
+          'the big white flower with a yellow center on the left side of the head', 'the purple tassel and the small beads hanging beside it',
+          'the red purple eyes', 'the black robe with gold trim and a white and gold lined front panel', 'the white fur trim on the sleeves',
+          'the gold belt with a purple gem', 'the small black shoes'],
+         'the long hair, the purple tassel and the robe hem', 'the long hair, the tassel and the sleeves'),
 }
 MATTE = {}   # đặt tay nếu cần; còn lại chọn tự động màu thuần xa nhất với ảnh tĩnh (matte())
 PURE = ['#00ff00', '#ff00ff', '#0000ff', '#00ffff']

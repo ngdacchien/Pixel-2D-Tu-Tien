@@ -735,6 +735,51 @@
    "size": "120x120",
    "check": "ok",
    "job_id": "d50bbe38-3ae3-48ca-885e-55ff2c4029f1"
+  },
+  {
+   "n": 17,
+   "kind": "still",
+   "label": "Thú cưỡi mới #17 Hắc lang huyết nguyệt (tĩnh)",
+   "asset_id": "50bb3cfa-d69d-490c-a5a5-687db607b3b6",
+   "file": "tinh/17.png",
+   "sha12": "3e7c230fb4af",
+   "size": "112x85"
+  },
+  {
+   "n": 17,
+   "kind": "animation",
+   "asset_id": "c51cb960-71d4-4a4b-a760-dc8bbde17d38",
+   "file": "sc/17-dung.webp",
+   "sha12": "de4014e84e67",
+   "size": "128x128x8",
+   "check": "ok",
+   "job_id": "697aa3b9-9dac-4276-aa5d-17fcfad72de3",
+   "motion": "dung",
+   "source_asset_id": "50bb3cfa-d69d-490c-a5a5-687db607b3b6"
+  },
+  {
+   "n": 17,
+   "kind": "animation",
+   "asset_id": "c9f33e3a-e03e-4a33-92e0-74f04a46bf02",
+   "file": "sc/17-chay.webp",
+   "sha12": "f537db9fed16",
+   "size": "128x128x8",
+   "check": "ok",
+   "job_id": "4ef639e9-950d-475e-8f21-cee3b534da44",
+   "motion": "chay",
+   "source_asset_id": "50bb3cfa-d69d-490c-a5a5-687db607b3b6"
+  },
+  {
+   "n": 17,
+   "kind": "animation",
+   "asset_id": "f1d4e61a-c7a5-4d66-aa72-bd9657fb9438",
+   "file": "sc/17-danh.webp",
+   "sha12": "e5b154aca063",
+   "size": "128x128x8",
+   "check": "ok",
+   "job_id": "2e5e393f-20bd-4196-8028-4b5db951a4a8",
+   "motion": "danh",
+   "source_asset_id": "50bb3cfa-d69d-490c-a5a5-687db607b3b6"
   }
  ],
  "jobs": [
@@ -1217,6 +1262,42 @@
    "align": null,
    "status": "xong",
    "prompt": "The crystal spider attacks: it rears up, then strikes forward with its two big front pincers, then returns exactly to its starting pose. Keep every detail identical in every frame: the dark purple spider body, the spiky purple legs with lavender crystal tips, the large translucent pink and lavender crystal wings behind it, the two big curved purple pincers raised at the front, the gold framed lavender gem on its front, the purple saddle with gold trim and the gold medallion stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The saddle stays strapped in the same place on its back and keeps its shape. No new objects or effects appear. It faces right and stays centered on the same spot."
+  },
+  {
+   "n": 17,
+   "motion": "dung",
+   "job_id": "697aa3b9-9dac-4276-aa5d-17fcfad72de3",
+   "credits": 26,
+   "matte": "#00ff00",
+   "align": null,
+   "status": "xong",
+   "prompt": "The black demon lion stands in place in a steady idle stance, breathing slowly so its body rises and falls by one pixel while its wispy black tail sways slowly and the red jewel swings a little. Keep every detail identical in every frame: the black lion body with dark red stripes and red glowing markings, the spiky black and dark red mane around its head, the fierce face with a red eye and long white fangs, the big black wispy tail curling up behind it, the pale claws, the dark red saddle with a gold rim on its back, the gold harness with a red teardrop jewel and a gold crescent moon ornament hanging at its chest and the small purple gem on its hind leg stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The saddle stays strapped in the same place on its back and keeps its shape. No new objects or effects appear. It faces right and stays centered on the same spot.",
+   "asset_id": "c51cb960-71d4-4a4b-a760-dc8bbde17d38",
+   "check": "ok"
+  },
+  {
+   "n": 17,
+   "motion": "chay",
+   "job_id": "4ef639e9-950d-475e-8f21-cee3b534da44",
+   "credits": 26,
+   "matte": "#00ff00",
+   "align": null,
+   "status": "xong",
+   "prompt": "The black demon lion runs forward in a fast galloping loop while staying centered in place: its legs reach forward and push back in turn and its body rises and falls by one or two pixels, its wispy black tail streaming behind it and the gold ornaments swinging. Keep every detail identical in every frame: the black lion body with dark red stripes and red glowing markings, the spiky black and dark red mane around its head, the fierce face with a red eye and long white fangs, the big black wispy tail curling up behind it, the pale claws, the dark red saddle with a gold rim on its back, the gold harness with a red teardrop jewel and a gold crescent moon ornament hanging at its chest and the small purple gem on its hind leg stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The saddle stays strapped in the same place on its back and keeps its shape. No new objects or effects appear. It faces right and stays centered on the same spot.",
+   "asset_id": "c9f33e3a-e03e-4a33-92e0-74f04a46bf02",
+   "check": "ok"
+  },
+  {
+   "n": 17,
+   "motion": "danh",
+   "job_id": "2e5e393f-20bd-4196-8028-4b5db951a4a8",
+   "credits": 26,
+   "matte": "#00ff00",
+   "align": null,
+   "status": "xong",
+   "prompt": "The black demon lion attacks: it crouches back, then lunges forward and swipes with one front claw, then returns exactly to its starting pose. Keep every detail identical in every frame: the black lion body with dark red stripes and red glowing markings, the spiky black and dark red mane around its head, the fierce face with a red eye and long white fangs, the big black wispy tail curling up behind it, the pale claws, the dark red saddle with a gold rim on its back, the gold harness with a red teardrop jewel and a gold crescent moon ornament hanging at its chest and the small purple gem on its hind leg stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The saddle stays strapped in the same place on its back and keeps its shape. No new objects or effects appear. It faces right and stays centered on the same spot.",
+   "asset_id": "f1d4e61a-c7a5-4d66-aa72-bd9657fb9438",
+   "check": "ok"
   }
  ]
 }

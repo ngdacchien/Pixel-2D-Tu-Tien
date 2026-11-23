@@ -16,7 +16,8 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 Q = os.path.join(R, 'tools/art/nguon/ai/thu-cuoi-moi')
 PX = round(24 / 45, 4)   # đơn vị bản đồ mỗi điểm ảnh, như nhân vật (draw-acts.js UNIT_PER_PX)
 ID = {1: 'cuu-vi-ho', 2: 'rua-non-bo', 3: 'su-thuu', 4: 'huou-sao', 5: 'hoa-long', 6: 'rua-nam', 7: 'meo-co-quan', 8: 'ca-voi-may',
-      9: 'coc-sen', 10: 'ho-pha-le', 11: 'phuong-hoang', 12: 'sua-den-long', 13: 'su-tu-da', 14: 'bach-tuoc', 15: 'huou-may', 16: 'nhen-pha-le'}
+      9: 'coc-sen', 10: 'ho-pha-le', 11: 'phuong-hoang', 12: 'sua-den-long', 13: 'su-tu-da', 14: 'bach-tuoc', 15: 'huou-may', 16: 'nhen-pha-le',
+      17: 'hac-lang'}   # bộ mới #17 (chủ dự án 23/11/2026 23:0x "Duyệt, làm cả 3 loại"); chưa có trong data/pets.json nên chưa ai có được
 HOVER = {8: 6, 12: 6}   # con bay (cá voi mây, sứa đèn lồng): nhấc khỏi bóng đổ
 MOTIONS = ('dung', 'chay', 'danh')
 SINK = 2       # chân người cưỡi lún vào yên (điểm), như ảnh ghép đã duyệt

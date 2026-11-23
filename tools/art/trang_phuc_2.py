@@ -5,7 +5,8 @@ Khác bảng đầu: ảnh JPEG nền trắng có nét bút khoanh (net_but.py x
 2. Đọc theo đúng lưới điểm giả của tranh (luoi_diem.py, ô ~6,1 điểm tranh): mỗi ô tranh ra đúng một điểm game, nét như tranh
    (21/11 bản đầu thu theo hệ số 0,145 lệch lưới, chủ dự án chê "vỡ hình và mờ"). Cỡ ra gần bằng bộ đầu (cao 48–50).
 3. Gom màu (48 màu) nhưng giữ nguyên điểm nhấn lệch hẳn màu gom (mắt, ấn trán, hoa); tranh đã có viền mực nên không thêm viền.
-Ra: tinh/NN.png (ảnh tới hông, làm nguồn cho SpriteCook vẽ đủ người), xem/NN-goc.png, ds.json (ghi thêm, không ghi đè).
+Ra: tinh/NN.png (ảnh tới hông, làm nguồn cho SpriteCook vẽ đủ người), nguon-sc/NN-hd.png (ô tranh gốc cỡ lớn đã bỏ nền),
+xem/NN-goc.png, ds.json (ghi thêm, không ghi đè).
 Chạy: python3 -I tools/art/trang_phuc_2.py"""
 import json, sys
 from pathlib import Path
@@ -47,6 +48,7 @@ def main():
         out = gom(doc(cl, g, 0.4))
         Image.fromarray(out, 'RGBA').save(D / 'tinh' / f'{n:02d}.png')
         ys, xs = np.nonzero(cl[..., 3] > 0); cl = cl[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        Image.fromarray(cl, 'RGBA').save(D / 'nguon-sc' / f'{n:02d}-hd.png')   # ô tranh gốc cỡ lớn: nguồn để SpriteCook vẽ đủ người, ảnh ngồi
         gi = Image.fromarray(cl, 'RGBA'); s = 180 / gi.height
         gi.resize((round(gi.width * s), 180), Image.LANCZOS).save(D / 'xem' / f'{n:02d}-goc.png')
         ds['ds'].append({'n': n, 'ten': ten, 'w': int(out.shape[1]), 'h': int(out.shape[0]), 'bang': 2, 'o': o, 'toi_hong': True,
