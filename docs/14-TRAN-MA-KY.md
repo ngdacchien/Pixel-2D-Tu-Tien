@@ -610,7 +610,7 @@ rễ để "Áp tai nghe" / "Trả thẻ". Bóng Ma Tôn (NPC `anh-ma-ton`) đ�
 tầng 7 mở Thiên Kim) là phần dài nhất của đoạn này, đúng ý "farm vài tiếng ở một vùng".
 **Sửa kèm:** lệnh `npc_add` không thêm bản thứ hai khi NPC đã đứng trên bản đồ (mở lại game giữa cảnh, cờ `need` của bản đồ đã bật) (`src/game/story.js`).
 **Máy chủ:** mốc sách trống 55 / 60 / 65 / 70 và kỹ năng mới làm đổi dòng `tn` (`kn.nv`, `kn.co`, `kn.ids`): migration `20261123080000_p2d_tn_thanh_moc.sql`
-phải áp TRƯỚC khi gộp bản này (sinh bằng `node tools/ky-cfg.mjs tn`, `tools/check.mjs` so với dữ liệu).
+đã áp 23/11/2026 18:4x, TRƯỚC khi gộp bản này (sinh bằng `node tools/ky-cfg.mjs tn`, `tools/check.mjs` so với dữ liệu).
 **Soát:** `START=nv-rung-nghe CANH=2.1 node tools/do-don/thu-nv.mjs` chạy 54 → cuối bằng Tự hành (bài soát tự tua hai nhiệm vụ farm và hai chặng Kim Đan tầng 4 / 7).
 
 ## Hai bản lời: người đã thấy cảnh mở đầu và người chơi cũ
