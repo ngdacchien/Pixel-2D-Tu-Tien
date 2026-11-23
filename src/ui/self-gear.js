@@ -1,6 +1,7 @@
 // Ô trang bị trên bảng Nhân vật (src/ui/self-panel.js; chủ dự án 11/11/2026 00:39, mẫu My Heroes Dungeon Raid):
 // khung ảnh theo phẩm, hình món ở giữa, +cường hoá góc trên phải, số dòng tẩy luyện và chữ hệ góc dưới phải; mép trái là cột ngọc
 // khảm xếp dọc (chủ dự án 11/11/2026 01:57, theo mẫu): mỗi lỗ một viên đá, có ngọc thì viên đá màu của ngọc (ui-pc-da-*), trống thì đá tối.
+import { caUrl } from '../render/ca-hinh.js';
 import { el, icon } from './bag-detail.js';
 import { rarityOf, gemInfo } from '../game/items.js';
 import { quality, itemTier } from '../game/tiers.js';
@@ -65,6 +66,7 @@ const BUFF = { pet: ['Linh thú', 'ui.nv-cho-linh-thu'], comp: ['Khôi lỗi', '
 export function uiIco(data, key, cls = 'sv-uico') {
   const spr = data.art.sprites[key], i = el('i', cls);
   if (spr) i.style.backgroundImage = `url("${spr.file}?v=${spr.v}")`;
+  else if (key?.startsWith('ui.vk-')) { const u = caUrl(data, key.slice(6)); if (u) { i.style.backgroundImage = `url("${u}")`; i.style.imageRendering = 'pixelated'; } }   // đồ câu chưa có ảnh GPT: hình vẽ bằng code (render/ca-hinh.js)
   return i;
 }
 // Ô thú: to bằng ô trang bị hai bên (chủ dự án 11/11/2026 20:50), khung phẩm theo màu các dòng tẩy luyện như trang bị, góc trên phải

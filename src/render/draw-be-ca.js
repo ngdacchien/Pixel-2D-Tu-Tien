@@ -1,6 +1,7 @@
 // Bể cá động phủ (data/home.json → be_ca, src/game/be-ca.js): nước trong lòng bể, cá đã thả (hình ui-vk-<loài>) bơi qua lại,
 // rồi vẽ hình bể (kính trong mờ) đè lên. Thăm nhà bạn thì vẽ cá của nhà bạn (game.visiting.beCa) nếu có.
 import { spriteImage } from './sprites.js';
+import { caHinh } from './ca-hinh.js';
 import { homeSpot } from '../game/home-spot.js';
 
 export function drawBeCa(ctx, game, t) {
@@ -22,7 +23,7 @@ export function drawBeCa(ctx, game, t) {
   const fish = Object.entries((game.visiting ? game.visiting.beCa : game.save?.beCa) || {}).flatMap(([k, n]) => Array(Math.min(n, 40)).fill(k));   // tối đa 40 con (data/home.json → be_ca.max)
   ctx.imageSmoothingEnabled = true;
   fish.slice(0, 40).forEach((k, i) => {
-    const spr = S['ui.vk-' + k], fi = spr && spriteImage(spr);
+    const spr = S['ui.vk-' + k], fi = spr ? spriteImage(spr) : game.data.fishing.fish[k] && caHinh(game.data, k);   // loài mới chưa có ảnh GPT: hình vẽ bằng code (ca-hinh.js)
     if (!fi) return;
     // bơi đi về đều khắp bề ngang (sóng tam giác), chỗ xuất phát và làn sâu rải theo tỉ lệ vàng: 40 con không dồn một chỗ
     const sp = 0.05 + ((i * 0.618) % 1) * 0.05, q = (t * sp + i * 0.618) % 2, pos = q < 1 ? q : 2 - q, dir = q < 1 ? 1 : -1;

@@ -11,6 +11,7 @@ import { gemText } from './hc-text.js';
 import { gemIcon } from './gem-icon.js';
 import { mungGemMerge } from './mung-them.js';   // màn mừng ghép ngọc (docs/10-CAI-HON.md việc 4b)
 import { usePill, qiPillLeft, qiPillRate } from '../game/cave.js';
+import { caUrl } from '../render/ca-hinh.js';
 
 const vn = n => Math.floor(n || 0).toLocaleString('vi-VN');
 
@@ -23,10 +24,12 @@ function cell(sel, ico, name, sub, color, onPick, pham) {
   return b;
 }
 // nguyên liệu có hình (ui-vk-<id>, ảnh GPT chủ dự án 04/11/2026 11:43) thì hiện hình, chưa có thì ô màu như cũ
-let ART = {};
+let ART = {}, DATA = null;
 function matIco(m, id) {
-  const spr = id && ART['ui.vk-' + id], i = el('i', 'ico' + (spr ? ' that' : ' mat-sq'));
-  if (spr) i.style.setProperty('--ic', `url("${spr.file}?v=${spr.v}")`); else i.style.background = m.color || '#ccc';
+  const spr = id && ART['ui.vk-' + id], cu = !spr && id && DATA && caUrl(DATA, id), i = el('i', 'ico' + (spr || cu ? ' that' : ' mat-sq'));
+  if (spr) i.style.setProperty('--ic', `url("${spr.file}?v=${spr.v}")`);
+  else if (cu) { i.style.setProperty('--ic', `url("${cu}")`); i.style.imageRendering = 'pixelated'; }   // đồ câu chưa có ảnh GPT (render/ca-hinh.js)
+  else i.style.background = m.color || '#ccc';
   return i;
 }
 
@@ -51,8 +54,9 @@ export function renderGemGrid(game, box, st, onPick, onSocket) {
 // Nguyên liệu: chỉ món đang có, phẩm cao lên trước (chủ dự án 23/11/2026 12:43: "chỉ hiển thị cá đã câu được thôi"; luật 19/11 12:47
 // "cái gì chưa có thì không hiện"). fish: chỉ cá câu được (data/fishing.json → fish), không thì nguyên liệu trừ cá (04/11/2026 11:50). Trả số ô.
 export function renderMatGrid(game, box, st, onPick, fish = false) {
-  const { data } = game, M = data.cave.materials, have = game.save.mats || {}, F = data.fishing?.fish || {}; ART = data.art.sprites;
-  const ids = Object.keys(M).filter(id => !!F[id] === fish && have[id] > 0)
+  const { data } = game, M = data.cave.materials, have = game.save.mats || {}, F = data.fishing?.fish || {}; ART = data.art.sprites; DATA = data;
+  const cau = id => !!F[id] || ['chau', 'moi', 'can'].includes(M[id]?.loai);   // đồ câu: ở mục Cá riêng (src/ui/cau-view.js)
+  const ids = Object.keys(M).filter(id => cau(id) === fish && have[id] > 0)
     .sort((a, b) => (M[b].pham || 0) - (M[a].pham || 0) || M[a].name.localeCompare(M[b].name, 'vi'));
   for (const id of ids) box.append(cell(st.stock?.id === id, matIco(M[id], id), M[id].name, `×${vn(have[id])}`, M[id].color || '#ccc', () => onPick({ kind: 'mat', id }), phamId(data, M[id].pham)));
   return ids.length;
@@ -63,8 +67,8 @@ export const matEmpty = fish => (fish ? 'Chưa câu được cá nào. Câu ở 
 
 // Đan dược đang có (save.pills)
 export function renderPillGrid(game, box, st, onPick) {
-  const P = game.data.cave.pills, have = game.save.pills || {}; ART = game.data.art.sprites;
-  const ids = Object.keys(have).filter(id => P[id] && have[id] > 0);
+  const P = game.data.cave.pills, have = game.save.pills || {}; ART = game.data.art.sprites; DATA = game.data;
+  const ids = Object.keys(have).filter(id => P[id] && !P[id].mon && have[id] > 0);   // món cá ở mục Cá → Món
   if (!ids.length) { box.append(el('p', 'muted', 'Chưa có đan dược. Luyện ở mục Luyện đan hoặc mua ở Đan Dược Sư.')); return; }
   for (const id of ids) box.append(cell(st.stock?.id === id, matIco(P[id], id), P[id].name, `×${vn(have[id])}`, P[id].color || '#ccc', () => onPick({ kind: 'pill', id }), phamId(game.data, P[id].pham)));
 }

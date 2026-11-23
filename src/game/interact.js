@@ -7,6 +7,7 @@ import { harvestAll, gotText } from './garden.js';
 import { medBlocked, medPct } from './da-toa.js';
 import { pickMode } from './dun-mode.js';
 import { waterDir, fishAct, fishLabel } from './fishing.js';
+import { talkLaoNgu } from './cau-npc.js';
 
 const isDungeon = (game, id) => (game.data.maps[id].rooms || []).length > 0;
 import { talkBeast } from './pets.js';
@@ -56,6 +57,7 @@ export function talkTo(game, npc) {
   if (npc.id === game.data.pets.npc) { talkBeast(game, npc); return; }
   if (npc.id === game.data.pets.puppet_npc) { talkPuppetShop(game, npc); return; }
   if (npc.id === game.data.fashion.shop_npc) { talkFashionShop(game, npc); return; }   // tiệm thời trang (src/game/fashion-shop.js)
+  if (npc.id === game.data.fishing.npc && !npc.visit && !npc.home) { talkLaoNgu(game, npc); return; }   // Lão Ngư Ông ở bến: mồi, cần, thu mua, khai trai (src/game/cau-npc.js); ông ghé động phủ làm khách thì vẫn nói như khách
   if (talkAlchemyNpc(game, npc)) return;   // Lò Đan Sư, Đan Dược Sư, Dược Thảo Thương (src/game/npc-dan.js)
   if (npc.id === game.data.shop.npc) { talkShop(game, npc); return; }
   if (rerootNpc(game, npc.id)) { talkReroot(game, npc); return; }

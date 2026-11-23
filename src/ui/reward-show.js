@@ -137,7 +137,7 @@ export function createRewardShow(game) {
     if (ready !== S.ready) { S.ready = ready; root.classList.toggle('ready', ready); }
     set(S.go, 'filter', ke >= 1 && !S.out ? `brightness(${(1.42 + 0.2 * Math.sin((a - S.tEnd) * 5.2)).toFixed(2)}) saturate(1.15)` : '');   // nút nên bấm sáng lên theo nhịp
     set(S.hint, 'opacity', (a > 0.5 && a < S.tEnd ? 0.75 : 0).toFixed(2));
-    if (!S.out && !S.tap && (game.pilot || game.auto) && a > S.tEnd + T.auto) close('keep');   // phần thưởng trao lúc đang Tự hành / Tự đánh: tự cất sau ít giây, không giữ chân
+    if (!S.out && !S.tap && (game.pilot || game.auto || game.tuCau) && a > S.tEnd + T.auto) close('keep');   // tự câu treo máy: loài quý vẫn ghim trên thẻ nhận (cau-the.js)   // phần thưởng trao lúc đang Tự hành / Tự đánh: tự cất sau ít giây, không giữ chân
     if (S.out && o >= 1) finish();
   }
 

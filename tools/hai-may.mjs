@@ -168,6 +168,13 @@ for (const k of truongGui.filter(k => H[k].kieu === 'chon')) for (const gt of H[
   const thayDen = await cho(async () => (await ttB()).includes('den'), 3000);
   const keoB = await B.p.evaluate(() => !!window.__game.tt);
   ok('Pháp trận truyền tống: A tới nơi, máy B thấy cột sáng giáng; máy B không bị kéo đi', !!thayDen && !keoB, String(await ttB()));
+  // Câu cá (src/game/fishing.js, tin hu-ca): A câu được một con → máy B thấy đúng con đó bay khỏi nước về tay A (chỉ để nhìn, không vào giỏ của B)
+  const caB = () => B.p.evaluate(() => (window.__game.cauBay || []).filter(b => b.khac).map(b => b.id));
+  const giaB = await B.p.evaluate(() => JSON.stringify(window.__game.save.mats || {}));
+  const maCa = await A.p.evaluate(() => { const F = window.__game.data.fishing, ds = Object.keys(F.fish), id = 'bac-minh-con'; window.__thu.dien(window.__game, 'ca', -0.5, (ds.indexOf(id) + 1) / 100); return id; });
+  const thayCa = await cho(async () => (await caB()).includes(maCa), 3000);
+  const giaB2 = await B.p.evaluate(() => JSON.stringify(window.__game.save.mats || {}));
+  ok('Câu cá: A câu được Bắc Minh Côn, máy B thấy con đó bay về tay A (giỏ của B không đổi)', !!thayCa && giaB === giaB2, String(await caB()));
 }
 
 // 4b. PvP qua phòng (cloud/src/pvp.js chạy thật, lõi Mang giả): cả hai tắt khiên thì nhịp gửi vị trí của A phải chuyển sang nhịp giao chiến

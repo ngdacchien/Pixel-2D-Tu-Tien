@@ -498,6 +498,42 @@ S['tt.den'] = {'to': -17.5, 'rev': 0.55, 'L': [
     *[F(f, 1.2, 0.15, 0.15 + k * 0.05, r=2.0, i=1.2, c=2.1, lp=4000) for k, f in enumerate([LA * 2, SOL * 2, MI * 2, DO * 2])],
     N(1.0, 0.25, 0.16, hp=2200, lp=5600, crackle=0.01, a=0.02, c=1.6), swish(0.9, 1200, 500, 0.35, 0.2, q=0.9, a=0.1, c=1.6)]}
 
+# Câu cá (chủ dự án 24/11/2026 00:38: "thực sự có thể chill chill câu cá", src/game/fishing.js): tiếng nước, dây câu nhỏ nhẹ cho đỡ ồn khi câu
+# hàng giờ; lúc cắn câu, kéo lên, con lớn thì rõ và vui. Nước = nhiễu dải 600–2500 Hz tắt nhanh + nốt tụt cao độ (tiếng "bõm").
+def plop(f=420, v=0.5, t=0.0, d=0.09):
+    return [O(f, d, v * 0.6, t, f2=f * 0.45, g=d * 0.7, a=0.002, c=2.2), N(d * 0.9, v * 0.45, t, bp=1100, bp2=2200, bq=1.4, a=0.002, c=2.4)]
+
+
+S['ca.quang'] = {'to': -27, 'jit': 1, 'gap': 0.2, 'L': [   # quăng câu: dây vút ra, phao rơi bõm
+    swish(0.32, 700, 2600, 0.6, 0.0, q=1.3, a=0.08, c=1.1), *plop(380, 0.6, 0.42, 0.11), N(0.25, 0.15, 0.44, hp=2200, lp=5000, crackle=0.02, a=0.01, c=2)]}
+S['ca.ria'] = {'to': -33, 'jit': 2.5, 'gap': 0.1, 'L': [*plop(560, 0.5, 0.0, 0.06)]}   # phao rỉa: bõm rất nhỏ
+S['ca.can'] = {'to': -22, 'jit': 1, 'gap': 0.2, 'L': [   # cắn câu: phao chìm toé nước, một tiếng chuông nhỏ báo kéo
+    *plop(300, 0.8, 0.0, 0.14), N(0.32, 0.5, 0.0, bp=900, bp2=2600, bq=1.0, crackle=0.01, a=0.003, c=1.8),
+    F(MI * 2, 0.45, 0.2, 0.05, r=2.0, i=0.9, c=2.4, lp=3800), F(SOL * 2, 0.4, 0.14, 0.12, r=2.0, i=0.8, c=2.4, lp=3800)]}
+S['ca.keo'] = {'to': -24, 'jit': 1, 'gap': 0.2, 'L': [   # giật cần, guồng quay lách cách
+    swish(0.22, 500, 1900, 0.5, 0.0, q=1.2, a=0.03, c=1.2), pops(0.45, 0.35, 0.05, rate=0.028, c=1.8, a=0.002), *thump(220, 120, 0.12, 0.35, 0.02)]}
+S['ca.bay'] = {'to': -21, 'jit': 1, 'gap': 0.2, 'L': [   # con vật vọt khỏi nước: ào nước, vút lên, giọt rơi lộp độp
+    N(0.45, 0.8, 0.0, bp=700, bp2=2400, bq=0.9, crackle=0.015, a=0.004, c=1.5), *plop(260, 0.7, 0.0, 0.16),
+    swish(0.5, 600, 2200, 0.45, 0.06, q=1.1, a=0.15, c=1.3), pops(0.6, 0.3, 0.25, rate=0.06, c=1.6, a=0.003)]}
+S['ca.nhan'] = {'to': -24, 'jit': 0.3, 'gap': 0.15, 'L': [   # tới tay: ba nốt gảy vui
+    P(DO * 2, 0.5, 0.5, 0.0), P(MI * 2, 0.5, 0.45, 0.07), P(SOL * 2, 0.7, 0.5, 0.14), N(0.15, 0.12, 0.0, hp=1800, lp=4200, a=0.01, c=2)]}
+S['ca.lon'] = {'to': -18, 'rev': 0.4, 'L': [   # loài lớn tới tay: nước ào, chiêng nhỏ, chuỗi gảy đi lên
+    N(0.6, 0.7, 0.0, bp=600, bp2=2000, bq=0.9, crackle=0.01, a=0.004, c=1.4), *thump(180, 70, 0.3, 0.5, 0.0), *gong(SOL / 2, 1.4, 0.35, 0.05, i=2.5),
+    *[P(f, 0.8, 0.45, 0.1 + k * 0.07) for k, f in enumerate([DO * 2, MI * 2, SOL * 2, LA * 2, DO * 4])]]}
+S['ca.dut'] = {'to': -21, 'jit': 1, 'gap': 0.2, 'L': [   # đứt dây: phựt, dây bật, vút tụt
+    crack(0.6, 0.0, 0.02, 1400), P(LA, 0.5, 0.6, 0.0, damp=0.6, br=0.9), swish(0.4, 2400, 500, 0.5, 0.02, q=1.4, a=0.02, c=1.6), *plop(240, 0.4, 0.3, 0.12)]}
+S['ca.gc'] = {'to': -23, 'jit': 1.5, 'gap': 0.08, 'L': [   # giằng co kéo trúng: guồng quay một nấc, nước sục
+    pops(0.18, 0.4, 0.0, rate=0.02, c=1.7, a=0.002), *thump(260, 140, 0.1, 0.4, 0.0), N(0.2, 0.35, 0.02, bp=900, bp2=2200, bq=1.2, a=0.004, c=2), F(SOL * 2, 0.25, 0.12, 0.04, r=2.0, i=0.7, c=2.6, lp=3600)]}
+S['ca.truot'] = {'to': -26, 'jit': 1.5, 'gap': 0.15, 'L': [   # trượt, sổng: bõm trầm, tụt xuống
+    *plop(220, 0.6, 0.0, 0.16), swish(0.35, 1400, 400, 0.4, 0.02, q=1.0, a=0.02, c=1.8)]}
+S['ca.an'] = {'to': -24, 'jit': 1, 'gap': 0.2, 'L': [   # ăn món: nhai giòn, một hơi ấm
+    gravel(0.3, 0.45, 0.0, f=1500, rate=0.03, c=1.6, a=0.003), gravel(0.25, 0.35, 0.32, f=1300, rate=0.035, c=1.6, a=0.003),
+    O(SOL, 0.6, 0.16, 0.3, f2=DO * 2, g=0.5, a=0.15, c=1.5), F(MI * 2, 0.6, 0.1, 0.45, r=2.0, i=0.8, c=2.2, lp=3600)]}
+S['ca.nau'] = {'to': -24, 'jit': 1, 'gap': 0.3, 'L': [   # nấu: xèo xèo, lách tách, nắp nồi
+    N(0.9, 0.5, 0.0, hp=1800, lp=6000, crackle=0.03, a=0.03, c=1.2), pops(0.8, 0.3, 0.05, rate=0.04, c=1.5, a=0.003), *thump(300, 200, 0.08, 0.3, 0.7)]}
+S['ca.tha'] = {'to': -26, 'jit': 1, 'gap': 0.2, 'L': [   # phóng sinh: bõm nhẹ, ngân phúc
+    *plop(340, 0.5, 0.0, 0.12), F(DO * 2, 0.9, 0.14, 0.1, r=2.0, i=0.8, c=2.0, lp=3600), F(SOL * 2, 0.9, 0.1, 0.22, r=2.0, i=0.8, c=2.0, lp=3600)]}
+
 
 BY = {
     'kiem-khi': {'c': 'sk.kiem_khi', 'h': 'sk.h_kiem'},

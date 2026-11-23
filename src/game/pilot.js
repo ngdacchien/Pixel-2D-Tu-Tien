@@ -267,8 +267,8 @@ function pilotMove(game, ax, dt) {
     if (!p.meditating) { p.meditating = true; game.toast('Đả tọa... linh khí chảy vào người', 1.4); }   // ngồi thẳng, không bấm nút (cạnh NPC thì nút thành Nói chuyện)
     return none;
   }
-  if (job.fish) {   // câu cá: tới mép đảo, thả câu, cá cắn thì kéo
-    if (game.fish) { if (game.fish.bite) fishAct(game, game.fish.dir); return none; }
+  if (job.fish) {   // câu cá: tới chỗ đứng câu, thả câu; cắn câu, giằng co do fishing.js làm thay khi đang tự hành
+    if (game.fish) return none;
     if (Math.hypot(job.fish.x - p.x, job.fish.y - p.y) > 3) return { ax: walk(game, job.fish.x, job.fish.y, dt), atk: false };
     const dir = waterDir(game);
     p.meditating = false; if (dir) fishAct(game, dir);

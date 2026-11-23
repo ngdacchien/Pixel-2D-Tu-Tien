@@ -715,3 +715,16 @@ Luật phải giữ khi sửa:
 - Người khác thấy: `hieuUng('tt-di' | 'tt-bay' | 'tt-den')` (`src/game/dien.js`). Tin lúc tới (`hu-tt-den`) phải gửi SAU khi đã nối phòng bản đồ mới (`online-cf.js ready()`), gửi trước là mất. Bài thử hai máy có ba mục.
 - **Bản đồ không bay** (chủ dự án 23/11/2026 21:41, bảng chọn "Bỏ bay ở Tinh hệ": "Bản đồ chỉ để xem; sang tinh cầu khác chỉ bằng pháp trận (Tự hành vẫn tự bay)"): `src/ui/world-map.js`, `src/ui/kh-view.js` không gọi `game.travel` để sang tinh cầu khác (bài thử `tools/truyen-tong.test.mjs` đọc mã hai tệp này). Vẫn đi thẳng như cũ: Tự hành (`pilot.js`), cảnh truyện có `fly`, nút Bí cảnh vào thẳng, vùng Thôn Thiên Mãng, thăm động phủ bạn, tổ đội, trận Khai Tinh, ma hồi sinh.
 - Thêm tinh cầu, dời trận, dời NPC / nhà gần trận: `node tools/truyen-tong.test.mjs` (mọi tinh cầu có trận, vùng đứng đi tới được, không đồ / NPC đứng trên đĩa, thời gian trận 2–5 giây, luồng trận).
+
+## Câu cá (`data/fishing.json`, chủ dự án 24/11/2026 00:38)
+
+Thiết kế, số, chỗ code, việc còn chờ ở `docs/18-CAU-CA.md`. Luật phải giữ khi sửa:
+
+- Linh Thạch từ câu cá chỉ qua máy chủ (`p2d_cau_doi`, trần ngày `p2d_cau_ban`); máy khách không tự cộng Linh Thạch khi bán, trừ chơi khách (`tinhMay` ở
+  `src/game/cau-npc.js` phải giữ cùng luật với `tools/cau-ca-sql.py`: giá × k mũ cảnh giới, không quá trần ngày, rẻ trước). Ngọc khai từ trai do máy chủ quay.
+- Đổi giá thu, trần ngày, bảng khai trong `data/fishing.json` thì chạy lại `python3 tools/cau-ca-sql.py` thành migration MỚI (đổi tên tệp, giữ bản đã áp), thử bằng
+  `node tools/kiem/thu-cau-ca.mjs` trong giao dịch huỷ ngược, rồi mới áp. Đổi giá mồi, cần ở `data/market.json → quick.price` cũng phải đổi `p2d_nl_mua`.
+- Cần câu là nguyên liệu `loai: 'can'`, không rao được trên Chợ Phiên; cá, mồi, cần, châu, món không nằm trong Kho (mục Câu cá riêng).
+- Món ăn là đan (`cave.pills`, `mon: true`): đi qua `usePill`, chung đan độc. Linh khí món phải nằm trong thùng linh khí máy chủ (hiện tối đa 20 000 một món).
+- Thứ tự loài trong `data/fishing.json → fish` là mã hiệu ứng `hu-ca` người khác thấy (`(thứ tự + 1) / 100`): thêm loài mới thì thêm vào CUỐI, không chèn giữa.
+- Ép loài kế tiếp cho bài thử: `game.cauEp` (không dùng trong game thật).

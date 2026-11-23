@@ -10,7 +10,7 @@ import { boDauChoi } from '../ui/tu-vao.js';
 export const KEY_TREO = 'p2d-treo-may';
 
 export function dangBan(game) {   // đang có việc thì không tính là treo không
-  return !!(game.auto || game.pilot || game.fish || game.trip || game.trib?.active || game.player?.meditating);
+  return !!(game.auto || game.pilot || game.fish || game.tuCau || game.trip || game.trib?.active || game.player?.meditating);
 }
 
 // Màn đăng nhập (src/ui/login.js): vừa rời vì treo máy thì trả lời báo (một lần), không thì null

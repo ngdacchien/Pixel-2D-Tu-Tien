@@ -20,10 +20,11 @@ import { renderTiem } from './tiem-nang-view.js';
 import { renderKyNang } from './ky-nang-view.js';
 import { renderThanPhap } from './than-phap-view.js';
 import { renderCongPhap } from './cong-phap-view.js';
+import { renderCau } from './cau-view.js';
 import { patch, patchList } from './morph.js';
 
-const PAGES = [['do', 'ui.nv-tab-trang-bi', 'Trang bị'], ['tiem', 'ui.nv-tu-luyen', 'Huyết mạch'], ['kho', 'ui.nv-tab-kho', 'Kho'], ['lt', 'ui.ic-linh-thu', 'Linh thú'], ['cp', 'ui.nv-tab-cong-phap', 'Công pháp'], ['tt', 'ui.nv-tab-thoi-trang', 'Thời trang'], ['ld', 'ui.k-i-lo-dan', 'Luyện đan']];   // biểu tượng mục; Luyện đan: lò luyện đan (chủ dự án 20/11/2026 13:3x, src/ui/lo-dan-view.js) (ảnh GPT 03:03)
-const SUB0 = { do: 'all', tiem: 'tiem', kho: 'ngoc', lt: 'linh-thu', cp: 'chieu', tt: 'thoi-trang', ld: 'nl' };
+const PAGES = [['do', 'ui.nv-tab-trang-bi', 'Trang bị'], ['tiem', 'ui.nv-tu-luyen', 'Huyết mạch'], ['kho', 'ui.nv-tab-kho', 'Kho'], ['lt', 'ui.ic-linh-thu', 'Linh thú'], ['cp', 'ui.nv-tab-cong-phap', 'Công pháp'], ['ca', 'ui.nv-tab-ca', 'Câu cá'], ['tt', 'ui.nv-tab-thoi-trang', 'Thời trang'], ['ld', 'ui.k-i-lo-dan', 'Luyện đan']];   // biểu tượng mục; Luyện đan: lò luyện đan (chủ dự án 20/11/2026 13:3x, src/ui/lo-dan-view.js) (ảnh GPT 03:03)
+const SUB0 = { do: 'all', tiem: 'tiem', kho: 'ngoc', lt: 'linh-thu', cp: 'chieu', ca: 'ca', tt: 'thoi-trang', ld: 'nl' };
 // Biểu tượng trước nút trong phần chi tiết (bag-detail.js, bag-stock.js viết chữ; ở đây gắn hình theo chữ đầu nút)
 const ACT_ICO = [[/^(Mặc vào|Thay vào)/, 'mac-tot'], [/^Tháo/, 'tab-trang-bi'], [/^Cường hóa/, 'cuong-hoa'], [/^(Khoá|🔒)/, 'khoa'], [/^Bán/, 'ban'], [/^Ghép/, 'ghep'],
   [/^\+ Khảm/, 'kham'], [/^Tẩy luyện/, 'tu-luyen'], [/^Dùng/, 'hoi-mau'], [/^Mua nhanh/, 'lich-su'], [/^Đổi hệ/, 'tho'], [/^Phân giải/, 'st-bao'], [/^Luyện/, 'tab-phap-bao']];
@@ -50,7 +51,7 @@ export function createSelfPanel(game) {
   document.body.append(root);
   const st = { page: 'do', sub: 'all', sel: null, stock: null, coinLog: false, more: false, pickSocket: null, sort: 'moi', qs: false };
   const sub0 = page => (page === 'cp' && pbOn(game) && !knOn(game) ? 'cong-phap' : SUB0[page]);   // hệ pháp bảo mới: mục Chiêu cũ đã ẩn
-  const reset = () => { st.sel = null; st.stock = null; st.coinLog = false; st.more = false; st.pbSel = null; st.knSel = null; st.tpSel = null; st.cpSel = null; };   // kn / tp / cp: tấm chi tiết Kỹ năng, Thân pháp, Công pháp
+  const reset = () => { st.sel = null; st.stock = null; st.coinLog = false; st.more = false; st.pbSel = null; st.knSel = null; st.tpSel = null; st.cpSel = null; st.cauSel = null; };   // kn / tp / cp: tấm chi tiết Kỹ năng, Thân pháp, Công pháp
   function close() { unhost(); root.hidden = true; game.uiOpen = false; reset(); st.pickSocket = null; st.qs = false; }
   x.onclick = close;
   const go = (page, sub) => { st.page = page; st.sub = sub || sub0(page); reset(); st.qs = false; if (page !== 'kho') st.pickSocket = null; render(); };
@@ -115,6 +116,7 @@ export function createSelfPanel(game) {
     if (knTab) { renderKyNang(game, st, mid, bar, changed); return; }
     if (tpTab) { renderThanPhap(game, st, mid, bar); return; }
     if (cpTab) { renderCongPhap(game, st, mid, bar, changed); return; }   // Công pháp: ô như Kho, số thật sau trần (chủ dự án 23/11/2026 12:43, src/ui/cong-phap-view.js)   // Thân pháp: chuỗi liên hoàn đánh thường, hai ô khảm thức (src/ui/than-phap-view.js)
+    if (st.page === 'ca') { renderCau(game, st, mid, bar, changed); return; }   // Câu cá: Cá, Mồi, Cần, Món (src/ui/cau-view.js)
     if (st.page === 'tiem') { renderTiem(game, st, mid, bar, changed); return; }   // Tiềm năng: huyết mạch và điểm tiềm năng (chủ dự án 21/11/2026 17:23, src/ui/tiem-nang-view.js)
     if (st.page === 'ld') { mid.classList.remove('sheet'); bar.hidden = false; renderLoDan(game, st, mid, bar, () => { if (!root.hidden && st.page === 'ld') render(); }); return; }
     const keep = mid.scrollTop, same = mid.classList.contains('sheet') && st.sel != null && st.sel === lastSel;   // vẽ lại cùng món (bấm −/+ ô mua): giữ chỗ đang cuộn

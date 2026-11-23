@@ -1,4 +1,6 @@
 // Khởi động: nạp dữ liệu, dựng màn hình, vòng lặp khung hình.
+import { caIco, laDoCau } from './ui/cau-ico.js';
+import { createCauThe } from './ui/cau-the.js';
 import './core/host-guard.js';
 import { laKhungNgoai } from './core/khung-doc.js';   // máy tính: trang ngoài chỉ là khung dọc ở giữa, game chạy trong khung (23/11/2026)   // chỉ chạy ở tên miền chính, địa chỉ khác chuyển về www.pixel2dtutien.com
 import './core/clock.js';   // đồng hồ tin được: phải nạp trước mọi thứ dùng Date
@@ -152,7 +154,8 @@ async function boot() {
   createMangLeave(game);   // nút Rời đi vùng Thôn Thiên Mãng
   createDuelBtn(game);   // nút Rời đài lúc so tài
   createOtherMenu(game);   // chạm người chơi khác: Trò chuyện / Xem thông tin / Kết bạn
-  game.dialog.iconOf = (k, size) => (k.startsWith('gem:') ? gemIcon(game, k.slice(4), size) : spriteIcon(game, k, 0, size, 'mt-ico', true));   // hình món ở lưới quầy bán (ui/dialog.js)
+  game.dialog.iconOf = (k, size) => (k.startsWith('gem:') ? gemIcon(game, k.slice(4), size) : !game.data.art.sprites[k] && k.startsWith('ui.vk-') && laDoCau(game.data, k.slice(6)) ? caIco(game.data, k.slice(6), size, 'mt-ico') : spriteIcon(game, k, 0, size, 'mt-ico', true));   // hình món ở lưới quầy bán (ui/dialog.js); đồ câu chưa có ảnh GPT: vẽ bằng code (ui/cau-ico.js)
+  createCauThe(game);   // thẻ nhận đồ câu, giữ trên màn tới khi bấm đóng (src/ui/cau-the.js)
   createPvpBtn(game);   // nút Bảo vệ PvP ở Ngoại Vực Vết Nứt (data/pvp.json)
   batPhongHao(game);
   createMangPanel(game);   // bảng boss thế giới Cửu Đầu Thôn Thiên Mãng bên phải (data/thien-mang.json)

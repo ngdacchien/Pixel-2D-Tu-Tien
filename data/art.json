@@ -50916,6 +50916,881 @@
    ],
    "note": "SpriteCook bộ nền 15 mảnh lưới đôi, ô 32 điểm: phố gạch (Thiên Kiếm Tinh ngả tông) (tools/art/sc_tc.py)"
   },
+  "ui.vk-anh-ngu": {
+   "file": "assets/art/ui-vk-anh-ngu.png",
+   "v": "87451556",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá anh-ngu (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-bac-minh-con": {
+   "file": "assets/art/ui-vk-bac-minh-con.png",
+   "v": "4c872c9d",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá bac-minh-con (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-bang-ha": {
+   "file": "assets/art/ui-vk-bang-ha.png",
+   "v": "11dd769e",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá bang-ha (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-bang-loa": {
+   "file": "assets/art/ui-vk-bang-loa.png",
+   "v": "0f74cb4d",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá bang-loa (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-bang-phach-ngu": {
+   "file": "assets/art/ui-vk-bang-phach-ngu.png",
+   "v": "65f82823",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá bang-phach-ngu (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-bi-kip-uot": {
+   "file": "assets/art/ui-vk-bi-kip-uot.png",
+   "v": "e26d0d52",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá bi-kip-uot (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-binh-gom": {
+   "file": "assets/art/ui-vk-binh-gom.png",
+   "v": "b658f72a",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá binh-gom (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-ca-nuong": {
+   "file": "assets/art/ui-vk-ca-nuong.png",
+   "v": "9c9f00e2",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá ca-nuong (ảnh GPT cau-5.png)"
+  },
+  "ui.vk-canh-chua": {
+   "file": "assets/art/ui-vk-canh-chua.png",
+   "v": "f5c03907",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá canh-chua (ảnh GPT cau-5.png)"
+  },
+  "ui.vk-co-bang": {
+   "file": "assets/art/ui-vk-co-bang.png",
+   "v": "ee7a09a1",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá co-bang (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-con-yen": {
+   "file": "assets/art/ui-vk-con-yen.png",
+   "v": "1cf725d6",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá con-yen (ảnh GPT cau-5.png)"
+  },
+  "ui.vk-cua-dong": {
+   "file": "assets/art/ui-vk-cua-dong.png",
+   "v": "0b62cd29",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá cua-dong (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-cuu-vi-ly": {
+   "file": "assets/art/ui-vk-cuu-vi-ly.png",
+   "v": "d3b7770d",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá cuu-vi-ly (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-da-quang": {
+   "file": "assets/art/ui-vk-da-quang.png",
+   "v": "a1f8ca6f",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá da-quang (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-diep-ngu": {
+   "file": "assets/art/ui-vk-diep-ngu.png",
+   "v": "cba71222",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá diep-ngu (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-dinh-hai-can": {
+   "file": "assets/art/ui-vk-dinh-hai-can.png",
+   "v": "2136ccbc",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá dinh-hai-can (ảnh GPT cau-5.png)"
+  },
+  "ui.vk-giay-rach": {
+   "file": "assets/art/ui-vk-giay-rach.png",
+   "v": "7770e1ea",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá giay-rach (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-giun-dat": {
+   "file": "assets/art/ui-vk-giun-dat.png",
+   "v": "62c4b584",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá giun-dat (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-goi-bang": {
+   "file": "assets/art/ui-vk-goi-bang.png",
+   "v": "5f382b6e",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá goi-bang (ảnh GPT cau-5.png)"
+  },
+  "ui.vk-ha-tom": {
+   "file": "assets/art/ui-vk-ha-tom.png",
+   "v": "6bffcf9e",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá ha-tom (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-han-thiet-can": {
+   "file": "assets/art/ui-vk-han-thiet-can.png",
+   "v": "2e4c4be1",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá han-thiet-can (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-hap-la-sen": {
+   "file": "assets/art/ui-vk-hap-la-sen.png",
+   "v": "3021488d",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá hap-la-sen (ảnh GPT cau-5.png)"
+  },
+  "ui.vk-hoa-giai": {
+   "file": "assets/art/ui-vk-hoa-giai.png",
+   "v": "69339eed",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá hoa-giai (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-hoa-lan-ngu": {
+   "file": "assets/art/ui-vk-hoa-lan-ngu.png",
+   "v": "5a641d4d",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá hoa-lan-ngu (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-hoa-trung": {
+   "file": "assets/art/ui-vk-hoa-trung.png",
+   "v": "1f4d4722",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá hoa-trung (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-hu-khong-lan": {
+   "file": "assets/art/ui-vk-hu-khong-lan.png",
+   "v": "a58f7df9",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá hu-khong-lan (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-huyen-chau": {
+   "file": "assets/art/ui-vk-huyen-chau.png",
+   "v": "99e56322",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá huyen-chau (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-huyet-giai": {
+   "file": "assets/art/ui-vk-huyet-giai.png",
+   "v": "c1fc7bbe",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá huyet-giai (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-huyet-nhuc": {
+   "file": "assets/art/ui-vk-huyet-nhuc.png",
+   "v": "decebc84",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá huyet-nhuc (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-huynh-man": {
+   "file": "assets/art/ui-vk-huynh-man.png",
+   "v": "b6e07d8d",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá huynh-man (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-khe-ly": {
+   "file": "assets/art/ui-vk-khe-ly.png",
+   "v": "76a72702",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá khe-ly (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-kho-to": {
+   "file": "assets/art/ui-vk-kho-to.png",
+   "v": "cb77540c",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá kho-to (ảnh GPT cau-5.png)"
+  },
+  "ui.vk-kiem-gay": {
+   "file": "assets/art/ui-vk-kiem-gay.png",
+   "v": "bde9ec33",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá kiem-gay (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-kiem-ngu": {
+   "file": "assets/art/ui-vk-kiem-ngu.png",
+   "v": "cd615c31",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá kiem-ngu (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-kiem-van-ly": {
+   "file": "assets/art/ui-vk-kiem-van-ly.png",
+   "v": "47c02bb1",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá kiem-van-ly (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-kim-long-ha": {
+   "file": "assets/art/ui-vk-kim-long-ha.png",
+   "v": "467ee965",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá kim-long-ha (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-kim-sa": {
+   "file": "assets/art/ui-vk-kim-sa.png",
+   "v": "e09b98ed",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá kim-sa (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-linh-ha": {
+   "file": "assets/art/ui-vk-linh-ha.png",
+   "v": "24d09215",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá linh-ha (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-linh-me": {
+   "file": "assets/art/ui-vk-linh-me.png",
+   "v": "ae01af73",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá linh-me (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-linh-nhat-ngu": {
+   "file": "assets/art/ui-vk-linh-nhat-ngu.png",
+   "v": "10aa554c",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá linh-nhat-ngu (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-loi-ngu": {
+   "file": "assets/art/ui-vk-loi-ngu.png",
+   "v": "a4112906",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá loi-ngu (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-long-bang": {
+   "file": "assets/art/ui-vk-long-bang.png",
+   "v": "73815df0",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá long-bang (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-long-chau": {
+   "file": "assets/art/ui-vk-long-chau.png",
+   "v": "d16f7f3d",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá long-chau (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-long-cot-can": {
+   "file": "assets/art/ui-vk-long-cot-can.png",
+   "v": "1f2a2006",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá long-cot-can (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-long-ha-vuong": {
+   "file": "assets/art/ui-vk-long-ha-vuong.png",
+   "v": "840cbcd5",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá long-ha-vuong (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-long-tien": {
+   "file": "assets/art/ui-vk-long-tien.png",
+   "v": "440ef847",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá long-tien (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-long-tu-ly": {
+   "file": "assets/art/ui-vk-long-tu-ly.png",
+   "v": "8be8c55d",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá long-tu-ly (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-luc-tao-ngu": {
+   "file": "assets/art/ui-vk-luc-tao-ngu.png",
+   "v": "9948b73a",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá luc-tao-ngu (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-luu-ly-ngu": {
+   "file": "assets/art/ui-vk-luu-ly-ngu.png",
+   "v": "b844e464",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá luu-ly-ngu (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-luu-quang-mau": {
+   "file": "assets/art/ui-vk-luu-quang-mau.png",
+   "v": "eb324ed7",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá luu-quang-mau (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-ma-khi-ngu": {
+   "file": "assets/art/ui-vk-ma-khi-ngu.png",
+   "v": "277c6019",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá ma-khi-ngu (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-mac-chuong": {
+   "file": "assets/art/ui-vk-mac-chuong.png",
+   "v": "a3f57c0a",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá mac-chuong (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-ngan-ty-ngu": {
+   "file": "assets/art/ui-vk-ngan-ty-ngu.png",
+   "v": "0a73ff5d",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá ngan-ty-ngu (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-ngoc-linh-can": {
+   "file": "assets/art/ui-vk-ngoc-linh-can.png",
+   "v": "02d05352",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá ngoc-linh-can (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-ngoc-thang": {
+   "file": "assets/art/ui-vk-ngoc-thang.png",
+   "v": "a29f84f4",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá ngoc-thang (ảnh GPT cau-5.png)"
+  },
+  "ui.vk-ngoc-ty": {
+   "file": "assets/art/ui-vk-ngoc-ty.png",
+   "v": "47f004a3",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá ngoc-ty (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-oc-suoi": {
+   "file": "assets/art/ui-vk-oc-suoi.png",
+   "v": "6590d573",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá oc-suoi (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-rong-reu": {
+   "file": "assets/art/ui-vk-rong-reu.png",
+   "v": "16859d47",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá rong-reu (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-ruong-chim": {
+   "file": "assets/art/ui-vk-ruong-chim.png",
+   "v": "0359ffe9",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá ruong-chim (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-so-diep": {
+   "file": "assets/art/ui-vk-so-diep.png",
+   "v": "d41d553f",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá so-diep (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-song-dau-ngu": {
+   "file": "assets/art/ui-vk-song-dau-ngu.png",
+   "v": "ce20d074",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá song-dau-ngu (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-thanh-dang-can": {
+   "file": "assets/art/ui-vk-thanh-dang-can.png",
+   "v": "fea17c53",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá thanh-dang-can (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-thanh-long-ngu": {
+   "file": "assets/art/ui-vk-thanh-long-ngu.png",
+   "v": "137941a4",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá thanh-long-ngu (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-that-thai-ngu": {
+   "file": "assets/art/ui-vk-that-thai-ngu.png",
+   "v": "20e5005c",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá that-thai-ngu (ảnh GPT cau-1.png)"
+  },
+  "ui.vk-thien-mach-ngu": {
+   "file": "assets/art/ui-vk-thien-mach-ngu.png",
+   "v": "274b67d2",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá thien-mach-ngu (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-thien-tam-can": {
+   "file": "assets/art/ui-vk-thien-tam-can.png",
+   "v": "3627def0",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá thien-tam-can (ảnh GPT cau-5.png)"
+  },
+  "ui.vk-thien-thuy-mau": {
+   "file": "assets/art/ui-vk-thien-thuy-mau.png",
+   "v": "ec51912a",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá thien-thuy-mau (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-tinh-sa": {
+   "file": "assets/art/ui-vk-tinh-sa.png",
+   "v": "15294487",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá tinh-sa (ảnh GPT cau-4.png)"
+  },
+  "ui.vk-tinh-sa-ngu": {
+   "file": "assets/art/ui-vk-tinh-sa-ngu.png",
+   "v": "40f1cde8",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá tinh-sa-ngu (ảnh GPT cau-2.png)"
+  },
+  "ui.vk-trai-huyen": {
+   "file": "assets/art/ui-vk-trai-huyen.png",
+   "v": "ab4b80c3",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá trai-huyen (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-trai-song": {
+   "file": "assets/art/ui-vk-trai-song.png",
+   "v": "5d9e015b",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá trai-song (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-tran-chau": {
+   "file": "assets/art/ui-vk-tran-chau.png",
+   "v": "9cc383a2",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá tran-chau (ảnh GPT cau-3.png)"
+  },
+  "ui.vk-truc-can": {
+   "file": "assets/art/ui-vk-truc-can.png",
+   "v": "05e6b18f",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "câu cá truc-can (ảnh GPT cau-4.png)"  },
   "tv.bach-luyen": {
    "file": "assets/art/tv-bach-luyen.png",
    "v": "eb335e48",

@@ -78,7 +78,7 @@ try {
   const matOk = id => cave.materials[id] || items.materials[id];
   need(maps[cave.map], `cave.map: bản đồ "${cave.map}" không có`);
   for (const [mob, l] of Object.entries(cave.mat_drops)) { need(mobs[mob], `cave.mat_drops: quái "${mob}" không có`); for (const [m] of l) need(matOk(m), `cave.mat_drops/${mob}: nguyên liệu "${m}" không có`); }
-  for (const [id, p] of Object.entries(cave.pills)) for (const m of Object.keys(p.recipe)) need(matOk(m), `cave.pills/${id}: nguyên liệu "${m}" không có`);
+  for (const [id, p] of Object.entries(cave.pills)) { need(p.recipe || (p.mon && read('fishing.json').mon[id]), `cave.pills/${id}: thiếu công thức (món cá phải có trong fishing.json → mon)`); for (const m of Object.keys(p.recipe || {})) need(matOk(m), `cave.pills/${id}: nguyên liệu "${m}" không có`); }
   for (const r of cave.forge) { need(items.rarities.some(x => x.id === r.min_rarity), `cave.forge/${r.id}: độ hiếm không có`); for (const m of Object.keys(r.cost)) need(matOk(m), `cave.forge/${r.id}: nguyên liệu "${m}" không có`); }
   need(cave.pills[cave.pill_button], 'cave: pill_button không có');
   const gd = read('garden.json');
@@ -463,7 +463,7 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
 
 // Trang ẩn thì tắt tiếng (src/core/audio.js), treo máy không làm gì thì về màn đăng nhập (src/game/treo-may.js), bảng Công pháp hiện số thật
 // sau trần (src/game/cong-phap-that.js); chủ dự án 23/11/2026 12:43
-for (const t of ['am-thanh-an', 'treo-may', 'cong-phap-that', 'tran-chi-so', 'ho-so', 'luc-chien', 'truyen-tong', 'pvp-yeu', 'phong-hao']) {   // tran-chi-so: chữ "trần" của chỉ số % (23/11/2026 19:1x); truyen-tong: pháp trận truyền tống (23/11/2026 19:31); pvp-yeu: hạ người kém một đại cảnh giới không ai mất / được gì (23/11/2026 20:4x)   // phong-hao: phong hào trước tên theo hạng bảng Sức mạnh / Ma hóa (23/11/2026 22:47)
+for (const t of ['am-thanh-an', 'treo-may', 'cong-phap-that', 'tran-chi-so', 'ho-so', 'luc-chien', 'truyen-tong', 'pvp-yeu', 'phong-hao', 'cau-ca']) {   // cau-ca: câu cá (24/11/2026)   // tran-chi-so: chữ "trần" của chỉ số % (23/11/2026 19:1x); truyen-tong: pháp trận truyền tống (23/11/2026 19:31); pvp-yeu: hạ người kém một đại cảnh giới không ai mất / được gì (23/11/2026 20:4x)   // phong-hao: phong hào trước tên theo hạng bảng Sức mạnh / Ma hóa (23/11/2026 22:47)
   const r = spawnSync(process.execPath, [join('tools', `${t}.test.mjs`)], { encoding: 'utf8' });
   if (r.status !== 0) errors.push(`${t}: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }

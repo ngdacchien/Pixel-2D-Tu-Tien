@@ -37,6 +37,7 @@ NPCS = [
     ('van-bao', 86, 74.2), ('chu-cho', 96, 74.2), ('to-doi', 69.5, 85, {'need': 'mo-bi-canh'}), ('tieu-phu', 96, 44.6),
     ('lo-dan-su', 80.5, 79.6), ('dan-duoc-su', 86.5, 79.6), ('duoc-thuong', 92.5, 79.6), ('luyen-khi-su', 98.5, 79.6),   # 20/11/2026 14:5x, 16:1x Luyện Khí Sư: thay 4 NPC đồ cũ bán trùng đồ
     ('dc-kim-bao-nam', 84.4, 86.3), ('dc-kim-bao-nu', 90.9, 86.3), ('dc-thien-kiem-bao-nam', 57, 45.6), ('dc-thien-kiem-bao-nu', 70, 106),
+    ('lao-ngu-ong', 39.2, 99.6),   # 24/11/2026: Lão Ngư Ông ở Bến Câu Bích Thủy, bán mồi, cần, thu mua đồ câu (src/game/cau-npc.js); cách mép nước đủ xa để chỗ câu vẫn là nút Thả câu
 ]
 GATES = {'bi-canh': (92, 108), 'dong-phu': (20, 76)}   # ô P: cổng riêng ngoài phố (luật pháp trận); công trình cổng đứng ngay trên ô P, mặt quay xuống nam
 DA_TOA = [(58, 47), (22, 78)]                          # ô M bồ đoàn: sân tông môn (tự hành ngồi ở đây), trước động phủ

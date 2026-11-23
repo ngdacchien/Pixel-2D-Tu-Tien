@@ -32,6 +32,38 @@ ROWS = {
                         ['thai-hu-quyet', 'canh-kim-tu-linh', 'thanh-moc-duong-linh', 'bich-hai-hoi-linh', 'xich-viem-luyen-linh', 'hau-tho-tang-linh', 'van-linh-quy-nguyen']],
     'nguyen-lieu-1.png': [['linh-thao', 'yeu-huyet', 'hoa-linh-chi'], ['ngoc-lo-hoa', 'linh-mach', 'linh-dau', 'hong-qua', 'kim-tieu', 'tu-van-sam', 'thai-hu-lien']],
 }
+# câu cá (chủ dự án 24/11/2026 03:54 gửi 5 bảng theo tools/art/nguon/ai/cau-ca/lenh-gpt.md): lưới đều, nền trong suốt, mỗi ô một món
+# theo thứ tự trái sang phải, trên xuống dưới; cắt theo ô (quầng sáng các ô chạm nhau nên không dò dải trống), thu về cạnh ONE_S
+LUOI = {
+    'cau-1.png': (4, 'ngan-ty-ngu luc-tao-ngu kiem-ngu diep-ngu anh-ngu khe-ly song-dau-ngu luu-ly-ngu loi-ngu huynh-man hoa-lan-ngu bang-phach-ngu ma-khi-ngu kiem-van-ly that-thai-ngu long-tu-ly'),
+    'cau-2.png': (4, 'tinh-sa-ngu hu-khong-lan linh-nhat-ngu cuu-vi-ly thien-mach-ngu bac-minh-con thanh-long-ngu ha-tom linh-ha kim-long-ha long-ha-vuong cua-dong hoa-giai huyet-giai oc-suoi bang-loa'),
+    'cau-3.png': (4, 'luu-quang-mau thien-thuy-mau mac-chuong trai-song so-diep trai-huyen co-bang long-bang tran-chau huyen-chau long-chau giay-rach rong-reu binh-gom kiem-gay bi-kip-uot'),
+    'cau-4.png': (4, 'ruong-chim ngoc-ty giun-dat linh-me hoa-trung bang-ha kim-sa da-quang huyet-nhuc tinh-sa long-tien truc-can thanh-dang-can han-thiet-can ngoc-linh-can long-cot-can'),
+    'cau-5.png': (3, 'thien-tam-can dinh-hai-can ca-nuong canh-chua hap-la-sen kho-to goi-bang ngoc-thang con-yen'),
+}
+
+
+def build_luoi(save):
+    n = 0
+    for f, (k, ten) in LUOI.items():
+        if not (SRC / f).exists(): continue
+        a = np.array(Image.open(SRC / f).convert('RGBA')); a[:, :, 3] = np.where(a[:, :, 3] >= 64, a[:, :, 3], 0)
+        H, W = a.shape[:2]
+        for i, m in enumerate(ten.split()):
+            r, c = divmod(i, k); o = a[r * H // k:(r + 1) * H // k, c * W // k:(c + 1) * W // k]
+            lab, nl = nd.label(o[:, :, 3] > 0)
+            if nl:   # chỉ giữ khối lớn (bỏ vụn quầng của ô bên cạnh lấn sang)
+                cnt = nd.sum(np.ones_like(lab), lab, range(1, nl + 1)); keep = np.isin(lab, [j + 1 for j, v in enumerate(cnt) if v >= cnt.max() * 0.04])
+                o = o.copy(); o[~keep] = 0
+            ys, xs = np.nonzero(o[:, :, 3]); c2 = o[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+            S = max(c2.shape[:2]); sq = np.zeros((S, S, 4), np.uint8)
+            oy, ox = (S - c2.shape[0]) // 2, (S - c2.shape[1]) // 2; sq[oy:oy + c2.shape[0], ox:ox + c2.shape[1]] = c2
+            sq = np.array(Image.fromarray(sq).resize((ONE_S, ONE_S), Image.LANCZOS))
+            cv = Canvas(ONE_S, ONE_S); cv.a = np.ascontiguousarray(sq)
+            save('ui.vk-' + m, [cv], (ONE_S // 2, ONE_S // 2), f'câu cá {m} (ảnh GPT {f})'); n += 1
+    return n
+
+
 # món lẻ một ảnh một món (chủ dự án 04/11/2026 21:46: Hồi Linh Đan), thu về cạnh ONE_S như các đan khác trên dan-1.png
 ONE = {'hoi-linh-dan.png': 'hoi-linh-dan'}
 ONE_S = 360
@@ -117,4 +149,4 @@ def build(save):
     ys, xs = np.nonzero(a[:, :, 3] >= 64); c = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.uint8)
     cv = Canvas(c.shape[1], c.shape[0]); cv.a = np.ascontiguousarray(c)
     save('ui.vk-be-ca', [cv], (c.shape[1] // 2, c.shape[0]), 'bể cá động phủ (ảnh GPT be-ca.png)'); n += 1
-    return n
+    return n + build_luoi(save)

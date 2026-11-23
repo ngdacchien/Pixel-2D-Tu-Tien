@@ -57,6 +57,9 @@ jobs:
       # Gục, hồi sinh, vào game (24/11/2026 00:28): chờ 5 giây thân hoá đen, về pháp trận tông môn / Thiên Kiếm Tinh, tải lại cùng thẻ giữ chỗ cũ
       - run: node ../tools/kiem/hoi-sinh.thu.mjs
         working-directory: _site
+      # Câu cá (24/11/2026, docs/18-CAU-CA.md): nước thật, cá bay về tay, thẻ nhận ở lại, giằng co, đứt dây, mục Câu cá, Lão Ngư Ông bán / khai trai, Tự câu
+      - run: node ../tools/kiem/cau-ca.thu.mjs
+        working-directory: _site
       # Quái chung (đã bật 21/11/2026): hai máy cùng tinh cầu qua phòng giả chạy đúng mã cloud/src/quai.js: máu chung, chia công, hồi sinh
       - run: node ../tools/quai-chung.thu.mjs
         working-directory: _site

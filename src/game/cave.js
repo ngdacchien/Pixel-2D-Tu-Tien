@@ -97,6 +97,7 @@ export function usePill(game, id) {
     p.mp = Math.min(mx, (p.mp ?? 0) + mx * u.mana);
     msg = `+${Math.round(mx * u.mana)} linh lực`;
   } else if (u.qi) {
+    if (u.realm && (save.realm || 0) < u.realm) return null;   // món cá phẩm cao (data/cave.json pills mon): đủ cảnh giới mới ăn được
     const rate = qiPillRate(game), day = new Date().toDateString(), L = data.cave.qi_pill_day;
     save.qiPill = { day, n: qiPillUsed(game) + 1 };
     save.pills[id]--;
