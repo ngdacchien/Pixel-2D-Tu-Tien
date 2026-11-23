@@ -91,6 +91,16 @@ for (const kind of ['xuyen', ...Object.keys(S.thuc)]) {
   }
   MOT[kind] = tong / (LAN[kind] || 1);
 }
+// Số sát thương đổi màu theo nhát (23/11/2026, src/game/so-nay.js): mọi lần trúng của thức mang đúng nhát thứ mấy và cờ nhát cuối đã truyền vào.
+// Bản đầu đặt hai giá trị ấy vào I.nhat / I.cuoi, trùng tên Bách Thứ đang dùng: số của Bách Thứ ở nhát 4 bung vàng như nhát cuối.
+for (const kind of ['xuyen', ...Object.keys(S.thuc)]) for (const [i, cuoi] of [[3, false], [4, true]]) {
+  const G = san(), ds = [];
+  G.tpTrung = (game, m, dmg, opt) => ds.push(opt);
+  tpTao(G, kind, G.player, {}, 0, true, { dmg: 1, R: 36, tg: G.mobs[0], nhat: i, cuoi });
+  for (let t = 0; G.tpFx.length && t < 3; t += 1 / 60) { tpTick(G, 1 / 60); G.time += 1 / 60; }
+  const sai = ds.find(o => o.nhat !== i || o.cuoi !== cuoi);
+  assert.ok(ds.length && !sai, `${kind}: lần trúng mang nhát ${JSON.stringify(sai?.nhat)}, cuối ${JSON.stringify(sai?.cuoi)} (phải nhát ${i}, cuối ${cuoi})`);
+}
 const N = S.nhat[2], A = S.thuc;
 const gan = (a, b, tol, ten) => assert.ok(Math.abs(a - b) <= tol, `${ten}: ${a.toFixed(2)} lần nhát chém, khai ${b.toFixed(2)}`);
 gan(MOT.xuyen, N.lan * N.mul, 0.01, 'xuyên');
