@@ -179,6 +179,7 @@
   "linh-thao": {"name": "linh thảo", "color": "#9af0a8", "base": "#2f7a44"},
   "hoa-tinh-thach": {"name": "hỏa tinh thạch", "color": "#ffb03a", "base": "#8a2a1a"}, "bang-tam": {"name": "băng tâm", "color": "#e8f8ff", "base": "#3a7ab8"}, "ngoc-cau-cuu": {"name": "ngọc bài cầu cứu", "color": "#ffe27a", "base": "#6a4a2a"},
   "linh-quang": {"name": "đốm linh quang", "color": "#d8ffb0", "base": "#3a7a2a"},
+  "nam-sang": {"name": "nấm phát sáng", "color": "#8ae8ff", "base": "#2a5a6a", "hinh": "nam"},
   "suong-mai": {"name": "giọt sương mai", "color": "#bff4ff", "base": "#3a6a8a"},
   "manh-kiem": {"name": "mảnh kiếm gãy", "color": "#e8f0ff", "base": "#6a6a7a"},
   "kim-sa-tinh": {"name": "kim sa tinh", "color": "#ffd24a", "base": "#8a6a2a"},

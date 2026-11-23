@@ -168,7 +168,7 @@ export function createStory(game) {
       if (a.wait) await new Promise(r => setTimeout(r, a.wait * 1000));
     }
     else if (a.kill_all) { for (const m of g.mobs) m.dead = true; g.mobs = []; g.bullets = []; }
-    else if (a.npc_add) g.addNpc(a.npc_add, a.near_player ? null : a.at);
+    else if (a.npc_add) { if (!g.npcs.some(n => n.id === a.npc_add)) g.addNpc(a.npc_add, a.near_player ? null : a.at); }   // đã đứng trên bản đồ (cờ need của bản đồ; mở lại game giữa bước làm lại lệnh) thì không thêm bản thứ hai. Muốn dời chỗ: npc_remove trước
     else if (a.stand_by) {   // dàn cảnh: đặt người chơi đứng ngay trước NPC, quay mặt vào (báo cáo #12: nhận kiếm mà đứng xa người trao)
       const n = g.npcs.find(e => e.id === a.stand_by), T = g.map.T || 16;
       if (n && g.player) { const p = g.map.freeNear(Math.floor(n.x / T), Math.floor(n.y / T) + 2, 1, 6); g.player.x = p.x; g.player.y = p.y; g.player.face = { x: 0, y: -1 }; }

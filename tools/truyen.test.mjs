@@ -104,7 +104,7 @@ for (const t of Object.keys(T.kq)) assert.ok(PB.types[t], `khẩu quyết cho lo
 // nào cũng được một nhiệm vụ dạy, kỹ năng theo hệ đủ năm hệ; ghép sách và khảm tính chất đúng khuôn; tiếng của màn lễ huyết mạch có trong sounds.json
 {
   const daDay = new Set(S.steps.flatMap(st => (st.do || []).map(a => a.ky_nang).filter(Boolean))), cos = new Set(), C = KN.chieu, he = Object.keys(elements).filter(k => !k.startsWith('_'));
-  const CAN = { projectile: ['speed', 'range', 'radius'], multi: ['speed', 'range', 'radius', 'count', 'spread'], aoe: ['radius'], dash: ['dist'] };
+  const CAN = { projectile: ['speed', 'range', 'radius'], multi: ['speed', 'range', 'radius', 'count', 'spread'], aoe: ['radius'], dash: ['dist'], zone: ['radius', 'dur', 'tick'] };   // zone: vùng kéo dài (src/game/zones.js), Mẫu Thụ Tán 23/11/2026
   for (const [id, c] of Object.entries(C)) {
     assert.ok(!skills[id], `kỹ năng ${id} trùng mã với một chiêu cũ trong data/skills.json`);
     assert.ok(c.name && c.desc && c.day && CAN[c.type] && c.cd >= 6 && c.mp > 0 && c.mult > 0 && c.mult <= 1 && /^#[0-9a-f]{6}$/i.test(c.color), `kỹ năng ${id}: thiếu tên, mô tả, người dạy, kiểu, hồi chiêu ≥ 6 giây, linh lực, sát thương ≤ 1 hoặc màu`);

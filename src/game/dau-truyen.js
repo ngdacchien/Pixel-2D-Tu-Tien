@@ -7,6 +7,9 @@
 //   bat  một cái bát mẻ rửa sạch, thỉnh thoảng loé lên (bát của Mặc Ảnh trước cửa Hắc Phong Động)
 //   bat-canh  cái bát ấy có canh: mặt canh vàng, hơi nóng bốc lên uốn lượn
 //   giay  một chiếc giày nhỏ, mũi quay ra đường (lệ làng Thanh Khê: để người đi xa biết lối về)
+//   nam   một cây nấm phát sáng cắm xuống đất (đèn mọc từ đất, lối vào Làng Tinh Linh), có quầng sáng, bào tử bay lên
+//   re    rễ Cây mẹ trồi lên khỏi đất ở đầu Làng Tinh Linh, một đốm nhựa sáng chạy dọc thân rễ như mạch đang đập
+//   mam   một cái mầm hai lá, lay theo gió (hạt Cây mẹ gieo cạnh quả chuông Thiên Kiếm)
 // Một cờ có thể có nhiều dấu (bếp và mấy ngọn đèn quanh trại): mỗi dấu là một cặp cờ + chỗ đặt.
 // Cờ tắt (unflag) thì dấu cũng mất ở nhịp kế.
 import { addFx } from './combat.js';
@@ -73,8 +76,53 @@ const VE = {
     if (anh) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.6; ctx.fillStyle = '#fff6d8'; ctx.fillRect(x + 1, y, 2, 1); }
     ctx.restore();
   },
+  nam(ctx, f, k, game) { veNam(ctx, Math.round(f.x), Math.round(f.y), f.color, game.time || 0, f.seed); },
+  re(ctx, f, k, game) {
+    const t = game.time || 0, x = Math.round(f.x), y = Math.round(f.y);
+    const cao = i => Math.round(Math.sin(i / 18 * Math.PI) * 5);   // vòm rễ: từ đất trồi lên rồi cắm xuống, dài 18 điểm ảnh
+    ctx.save();
+    for (let i = 0; i <= 18; i++) {
+      const px = x - 9 + i, py = y - cao(i), day = i > 3 && i < 15 ? 3 : 2;
+      ctx.fillStyle = '#2a1c12'; ctx.fillRect(px, py - 1, 1, day + 1);   // viền tối
+      ctx.fillStyle = '#5a3e26'; ctx.fillRect(px, py, 1, day - 1);   // thân rễ
+      if (i % 5 === 2) { ctx.fillStyle = '#4f7a3a'; ctx.fillRect(px, py - 1, 1, 1); }   // rêu
+    }
+    ctx.fillStyle = '#2a1c12'; ctx.fillRect(x + 5, y - 1, 6, 2); ctx.fillStyle = '#5a3e26'; ctx.fillRect(x + 6, y - 1, 4, 1);   // rễ con bò ra bên phải
+    ctx.globalCompositeOperation = 'lighter';
+    const q = (t * 0.32 + f.seed * 0.013) % 1, i = Math.floor(q * 19);   // đốm nhựa chạy dọc rễ
+    ctx.globalAlpha = 0.9 * Math.sin(q * Math.PI); ctx.fillStyle = f.color; ctx.fillRect(x - 9 + i, y - cao(i), 1, 1);
+    ctx.globalAlpha = 0.35 * Math.sin(q * Math.PI); ctx.fillRect(x - 10 + i, y - cao(i) - 1, 3, 3);
+    ctx.globalAlpha = 0.12 + 0.06 * Math.sin(t * 1.6 + f.seed); ctx.fillRect(x - 8, y - 5, 17, 5);   // cả rễ ấm lên rồi dịu theo nhịp thở chậm
+    ctx.restore();
+  },
+  mam(ctx, f, k, game) {
+    const t = game.time || 0, x = Math.round(f.x), y = Math.round(f.y), lay = Math.sin(t * 1.7 + f.seed) * 1.2, dx = Math.round(lay);
+    ctx.save();
+    ctx.fillStyle = '#2a1c12'; ctx.fillRect(x - 3, y, 7, 1); ctx.fillStyle = '#4a3220'; ctx.fillRect(x - 2, y - 1, 5, 1);   // ụ đất mới vun
+    ctx.fillStyle = '#3f7a3a'; ctx.fillRect(x, y - 4, 1, 3); ctx.fillRect(x + (dx > 0 ? 1 : 0), y - 6, 1, 2);   // thân mầm, ngọn nghiêng theo gió
+    ctx.fillStyle = f.color; ctx.fillRect(x - 3 + dx, y - 7, 3, 1); ctx.fillRect(x - 2 + dx, y - 8, 2, 1);   // lá trái
+    ctx.fillRect(x + 1 + dx, y - 6, 3, 1); ctx.fillRect(x + 2 + dx, y - 7, 2, 1);   // lá phải
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.1 + 0.06 * Math.sin(t * 1.1 + f.seed); ctx.fillRect(x - 4 + dx, y - 9, 9, 7);   // ánh xanh rất nhẹ quanh lá
+    ctx.restore();
+  },
 };
-const SANG = { nen: 1, bep: 1 };   // kiểu dấu có quầng sáng trong bóng tối
+const SANG = { nen: 1, bep: 1, nam: 1 };   // kiểu dấu có quầng sáng trong bóng tối
+
+// Nấm phát sáng (dấu nam; vật nhặt nấm phát sáng trên đất cũng vẽ bằng hàm này, src/render/draw-loot.js): một cây to, một cây nhỏ, mũ sáng, bào tử bay lên
+export function veNam(ctx, x, y, mau, t, seed = 0) {
+  ctx.save();
+  ctx.fillStyle = '#1e2a30'; ctx.fillRect(x - 1, y - 4, 3, 4); ctx.fillRect(x + 3, y - 2, 2, 2);   // viền chân nấm
+  ctx.fillStyle = '#d8e8e0'; ctx.fillRect(x, y - 4, 1, 4); ctx.fillRect(x + 3, y - 2, 1, 2);   // chân nấm
+  ctx.fillStyle = '#1e2a30'; ctx.fillRect(x - 4, y - 6, 9, 2); ctx.fillRect(x - 3, y - 7, 7, 1); ctx.fillRect(x + 2, y - 3, 4, 1);   // viền mũ
+  ctx.fillStyle = mau; ctx.fillRect(x - 3, y - 6, 7, 1); ctx.fillRect(x - 2, y - 7, 5, 1); ctx.fillRect(x + 3, y - 3, 2, 1);   // mũ nấm
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(x - 1, y - 7, 1, 1); ctx.fillRect(x + 2, y - 6, 1, 1);   // đốm trắng trên mũ
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = 0.2 + 0.08 * Math.sin(t * 2.2 + seed); ctx.fillStyle = mau; ctx.fillRect(x - 6, y - 9, 13, 8);   // quầng sáng
+  for (let i = 0; i < 2; i++) { const q = (t * 0.28 + i * 0.5 + seed * 0.017) % 1;   // bào tử bay lên rồi tan
+    ctx.globalAlpha = (1 - q) * 0.8; ctx.fillRect(Math.round(x - 2 + i * 4 + Math.sin(q * 5 + i) * 2), Math.round(y - 8 - q * 12), 1, 1); }
+  ctx.restore();
+}
 export const DAU_KIEU = Object.keys(VE);
 
 export function createDauTruyen(game) {

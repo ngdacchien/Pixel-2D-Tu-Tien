@@ -19,6 +19,10 @@
   "liep-phong": {
    "co": "kn-liep-phong",
    "id": "liep-phong-bo"
+  },
+  "mau-thu": {
+   "co": "kn-mau-thu",
+   "id": "mau-thu-tan"
   }
  },
  "kham": {
@@ -265,6 +269,23 @@
    "dist": 72,
    "color": "#ffb060",
    "desc": "Bước chân của A Lực, thợ săn Xích Diễm: lao tới, chém xuyên mọi quái trên đường."
+  },
+  "mau-thu-tan": {
+   "name": "Mẫu Thụ Tán",
+   "day": "Thanh Diệp",
+   "hinh": "thanh-moc-vuc",
+   "fx": "vine",
+   "type": "zone",
+   "cd": 16,
+   "mp": 24,
+   "mult": 0.14,
+   "radius": 40,
+   "dur": 5,
+   "tick": 0.5,
+   "heal": 0.012,
+   "slow": 1,
+   "color": "#7ae08a",
+   "desc": "Thức của người giữ rễ, Diệp Nương dạy Thanh Diệp từ thuở bé: tán Cây mẹ che xuống quanh mình, quái bên dưới bị rễ níu chân và mất máu dần, đứng dưới tán thì được hồi máu."
   }
  }
 }
