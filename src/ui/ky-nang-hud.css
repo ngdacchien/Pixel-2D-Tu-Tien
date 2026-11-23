@@ -21,8 +21,13 @@ html body.hud-bang #buttons :is(#btn-k0, #btn-k1, #btn-k2) { right: calc(var(--s
 html body.hud-bang.co-kn #buttons #btn-dash { right: calc(var(--sr) + 6px + 42px + 8px) !important; }
 html body.hud-bang.co-kn #buttons #btn-auto { right: calc(var(--sr) + 6px + 42px + 8px + var(--tron) + 6px) !important; }
 html body.hud-bang.co-kn #btn-act { right: calc(var(--sr) + 6px + 42px + 10px) !important; }
+/* Ô Động phủ (chỉ ở động phủ, src/ui/hud-khung.css) lùi theo Lướt, Tự đánh, kẻo nằm dưới Tự đánh (chủ dự án 23/11/2026 12:43) */
+html body.hud-bang.co-kn #hud .hud-btns > button.tron#hud-home { right: calc(var(--sr) + 6px + 42px + 8px + 2 * (var(--tron) + 6px)) !important; }
 /* đang có khung thoại thì ẩn như các nút đánh khác */
 body:has(#dialog:not([hidden])) #buttons :is(#btn-k0, #btn-k1, #btn-k2) { visibility: hidden; }
+/* Đang mở bảng (Trò chuyện, Nhân vật, Kho...) hay Túi đồ: nút kỹ năng tròn, Cưỡi / Bay, Đan, Lướt, nút việc xuống dưới bảng (ẩn), không đè lên ô gõ,
+   lưới của bảng. Chủ dự án 23/11/2026 12:43: "ấn tin nhắn thì mấy khung skill và nút cưỡi bay cho nó xuống dưới". Tự đánh đã ẩn ở src/ui/docks.css. */
+body:has(.panel:not([hidden]), #bag:not([hidden])) #buttons :is(#btn-k0, #btn-k1, #btn-k2, #btn-ride, #btn-fly, #btn-pill, #btn-dash, #btn-act) { visibility: hidden; }
 /* Mục Kỹ năng trong bảng Nhân vật → Công pháp (src/ui/ky-nang-view.js): ba ô đang mang, danh sách kỹ năng, chạm một kỹ năng để mở phần sách và khảm */
 .knv { display: flex; flex-direction: column; gap: 5px; padding: 6px 6px 8px; color: #efe9dc; font-size: 11px; line-height: 1.3; }
 .knv-o { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }

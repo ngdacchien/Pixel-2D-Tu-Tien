@@ -113,7 +113,7 @@
  },
  "text": {
   "tab": "Kỹ năng",
-  "sub": "Chọn ô rồi chạm kỹ năng để mang",
+  "sub": "Chạm một kỹ năng để xem chi tiết và mang vào ô",
   "chua": "Chưa học kỹ năng nào. Kỹ năng mở dần theo nhiệm vụ chính.",
   "khoa_truyen": "mở theo nhiệm vụ chính",
   "hoc_nhan": "Lĩnh ngộ kỹ năng",
@@ -135,9 +135,18 @@
   "ton": "tốn {x} linh lực",
   "chua_mang": "Ô {i}",
   "trong": "Sách trống: {n} cuốn (chép vào kỹ năng nào cũng được)",
+  "trong_ngan": "Sách trống ×{n}",
+  "ghep_ngan": "Ghép sách",
+  "chep_ngan": "Chép sách trống",
+  "nho_dang": "đang mang",
+  "nho_trong": "trống",
+  "mang_o": "Ô {i}",
+  "dang_o": "Đang ở ô {i}",
+  "mo_khi": "Mở theo nhiệm vụ chính: {ai} truyền",
   "chep": "Chép sách trống vào {ten}",
   "moc_toast": "Xong nhiệm vụ chính {nv}: nhận {n} sách kỹ năng trống. Mở Túi đồ → Công pháp → Kỹ năng để chép."
  },
+ "khung": [1, 3, 5, 7, 9, 10], "_khung": "Khung ô kỹ năng trong bảng Nhân vật → Công pháp → Kỹ năng theo cấp sách (chủ dự án 23/11/2026 12:43): cấp từ mốc thứ i trở lên dùng khung phẩm thứ i của items.line_tiers.",
  "sach": {
   "ghep": 2,
   "max": 10,

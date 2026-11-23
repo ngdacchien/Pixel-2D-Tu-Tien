@@ -1,6 +1,8 @@
 {
  "_note": "Công pháp: mỗi cuốn một hệ (el), tính vào bộ Đạo Vận khi cùng hệ linh căn. mang tối đa slots cuốn. Mỗi cấp cộng per_level (cùng tên chỉ số với items.stats; thêm lifesteal % hút máu, thorns % phản đòn, regen máu/giây). Công pháp đang mang nhận kinh nghiệm bằng linh khí người chơi thu được; cấp n cần exp_base × n^exp_pow. Rơi ở quái theo drops (tỉ lệ), boss chắc chắn rơi theo boss_drops.",
  "slots": 3,
+ "text": {"tong": "Đang nhận từ công pháp", "ghi": "Chạm một cuốn để xem chỉ số thật và mang vào ô", "chua": "Chưa có công pháp. Bí kíp rơi từ boss và quái mạnh.", "o": "Ô {i}", "trong": "trống", "dang_mang": "đang mang", "tang": "Tầng {lv}/{max}", "he": "hệ {he}", "kn": "Kinh nghiệm {a}/{b} (mang theo để tu)", "vien_man": "Đã viên mãn.", "cong": "Cộng theo tầng hiện tại", "nhan": "nhận {x}", "tran": "Cả công pháp cộng tối đa: {ds}", "them": "mang thêm: {x}", "them0": "đã chạm trần", "tran_ngan": "trần", "chi_so": {"atk_pct": "Công", "hp_pct": "Sinh lực", "def_pct": "Thủ", "crit": "Bạo kích", "crit_dmg": "ST bạo", "cdr": "Hồi chiêu", "lifesteal": "Hút máu", "thorns": "Phản đòn", "speed": "Tốc chạy", "qi_gain": "Tốc tu", "regen_pct": "Hồi máu/giây", "mp_pct": "Linh lực", "mp_regen": "Hồi linh lực/giây"}},
+ "khung": [1, 3, 5, 7, 9, 10], "_khung": "Khung ô công pháp trong bảng Nhân vật → Công pháp theo tầng (chủ dự án 23/11/2026 12:43: ô nhỏ như kho trang bị): tầng từ mốc thứ i trở lên dùng khung phẩm thứ i của items.line_tiers (Phàm lục, Linh lam, Huyền tím, Địa cam, Thiên vàng, Tiên đỏ).",
  "max_level": 10,
  "exp_base": 40,
  "exp_pow": 1.6,

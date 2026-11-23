@@ -6,7 +6,7 @@
 import { pbOn } from '../game/phap-bao.js';
 import { knOn } from '../game/ky-nang.js';
 import { el, icon, powerGain } from './bag-detail.js';
-import { renderGemGrid, renderMatGrid, renderPillGrid } from './bag-stock.js';
+import { renderGemGrid, renderMatGrid, renderPillGrid, matEmpty } from './bag-stock.js';
 import { gradeColor, gradeId, uiIco, socketCol } from './self-gear.js';
 import { kySocket } from '../game/ky-ngoc.js';
 import { mungSocket } from './mung-them.js';   // màn mừng khảm ngọc (docs/10-CAI-HON.md việc 4b)
@@ -65,6 +65,31 @@ function gearGrid(game, st, box, refresh) {
   const mo = moTile(game, refresh); if (mo) box.append(mo);   // ô khoá "+": mở thêm ô bằng Linh Thạch (src/ui/bag-mo.js)
 }
 
+// Kho (Ngọc, Nguyên liệu, Cá, Đan): dựng lại ô thành ô như kho trang bị (chủ dự án 23/11/2026 12:43: "đồ hoạ đồng bộ khung trong kho, ảnh
+// kho 1 đang làm rất tốt"): khung ảnh theo phẩm (data-o, như .sv-bagc), hình giữa lòng khung, số lượng góc dưới, ngọc có cấp góc trên;
+// lấp ô trống tới đủ lưới như kho trang bị. Ngọc cấp thấp vẽ nhỏ trong tấm 28 điểm (tools/art/gems_ai.py): phóng cho cỡ nhìn gần đều nhau.
+function khoO(grid) {
+  const cells = [...grid.querySelectorAll('.item.stock')];
+  for (const c of cells) {
+    const t = el('button', 'sv-stk' + (c.classList.contains('sel') ? ' sel' : ''));
+    t.dataset.o = c.dataset.pham || 'luc';
+    t.style.setProperty('--rar', c.style.getPropertyValue('--rar') || '#8a84b0');
+    t.title = c.querySelector('b')?.textContent || '';
+    const ico = c.querySelector('.ico, canvas');
+    if (ico?.tagName === 'CANVAS' && c.dataset.cap) {
+      const lv = +c.dataset.cap, to = Math.min(1, 0.25 + 0.0625 * (lv - 1)), z = Math.min(2.4, (0.5 + 0.012 * (lv - 1)) / to);
+      ico.style.setProperty('--z', z.toFixed(2)); ico.style.setProperty('--dy', ((Math.max(0.5, 0.7 - 0.02 * (lv - 1)) - 0.5) * 100).toFixed(1) + '%');
+      t.append(el('b', 'sv-plus sv-cap', String(lv)));
+    }
+    if (ico) t.prepend(ico);
+    t.append(el('small', null, (c.querySelector('small')?.textContent || '').split(' · ')[0]));
+    t.onclick = c.onclick; c.replaceWith(t);
+  }
+  for (const p of grid.querySelectorAll(':scope > p')) grid.before(p);   // lời "chưa có" nằm trên lưới, không chiếm một ô
+  const du = Math.max(40, Math.ceil(cells.length / 5) * 5) - cells.length;
+  for (let i = 0; i < du; i++) grid.append(el('i', 'sv-empty'));
+}
+
 // Phần giữa (lưới) và thanh dưới cho trang Trang bị / Kho. changed(): lưu + vẽ lại; refresh(): chỉ vẽ lại
 export function renderStore(game, st, changed, refresh) {
   const { data, save } = game, grid = el('div', 'sv-bag-grid'), wrap = el('div', 'sv-bag'), bar = el('div', 'sv-bar');
@@ -103,17 +128,11 @@ export function renderStore(game, st, changed, refresh) {
       if (await kySocket(game, p.uid, p.idx, k)) game.mung?.(mungSocket(game, k, p0));
       st.sel = p.uid; st.pickSocket = null; st.page = 'do'; changed();
     })) wrap.append(el('p', 'muted sv-none', 'Chưa có ngọc. Quái và boss có thể rơi ngọc.'));
-  } else if (st.sub === 'nl' || st.sub === 'ca') renderMatGrid(game, grid, st, pickStock, st.sub === 'ca');
+  } else if (st.sub === 'nl' || st.sub === 'ca') { if (!renderMatGrid(game, grid, st, pickStock, st.sub === 'ca')) wrap.append(el('p', 'muted sv-none', matEmpty(st.sub === 'ca'))); }
   else renderPillGrid(game, grid, st, pickStock);
   grid.classList.add('stock'); wrap.append(grid);
-  for (const c of [...grid.querySelectorAll('.item.stock')]) {   // dựng lại thành ô vuông khung ô kho: hình toả màu phẩm, số lượng góc dưới (03:26)
-    const t = el('button', 'sv-stk' + (c.classList.contains('sel') ? ' sel' : '') + (c.classList.contains('none') ? ' none' : ''));
-    t.style.setProperty('--rar', c.style.getPropertyValue('--rar') || '#8a84b0');
-    t.title = c.querySelector('b')?.textContent || '';
-    const ico = c.querySelector('.ico, canvas'); if (ico) t.append(ico);
-    t.append(el('small', null, (c.querySelector('small')?.textContent || '').split(' · ')[0]));
-    t.onclick = c.onclick; c.replaceWith(t);
-  }
+  khoO(grid);
+
   const money = el('button', 'sv-money');   // Linh Thạch, chạm xem lịch sử vào ra (đề xuất #137)
   money.append(uiIco(data, 'ui.ic-linh-thach', 'sv-bico'), `${coins(save).toLocaleString('vi-VN')}`, uiIco(data, 'ui.nv-lich-su', 'sv-bico'));
   money.onclick = () => { st.coinLog = true; st.sel = null; st.stock = null; refresh(); };

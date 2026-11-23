@@ -2,6 +2,8 @@
 // Mỗi ô: hình, tên, số lượng. Chạm ô thì tấm chi tiết trượt lên từ đáy túi (#bag-sheet, như trang bị): mô tả, nơi kiếm;
 // ngọc có thêm nút Ghép 3→1 và Ghép hết; đan dược (góp ý #53: dùng đan ngay trong túi, không phải về Lò đan) có nút Dùng.
 // st.stock = { kind: 'gem' | 'mat' | 'pill', id } là ô đang chọn.
+// Mỗi ô ghi data-pham = mã khung phẩm (line_tiers: luc lam tim cam vang do den) để bảng Nhân vật → Kho vẽ khung như ô trang bị
+// (chủ dự án 23/11/2026 12:43): nguyên liệu, cá theo cave.materials.*.pham, đan theo cave.pills.*.pham, ngọc theo cấp (items.gems.khung).
 import { gemMergeFee, gemInfo, statText } from '../game/items.js';
 import { kyMerge } from '../game/ky-ngoc.js';   // đã đăng nhập: máy chủ ghép ngọc
 import { el } from './bag-detail.js';
@@ -12,9 +14,10 @@ import { usePill, qiPillLeft, qiPillRate } from '../game/cave.js';
 
 const vn = n => Math.floor(n || 0).toLocaleString('vi-VN');
 
-function cell(sel, ico, name, sub, color, onPick) {
+function cell(sel, ico, name, sub, color, onPick, pham) {
   const b = el('button', 'item stock' + (sel ? ' sel' : ''));
   b.style.setProperty('--rar', color);
+  if (pham) b.dataset.pham = pham;
   b.append(ico, el('b', null, name), el('small', null, sub));
   b.onclick = onPick;
   return b;
@@ -27,36 +30,43 @@ function matIco(m, id) {
   return i;
 }
 
+// Mã khung phẩm thứ i (0 Phàm … 6 Thượng Cổ); ngọc: cấp từ mốc items.gems.khung[i] trở lên
+const phamId = (data, i) => { const L = data.items.line_tiers.list; return L[Math.max(0, Math.min(L.length - 1, i | 0))].id; };
+export const gemPham = (data, lv) => phamId(data, (data.items.gems.khung || [1]).filter(m => lv >= m).length - 1);
+
 // Ngọc: theo loại, cấp cao lên trước. pickSocket: đang chọn ngọc để khảm thì chạm là khảm luôn (onSocket)
 export function renderGemGrid(game, box, st, onPick, onSocket) {
   const { data } = game, gems = game.save.gems;
   const keys = Object.keys(gems).sort((a, b) => a.split(':')[0].localeCompare(b.split(':')[0]) || b.split(':')[1] - a.split(':')[1]);
   for (const k of keys) {
-    const gi = gemInfo(data, k), color = data.items.gems.types[gi.type]?.color || '#ccc';
-    box.append(cell(st.stock?.id === k, gemIcon(game, k, 24, 'ico gem-ico'), `${gi.name}`, `×${vn(gems[k])} · ${gemText(data, k)}`, color,
-      () => (st.pickSocket ? onSocket(k) : onPick({ kind: 'gem', id: k }))));
+    const gi = gemInfo(data, k), color = data.items.gems.types[gi.type]?.color || '#ccc', lv = +k.split(':')[1];
+    const c = cell(st.stock?.id === k, gemIcon(game, k, 24, 'ico gem-ico'), `${gi.name}`, `×${vn(gems[k])} · ${gemText(data, k)}`, color,
+      () => (st.pickSocket ? onSocket(k) : onPick({ kind: 'gem', id: k })), gemPham(data, lv));
+    c.dataset.cap = lv;
+    box.append(c);
   }
   return keys.length;
 }
 
-// Nguyên liệu: món đang có lên trước, chưa có thì mờ (vẫn chạm xem nơi kiếm được)
-// fish: chỉ cá câu được (data/fishing.json → fish), không thì nguyên liệu trừ cá (chủ dự án 04/11/2026 11:50: cá thành mục riêng)
+// Nguyên liệu: chỉ món đang có, phẩm cao lên trước (chủ dự án 23/11/2026 12:43: "chỉ hiển thị cá đã câu được thôi"; luật 19/11 12:47
+// "cái gì chưa có thì không hiện"). fish: chỉ cá câu được (data/fishing.json → fish), không thì nguyên liệu trừ cá (04/11/2026 11:50). Trả số ô.
 export function renderMatGrid(game, box, st, onPick, fish = false) {
-  const M = game.data.cave.materials, have = game.save.mats || {}, F = game.data.fishing?.fish || {}; ART = game.data.art.sprites;
-  const ids = Object.keys(M).filter(id => !!F[id] === fish).sort((a, b) => ((have[b] || 0) > 0) - ((have[a] || 0) > 0) || M[a].name.localeCompare(M[b].name, 'vi'));
-  for (const id of ids) {
-    const c = cell(st.stock?.id === id, matIco(M[id], id), M[id].name, `×${vn(have[id])}`, M[id].color || '#ccc', () => onPick({ kind: 'mat', id }));
-    if (!(have[id] > 0)) c.classList.add('none');
-    box.append(c);
-  }
+  const { data } = game, M = data.cave.materials, have = game.save.mats || {}, F = data.fishing?.fish || {}; ART = data.art.sprites;
+  const ids = Object.keys(M).filter(id => !!F[id] === fish && have[id] > 0)
+    .sort((a, b) => (M[b].pham || 0) - (M[a].pham || 0) || M[a].name.localeCompare(M[b].name, 'vi'));
+  for (const id of ids) box.append(cell(st.stock?.id === id, matIco(M[id], id), M[id].name, `×${vn(have[id])}`, M[id].color || '#ccc', () => onPick({ kind: 'mat', id }), phamId(data, M[id].pham)));
+  return ids.length;
 }
+
+// Mục Nguyên liệu / Cá chưa có món nào
+export const matEmpty = fish => (fish ? 'Chưa câu được cá nào. Câu ở sông, hồ, bến câu.' : 'Chưa có nguyên liệu. Quái rơi, dược viên trồng, Dược Thảo Thương bán.');
 
 // Đan dược đang có (save.pills)
 export function renderPillGrid(game, box, st, onPick) {
   const P = game.data.cave.pills, have = game.save.pills || {}; ART = game.data.art.sprites;
   const ids = Object.keys(have).filter(id => P[id] && have[id] > 0);
-  if (!ids.length) { box.append(el('p', 'muted', 'Chưa có đan dược. Luyện ở Lò đan hoặc mua ở Vạn Bảo Lâu.')); return; }
-  for (const id of ids) box.append(cell(st.stock?.id === id, matIco(P[id], id), P[id].name, `×${vn(have[id])}`, P[id].color || '#ccc', () => onPick({ kind: 'pill', id })));
+  if (!ids.length) { box.append(el('p', 'muted', 'Chưa có đan dược. Luyện ở mục Luyện đan hoặc mua ở Đan Dược Sư.')); return; }
+  for (const id of ids) box.append(cell(st.stock?.id === id, matIco(P[id], id), P[id].name, `×${vn(have[id])}`, P[id].color || '#ccc', () => onPick({ kind: 'pill', id }), phamId(game.data, P[id].pham)));
 }
 
 function pillSheet(game, k, box, head, txt, changed) {
