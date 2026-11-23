@@ -2,6 +2,7 @@
 import './core/host-guard.js';
 import { laKhungNgoai } from './core/khung-doc.js';   // máy tính: trang ngoài chỉ là khung dọc ở giữa, game chạy trong khung (23/11/2026)   // chỉ chạy ở tên miền chính, địa chỉ khác chuyển về www.pixel2dtutien.com
 import './core/clock.js';   // đồng hồ tin được: phải nạp trước mọi thứ dùng Date
+import './ui/ban-phim.js';   // bàn phím ảo bật lên khi đang gõ trong bảng: đáy bảng đặt trên mép bàn phím (23/11/2026)
 import { loadData } from './core/data.js';
 import { createScreen } from './core/screen.js';
 import { createPerf } from './core/perf.js';
