@@ -99,7 +99,7 @@ function swing(game) {
   const tp = tpNhat(game, w);   // Thân pháp (src/game/than-phap.js): nhát thứ mấy của chuỗi liên hoàn; nhát đâm, xuyên, hai ô khảm do tệp đó ra đòn
   if (tp?.ra) return tpRa(game, tp, { w, dmg, ang, half, R: shot ? w.range : reachW(game, w), target });
   const t = startStrike(game, shot ? 'shot' : 'arc', ang, shot ? w.range : reachW(game, w), half);   // chém: vũ khí bay tới đúng tầm vệt chém (chủ dự án 16/11/2026 23:35)
-  p.hitQ = { t, ang, half, w, dmg, move: p.fw.act.move };
+  p.hitQ = { t, ang, half, w, dmg, move: p.fw.act.move, nhat: tp?.i, cuoi: tp?.cuoi };   // nhat: số sát thương đổi màu theo nhát chuỗi Thân pháp (so-nay.js)
   p.swingT = 0.18;
   if (!shot) game.sfx('swing', 0.8);   // tiếng vút lúc vũ khí lao ra
   return w.cooldown;
@@ -130,7 +130,7 @@ function strike(game, q) {
   const p = game.player, w = q.w, ca = Math.cos(q.ang), sa = Math.sin(q.ang);
   if (q.move === 'ban') {   // đàn, cung: đạn bay ra từ vũ khí trước mặt
     const o = weaponPoint(game);
-    shoot(game, { from: 'player', x: o.x, y: o.y, vx: ca * w.speed, vy: sa * w.speed, r: w.radius, dmg: q.dmg, pierce: !!w.pierce, color: w.color, life: w.range / w.speed, fx: w.fx, normal: true });
+    shoot(game, { from: 'player', x: o.x, y: o.y, vx: ca * w.speed, vy: sa * w.speed, r: w.radius, dmg: q.dmg, pierce: !!w.pierce, color: w.color, life: w.range / w.speed, fx: w.fx, normal: true, nhat: q.nhat, cuoi: q.cuoi });
     game.sfx('shoot', 0.6);
     return;
   }
@@ -148,7 +148,7 @@ function strike(game, q) {
     if (d > R + m.r) continue;
     let da = Math.atan2(m.y - p.y, m.x - p.x) - q.ang;
     da = Math.atan2(Math.sin(da), Math.cos(da));
-    if (Math.abs(da) <= q.half || d < m.r + p.r + 2) { hitMob(game, m, q.dmg, { color: w.color, normal: true }); any = true; }
+    if (Math.abs(da) <= q.half || d < m.r + p.r + 2) { hitMob(game, m, q.dmg, { color: w.color, normal: true, nhat: q.nhat, cuoi: q.cuoi }); any = true; }
   }
   if (any) comboSwing(game);   // Liên Kích: mỗi nhát trúng tính một (src/game/juice.js, combo-moc.js)
 }

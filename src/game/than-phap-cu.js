@@ -32,7 +32,7 @@ export function danh(game, I, m, k, o = {}) {
   if (!m || m.dead) return false;
   toe(I, m.x, m.y - (m.r || 6) * 0.5, I.mau, o.soft ? 3 : 6);
   if (!I.own || I.demo || !game.mobs.includes(m)) return true;
-  (game.tpTrung || hitMob)(game, m, I.dmg * k, { color: I.mau, normal: true, fromX: o.fx ?? I.x, fromY: o.fy ?? I.y, soft: !!o.soft, stun: o.stun, slow: o.slow, k });   // tpTrung: chỉ bài thử tools/than-phap.test.mjs đặt để đếm đòn
+  (game.tpTrung || hitMob)(game, m, I.dmg * k, { color: I.mau, normal: true, fromX: o.fx ?? I.x, fromY: o.fy ?? I.y, soft: !!o.soft, stun: o.stun, slow: o.slow, k, nhat: I.nhat, cuoi: I.cuoi });   // tpTrung: chỉ bài thử tools/than-phap.test.mjs đặt để đếm đòn
   if (!I.dem) { I.dem = 1; comboSwing(game); }   // Liên Kích: một nhát của chuỗi tính một, dù thức trúng bao nhiêu lần
   return true;
 }

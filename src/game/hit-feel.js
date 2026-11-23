@@ -10,6 +10,7 @@
 // Số ở data/juice.json → hit2. Công tắc cho mọi người: hit2.on (chủ dự án xem clip rồi duyệt "Đưa lên" 14/11/2026 06:22); riêng một máy: địa chỉ ?don=1 / ?don=0, nhớ trên máy đó.
 import { pxAdd, pxOn } from './pfx.js';
 import { fxOk } from './fx-budget.js';
+import { drawLoe } from '../render/draw-loe.js';   // bạo kích loé trắng ngắn (data/juice.json → hit2.loe)
 
 const H = game => game.data.juice?.hit2;
 let ON = null, SL = null;   // một trang một game: hỏi một lần rồi nhớ
@@ -43,6 +44,7 @@ export function hitFeel(game, m, ang, crit, dead, dmg = 0) {
     const el = game.save?.element;
     S.p.push({ x, y, f: pxAdd(game, { s: big ? 'trung-cm' : 'trung', x, y, dir: ang, snap: 1, pal: game.data.vfx.pb?.ramps?.[el] ? el : null }) });   // tia lửa mang màu linh căn của mình (chưa có linh căn: vàng)
     if (h.dust) pxAdd(game, { s: 'bui-chan', x: m.x, y: m.y + 2 });   // bụi bật ra hai bên chân, vẽ nổi trên con quái
+    if (crit && h.loe) game.fx.push({ t: 0, life: h.loe.t, draw: drawLoe, x, y, r: h.loe.r0 + m.r * h.loe.r, a: h.loe.a });   // bạo kích: loé trắng ngắn ở chỗ trúng (23/11/2026)
   }
   return stop;
 }
