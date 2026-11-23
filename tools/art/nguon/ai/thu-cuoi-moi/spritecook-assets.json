@@ -780,6 +780,88 @@
    "job_id": "2e5e393f-20bd-4196-8028-4b5db951a4a8",
    "motion": "danh",
    "source_asset_id": "50bb3cfa-d69d-490c-a5a5-687db607b3b6"
+  },
+  {
+   "n": 18,
+   "kind": "still",
+   "label": "Thú cưỡi mới #18 Tượng lầu xích (tĩnh)",
+   "asset_id": "eb216e05-8d01-42f2-be80-cbf400c32417",
+   "file": "tinh/18.png",
+   "sha12": "b169de2ca570"
+  },
+  {
+   "n": 19,
+   "kind": "still",
+   "label": "Thú cưỡi mới #19 Kình mây tím (tĩnh)",
+   "asset_id": "1469f3d8-0531-466c-bcbb-aa31553bb556",
+   "file": "tinh/19.png",
+   "sha12": "858cf293177b"
+  },
+  {
+   "n": 18,
+   "kind": "animation",
+   "asset_id": "4cf846cb-6602-4d96-820d-0e08d49f54dd",
+   "file": "sc/18-dung.webp",
+   "sha12": "a7c4d6af024d",
+   "size": "120x120x8",
+   "check": "ok",
+   "job_id": "462ea7f1-c785-4539-9bf0-1f66e06bf221",
+   "motion": "dung"
+  },
+  {
+   "n": 18,
+   "kind": "animation",
+   "asset_id": "b1732617-0c27-4b6f-a96e-7add4fbe58e9",
+   "file": "sc/18-chay.webp",
+   "sha12": "67cd044cd6c7",
+   "size": "120x120x8",
+   "check": "ok",
+   "job_id": "e855005e-2c81-4087-a921-e0016ce57f08",
+   "motion": "chay"
+  },
+  {
+   "n": 18,
+   "kind": "animation",
+   "asset_id": "75c72cb4-5524-493c-bf80-214e03718e71",
+   "file": "sc/18-danh.webp",
+   "sha12": "a2b7f41920f5",
+   "size": "120x120x8",
+   "check": "ok",
+   "job_id": "2bc38390-ede2-4a2e-88cf-1eac34db6d4c",
+   "motion": "danh"
+  },
+  {
+   "n": 19,
+   "kind": "animation",
+   "asset_id": "b0e4a6e3-7101-4049-b0f4-c94d11dd3d20",
+   "file": "sc/19-dung.webp",
+   "sha12": "36ed542e3acd",
+   "size": "128x128x8",
+   "check": "ok",
+   "job_id": "ccbd823f-4e73-4df0-94e1-e5cd214ea674",
+   "motion": "dung"
+  },
+  {
+   "n": 19,
+   "kind": "animation",
+   "asset_id": "c6eba4ff-1225-45b1-a0fc-6e86d998c885",
+   "file": "sc/19-chay.webp",
+   "sha12": "32c563c6680c",
+   "size": "128x128x8",
+   "check": "ok",
+   "job_id": "d617a4af-9451-4a49-a475-1b1311e5548f",
+   "motion": "chay"
+  },
+  {
+   "n": 19,
+   "kind": "animation",
+   "asset_id": "d555dda4-c9fb-4a69-a2a3-9f34db0d8313",
+   "file": "sc/19-danh.webp",
+   "sha12": "1aff4767e6c3",
+   "size": "128x128x8",
+   "check": "ok",
+   "job_id": "3a1e404f-5a87-417d-b77a-3067d7762b2d",
+   "motion": "danh"
   }
  ],
  "jobs": [
@@ -1297,6 +1379,78 @@
    "status": "xong",
    "prompt": "The black demon lion attacks: it crouches back, then lunges forward and swipes with one front claw, then returns exactly to its starting pose. Keep every detail identical in every frame: the black lion body with dark red stripes and red glowing markings, the spiky black and dark red mane around its head, the fierce face with a red eye and long white fangs, the big black wispy tail curling up behind it, the pale claws, the dark red saddle with a gold rim on its back, the gold harness with a red teardrop jewel and a gold crescent moon ornament hanging at its chest and the small purple gem on its hind leg stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The saddle stays strapped in the same place on its back and keeps its shape. No new objects or effects appear. It faces right and stays centered on the same spot.",
    "asset_id": "f1d4e61a-c7a5-4d66-aa72-bd9657fb9438",
+   "check": "ok"
+  },
+  {
+   "n": 18,
+   "motion": "dung",
+   "job_id": "462ea7f1-c785-4539-9bf0-1f66e06bf221",
+   "credits": 26,
+   "matte": "#00ff00",
+   "align": null,
+   "status": "xong",
+   "prompt": "The armored black war elephant stands in place in a steady idle stance, breathing slowly so its body rises and falls by one pixel while the banner waves slowly and the red jewel swings a little. Keep every detail identical in every frame: the dark grey elephant body covered with gold armor plates, the long curved white tusk, the red eye, the gold crown with red jewels and pink fin shaped ornaments on its head, the black pagoda tower on its back with glowing pink windows and a gold spire, the red and dark banner waving behind the tower, the round saddle with a thick gold rim in the middle of its back, the red emblem shield hanging on its side, the red cloth with gold trim hanging under the saddle, the red teardrop jewel at its neck, the gold bands on its four thick legs and the curled tail stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The saddle stays strapped in the same place on its back and keeps its shape. No new objects or effects appear. It faces right and stays centered on the same spot.",
+   "asset_id": "4cf846cb-6602-4d96-820d-0e08d49f54dd",
+   "check": "ok"
+  },
+  {
+   "n": 18,
+   "motion": "chay",
+   "job_id": "e855005e-2c81-4087-a921-e0016ce57f08",
+   "credits": 26,
+   "matte": "#00ff00",
+   "align": null,
+   "status": "xong",
+   "prompt": "The armored black war elephant trots forward in a quick, heavy loop while staying centered in place, stepping its four short legs in turn so its body rises and falls by one pixel, the banner streaming behind the tower and the red cloth swinging. Keep every detail identical in every frame: the dark grey elephant body covered with gold armor plates, the long curved white tusk, the red eye, the gold crown with red jewels and pink fin shaped ornaments on its head, the black pagoda tower on its back with glowing pink windows and a gold spire, the red and dark banner waving behind the tower, the round saddle with a thick gold rim in the middle of its back, the red emblem shield hanging on its side, the red cloth with gold trim hanging under the saddle, the red teardrop jewel at its neck, the gold bands on its four thick legs and the curled tail stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The saddle stays strapped in the same place on its back and keeps its shape. No new objects or effects appear. It faces right and stays centered on the same spot.",
+   "asset_id": "b1732617-0c27-4b6f-a96e-7add4fbe58e9",
+   "check": "ok"
+  },
+  {
+   "n": 18,
+   "motion": "danh",
+   "job_id": "2bc38390-ede2-4a2e-88cf-1eac34db6d4c",
+   "credits": 26,
+   "matte": "#00ff00",
+   "align": null,
+   "status": "xong",
+   "prompt": "The armored black war elephant attacks: it rears its head back, then swings its head forward and strikes with its tusk, then returns exactly to its starting pose. Keep every detail identical in every frame: the dark grey elephant body covered with gold armor plates, the long curved white tusk, the red eye, the gold crown with red jewels and pink fin shaped ornaments on its head, the black pagoda tower on its back with glowing pink windows and a gold spire, the red and dark banner waving behind the tower, the round saddle with a thick gold rim in the middle of its back, the red emblem shield hanging on its side, the red cloth with gold trim hanging under the saddle, the red teardrop jewel at its neck, the gold bands on its four thick legs and the curled tail stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The saddle stays strapped in the same place on its back and keeps its shape. No new objects or effects appear. It faces right and stays centered on the same spot.",
+   "asset_id": "75c72cb4-5524-493c-bf80-214e03718e71",
+   "check": "ok"
+  },
+  {
+   "n": 19,
+   "motion": "dung",
+   "job_id": "ccbd823f-4e73-4df0-94e1-e5cd214ea674",
+   "credits": 26,
+   "matte": "#00ff00",
+   "align": "center",
+   "status": "xong",
+   "prompt": "The purple cloud whale floats in place, gently bobbing up and down by one or two pixels while its fins wave slowly, the clouds swirl and the lanterns sway. Keep every detail identical in every frame: the purple whale body with a lavender and white striped belly, the dark purple wavy fins with swirling lavender wisps, the ornate gold band along its back, the round saddle with a thick gold rim on its back, the curling purple mist tail behind it, the swirling white and lavender clouds under its body and the four glowing orange lanterns hanging under its belly stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The saddle stays strapped in the same place on its back and keeps its shape. No new objects or effects appear. It faces right and stays centered on the same spot.",
+   "asset_id": "b0e4a6e3-7101-4049-b0f4-c94d11dd3d20",
+   "check": "ok"
+  },
+  {
+   "n": 19,
+   "motion": "chay",
+   "job_id": "d617a4af-9451-4a49-a475-1b1311e5548f",
+   "credits": 26,
+   "matte": "#00ff00",
+   "align": "center",
+   "status": "xong",
+   "prompt": "The purple cloud whale swims forward through the air in a smooth loop while staying centered in place, its body undulating, its fins sweeping up and down and the lanterns swinging. Keep every detail identical in every frame: the purple whale body with a lavender and white striped belly, the dark purple wavy fins with swirling lavender wisps, the ornate gold band along its back, the round saddle with a thick gold rim on its back, the curling purple mist tail behind it, the swirling white and lavender clouds under its body and the four glowing orange lanterns hanging under its belly stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The saddle stays strapped in the same place on its back and keeps its shape. No new objects or effects appear. It faces right and stays centered on the same spot.",
+   "asset_id": "c6eba4ff-1225-45b1-a0fc-6e86d998c885",
+   "check": "ok"
+  },
+  {
+   "n": 19,
+   "motion": "danh",
+   "job_id": "3a1e404f-5a87-417d-b77a-3067d7762b2d",
+   "credits": 26,
+   "matte": "#00ff00",
+   "align": "center",
+   "status": "xong",
+   "prompt": "The purple cloud whale attacks: it pulls back, then rams forward with its head in a quick charge, then returns exactly to its starting pose. Keep every detail identical in every frame: the purple whale body with a lavender and white striped belly, the dark purple wavy fins with swirling lavender wisps, the ornate gold band along its back, the round saddle with a thick gold rim on its back, the curling purple mist tail behind it, the swirling white and lavender clouds under its body and the four glowing orange lanterns hanging under its belly stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The saddle stays strapped in the same place on its back and keeps its shape. No new objects or effects appear. It faces right and stays centered on the same spot.",
+   "asset_id": "d555dda4-c9fb-4a69-a2a3-9f34db0d8313",
    "check": "ok"
   }
  ]

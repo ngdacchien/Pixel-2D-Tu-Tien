@@ -1108,6 +1108,154 @@
    "size": "68x68x8",
    "check": "ok",
    "job_id": "874d3827-4135-4ea1-a170-61a080844e32"
+  },
+  {
+   "n": 18,
+   "kind": "hd",
+   "label": "Trang phục mới #18 (tranh gốc, tới hông)",
+   "asset_id": "bb944391-14a6-4ae6-bf55-87c975cde15e",
+   "file": "nguon-sc/18-hd.png",
+   "sha12": "b86666e0d6b7"
+  },
+  {
+   "n": 18,
+   "kind": "du",
+   "label": "Trang phục mới #18 vẽ đủ người thân ngắn (SpriteCook)",
+   "asset_id": "de643330-3cdd-42ed-88da-80267389c359",
+   "file": "du/18-sc.png",
+   "sha12": "c4df4da2e659",
+   "size": "200x200"
+  },
+  {
+   "n": 18,
+   "kind": "ngoi",
+   "label": "Trang phục mới #18 ngồi xếp bằng",
+   "asset_id": "1ae607c4-2e62-4699-94d3-997679100661",
+   "file": "ngoi/18-sc.png",
+   "sha12": "5310e2005993"
+  },
+  {
+   "n": 18,
+   "kind": "still-dem",
+   "label": "Trang phục mới #18 (tĩnh, đủ người, đệm)",
+   "asset_id": "c7ba7bcb-2fa1-4658-8a1b-d815eb4cc6c5",
+   "file": "nguon-sc/18-dem.png",
+   "sha12": "03239189ff81",
+   "note": "tinh/NN.png thu nguyên lần 4 bằng thu_net.py, đệm trái 6, phải 18"
+  },
+  {
+   "n": 19,
+   "kind": "hd",
+   "label": "Trang phục mới #19 (tranh gốc, tới hông)",
+   "asset_id": "95303e34-f4df-44eb-84e0-35728d060835",
+   "file": "nguon-sc/19-hd.png",
+   "sha12": "71e629819962"
+  },
+  {
+   "n": 19,
+   "kind": "du",
+   "label": "Trang phục mới #19 vẽ đủ người thân ngắn (SpriteCook)",
+   "asset_id": "7ce33d9a-4ca7-4a8c-b056-8c09557d082d",
+   "file": "du/19-sc.png",
+   "sha12": "424f74c77847",
+   "size": "200x200"
+  },
+  {
+   "n": 19,
+   "kind": "ngoi",
+   "label": "Trang phục mới #19 ngồi xếp bằng",
+   "asset_id": "f64f940f-061a-432a-b893-b8ee295f1fcc",
+   "file": "ngoi/19-sc.png",
+   "sha12": "f8cf058f2d3a"
+  },
+  {
+   "n": 19,
+   "kind": "still-dem",
+   "label": "Trang phục mới #19 (tĩnh, đủ người, đệm)",
+   "asset_id": "35a745d9-3ba5-4d46-94a8-2ef714958971",
+   "file": "nguon-sc/19-dem.png",
+   "sha12": "dea24b03ecb7",
+   "note": "tinh/NN.png thu nguyên lần 4 bằng thu_net.py, đệm trái 6, phải 18"
+  },
+  {
+   "n": 18,
+   "kind": "dung",
+   "asset_id": "b3b95edc-695b-46ea-8147-feee331a7c6f",
+   "file": "sc/18-dung.webp",
+   "sha12": "4d3f94dcf3e5",
+   "size": "62x62x8",
+   "check": "ok",
+   "job_id": "4be8cc22-139f-49fc-8c0e-c167a67b1936"
+  },
+  {
+   "n": 18,
+   "kind": "chay",
+   "asset_id": "cde5a7d0-139a-42bb-bc5c-fd49380f5c26",
+   "file": "sc/18-chay.webp",
+   "sha12": "e8ee784da690",
+   "size": "62x62x8",
+   "check": "ok",
+   "job_id": "f2d45af0-71ef-405b-a330-3fd2bad8b7e1"
+  },
+  {
+   "n": 18,
+   "kind": "danh1",
+   "asset_id": "a271739b-a17e-4e84-8196-11f0dab38554",
+   "file": "sc/18-danh1.webp",
+   "sha12": "965d74fe91af",
+   "size": "62x62x8",
+   "check": "ok",
+   "job_id": "3b11a439-7ca2-479d-a059-0b02747b7c90"
+  },
+  {
+   "n": 18,
+   "kind": "danh2",
+   "asset_id": "7691172d-e2f1-466c-bb06-26e17f4270d8",
+   "file": "sc/18-danh2.webp",
+   "sha12": "dee009d7c8bc",
+   "size": "62x62x8",
+   "check": "ok",
+   "job_id": "0f07390c-0c0f-4db5-9831-291ff964cd0a"
+  },
+  {
+   "n": 19,
+   "kind": "dung",
+   "asset_id": "8e54dfbd-78e9-45ed-ae32-ce44dede0abb",
+   "file": "sc/19-dung.webp",
+   "sha12": "f28e6c16a535",
+   "size": "60x60x8",
+   "check": "ok",
+   "job_id": "b1ad9426-ec0b-4cfa-b9f7-2a87001926c1"
+  },
+  {
+   "n": 19,
+   "kind": "chay",
+   "asset_id": "0b5b45a4-525f-475c-98d7-0d1db3c14f32",
+   "file": "sc/19-chay.webp",
+   "sha12": "9b177919e49b",
+   "size": "60x60x8",
+   "check": "ok",
+   "job_id": "82db8563-7114-4518-aaba-260dbac6c302"
+  },
+  {
+   "n": 19,
+   "kind": "danh1",
+   "asset_id": "4cac5038-d451-4163-838d-e587f8373c89",
+   "file": "sc/19-danh1.webp",
+   "sha12": "c485e96fc014",
+   "size": "60x60x8",
+   "check": "ok",
+   "job_id": "e80e6f1c-5325-4ace-89b4-c2396a506afa"
+  },
+  {
+   "n": 19,
+   "kind": "danh2",
+   "asset_id": "fa7c31b0-8d59-4baf-b3c4-d821676e89a1",
+   "file": "sc/19-danh2.webp",
+   "sha12": "4b58ade5a6fc",
+   "size": "60x60x8",
+   "check": "ok",
+   "job_id": "3c71111a-a442-449f-bc1c-22ded6c094e2"
   }
  ],
  "jobs": [
@@ -2053,6 +2201,132 @@
    "status": "xong",
    "prompt": "Side view facing right; the attack moves horizontally to the RIGHT, never toward the camera. The chibi cultivator in a black and gold robe brings both hands together in front of the chest in a hand seal and bends the knees a little to gather strength, then leans forward and pushes both open palms straight out to the RIGHT together until the arms are fully extended, holds the push for a moment, then returns to the same standing pose. The feet stay planted on the same spot. Keep every detail identical in every frame: the long dark plum black hair with a high bun that flows down behind the back, the gold leaf hair ornament with a gold crescent moon on top of the head, the big white flower with a yellow center on the left side of the head, the purple tassel and the small beads hanging beside it, the red purple eyes, the black robe with gold trim and a white and gold lined front panel, the white fur trim on the sleeves, the gold belt with a purple gem and the small black shoes stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The eyes stay open in every frame. No new objects or effects appear: no energy, no glow, no sparks, no projectiles. It faces right and stays on the same spot.",
    "asset_id": "a6ab2f9a-3a37-4747-88e7-8b4fc840b1c7",
+   "check": "ok"
+  },
+  {
+   "n": 18,
+   "motion": "du",
+   "job_id": "6fe2f7c9-56c6-4313-8e91-013ec13f1b41",
+   "credits": 12,
+   "status": "xong",
+   "asset_id": "de643330-3cdd-42ed-88da-80267389c359",
+   "note": "Nano Banana 2.1, edit = 18-hd, style = 10-hd (thân chibi ngắn); chủ dự án 23/11 \"làm lại thân ngắn và độ nét tương đương bộ 10\""
+  },
+  {
+   "n": 18,
+   "motion": "ngoi",
+   "job_id": "a2615842-9d93-40f7-bb88-376b2ebf31a7",
+   "credits": 12,
+   "status": "xong",
+   "asset_id": "1ae607c4-2e62-4699-94d3-997679100661",
+   "prompt": "Redraw the chibi character from the edited image in a new pose: sitting cross-legged on the ground in meditation, in 3/4 view facing right, like the sitting pose in the other image (use that image only for the pose; ignore its swirling aura and its background). Both hands are held together in front of the chest, cupping a small round glowing golden orb of spiritual energy at the center between the hands, above the crossed legs. The eyes are wide open, looking calmly forward at the orb; the eyes are not closed. Keep the same character design: black wolf head headdress with glowing orange eyes, an open red mouth and white fangs on top of the left side of the head, long wild silver white hair, two small pale horns on the right side of the head, red markings on the forehead and the cheek, amber eyes, fluffy white fur mantle over the shoulders, black robe with gold swirl patterns, round gold belt buckle and small black boots. Same chibi proportions, same colors and the same pixel art style as the edited image. Only the character and the small orb: no aura, no flames, no swirling energy, no sparkles, no background, no shadow, no text.",
+   "note": "edit = ảnh đủ người (du), style = mau-ngoi"
+  },
+  {
+   "n": 19,
+   "motion": "du",
+   "job_id": "6e530ccb-9489-411f-a42e-22d30f9b8f76",
+   "credits": 12,
+   "status": "xong",
+   "asset_id": "7ce33d9a-4ca7-4a8c-b056-8c09557d082d",
+   "note": "Nano Banana 2.1, edit = 19-hd, style = 10-hd (thân chibi ngắn); chủ dự án 23/11 \"làm lại thân ngắn và độ nét tương đương bộ 10\""
+  },
+  {
+   "n": 19,
+   "motion": "ngoi",
+   "job_id": "f2906a75-20da-415f-9325-c377e17573ce",
+   "credits": 12,
+   "status": "xong",
+   "asset_id": "f64f940f-061a-432a-b893-b8ee295f1fcc",
+   "prompt": "Redraw the chibi character from the edited image in a new pose: sitting cross-legged on the ground in meditation, in 3/4 view facing right, like the sitting pose in the other image (use that image only for the pose; ignore its swirling aura and its background). Both hands are held together in front of the chest, cupping a small round glowing golden orb of spiritual energy at the center between the hands, above the crossed legs. The eyes are wide open, looking calmly forward at the orb; the eyes are not closed. Keep the same character design: two large golden branching antlers on the head, long black hair with a high bun that flows down behind the back, gold and pink hair ornament with a red tassel and small pink beads on the left side of the head, red mark on the forehead, purple eyes, white fur collar, black robe with gold patterns and gold trim, gold belt with a round dark purple gem buckle, red and white tassel hanging at the right side and small black shoes. Same chibi proportions, same colors and the same pixel art style as the edited image. Only the character and the small orb: no aura, no flames, no swirling energy, no sparkles, no background, no shadow, no text.",
+   "note": "edit = ảnh đủ người (du), style = mau-ngoi"
+  },
+  {
+   "n": 18,
+   "motion": "dung",
+   "job_id": "4be8cc22-139f-49fc-8c0e-c167a67b1936",
+   "credits": 26,
+   "matte": "#00ff00",
+   "status": "xong",
+   "prompt": "The chibi cultivator with a wolf head headdress in a black robe stands in place in a calm idle stance in 3/4 view facing right, breathing slowly so the body rises and falls by one pixel while the long white hair and the fur mantle sway gently. Keep every detail identical in every frame: the black wolf head headdress with glowing orange eyes, an open red mouth and white fangs on top of the left side of the head, the long wild silver white hair, the two small pale horns on the right side of the head, the red markings on the forehead and the cheek, the amber eyes, the fluffy white fur mantle over the shoulders, the black robe with gold swirl patterns, the round gold belt buckle and the small black boots stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The eyes stay open in every frame. No new objects or effects appear: no energy, no glow, no sparks, no projectiles. It faces right and stays on the same spot.",
+   "asset_id": "b3b95edc-695b-46ea-8147-feee331a7c6f",
+   "check": "ok"
+  },
+  {
+   "n": 18,
+   "motion": "chay",
+   "job_id": "f2d45af0-71ef-405b-a330-3fd2bad8b7e1",
+   "credits": 26,
+   "matte": "#00ff00",
+   "status": "xong",
+   "prompt": "The chibi cultivator with a wolf head headdress in a black robe runs to the right in a fast running loop while staying in place: the legs stride forward and push back in turn, the arms swing, the body leans forward a little and the long white hair and the robe stream back behind. Side view facing right. Keep every detail identical in every frame: the black wolf head headdress with glowing orange eyes, an open red mouth and white fangs on top of the left side of the head, the long wild silver white hair, the two small pale horns on the right side of the head, the red markings on the forehead and the cheek, the amber eyes, the fluffy white fur mantle over the shoulders, the black robe with gold swirl patterns, the round gold belt buckle and the small black boots stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The eyes stay open in every frame. No new objects or effects appear: no energy, no glow, no sparks, no projectiles. It faces right and stays on the same spot.",
+   "asset_id": "cde5a7d0-139a-42bb-bc5c-fd49380f5c26",
+   "check": "ok"
+  },
+  {
+   "n": 18,
+   "motion": "danh1",
+   "job_id": "3b11a439-7ca2-479d-a059-0b02747b7c90",
+   "credits": 26,
+   "matte": "#00ff00",
+   "status": "xong",
+   "prompt": "Side view facing right; the attack moves horizontally to the RIGHT, never toward the camera. The chibi cultivator with a wolf head headdress in a black robe draws one hand back to the waist, then leans forward and thrusts that open palm straight out to the RIGHT at chest height until the arm is fully extended, holds the push for a moment, then pulls the hand back and returns to the same standing pose. The feet stay planted on the same spot. Keep every detail identical in every frame: the black wolf head headdress with glowing orange eyes, an open red mouth and white fangs on top of the left side of the head, the long wild silver white hair, the two small pale horns on the right side of the head, the red markings on the forehead and the cheek, the amber eyes, the fluffy white fur mantle over the shoulders, the black robe with gold swirl patterns, the round gold belt buckle and the small black boots stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The eyes stay open in every frame. No new objects or effects appear: no energy, no glow, no sparks, no projectiles. It faces right and stays on the same spot.",
+   "asset_id": "a271739b-a17e-4e84-8196-11f0dab38554",
+   "check": "ok"
+  },
+  {
+   "n": 18,
+   "motion": "danh2",
+   "job_id": "0f07390c-0c0f-4db5-9831-291ff964cd0a",
+   "credits": 26,
+   "matte": "#00ff00",
+   "status": "xong",
+   "prompt": "Side view facing right; the attack moves horizontally to the RIGHT, never toward the camera. The chibi cultivator with a wolf head headdress in a black robe brings both hands together in front of the chest in a hand seal and bends the knees a little to gather strength, then leans forward and pushes both open palms straight out to the RIGHT together until the arms are fully extended, holds the push for a moment, then returns to the same standing pose. The feet stay planted on the same spot. Keep every detail identical in every frame: the black wolf head headdress with glowing orange eyes, an open red mouth and white fangs on top of the left side of the head, the long wild silver white hair, the two small pale horns on the right side of the head, the red markings on the forehead and the cheek, the amber eyes, the fluffy white fur mantle over the shoulders, the black robe with gold swirl patterns, the round gold belt buckle and the small black boots stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The eyes stay open in every frame. No new objects or effects appear: no energy, no glow, no sparks, no projectiles. It faces right and stays on the same spot.",
+   "asset_id": "7691172d-e2f1-466c-bb06-26e17f4270d8",
+   "check": "ok"
+  },
+  {
+   "n": 19,
+   "motion": "dung",
+   "job_id": "b1ad9426-ec0b-4cfa-b9f7-2a87001926c1",
+   "credits": 26,
+   "matte": "#00ffff",
+   "status": "xong",
+   "prompt": "The chibi cultivator with golden antlers in a black robe stands in place in a calm idle stance in 3/4 view facing right, breathing slowly so the body rises and falls by one pixel while the long black hair and the red tassels sway gently. Keep every detail identical in every frame: the two large golden branching antlers on the head, the long black hair with a high bun that flows down behind the back, the gold and pink hair ornament with a red tassel and small pink beads on the left side of the head, the red mark on the forehead, the purple eyes, the white fur collar, the black robe with gold patterns and gold trim, the gold belt with a round dark purple gem buckle, the red and white tassel hanging at the right side and the small black shoes stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The eyes stay open in every frame. No new objects or effects appear: no energy, no glow, no sparks, no projectiles. It faces right and stays on the same spot.",
+   "asset_id": "8e54dfbd-78e9-45ed-ae32-ce44dede0abb",
+   "check": "ok"
+  },
+  {
+   "n": 19,
+   "motion": "chay",
+   "job_id": "82db8563-7114-4518-aaba-260dbac6c302",
+   "credits": 26,
+   "matte": "#00ffff",
+   "status": "xong",
+   "prompt": "The chibi cultivator with golden antlers in a black robe runs to the right in a fast running loop while staying in place: the legs stride forward and push back in turn, the arms swing, the body leans forward a little and the long black hair, the tassels and the sleeves stream back behind. Side view facing right. Keep every detail identical in every frame: the two large golden branching antlers on the head, the long black hair with a high bun that flows down behind the back, the gold and pink hair ornament with a red tassel and small pink beads on the left side of the head, the red mark on the forehead, the purple eyes, the white fur collar, the black robe with gold patterns and gold trim, the gold belt with a round dark purple gem buckle, the red and white tassel hanging at the right side and the small black shoes stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The eyes stay open in every frame. No new objects or effects appear: no energy, no glow, no sparks, no projectiles. It faces right and stays on the same spot.",
+   "asset_id": "0b5b45a4-525f-475c-98d7-0d1db3c14f32",
+   "check": "ok"
+  },
+  {
+   "n": 19,
+   "motion": "danh1",
+   "job_id": "e80e6f1c-5325-4ace-89b4-c2396a506afa",
+   "credits": 26,
+   "matte": "#00ffff",
+   "status": "xong",
+   "prompt": "Side view facing right; the attack moves horizontally to the RIGHT, never toward the camera. The chibi cultivator with golden antlers in a black robe draws one hand back to the waist, then leans forward and thrusts that open palm straight out to the RIGHT at chest height until the arm is fully extended, holds the push for a moment, then pulls the hand back and returns to the same standing pose. The feet stay planted on the same spot. Keep every detail identical in every frame: the two large golden branching antlers on the head, the long black hair with a high bun that flows down behind the back, the gold and pink hair ornament with a red tassel and small pink beads on the left side of the head, the red mark on the forehead, the purple eyes, the white fur collar, the black robe with gold patterns and gold trim, the gold belt with a round dark purple gem buckle, the red and white tassel hanging at the right side and the small black shoes stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The eyes stay open in every frame. No new objects or effects appear: no energy, no glow, no sparks, no projectiles. It faces right and stays on the same spot.",
+   "asset_id": "4cac5038-d451-4163-838d-e587f8373c89",
+   "check": "ok"
+  },
+  {
+   "n": 19,
+   "motion": "danh2",
+   "job_id": "3c71111a-a442-449f-bc1c-22ded6c094e2",
+   "credits": 26,
+   "matte": "#00ffff",
+   "status": "xong",
+   "prompt": "Side view facing right; the attack moves horizontally to the RIGHT, never toward the camera. The chibi cultivator with golden antlers in a black robe brings both hands together in front of the chest in a hand seal and bends the knees a little to gather strength, then leans forward and pushes both open palms straight out to the RIGHT together until the arms are fully extended, holds the push for a moment, then returns to the same standing pose. The feet stay planted on the same spot. Keep every detail identical in every frame: the two large golden branching antlers on the head, the long black hair with a high bun that flows down behind the back, the gold and pink hair ornament with a red tassel and small pink beads on the left side of the head, the red mark on the forehead, the purple eyes, the white fur collar, the black robe with gold patterns and gold trim, the gold belt with a round dark purple gem buckle, the red and white tassel hanging at the right side and the small black shoes stay clearly visible and unchanged in shape and color; nothing disappears or hides behind another part. The eyes stay open in every frame. No new objects or effects appear: no energy, no glow, no sparks, no projectiles. It faces right and stays on the same spot.",
+   "asset_id": "fa7c31b0-8d59-4baf-b3c4-d821676e89a1",
    "check": "ok"
   }
  ]

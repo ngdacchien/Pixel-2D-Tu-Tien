@@ -393,6 +393,12 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   if (r.status !== 0) errors.push(`he-chien: bài thử luật chiến đấu mới trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
 
+// Chớp mắt lúc đứng nghỉ (src/render/chop-mat.js): bài thử thuần Node
+{
+  const r = spawnSync(process.execPath, [join('tools', 'kiem', 'chop-mat.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`chop-mat: bài thử chớp mắt trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+
 if (errors.length) {
   console.error('❌ Kiểm tra thất bại:\n' + errors.map(e => ' - ' + e).join('\n'));
   process.exit(1);

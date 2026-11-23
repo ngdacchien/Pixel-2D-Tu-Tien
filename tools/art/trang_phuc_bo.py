@@ -26,6 +26,8 @@ MAU = {   # lõi, giữa, ngoài, viền (đặt theo áo, chủ dự án đổi
     11: ['#ffffff', '#d8ecff', '#7aa8e8', '#34508f'], 12: ['#fff4fd', '#f0c4f0', '#c890e6', '#8a58b8'],
     13: ['#effffb', '#9ff0dc', '#36c8b0', '#1a8a80'], 14: ['#fff0d8', '#ff9a4a', '#f0502a', '#a8201f'],
     15: ['#fff2f2', '#ff9aa8', '#f0465a', '#b01e3a'], 16: ['#f8fbff', '#cfd9ff', '#8c9ee8', '#4a56a8'],
+    17: ['#fbf2ff', '#d6a8ff', '#9a5ce0', '#5a2a9a'], 18: ['#fff4ec', '#ffb08a', '#ff5a3c', '#a8201f'],   # bộ mới 17–19 (23/11/2026)
+    19: ['#fffbe8', '#ffe08a', '#d8a03a', '#7a4a9a'],
 }
 
 

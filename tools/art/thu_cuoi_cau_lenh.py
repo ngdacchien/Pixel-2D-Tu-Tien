@@ -130,9 +130,24 @@ M = {
       'dung', ' while its wispy black tail sways slowly and the red jewel swings a little',
       'phi', ', its wispy black tail streaming behind it and the gold ornaments swinging', None,
       'crouches back, then lunges forward and swipes with one front claw'),
+ 18: ('The armored black war elephant',
+      'the dark grey elephant body covered with gold armor plates, the long curved white tusk, the red eye, the gold crown with red jewels and pink '
+      'fin shaped ornaments on its head, the black pagoda tower on its back with glowing pink windows and a gold spire, the red and dark banner '
+      'waving behind the tower, the round saddle with a thick gold rim in the middle of its back, the red emblem shield hanging on its side, the red '
+      'cloth with gold trim hanging under the saddle, the red teardrop jewel at its neck, the gold bands on its four thick legs and the curled tail',
+      'dung', ' while the banner waves slowly and the red jewel swings a little',
+      'nang', ', the banner streaming behind the tower and the red cloth swinging', None,
+      'rears its head back, then swings its head forward and strikes with its tusk'),
+ 19: ('The purple cloud whale',
+      'the purple whale body with a lavender and white striped belly, the dark purple wavy fins with swirling lavender wisps, the ornate gold band '
+      'along its back, the round saddle with a thick gold rim on its back, the curling purple mist tail behind it, the swirling white and lavender '
+      'clouds under its body and the four glowing orange lanterns hanging under its belly',
+      'bay', ' while its fins wave slowly, the clouds swirl and the lanterns sway',
+      'boi', ', its body undulating, its fins sweeping up and down and the lanterns swinging', None,
+      'pulls back, then rams forward with its head in a quick charge'),
 }
 MATTE = {2: '#ff00ff', 13: '#0000ff'}
-CENTER = {8, 9, 12}
+CENTER = {8, 9, 12, 19}
 
 IDLE = {'dung': '{s} stands in place in a steady idle stance, breathing slowly so its body rises and falls by one pixel{d}.',
         'bay': '{s} floats in place, gently bobbing up and down by one or two pixels{d}.',

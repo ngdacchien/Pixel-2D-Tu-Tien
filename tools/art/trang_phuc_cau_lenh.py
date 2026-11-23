@@ -96,6 +96,18 @@ M = {
           'the red purple eyes', 'the black robe with gold trim and a white and gold lined front panel', 'the white fur trim on the sleeves',
           'the gold belt with a purple gem', 'the small black shoes'],
          'the long hair, the purple tassel and the robe hem', 'the long hair, the tassel and the sleeves'),
+    18: ('The chibi cultivator with a wolf head headdress in a black robe',
+         ['the black wolf head headdress with glowing orange eyes, an open red mouth and white fangs on top of the left side of the head',
+          'the long wild silver white hair', 'the two small pale horns on the right side of the head', 'the red markings on the forehead and the cheek',
+          'the amber eyes', 'the fluffy white fur mantle over the shoulders', 'the black robe with gold swirl patterns', 'the round gold belt buckle',
+          'the small black boots'],
+         'the long white hair and the fur mantle', 'the long white hair and the robe'),
+    19: ('The chibi cultivator with golden antlers in a black robe',
+         ['the two large golden branching antlers on the head', 'the long black hair with a high bun that flows down behind the back',
+          'the gold and pink hair ornament with a red tassel and small pink beads on the left side of the head', 'the red mark on the forehead',
+          'the purple eyes', 'the white fur collar', 'the black robe with gold patterns and gold trim', 'the gold belt with a round dark purple gem buckle',
+          'the red and white tassel hanging at the right side', 'the small black shoes'],
+         'the long black hair and the red tassels', 'the long black hair, the tassels and the sleeves'),
 }
 MATTE = {}   # đặt tay nếu cần; còn lại chọn tự động màu thuần xa nhất với ảnh tĩnh (matte())
 PURE = ['#00ff00', '#ff00ff', '#0000ff', '#00ffff']

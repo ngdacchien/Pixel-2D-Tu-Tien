@@ -10,6 +10,7 @@ import { domainVis } from './draw-domain.js';
 import { joltOff } from '../game/hit-feel.js';
 import { drawPhapTuong, drawOrb } from './draw-phap-tuong.js';
 import { UNIT_PER_PX } from './draw-acts.js';
+import { chopFrame } from './chop-mat.js';
 
 // Hình nhân vật: bộ thời trang đang mặc có hình chibi hero.y-<bộ>-<nam|nu> thì dùng hình đó và động tác chibi (data/heroes.json chibi),
 // chưa có thì hình gốc của nhân vật
@@ -117,7 +118,7 @@ function heroBody(ctx, game, p, t, flash, save) {
   if (!im) return false;
   if (p.chain || p.chainGh || p.chainT > game.time) drawChainGhosts(ctx, game, p, t, save, drawHero);   // bóng lướt Thiểm Ảnh (render/draw-chain.js)
   const [name, i, atk, own] = anim(game, p, look, t), list = look.anims[name] || look.anims.idle;
-  const f = list[i % list.length];
+  const f = chopFrame(game, p, spr, look, name, list[i % list.length], t);   // đứng nghỉ thỉnh thoảng chớp mắt (render/chop-mat.js)
   if (Math.abs(p.face.x) > 0.2) p.lookX = Math.sign(p.face.x);   // chỉ hai hướng: giữ hướng cũ khi đi thẳng lên xuống
   // Pixel thật: mỗi điểm ảnh hình = số nguyên điểm màn hình, đặt đúng lưới điểm màn hình.
   // Màn quá nhỏ (dưới 0.75 điểm mỗi điểm ảnh) thì thu nhỏ có làm mịn để khỏi rụng nét.
