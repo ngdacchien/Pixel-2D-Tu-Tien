@@ -1,5 +1,5 @@
 {
- "_note": "Thú cưỡi mới (chủ dự án 16/11/2026): ảnh tĩnh ở tinh/NN.png, cỡ điểm game (1 điểm = 0,5333 đơn vị); chỉ xoá đúng điểm hồng (17:18); seat: chỗ chân người cưỡi trên ảnh ra (giữa mảng hồng, ngay trên mặt yên); ten: tên tả tạm; hong: số điểm hồng đã xoá (cỡ tranh).",
+ "_note": "Thú cưỡi mới (chủ dự án 16/11/2026; 17–19 từ bảng thứ hai 21/11/2026): ảnh tĩnh ở tinh/NN.png, cỡ điểm game (1 điểm = 0,5333 đơn vị); chỉ xoá đúng điểm hồng (17:18); seat: chỗ chân người cưỡi trên ảnh ra (bảng đầu: giữa mảng hồng, ngay trên mặt yên; bảng thứ hai: giữa vòng yên đã vẽ lại nửa sau, đáy người lún vào đệm, hoặc mặt yên thật dưới ô hồng); yen: vòng yên vẽ lại (yen_tron.py); ten: tên tả tạm; hong: số điểm hồng đã xoá (cỡ tranh).",
  "k": 0.33,
  "thu": [
   {
@@ -177,6 +177,62 @@
     24
    ],
    "hong": 7273
+  },
+  {
+   "n": 17,
+   "ten": "Hắc lang huyết nguyệt",
+   "w": 112,
+   "h": 85,
+   "seat": [
+    56,
+    37
+   ],
+   "seat_cu": [
+    61,
+    34
+   ],
+   "seat_sua": "chủ dự án 24/11/2026: \"thú cưỡi 17 nó chưa ngồi đúng vị trí lắm, sửa xíu\" → lùi về sau 5 điểm, hạ 3 điểm cho người ngồi lọt giữa yên",
+   "hong": 4588
+  },
+  {
+   "n": 18,
+   "ten": "Tượng lầu xích",
+   "w": 103,
+   "h": 92,
+   "seat": [
+    56,
+    41
+   ],
+   "hong": 4409,
+   "yen": {
+    "xl": 144,
+    "xr": 195,
+    "cat": 131,
+    "dem": 16.0,
+    "vanh": 4.0,
+    "lap": 541,
+    "xc": 169.5
+   }
+  },
+  {
+   "n": 19,
+   "ten": "Kình mây tím",
+   "w": 111,
+   "h": 92,
+   "seat": [
+    60,
+    42
+   ],
+   "hong": 4491,
+   "yen": {
+    "xl": 156,
+    "xr": 217,
+    "cat": 145,
+    "dem": 16.0,
+    "vanh": 4.0,
+    "lap": 694,
+    "xc": 186.5
+   }
   }
  ]
 }

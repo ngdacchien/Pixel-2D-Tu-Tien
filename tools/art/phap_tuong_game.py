@@ -37,7 +37,8 @@ def build_into(sprites):
         ox, oy = place(np.array(Image.open(os.path.join(Q, 'tinh', f'{k}.png')).convert('RGBA')), fr[0])
         lo = q.get('lo'); ay = oy + lo[1] if lo else oy + round(q['h'] * 0.92)
         sprites[f'pt.{k}'] = {'file': fn, 'v': v, 'w': fw, 'h': fh, 'frames': len(fr), 'anchor': [round(ox + q['truc']), ay], 'lo': bool(lo), 'fps': 10,
-                              'note': f'pháp tượng #{int(k)} (SpriteCook 16/11/2026): 16 khung lặp; anchor đặt vào mặt người (có lỗ) hoặc chân (không lỗ)'}
+                              'note': f'pháp tượng #{int(k)} (SpriteCook {"23–24/11" if q.get("phong") else "16/11"}/2026): 16 khung lặp; anchor đặt vào mặt người (có lỗ) hoặc chân (không lỗ)'}
+        if q.get('phong'): sprites[f'pt.{k}']['phong'] = q['phong']   # bộ mới #17–19 vẽ nhỏ hơn (~108 điểm so với ~150): draw-phap-tuong.js phóng lên chừng này lần cho cùng cỡ
         n += 1
     return n
 

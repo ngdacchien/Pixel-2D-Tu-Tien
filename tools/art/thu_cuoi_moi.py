@@ -12,7 +12,12 @@ File này làm ảnh tĩnh đúng chuẩn pixel game (docs/02-CHUAN-PIXEL.md):
    ~26 điểm game (nhân vật cao 44 điểm, 1 điểm = 0,5333 đơn vị như quái, nhân vật). Gom màu, giữ mắt (cách của quai_tinh.py), viền mực.
 5. Chỗ ngồi: giữa mảng hồng theo bề ngang; độ cao = đáy mảng hồng ở khúc giữa (ngay trên mặt yên).
 Ra: tinh/NN.png (ảnh tĩnh), xem/NN-goc.png (ô tranh gốc còn ô hồng, thu nhỏ để so), ds.json (cỡ, chỗ ngồi [x, y] trên ảnh ra, hệ số).
-Chạy: python3 -I tools/art/thu_cuoi_moi.py"""
+Bảng thứ hai (chủ dự án 21/11/2026 10:17, goc-2.jpg, 16 con mới, khoanh ba con #1 #13 #14, "nhớ cái yên… phải sửa lại": vẫn chỉ xoá
+đúng điểm hồng): xoá nét bút khoanh trước (net_but.py), chỉ làm các ô chọn, đánh số nối tiếp (17, 18, 19), ds.json ghi thêm, không ghi đè.
+21/11 chủ dự án chấm bảng thứ hai: "chưa ngồi đúng lưng", "ảnh 3 bị cắt hỏng yên", "vỡ hình và mờ": vẽ lại nửa sau vành yên bị ô hồng
+che (yen_tron.py), chỗ ngồi giữa vòng yên, thu bằng trung bình vùng (thu_vung); bảng đầu giữ nguyên cách cũ.
+Chạy: python3 -I tools/art/thu_cuoi_moi.py   (bảng đầu, 16 con)
+      python3 -I tools/art/thu_cuoi_moi.py goc-2.jpg 1,13,14 17   (bảng, ô chọn, số đầu)"""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -20,12 +25,21 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ai_import import remove_bg, shrink, quantize, outline, INK
 from quai_tinh import drop_specks, auto_masks, paint_small
+from net_but import net_but
+from yen_tron import yen_tron
+
+
+def ndimage_dil(m, it=3):
+    from scipy import ndimage
+    return ndimage.binary_dilation(m, iterations=it)
 
 D = Path(__file__).resolve().parent / 'nguon' / 'ai' / 'thu-cuoi-moi'
 K = 0.33          # hệ số thu chung (điểm game / điểm tranh)
 COLORS = 24       # thú cưỡi nhiều chi tiết (yên, đèn, chuông) hơn quái: 24 màu
+THU = shrink     # cách thu về cỡ game (bảng thứ hai đổi ở main)
 TEN = ['Cửu vĩ hồ trắng', 'Rùa non bộ', 'Sư thứu trắng', 'Hươu sao đêm', 'Hỏa long dung nham', 'Rùa nấm đỏ', 'Mèo cơ quan', 'Cá voi mây',
-       'Cóc sen', 'Hổ pha lê', 'Phượng hoàng lửa', 'Sứa đèn lồng', 'Sư tử đá rêu', 'Bạch tuộc đèn lồng', 'Hươu mây', 'Nhện pha lê']   # tên tả tạm
+       'Cóc sen', 'Hổ pha lê', 'Phượng hoàng lửa', 'Sứa đèn lồng', 'Sư tử đá rêu', 'Bạch tuộc đèn lồng', 'Hươu mây', 'Nhện pha lê',
+       'Hắc lang huyết nguyệt', 'Tượng lầu xích', 'Kình mây tím']   # tên tả tạm (17–19: bảng thứ hai #1, #13, #14)
 
 
 def boxes(rgb):
@@ -140,7 +154,41 @@ def hong_lem(a, ring):
     return a
 
 
-def one(rgb, cell, n, big, bgm, ink, near):
+def vien_jpeg(a, lap=3):
+    """Bảng JPEG (bảng thứ hai): bỏ quầng trắng xám lem quanh mép hình sau khi bỏ nền (điểm sáng, nhạt màu chạm chỗ trong suốt), lặp vài lần.
+    Hình có viền mực nên phần trắng của hình (bụng cá voi, lông trắng) không chạm thẳng chỗ trong suốt."""
+    from scipy import ndimage
+    for _ in range(lap):
+        op = a[..., 3] > 0; rgb = a[..., :3].astype(int)
+        sang = (rgb.min(2) > 175) & (rgb.max(2) - rgb.min(2) < 40)
+        bo = op & sang & ndimage.binary_dilation(~op)
+        if not bo.any(): break
+        a[bo, 3] = 0
+    return a
+
+
+def le_canh(a, frac=0.05):
+    """Bỏ mảnh hình lấn từ ô bên cạnh: mảng liền chạm mép trái / phải ô và nhỏ hơn frac tổng điểm hình."""
+    from scipy import ndimage
+    lab, n = ndimage.label(a[..., 3] > 0); tot = (lab > 0).sum()
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        if (sl[1].start == 0 or sl[1].stop == a.shape[1]) and (lab[sl] == i).sum() < frac * tot: a[lab == i, 3] = 0
+    return a
+
+
+def thu_vung(src, th):
+    """Bảng thứ hai (JPEG, không có lưới điểm rõ): thu bằng trung bình vùng (có tính độ trong) thay vì lấy màu đa số từng ô; lấy màu đa số
+    trên ảnh JPEG nhiễu ra đốm lẻ, răng cưa (21/11 chủ dự án chê "vỡ hình và mờ"). Gom màu, giữ mắt, viền mực vẫn làm sau đó như cũ."""
+    import cv2
+    h, w = src.shape[:2]; k = h / th; tw = max(1, round(w / k))
+    pm = src.astype(float); pm[..., :3] *= pm[..., 3:4] / 255
+    r = cv2.resize(pm, (tw, th), interpolation=cv2.INTER_AREA)
+    al = r[..., 3]; out = np.zeros((th, tw, 4), np.uint8); on = al >= 128
+    out[on, :3] = np.clip(r[on, :3] / (al[on, None] / 255), 0, 255); out[on, 3] = 255
+    return out
+
+
+def one(rgb, cell, n, big, bgm, ink, near, jpeg=False):
     x0, y0, x1, y1 = cell
     a = np.dstack([rgb[y0:y1, x0:x1], np.full((y1 - y0, x1 - x0), 255)]).astype(np.uint8)
     pm, bm = big[y0:y1, x0:x1], bgm[y0:y1, x0:x1]
@@ -152,17 +200,29 @@ def one(rgb, cell, n, big, bgm, ink, near):
     clean[gone, 3] = 0
     clean[pockets(a, gone), 3] = 0
     clean = hong_lem(clean, near[y0:y1, x0:x1] & ~gone)
+    e = None
+    if jpeg:
+        clean = le_canh(vien_jpeg(clean))
+        clean, e = yen_tron(clean, gone | ~(clean[..., 3] > 0) & ndimage_dil(pm), pm)   # vẽ lại nửa sau vành yên bị ô hồng che
     clean = drop_specks(clean, 0.0015)
     ys, xs = np.nonzero(clean[..., 3] > 0)
     cy0, cy1, cx0, cx1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     src = clean[cy0:cy1, cx0:cx1]
     th = max(12, round((cy1 - cy0) * K)); k = (cy1 - cy0) / th
-    q = quantize(shrink(src, th), COLORS)
+    q = quantize(THU(src, th), COLORS)
     for em in auto_masks(src): paint_small(q, src, em, th)
     out = outline(q)
     py, px = np.nonzero(pm); mx0, mx1 = px.min(), px.max(); cxm = (mx0 + mx1) / 2; half = (mx1 - mx0) * 0.2
     bottoms = [py[px == c].max() for c in range(int(cxm - half), int(cxm + half) + 1) if (px == c).any()]
     sy = float(np.median(bottoms)) + 1   # mặt yên ngay dưới đáy mảng hồng
+    if jpeg:   # bảng thứ hai: ô hồng lơ lửng trên yên (21/11 "chưa ngồi đúng lưng"): ngồi giữa vòng yên, hoặc mặt yên thật dưới ô hồng
+        if e: cxm, sy = e['xc'], e['cat'] + 1 + 0.4 * e['dem']   # đáy người ngồi lún vào đệm yên
+        else:
+            op = clean[..., 3] > 0; tops = []
+            for c in range(int(cxm - half), int(cxm + half) + 1):
+                r = np.nonzero(op[py.min():, c])[0]
+                if len(r): tops.append(py.min() + r[0])
+            sy = float(np.median(tops))
     seat = [round((cxm - cx0) / k) + 1, round((sy - cy0) / k) + 1]   # +1: viền mực
     oy, ox = np.nonzero(out[..., 3]); out = out[oy.min():oy.max() + 1, ox.min():ox.max() + 1]
     seat = [seat[0] - int(ox.min()), seat[1] - int(oy.min())]
@@ -170,20 +230,34 @@ def one(rgb, cell, n, big, bgm, ink, near):
     g = np.dstack([rgb[y0:y1, x0:x1], np.full((y1 - y0, x1 - x0), 255)]).astype(np.uint8)
     gy, gx = np.nonzero(np.abs(rgb[y0:y1, x0:x1] - 252).sum(2) > 45); g = g[gy.min():gy.max() + 1, gx.min():gx.max() + 1]
     Image.fromarray(g, 'RGBA').resize((max(1, round(g.shape[1] * K)), max(1, round(g.shape[0] * K))), Image.LANCZOS).save(D / 'xem' / f'{n:02d}-goc.png')
-    return {'n': n, 'ten': TEN[n - 1], 'w': int(out.shape[1]), 'h': int(out.shape[0]), 'seat': seat, 'hong': int(pm.sum() + bm.sum())}
+    r = {'n': n, 'ten': TEN[n - 1], 'w': int(out.shape[1]), 'h': int(out.shape[0]), 'seat': seat, 'hong': int(pm.sum() + bm.sum())}
+    if e: r['yen'] = {k: round(v, 1) for k, v in e.items()}
+    return r
 
 
-def main():
-    rgb = np.array(Image.open(D / 'goc.png').convert('RGB')).astype(int)
+def main(argv):
+    bang, chon, tu = (argv + [None, None, None])[:3] if argv else ('goc.png', None, None)
+    rgb, nb = net_but(np.array(Image.open(D / bang).convert('RGB')))
+    rgb = rgb.astype(int)
     (D / 'tinh').mkdir(exist_ok=True); (D / 'xem').mkdir(exist_ok=True)
     big, bgm, ink, near = pink_masks(rgb)
     B = boxes(rgb)
     assert len(B) == 16, f'tìm thấy {len(B)} mảng hồng, cần 16'
-    res = [one(rgb, c, i + 1, big, bgm, ink, near) for i, (c, b) in enumerate(cells(rgb, B))]
-    json.dump({'_note': 'Thú cưỡi mới (chủ dự án 16/11/2026): ảnh tĩnh ở tinh/NN.png, cỡ điểm game (1 điểm = 0,5333 đơn vị); chỉ xoá đúng điểm hồng (17:18); seat: chỗ chân người cưỡi trên ảnh ra (giữa mảng hồng, ngay trên mặt yên); ten: tên tả tạm; hong: số điểm hồng đã xoá (cỡ tranh).', 'k': K, 'thu': res},
-              open(D / 'ds.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    cs = cells(rgb, B)
+    pick = [int(x) for x in chon.split(',')] if chon else list(range(1, 17))
+    so = int(tu) if tu else 1
+    global THU
+    if bang.endswith('.jpg'): THU = thu_vung
+    res = [one(rgb, cs[o - 1][0], so + i, big, bgm, ink, near, bang.endswith('.jpg')) for i, o in enumerate(pick)]
+    p = D / 'ds.json'
+    ds = json.load(open(p, encoding='utf-8')) if chon and p.exists() else {'thu': []}
+    ds['thu'] = [t for t in ds['thu'] if t['n'] not in {r['n'] for r in res}] + res
+    ds['_note'] = 'Thú cưỡi mới (chủ dự án 16/11/2026; 17–19 từ bảng thứ hai 21/11/2026): ảnh tĩnh ở tinh/NN.png, cỡ điểm game (1 điểm = 0,5333 đơn vị); chỉ xoá đúng điểm hồng (17:18); seat: chỗ chân người cưỡi trên ảnh ra (bảng đầu: giữa mảng hồng, ngay trên mặt yên; bảng thứ hai: giữa vòng yên đã vẽ lại nửa sau, đáy người lún vào đệm, hoặc mặt yên thật dưới ô hồng); yen: vòng yên vẽ lại (yen_tron.py); ten: tên tả tạm; hong: số điểm hồng đã xoá (cỡ tranh).'
+    ds['k'] = K
+    json.dump(ds, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('nét bút', nb)
     for r in res: print(r)
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1:])

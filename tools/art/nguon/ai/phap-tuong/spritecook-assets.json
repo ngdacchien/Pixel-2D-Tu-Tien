@@ -266,6 +266,58 @@
    "file": "sc/16.webp",
    "sha12": "997955f54e7e",
    "size": "160x160x16"
+  },
+  {
+   "n": 17,
+   "kind": "tinh",
+   "asset_id": "48afaab2-76ad-4e71-88a9-bee10921317c",
+   "file": "tinh/17.png",
+   "sha12": "f68f8431818e",
+   "size": "91x86"
+  },
+  {
+   "n": 17,
+   "kind": "dong",
+   "asset_id": "e3db03eb-eec8-4c5a-a1df-9e40bb2710d2",
+   "file": "sc/17.webp",
+   "sha12": "4beb8c33da6b",
+   "size": "108x108x16",
+   "check": "ok",
+   "job_id": "cef2a670-663b-4e23-b747-8dec16b8958a"
+  },
+  {
+   "n": 18,
+   "kind": "tinh",
+   "asset_id": "a9c41300-3d48-402c-b121-6ace6a76a6b0",
+   "file": "tinh/18.png",
+   "sha12": "6f0f5cc940f4"
+  },
+  {
+   "n": 19,
+   "kind": "tinh",
+   "asset_id": "d0386ace-9003-4309-a0c1-016d6fb4f48f",
+   "file": "tinh/19.png",
+   "sha12": "31eba68207b9"
+  },
+  {
+   "n": 18,
+   "kind": "dong",
+   "asset_id": "81f0292f-3409-436a-a28a-7c1043ccd605",
+   "file": "sc/18.webp",
+   "sha12": "d561ad69bfb2",
+   "size": "112x112x16",
+   "check": "ok",
+   "job_id": "0f3f6d47-0f27-4e64-b46f-8417f9af8bc8"
+  },
+  {
+   "n": 19,
+   "kind": "dong",
+   "asset_id": "ccfbd646-99cc-44b7-8c24-bd25b7f3bd17",
+   "file": "sc/19.webp",
+   "sha12": "36a02984883e",
+   "size": "110x110x16",
+   "check": "ok",
+   "job_id": "100be37e-e301-4213-8604-5765d91a1d46"
   }
  ],
  "jobs": [
@@ -413,6 +465,39 @@
    "status": "xong",
    "asset_id": "c67be334-34cf-42e5-b87b-1c37c65f2b2e",
    "prompt": "A glowing night sky emblem floating in the air, front view: a round deep blue night sky full of small stars, framed by soft white clouds on both sides and below, with a big bright four-pointed star at the top center. Seamless looping animation of glowing spiritual energy: the clouds drift and billow slowly, the small stars twinkle one after another, the big star pulses and flashes its rays, and tiny star sparkles drift upward and fade out. The emblem keeps the same overall shape, size and position in every frame, and the last frame flows smoothly back into the first."
+  },
+  {
+   "n": 17,
+   "job_id": "cef2a670-663b-4e23-b747-8dec16b8958a",
+   "credits": 20,
+   "matte": "#00ff00",
+   "status": "xong",
+   "negative_prompt": "background, sky, ground, shadow, person, character, creature, face, text, border, frame, smoke, rotation, camera movement, zoom, shape change, blur",
+   "prompt": "A glowing pale silver moon emblem floating in the air, front view and symmetrical: two great silver white angel wings rise on both sides around an empty round center, joined at the top by a silver arch that holds a silver crescent moon with a small point below it, and soft lavender wisps of mist curl outward at the bottom of both wings. Seamless looping animation of glowing spiritual energy: the feathers of both wings shimmer as soft waves of pale moonlight run along them from the bottom up to the tips, the crescent moon glows brighter and softer and flashes a small four-pointed white star sparkle, the lavender wisps at the bottom curl and drift gently, and tiny pale silver motes float upward around the emblem and fade out. The emblem keeps the same overall shape, size, symmetry and position in every frame, the center stays empty, and the last frame flows smoothly back into the first.",
+   "asset_id": "e3db03eb-eec8-4c5a-a1df-9e40bb2710d2",
+   "check": "ok"
+  },
+  {
+   "n": 18,
+   "job_id": "0f3f6d47-0f27-4e64-b46f-8417f9af8bc8",
+   "credits": 20,
+   "matte": "#00ff00",
+   "status": "xong",
+   "negative_prompt": "background, sky, ground, shadow, person, character, creature, face, text, border, frame, smoke, rotation, camera movement, zoom, shape change, blur",
+   "prompt": "A glowing violet flame emblem floating in the air, front view and symmetrical: a round wreath of bright purple and lavender flames curls up on both sides around an empty round center, pale violet chains hang in loops down both sides, and long pale violet crystal shards dangle from the chains at the bottom. Seamless looping animation of glowing spiritual energy: the purple flames flicker and dance upward with soft waves of lavender light running along them from the bottom up to the tips, the chains sway very slightly and glint, the crystal shards shimmer and flash a small four-pointed white star sparkle, and tiny violet motes float upward around the emblem and fade out. The emblem keeps the same overall shape, size, symmetry and position in every frame, the center stays empty, and the last frame flows smoothly back into the first.",
+   "asset_id": "81f0292f-3409-436a-a28a-7c1043ccd605",
+   "check": "ok"
+  },
+  {
+   "n": 19,
+   "job_id": "100be37e-e301-4213-8604-5765d91a1d46",
+   "credits": 20,
+   "matte": "#00ff00",
+   "status": "xong",
+   "negative_prompt": "background, sky, ground, shadow, person, character, creature, face, text, border, frame, smoke, rotation, camera movement, zoom, shape change, blur",
+   "prompt": "A glowing crimson flame emblem floating in the air, front view and symmetrical: an arch of bright coral red and peach flames curls over the top and down both sides around an empty round center, a gold chain hangs across the center in a loop, gold talisman tags dangle from short chains on both sides, and dark purple thorny vines twist out below on both sides. Seamless looping animation of glowing spiritual energy: the red flames flicker and dance with soft waves of warm golden light running along them up to the tips, the gold chain and the talisman tags sway very slightly and glint with a small four-pointed white star sparkle, and tiny glowing ember motes float upward around the emblem and fade out. The emblem keeps the same overall shape, size, symmetry and position in every frame, the center stays empty, and the last frame flows smoothly back into the first.",
+   "asset_id": "ccfbd646-99cc-44b7-8c24-bd25b7f3bd17",
+   "check": "ok"
   }
  ]
 }

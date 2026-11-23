@@ -440,6 +440,61 @@
     "fps": { "idle": 8, "walk": 12, "danh1": 12, "danh2": 12, "ngoi": 1 },
     "attacks": ["danh1", "danh2"]
    }
+  },
+  "tp-18": {
+   "_note": "Bộ mới #18, #19 (SpriteCook 23–24/11/2026, thân ngắn nét như bộ #10). Chủ dự án 24/11/2026: \"Trang phục thì phải làm even mới có\": from.su_kien = chỉ là quà sự kiện, không bán ở tiệm; chưa có sự kiện thì chưa ai có. Máy chủ chỉ nhận bản do máy chủ ghi (p2d_ky_cfg → thu.thoi.bo cột 3 = true như bộ Tiên Ngọc, tools/ky-cfg.mjs). Tên do AI đặt, chờ chủ dự án đổi nếu muốn.",
+   "name": "Bạch Lang Ma Quân",
+   "gioi": "nam",
+   "robe": "#ff5a3c",
+   "hair": "#a8201f",
+   "from": { "su_kien": true },
+   "look": {
+    "sprite": "hero.tp-18",
+    "body": 53,
+    "cm": 178,
+    "kg": 66,
+    "fw_scale": 0.95,
+    "trail": ["#ffb08a", "#fff4ec"],
+    "orb": [36.8, 48.0],
+    "ngoi_h": 51,
+    "mau": { "core": "#fff4ec", "mid": "#ffb08a", "outer": "#ff5a3c", "edge": "#a8201f" },
+    "anims": {
+     "idle": [0, 1, 2, 3, 4, 5, 6, 7],
+     "walk": [8, 9, 10, 11, 12, 13, 14, 15],
+     "danh1": [16, 17, 18, 19, 20, 21, 22, 23],
+     "danh2": [24, 25, 26, 27, 28, 29, 30, 31],
+     "ngoi": [32]
+    },
+    "fps": { "idle": 8, "walk": 12, "danh1": 12, "danh2": 12, "ngoi": 1 },
+    "attacks": ["danh1", "danh2"]
+   }
+  },
+  "tp-19": {
+   "name": "Kim Giác Huyền Tôn",
+   "gioi": "nam",
+   "robe": "#d8a03a",
+   "hair": "#7a4a9a",
+   "from": { "su_kien": true },
+   "look": {
+    "sprite": "hero.tp-19",
+    "body": 52,
+    "cm": 178,
+    "kg": 66,
+    "fw_scale": 0.95,
+    "trail": ["#ffe08a", "#fffbe8"],
+    "orb": [40.2, 45.2],
+    "ngoi_h": 52,
+    "mau": { "core": "#fffbe8", "mid": "#ffe08a", "outer": "#d8a03a", "edge": "#7a4a9a" },
+    "anims": {
+     "idle": [0, 1, 2, 3, 4, 5, 6, 7],
+     "walk": [8, 9, 10, 11, 12, 13, 14, 15],
+     "danh1": [16, 17, 18, 19, 20, 21, 22, 23],
+     "danh2": [24, 25, 26, 27, 28, 29, 30, 31],
+     "ngoi": [32]
+    },
+    "fps": { "idle": 8, "walk": 12, "danh1": 12, "danh2": 12, "ngoi": 1 },
+    "attacks": ["danh1", "danh2"]
+   }
   }
  }
 }

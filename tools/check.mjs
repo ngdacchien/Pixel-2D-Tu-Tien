@@ -95,7 +95,7 @@ try {
     need(G.list[G.default] && Object.entries(G.list).every(([k, g]) => hl[g.look] && af.dao_lu.can[k]?.length), 'gender: giới tính mặc định, hình (look) hoặc đạo lữ theo giới tính sai');
     const bad = readdirSync('data').filter(f => f.endsWith('.json') && f !== 'art.json').flatMap(f => (readFileSync(`data/${f}`, 'utf8').match(/\{[^{}"]*\|[^{}"]*\}/g) || []).filter(x => x.split('|').length !== 2).map(x => `${f}: ${x}`));
     need(!bad.length, `chữ {nam|nữ} viết sai: ${bad.slice(0, 3).join(', ')}`); }
-  for (const [id, f] of Object.entries(read('fashion.json').list)) need(f.from.start || f.from.uid?.length || f.from.shop > 0 || f.from.tn > 0 || f.from.elite || read('status.json').achievements.some(a => a.id === f.from.achv) || f.from.fest, `fashion/${id}: nguồn có không đúng`);
+  for (const [id, f] of Object.entries(read('fashion.json').list)) need(f.from.start || f.from.uid?.length || f.from.shop > 0 || f.from.tn > 0 || f.from.elite || read('status.json').achievements.some(a => a.id === f.from.achv) || f.from.fest || f.from.su_kien === true, `fashion/${id}: nguồn có không đúng`);
   const art = read('art.json').sprites;   // hình: cỡ tấm PNG khớp art.json; khung động tác nhân vật và hiệu ứng chiêu phải có
   // cỡ ảnh: PNG (IHDR) hoặc WebP (VP8X / VP8L / VP8; hiệu ứng nhiều màu ghi WebP từ 17/11/2026)
   const imgSize = b => { if (b.toString('ascii', 0, 4) !== 'RIFF') return [b.readUInt32BE(16), b.readUInt32BE(20)];
@@ -225,6 +225,10 @@ try {
   // dòng 'bi_canh'); đổi dungeon.json, quái trong phòng bí cảnh, shop.drop, sự kiện tuần mà không thêm migration thì người chơi thật bị cờ linh_thach
   { const bm = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('bi_canh'/).match(/values \('bi_canh', '(\{[^']*\})'::jsonb\)/);
     need(bm && sameJson(JSON.parse(bm[1]), bcCfg(read)), "dungeon / mobs / maps / shop.drop / events.weekly: thưởng bí cảnh khác bảng p2d_ky_cfg dòng 'bi_canh' trên máy chủ; chạy tools/ky-cfg.mjs bcCfg rồi thêm migration mới"); }
+  // Sự kiện Nhập Tông Môn (24/11/2026): mã và các bộ quà trong data/events.json → tong_mon phải khớp hàm p2d_sk_tm_nhan; bộ quà là bộ su_kien có hình
+  { const tm = read('events.json').tong_mon, f = lastWith(/function public\.p2d_sk_tm_nhan/), L = read('fashion.json').list;
+    need(!tm || (f.includes(`'${tm.ma}'`) && f.includes(`array[${tm.outfits.map(o => `'${o}'`).join(', ')}]`) && tm.outfits.every(o => L[o]?.from.su_kien && read('art.json').sprites[L[o].look?.sprite])),
+      'events.tong_mon: mã / bộ quà khác hàm p2d_sk_tm_nhan trên máy chủ, hoặc bộ không phải quà sự kiện (from.su_kien) / thiếu hình; đổi thì thêm migration mới'); }
   // Sự kiện giới thiệu, thưởng góp ý: số trong data/referral.json phải khớp hàm p2d_gt_luat, p2d_gop_y_thuong trên máy chủ
   const rf = read('referral.json'), gt = lastWith(/function public\.p2d_gt_luat/), gtv = k => +(gt.match(new RegExp(`'${k}', (\\d+)`)) || [])[1];
   need(gt.includes(`'${rf.starts}'::timestamptz`) && gt.includes(`'${rf.ends}'::timestamptz`) && gtv('phut') === rf.minutes && gtv('ngat_phut') === rf.gap && gtv('cap_gt') === rf.gem_ref && gtv('cap_moi') === rf.gem_new && gtv('nhap_ngay') === rf.join_days, 'referral: ngày, số phút, cấp ngọc khác hàm p2d_gt_luat trên máy chủ (supabase/migrations)');
@@ -462,6 +466,12 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
 for (const t of ['am-thanh-an', 'treo-may', 'cong-phap-that', 'tran-chi-so', 'ho-so', 'luc-chien', 'truyen-tong', 'pvp-yeu', 'phong-hao']) {   // tran-chi-so: chữ "trần" của chỉ số % (23/11/2026 19:1x); truyen-tong: pháp trận truyền tống (23/11/2026 19:31); pvp-yeu: hạ người kém một đại cảnh giới không ai mất / được gì (23/11/2026 20:4x)   // phong-hao: phong hào trước tên theo hạng bảng Sức mạnh / Ma hóa (23/11/2026 22:47)
   const r = spawnSync(process.execPath, [join('tools', `${t}.test.mjs`)], { encoding: 'utf8' });
   if (r.status !== 0) errors.push(`${t}: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+
+// Chớp mắt lúc đứng nghỉ (src/render/chop-mat.js): bài thử thuần Node
+{
+  const r = spawnSync(process.execPath, [join('tools', 'kiem', 'chop-mat.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`chop-mat: bài thử chớp mắt trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
 
 if (errors.length) {

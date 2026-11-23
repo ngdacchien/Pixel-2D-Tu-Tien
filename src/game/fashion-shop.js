@@ -10,13 +10,13 @@ const vn = n => Math.round(n).toLocaleString('vi-VN');
 export async function talkFashionShop(game, npc) {
   const { data } = game, s = game.save, F = data.fashion.list, T = data.fashion.shop_text || {}, name = npc.def.name;
   const sp = data.art.sprites, look = data.heroes.list[s.look] ? s.look : data.heroes.default;
-  const list = [];
+  const list = [], EV = data.events?.tong_mon?.text || {};
   for (const [id, f] of Object.entries(F)) {
-    if (!f.from?.shop) continue;
+    if (!f.from?.shop && !f.from?.su_kien) continue;   // bộ quà sự kiện: hiện trong tiệm nhưng không bán (chủ dự án 24/11/2026 00:32)
     for (const g of versions(game, id)) {
       if (g !== look && !f.look) continue;   // bộ chia nam / nữ: chỉ bán bản đúng giới mình
       const own = owned(game, id, g), key = f.look?.sprite || `hero.y-${id}-${g}`;   // đã có vẫn mua thêm được: mỗi bản phẩm ngẫu nhiên (chủ dự án 19/11/2026 13:02)
-      list.push({ id: `${id}:${g}`, label: f.name, spr: sp[key] ? key : undefined, price: vn(f.from.shop), cur: 'ui.ic-linh-thach', tag: own ? (T.owned || 'Đã có') : '', desc: '', color: f.robe });
+      list.push({ id: `${id}:${g}`, label: f.name, spr: sp[key] ? key : undefined, price: f.from.shop ? vn(f.from.shop) : EV.shop_tag || 'Sự kiện', cur: f.from.shop ? 'ui.ic-linh-thach' : undefined, tag: own ? (T.owned || 'Đã có') : '', desc: '', color: f.robe });
     }
   }
   list.push({ id: 'talk', label: T.talk || 'Trò chuyện', desc: '' }, { id: 'thoi', label: T.no || 'Thôi', desc: (T.have || 'Đang có {n} Linh Thạch').replace('{n}', vn(coins(s))) });
@@ -24,6 +24,7 @@ export async function talkFashionShop(game, npc) {
   if (!pick || pick === 'thoi') return;
   if (pick === 'talk') { await game.dialog.say([[name, npc.def.lines[Math.floor(Math.random() * npc.def.lines.length)]]]); return; }
   const [id, g] = pick.split(':'), f = F[id];
+  if (!f.from.shop) { game.toast((EV.shop_msg || '{name} chỉ nhận qua sự kiện.').replace('{name}', f.name), 3.2); return; }   // quà sự kiện: không mua được
   if (coins(s) < f.from.shop) { game.toast((T.poor || 'Chưa đủ Linh Thạch ({n}).').replace('{n}', vn(f.from.shop)), 2.4); return; }
   const had = owned(game, id, g), k = buyOutfit(game, id, g);
   if (!k) return;

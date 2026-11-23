@@ -11,6 +11,26 @@
   "points": "Điểm: quái thường +{mob}, quái hiếm +{rare}, trùm +{boss}.", "pts_now": "Điểm tuần này: {n}.",
   "ms_title": "Mốc {pts} điểm săn yêu", "ms_have": "Đã có {n}/{pts} điểm", "ms_got": "Đã nhận thưởng", "ms_ok": "Đủ điểm, bấm nhận!", "ms_reward": "Thưởng: {r}."
  },
+ "tong_mon": {
+  "_note": "Sự kiện Nhập Tông Môn (chủ dự án 24/11/2026 00:32: \"Sự kiện thì mở sự kiện mới, tham gia tông môn bất kỳ là nhận được trang phục này. Trang phục cũng xuất hiện trong cửa hàng thời trang nhưng không mua được mà chỉ nhận thông qua event\"). Đang ở tông môn bất kỳ (xin vào được duyệt hay tự lập) thì bấm Nhận ở bảng Sự kiện: máy chủ (p2d_sk_tm_nhan, migration 20261124010000_p2d_bo_moi_17_19.sql) kiểm p2d_bang_tv, ghi một lần vào p2d_su_kien_nhan (ma), gửi mỗi bộ trong outfits một thư quà (ly_do sk_tong_mon); nhận thư thì máy chủ ghi bộ vào outfits. Đổi outfits / ma thì đổi cả hàm máy chủ (tools/check.mjs so). Tiệm thời trang hiện các bộ này, không bán (src/game/fashion-shop.js).",
+  "ma": "tm_trang_phuc",
+  "outfits": ["tp-18", "tp-19"],
+  "mail": "Quà sự kiện Nhập Tông Môn",
+  "text": {
+   "title": "Sự kiện: Nhập Tông Môn nhận pháp y",
+   "rule": "Gia nhập tông môn bất kỳ (xin vào hay tự lập đều được) nhận ngay {n} bộ trang phục không bán ở đâu: {list}. Mỗi tài khoản nhận một lần, quà gửi vào Thư.",
+   "claim": "Nhận quà",
+   "go": "Tìm tông môn",
+   "busy": "Đang hỏi máy chủ…",
+   "ok": "Đã gửi {n} bộ vào Thư. Mở Thư để nhận rồi mặc ở bảng Thời trang.",
+   "da_nhan": "Đã nhận quà này rồi (mỗi tài khoản một lần).",
+   "chua_vao": "Chưa ở tông môn nào. Vào tông môn rồi quay lại bấm Nhận.",
+   "err": "Chưa nhận được, thử lại sau.",
+   "shop_tag": "Sự kiện",
+   "shop_msg": "{name} không bán. Gia nhập tông môn bất kỳ rồi nhận ở bảng Sự kiện.",
+   "how": "Quà sự kiện Nhập Tông Môn"
+  }
+ },
  "weekly": [
   {"id": "san-yeu", "name": "Tuần Săn Yêu", "desc": "Hạ quái tích điểm săn yêu, đủ mốc nhận thưởng.", "color": "#e0604a",
    "short": "Đánh quái tích điểm, đủ mốc nhận quà",

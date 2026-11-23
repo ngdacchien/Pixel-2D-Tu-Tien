@@ -96,7 +96,10 @@
   "thai-hu-hai": {"name": "Thái Hư Hài", "slot": "giay", "set": "thai-hu", "main": {"speed": 7}, "pool": ["speed", "cdr", "crit"]},
   "thai-hu-quan": {"name": "Thái Hư Quan", "slot": "mu", "set": "thai-hu", "main": {"crit": 6}, "pool": ["crit", "cdr", "atk_pct"]},
   "thai-hu-gioi": {"name": "Thái Hư Giới", "slot": "nhan", "set": "thai-hu", "main": {"crit_dmg": 12}, "pool": ["crit", "crit_dmg", "atk_pct"]},
-  "pt-tinh-van": {"name": "Tinh Vân Pháp Tượng", "slot": "ngoc-boi", "pt": "16", "set": "thai-hu", "main": {"cdr": 5}, "pool": ["cdr", "atk_pct", "qi_gain"]}
+  "pt-tinh-van": {"name": "Tinh Vân Pháp Tượng", "slot": "ngoc-boi", "pt": "16", "set": "thai-hu", "main": {"cdr": 5}, "pool": ["cdr", "atk_pct", "qi_gain"]},
+  "pt-ngan-duc": {"name": "Ngân Dực Nguyệt Pháp Tượng", "slot": "ngoc-boi", "pt": "17", "main": {"hp_pct": 4}, "pool": ["hp_pct", "def", "cdr", "qi_gain"]},
+  "pt-u-hoa-toa": {"name": "U Hỏa Tỏa Liên Pháp Tượng", "slot": "ngoc-boi", "pt": "18", "main": {"crit_dmg": 6}, "pool": ["crit_dmg", "crit", "atk_pct", "cdr"]},
+  "pt-huyet-diem": {"name": "Huyết Diễm Kim Tỏa Pháp Tượng", "slot": "ngoc-boi", "pt": "19", "main": {"atk_pct": 4}, "pool": ["atk_pct", "crit", "crit_dmg", "qi_gain"]}
  },
  "gems": {
   "_note": "Ngọc khảm: 20 cấp (chủ dự án mở 31/10/2026, ghép 3 → 1 như cũ; cấp 11–20 mỗi cấp ×1,25, Hoàng Ngọc +1); ghép 3 viên cùng loại cùng cấp thành 1 viên cấp trên, tốn thêm Linh Thạch merge_fee: base × r^(cấp − 1). Viên cấp 10 bằng 19.683 viên cấp 1 mà chỉ số chỉ gấp khoảng 90 lần: chi cấp số nhân, mạnh cấp số cộng (chủ dự án chốt 28/10/2026). Chí mạng tăng chậm sau cấp 5 vì quá 100% là thừa. Tự hành tự ghép nhưng luôn chừa config.pilot.garden_keep Linh Thạch.",
