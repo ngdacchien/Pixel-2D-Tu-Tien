@@ -2,6 +2,7 @@
 import { qtvLedgerButton } from './qtv-ledger.js';
 import { loadRank } from '../game/rank.js';
 import { realmLabel } from '../game/stats.js';
+import { phongHaoDong, ganBang, canBang } from '../game/phong-hao.js';   // phong hào trước tên, cùng luật như trên đầu (chủ dự án 23/11/2026 23:51)
 
 const $ = id => document.getElementById(id);
 
@@ -30,6 +31,8 @@ export function createRankView(game) {
     if (r.k && game.openProfile) d.onclick = () => game.openProfile(r.k, r.ten);
     const name = el('span', null, r.ten);
     if (r.co) { const f = el('i', 'flag', R.flag); f.title = R.flag_title; name.prepend(f); d.title = R.flag_title; }
+    const ph = !r.co && phongHaoDong(game, r);   // bị gắn cờ thì không phong hào (như trên đầu)
+    if (ph) { const s = el('s', ph.sang ? 'ph sang' : 'ph', ph.chu); s.style.color = ph.mau; name.prepend(s); }
     d.append(el('b', null, r.hang), name, el('small', null, value(r)));
     return d;
   }
@@ -79,8 +82,9 @@ export function createRankView(game) {
     msg(R.loading);
     const my = ++ticket;
     let data;
-    try { data = await loadRank(game, kindNow(), force); } catch { if (my === ticket) msg(R.error, true); return; }
+    try { [data] = await Promise.all([loadRank(game, kindNow(), force), canBang(game)]); } catch { if (my === ticket) msg(R.error, true); return; }
     if (my !== ticket) return;
+    ganBang(game, kindNow(), data);   // bảng Sức mạnh / Ma hóa vừa tải: phong hào theo đúng hạng đang hiện
     const L = $('rank-list'); L.innerHTML = '';
     if (kind === 'qtv') { renderQtv(L, data); return; }
     if (!data?.top?.length) { msg(data?.missing ? R.dps_soon : R.empty); if (kind === 'dps') $('rank-note').textContent = R.dps_note; return; }

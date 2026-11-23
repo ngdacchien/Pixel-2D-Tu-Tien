@@ -51,6 +51,9 @@ jobs:
       # Pháp trận truyền tống (23/11/2026): nút Dịch chuyển giữa trận, Tinh đồ chế độ truyền tống, trận 2–5 giây, tới nơi không màn che Đang tải
       - run: node ../tools/kiem/truyen-tong.thu.mjs
         working-directory: _site
+      # Phong hào trên bảng xếp hạng, tên tông môn trên đầu mình (23/11/2026 23:45–23:51): cùng luật như trên đầu, máy chủ cũ không đoán tộc
+      - run: node ../tools/kiem/phong-hao-bxh.thu.mjs
+        working-directory: _site
       # Quái chung (đã bật 21/11/2026): hai máy cùng tinh cầu qua phòng giả chạy đúng mã cloud/src/quai.js: máu chung, chia công, hồi sinh
       - run: node ../tools/quai-chung.thu.mjs
         working-directory: _site

@@ -15,6 +15,8 @@
 //   - khiên, buff ngắn hạn (e.shield, e.buffT) và nhấp nháy lúc vừa trúng đòn (e.invT): mới có số ở máy mình; đoạn vẽ đã viết chung,
 //     khi nào các số này được gửi đi thì người khác tự thấy.
 //   - tên trên đầu: chỉ vẽ cho người khác (tên mình là nút HTML, src/ui/pvp-btn.js).
+//   - tên tông môn « … »: người khác lấy h.tong (máy chủ phòng gắn, không cho tự khai); phòng không gửi lại hồ sơ của mình nên mình lấy bản
+//     tông môn đã tải (game/guild.js tenTongToi), vẽ ngay trên nút tên (data/heroes.json → tong_gap), danh hiệu lên trên nữa.
 import { circle } from '../world/draw-map.js';
 import { curOutfit } from '../game/fashion.js';
 import { vfxOf } from '../game/vfx.js';
@@ -36,6 +38,7 @@ import { drawMaKhi } from './draw-ma.js';
 import { drawMaKhiNgoi } from './draw-co-thu.js';   // ma sám hối dưới Cổ Thụ: ma khí bốc lên (vẽ trước tên)
 import { maCua, toiMa } from '../game/pvp-ma.js';   // hóa ma: điểm ma của mình ở game.pvp (không phải bản lưu), của người khác ở hồ sơ phòng
 import { phongHaoNguoi } from '../game/phong-hao.js';   // phong hào trước tên (hạng bảng Sức mạnh + tộc huyết mạch / Ma)
+import { tenTongToi } from '../game/guild.js';   // tên tông môn của mình (người khác: h.tong do máy chủ phòng gắn)
 
 export function drawNguoi(ctx, game, e, h, t) {
   const toi = e === game.player, D = game.data;
@@ -75,6 +78,7 @@ export function drawNguoi(ctx, game, e, h, t) {
   drawMaKhiNgoi(ctx, game, e, t, ma);
   ctx.globalAlpha = A;
   let ty = e.y - (e.top || 24) - (D.heroes.title_gap ?? 10);   // danh hiệu: tách hẳn khỏi đầu, tóc, vũ khí đeo vai (chủ dự án 29/10/2026)
+  const tong = toi ? (game.online ? tenTongToi(game) : null) : h.tong;   // tên tông môn: người khác do máy chủ phòng gắn, mình lấy bản tông môn đã tải
   if (!toi) {   // tên + hình khiên PvP (draw-pvp-tag.js); tắt khiên thì tên đỏ, kèm thanh máu PvP khi vừa trúng đòn; danh hiệu nằm TRÊN tên (18/11/2026 09:49)
     const q = textQ(game, 6), ny = e.y - (e.top || 22) - 3;
     ctx.font = `bold ${6 * q}px system-ui`; ctx.textAlign = 'center'; ctx.lineWidth = 2 * q; ctx.strokeStyle = INK;
@@ -84,11 +88,12 @@ export function drawNguoi(ctx, game, e, h, t) {
     }
     if (e.swingT > 0 && !hero) { const a = Math.atan2(e.face.y, e.face.x); ctx.globalAlpha = A * e.swingT / 0.18; ring(ctx, e.x, e.y - 3, 22, '#c8f6ff', a - 1.1, a + 1.1, 2); ctx.globalAlpha = A; }   // chưa có hình: vệt vung đòn
     ty = ny - 8 * q;
-    if (h.tong) {   // tên tông môn « … » giữa tên và danh hiệu, màu riêng của mỗi tông (góp ý #195, chủ dự án chọn kiểu A 23/11/2026)
-      ctx.font = `bold ${5 * q}px system-ui`; const txt = `« ${h.tong} »`;
-      ctx.strokeText(txt, e.x, ty); ctx.fillStyle = mauTong(h.tong); ctx.fillText(txt, e.x, ty);
-      ty -= 7 * q;
-    }
+  } else if (tong) ty = e.y - (e.top || 24) - (D.heroes.tong_gap ?? 22);   // tên mình là nút HTML (src/ui/pvp-btn.js): « tông » ngay trên nút
+  if (tong) {   // tên tông môn « … » giữa tên và danh hiệu, màu riêng của mỗi tông (góp ý #195, chủ dự án chọn kiểu A 23/11/2026; trên đầu mình 23:45)
+    const q = textQ(game, 6), txt = `« ${tong} »`;
+    ctx.font = `bold ${5 * q}px system-ui`; ctx.textAlign = 'center'; ctx.lineWidth = 2 * q; ctx.strokeStyle = INK;
+    ctx.strokeText(txt, e.x, ty); ctx.fillStyle = mauTong(tong); ctx.fillText(txt, e.x, ty);
+    ty -= 7 * q;
   }
   drawTitle(ctx, game, e, h.title && D.status.titles?.[h.title], ty);
   while (luu-- > 0) ctx.restore();
