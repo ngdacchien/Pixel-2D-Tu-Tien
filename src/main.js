@@ -68,6 +68,7 @@ import { createHudBang } from './ui/hud-bang.js';
 import { createHopThu } from './ui/hop-thu.js';
 import { createSocialPanel } from './ui/social-panel.js';
 import { initPwa, recoverStale } from './core/pwa.js';
+import { initApkOffer } from './core/apk-offer.js';
 import { catchErrors } from './core/catch-errors.js';
 import { createMarketPanel } from './ui/market-panel.js';
 import { startMailCheck } from './game/market.js';
@@ -103,6 +104,7 @@ async function boot() {
   initPwa(document.getElementById('btn-install'));
   const canvas = document.getElementById('game');
   const data = knNap(hcData(await loadData()));   // luật chiến đấu mới (data/he-chien.json on): đổi bảng quái một lần lúc nạp (src/game/he-chien.js)
+  initApkOffer(data.config.android);   // lời mời tải bản Android (chỉ trình duyệt Android)
   let screen = null;
   const perf = createPerf(data.config, () => screen.resize());   // nhẹ máy: giới hạn khung hình, tự hạ độ phân giải khi chậm
   screen = createScreen(canvas, data.config, perf.dpr);
