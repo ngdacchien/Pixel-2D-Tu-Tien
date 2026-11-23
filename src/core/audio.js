@@ -65,7 +65,22 @@ export function createAudio(cfg, more) {
     checkAt = now; checkT = ac.currentTime;
   }
   for (const ev of ['pointerdown', 'touchend', 'keydown']) window.addEventListener(ev, wake, { capture: true });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && ac) wake(); });
+  // Trang ẩn (vuốt sang ứng dụng khác, về màn hình chính, khoá máy): tắt hẳn tiếng. Phiên 'playback' ở trên làm iPhone để tiếng game chạy
+  // ngầm khi đã sang ứng dụng khác, trong khi game không chạy khung hình (không đánh, không farm). Chủ dự án 23/11/2026 12:43: "game k hoạt
+  // động thì tắt âm thanh". Mở lại thì trả âm lượng và bật lại (wake). Nhạc nền chỉ xếp nốt khi đang chạy nên không dồn nốt lúc mở lại.
+  function ngu() {
+    if (!ac) return;
+    try { api.master?.gain.setValueAtTime(0, ac.currentTime); } catch { /* bỏ qua */ }
+    if (ac.state === 'running') ac.suspend().catch(() => {});
+  }
+  function day() {
+    if (!ac) return;
+    try { api.master?.gain.setValueAtTime(muted ? 0 : 1, ac.currentTime); } catch { /* bỏ qua */ }
+    wake();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) ngu(); else day(); });
+  addEventListener('pagehide', ngu);
+  addEventListener('pageshow', () => { if (!document.hidden) day(); });
 
   const job = name => jobs.get(name) || jobs.set(name, sfxJob(SFX[name], ac.sampleRate, name.length * 7919 + 1)).get(name);
   function keep(name, d) { const b = ac.createBuffer(1, d.length, ac.sampleRate); b.getChannelData(0).set(d); bufs.set(name, b); jobs.delete(name); return b; }

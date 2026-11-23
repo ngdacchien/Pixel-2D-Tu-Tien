@@ -1,13 +1,14 @@
 // Mục Thân pháp trong bảng Nhân vật → Công pháp (chủ dự án 22/11/2026 04:25: "trong mục công pháp, gần ô công pháp chiêu thức, sẽ thêm 1 ô thân pháp…
-// cũng có các ô khảm"; src/ui/self-panel.js gọi renderThanPhap). Trên: chuỗi năm nhát (chém → đâm → xuyên → hai ô khảm), chạm ô khảm để chọn ô. Dưới: các
-// thức, cái chưa mở hiện mờ kèm chỗ mở; chạm một thức đã mở để khảm vào ô đang chọn. Biểu tượng thức vẽ bằng code từ chính hình vũ khí đang cầm.
-// Luật ở src/game/than-phap.js, số và chữ ở data/than-phap.json. Kiểu: than-phap.css.
+// cũng có các ô khảm"; src/ui/self-panel.js gọi renderThanPhap). 23/11/2026 12:43 (chủ dự án: "mấy ô có thể làm nhỏ thì làm nhỏ, thành ô giống kho
+// trang bị, ấn vào để xem chi tiết"): trên là chuỗi năm ô nhát (chém → đâm → xuyên → hai ô khảm), dưới là lưới ô khung phẩm các thức
+// (data/than-phap.json → thuc.*.pham) như Kho; thức chưa mở mờ, có khoá. Chạm ô khảm: chọn ô đó (vàng) và mở thức đang khảm; chạm một thức:
+// tấm chi tiết (cách đánh, sát thương, ai truyền) với nút khảm vào nhát 4 / nhát 5. Biểu tượng vẽ bằng code từ chính hình vũ khí đang cầm.
+// Luật ở src/game/than-phap.js; ô, tấm chi tiết dùng chung src/ui/o-luoi.js.
 import { TP, tpOn, tpThuc, tpO, tpOMo, tpDat, tpChuoi } from '../game/than-phap.js';
 import { hoSoSprite, blit } from '../render/draw-flyweapon.js';
 import { goc } from '../core/build.js';
+import { el, fill, olCss, khungPham, oVuong, luoi, hinhDau, tamDau, nut, hangNut } from './o-luoi.js';
 
-const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 const so = x => String(Math.round(x * 100) / 100).replace('.', ',');
 let cssOn = false;
 function css() { if (cssOn) return; cssOn = true; const l = el('link'); l.rel = 'stylesheet'; l.href = goc('src/ui/than-phap.css'); document.head.append(l); }
@@ -23,15 +24,18 @@ function satThuong(id, d, X) {
   return '';
 }
 
-// Biểu tượng một thức (vẽ một lần mỗi lần mở mục): hình vũ khí đang cầm cộng một nét riêng của thức
+// Biểu tượng một thức hay một nhát cố định (chem, dam, xuyen): hình vũ khí đang cầm cộng một nét riêng, nền trong (nằm trong khung ô)
 function icon(game, id, mau) {
   const c = el('canvas', 'tpv-hinh'), x = c.getContext('2d'), W = 40, ws = hoSoSprite(game, game.hoSo);
   c.width = W; c.height = W;
+  if (!x) return c;   // máy hết bộ nhớ canvas: ô vẫn có khung, chỉ thiếu hình
   x.imageSmoothingEnabled = false; x.lineCap = 'round';
   const vk = (cx, cy, a, k, al = 1) => { if (!ws?.im) return; x.save(); x.globalAlpha = al; blit(x, ws, ws.im, cx, cy, a, k); x.restore(); };
   const net = (w, a = 1) => { x.globalAlpha = a; x.strokeStyle = mau; x.lineWidth = w; };
-  x.fillStyle = '#100c16'; x.fillRect(0, 0, W, W);
-  if (id === 'anh-kiem') { for (let i = 0; i < 5; i++) vk(8 + i * 6, 26 - Math.abs(i - 2) * 4, -Math.PI / 2 + (i - 2) * 0.35, 0.9, 0.45 + 0.13 * i); }
+  if (id === 'chem') { net(2.5, 0.85); x.beginPath(); x.arc(20, 23, 15, -2.5, -0.25); x.stroke(); vk(20, 20, -Math.PI / 4, 1); }
+  else if (id === 'dam') { net(1.2, 0.75); x.beginPath(); for (let i = 0; i < 4; i++) { x.moveTo(3, 13 + i * 5); x.lineTo(15 - (i % 2) * 4, 13 + i * 5); } x.stroke(); vk(25, 20, 0, 1.05); }
+  else if (id === 'xuyen') { net(1, 0.6); x.beginPath(); x.moveTo(3, 20); x.lineTo(37, 20); x.stroke(); for (let i = 0; i < 3; i++) vk(9 + i * 11, 20, i % 2 ? Math.PI : 0, 0.75, 0.35 + 0.3 * i); }
+  else if (id === 'anh-kiem') { for (let i = 0; i < 5; i++) vk(8 + i * 6, 26 - Math.abs(i - 2) * 4, -Math.PI / 2 + (i - 2) * 0.35, 0.9, 0.45 + 0.13 * i); }
   else if (id === 'thu-vong') { net(1); x.beginPath(); for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI * 2; x.lineTo(20 + Math.cos(a) * 14, 21 + Math.sin(a) * 10); } for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; x.moveTo(20, 21); x.lineTo(20 + Math.cos(a) * 14, 21 + Math.sin(a) * 10); } x.stroke(); vk(20, 20, -0.8, 0.8); }
   else if (id === 'thien-tran') { net(2, 0.8); x.beginPath(); x.ellipse(20, 33, 12, 4, 0, 0, Math.PI * 2); x.stroke(); vk(20, 18, Math.PI / 2, 1.5); }
   else if (id === 'bach-thu') { net(1, 0.9); x.beginPath(); for (let i = 0; i < 7; i++) { const a = -0.35 + i * 0.12; x.moveTo(6, 20); x.lineTo(6 + Math.cos(a) * 32, 20 + Math.sin(a) * 32); } x.stroke(); vk(26, 20, 0, 0.9); }
@@ -40,41 +44,64 @@ function icon(game, id, mau) {
   return c;
 }
 
+const MAU = '#8fd8ff', mauOf = d => d?.mau || MAU;
+
 export function renderThanPhap(game, st, mid, bar) {
-  css();
-  const S = TP(game.data), X = S?.text || {}, wrap = el('div', 'tpv');
-  mid.classList.remove('sheet'); bar.hidden = true; bar.replaceChildren();
-  if (!tpOn(game)) { mid.replaceChildren(wrap); return; }
+  css(); olCss();
+  const D = game.data, S = TP(D), X = S?.text || {}, wrap = el('div', 'ol');
+  bar.hidden = true; bar.replaceChildren();
+  if (!tpOn(game)) { mid.classList.remove('sheet'); mid.replaceChildren(wrap); return; }
   const o = tpO(game), co = tpThuc(game), chuoi = tpChuoi(game);
   if (!(st.tpSlot >= 0 && st.tpSlot < o.length) || !tpOMo(game, st.tpSlot)) st.tpSlot = 0;
   const veLai = () => renderThanPhap(game, st, mid, bar);
-  wrap.append(el('div', 'tpv-tieu', fill(X.tieu_de, { n: chuoi.length })));
+  if (st.tpSel && (S.thuc[st.tpSel] || S.nhat.some(n => n.id === st.tpSel))) { chiTiet(game, st, mid, st.tpSel, veLai); return; }
+  st.tpSel = null;
+  mid.classList.remove('sheet');
+  wrap.append(el('div', 'ol-ghi vang', fill(X.tieu_de, { n: chuoi.length })));
   // Chuỗi năm nhát: ba nhát cố định, hai ô khảm
-  const hang = el('div', 'tpv-chuoi');
+  const hang = el('div', 'ol-hang ol-chuoi');
   S.nhat.forEach((n, i) => {
-    if (i) hang.append(el('i', 'tpv-mui', '›'));
-    const nut = el('button', 'tpv-nhat'), so1 = el('small', null, fill(X.nhat, { i: i + 1 }));
-    if (n.o == null) { nut.append(so1, el('b', null, n.ten)); nut.title = n.mo_ta; nut.disabled = true; hang.append(nut); return; }
-    const mo = tpOMo(game, n.o), id = o[n.o], d = id && S.thuc[id];
-    nut.classList.add('o'); nut.classList.toggle('on', st.tpSlot === n.o && mo); nut.classList.toggle('khoa', !mo);
-    if (d) { nut.style.setProperty('--mau', d.mau || '#8fd8ff'); nut.append(icon(game, id, d.mau || '#8fd8ff')); }
-    nut.append(so1, el('b', null, !mo ? X.khoa : d ? d.ten : X.o_trong));
-    nut.onclick = () => { if (!mo) { game.toast?.(S.o[n.o].mo_ghi || X.khoa, 2.5); return; } st.tpSlot = n.o; game.sfx?.('click'); veLai(); };
-    hang.append(nut);
-  });
-  wrap.append(hang, el('div', 'tpv-ghi', fill(X.ghi, { s: so(S.cua_so) })), el('div', 'tpv-ghi vang', fill(X.chon_o, { i: st.tpSlot + 4 })));
-  // Các thức
-  for (const [id, d] of Object.entries(S.thuc)) {
-    const mo = co.includes(id), i = o.indexOf(id), the = el('div', 'tpv-the' + (mo ? '' : ' khoa') + (i >= 0 ? ' mang' : '')), dau = el('div', 'tpv-dau'), ten = el('div', 'tpv-ten');
-    the.style.setProperty('--mau', d.mau || '#8fd8ff');
-    ten.append(el('b', null, d.ten), el('small', null, [fill(X.day, { ai: d.day }), i >= 0 ? fill(X.dang_o, { i: i + 4 }) : !mo ? `${X.khoa} · ${d.mo_ghi}` : ''].filter(Boolean).join(' · ')));
-    dau.append(icon(game, id, d.mau || '#8fd8ff'), ten); the.append(dau, el('div', 'tpv-ta', d.mo_ta), el('div', 'tpv-sat', satThuong(id, d, X)));
-    if (mo && o[st.tpSlot] !== id) {
-      const b = el('button', 'tpv-nut', fill(X.kham, { i: st.tpSlot + 4 }));
-      b.onclick = () => { if (tpDat(game, st.tpSlot, id)) { game.sfx?.('pickup'); veLai(); } };
-      the.append(b);
+    if (i) hang.append(el('i', 'ol-mui', '›'));
+    const o2 = el('span');
+    if (n.o == null) {
+      o2.append(oVuong(D, { o: khungPham(D, 0), ic: icon(game, n.id, '#cfd8ff'), tl: i + 1, ten: n.ten, onClick: () => { st.tpSel = n.id; game.sfx?.('click'); veLai(); } }), el('small', 'ol-nhan', n.ten));
+    } else {
+      const mo = tpOMo(game, n.o), id = o[n.o], d = id && S.thuc[id];
+      o2.append(oVuong(D, { o: d ? khungPham(D, d.pham) : null, ic: d ? icon(game, id, mauOf(d)) : null, tl: i + 1, sel: mo && st.tpSlot === n.o, trong: mo && !d, khoa: !mo, moi: st.olMoi === 'tp' + n.o,
+        ten: d ? d.ten : mo ? X.o_trong : X.khoa,
+        onClick: () => { if (!mo) { game.toast?.(S.o[n.o].mo_ghi || X.khoa, 2.5); return; } st.tpSlot = n.o; st.tpSel = id || null; game.sfx?.('click'); veLai(); } }),
+      el('small', 'ol-nhan', !mo ? X.khoa : d ? d.ten : X.o_trong));
     }
-    wrap.append(the);
-  }
+    hang.append(o2);
+  });
+  wrap.append(hang, el('div', 'ol-ghi', fill(X.ghi, { s: so(S.cua_so) }))); st.olMoi = null;
+  // Các thức
+  wrap.append(luoi(Object.entries(S.thuc).map(([id, d]) => oVuong(D, { o: co.includes(id) ? khungPham(D, d.pham) : null, ic: icon(game, id, mauOf(d)), khoa: !co.includes(id), mang: o.includes(id), ten: d.ten,
+    onClick: () => { st.tpSel = id; game.sfx?.('click'); veLai(); } }))));
   const keep = mid.scrollTop; mid.replaceChildren(wrap); mid.scrollTop = keep;
+}
+
+// Tấm chi tiết một thức (hay một nhát cố định)
+function chiTiet(game, st, mid, id, veLai) {
+  const D = game.data, S = TP(D), X = S.text || {}, box = el('div', 'ol-tam'), dong = () => { st.tpSel = null; veLai(); };
+  mid.classList.add('sheet');
+  const nh = S.nhat.findIndex(n => n.id === id);
+  if (nh >= 0) {   // nhát cố định: chém, đâm, xuyên
+    const n = S.nhat[nh];
+    box.append(tamDau(hinhDau(khungPham(D, 0), icon(game, id, '#cfd8ff')), n.ten, fill(X.nhat, { i: nh + 1 }), dong), el('div', 'd-line', n.mo_ta || ''));
+    mid.replaceChildren(box); return;
+  }
+  const d = S.thuc[id], o = tpO(game), mo = tpThuc(game).includes(id), dang = o.indexOf(id);
+  const phu = dang >= 0 ? fill(X.dang_o, { i: S.nhat.findIndex(n => n.o === dang) + 1 }) : !mo ? X.khoa : '';
+  box.append(tamDau(hinhDau(mo ? khungPham(D, d.pham) : null, icon(game, id, mauOf(d))), d.ten, phu, dong));
+  box.append(el('div', 'd-line', fill(X.day, { ai: d.day })), el('div', 'd-line', d.mo_ta || ''), el('div', 'd-line', satThuong(id, d, X)));
+  if (!mo) { box.append(el('div', 'd-line', d.mo_ghi || '')); mid.replaceChildren(box); return; }
+  // Khảm vào ô: mỗi ô khảm một nút, ô đang chọn là nút chính
+  box.append(hangNut(...o.map((cu, i) => {
+    const omo = tpOMo(game, i), nhat = S.nhat.findIndex(n => n.o === i) + 1;
+    return nut(D, fill(X.nhat, { i: nhat }), cu === id ? fill(X.dang_o, { i: nhat }) : !omo ? X.khoa : cu ? S.thuc[cu].ten : X.o_trong, () => {
+      if (tpDat(game, i, id)) { st.tpSlot = i; st.tpSel = null; st.olMoi = 'tp' + i; game.sfx?.('pickup'); veLai(); }   // về chuỗi, ô vừa khảm loé lên
+    }, { chinh: omo && i === st.tpSlot && cu !== id, tat: !omo || cu === id, ico: 'kham' });
+  })));
+  const keep = mid.scrollTop; mid.replaceChildren(box); mid.scrollTop = keep;
 }

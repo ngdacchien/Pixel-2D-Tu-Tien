@@ -450,6 +450,13 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   if (r.status !== 0) errors.push(`than-phap: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
 
+// Trang ẩn thì tắt tiếng (src/core/audio.js), treo máy không làm gì thì về màn đăng nhập (src/game/treo-may.js), bảng Công pháp hiện số thật
+// sau trần (src/game/cong-phap-that.js); chủ dự án 23/11/2026 12:43
+for (const t of ['am-thanh-an', 'treo-may', 'cong-phap-that']) {
+  const r = spawnSync(process.execPath, [join('tools', `${t}.test.mjs`)], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`${t}: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+
 if (errors.length) {
   console.error('❌ Kiểm tra thất bại:\n' + errors.map(e => ' - ' + e).join('\n'));
   process.exit(1);

@@ -12,6 +12,7 @@ import { addFx } from '../game/combat.js';
 import { petDef, petMax, caveLv } from '../game/evolve.js';
 import { gemInfo } from '../game/items.js';
 import { gemText } from './hc-text.js';
+import { cpCuon } from '../game/cong-phap-that.js';   // công pháp: số thật nhận sau trần, không số thô (chủ dự án 23/11/2026 12:43)
 
 const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
 const at = (list, i) => list[Math.max(0, Math.min(list.length - 1, i))] || 0;
@@ -76,7 +77,10 @@ export function createMungThem(game) {
     const data = game.data, s = game.save;
     if (kind === 'tech') {   // công pháp lên tầng: thang ô là số tầng, mỗi dòng một chỉ số trước → sau
       const t = data.techniques.list[id]; if (!t) return false;
-      const lines = Object.entries(t.per_level).slice(0, 3).map(([k, v]) => ({ label: name(k), from: `+${vn(v * (lv - 1))}%`, to: `+${vn(v * lv)}%` }));
+      // trước → sau là phần thật nhận (luật mới kẹp trần tổng công pháp, src/game/cong-phap-that.js); chạm trần thì ghi "trần" sau số
+      const TX = data.techniques.text || {}, truoc = new Map(cpCuon({ ...s, techs: { ...s.techs, [id]: { ...s.techs[id], lv: lv - 1 } } }, data, id).map(x => [x.k, x]));
+      const lines = cpCuon(s, data, id).slice(0, 3).map(x => ({ label: TX.chi_so?.[x.k] || name(x.k), from: `+${vn(truoc.get(x.k)?.that || 0)}%`,
+        to: `+${vn(x.that)}%${x.tran != null && x.that < x.tho - 1e-6 ? ' ' + (TX.tran_ngan || '') : ''}` }));
       if (lv >= data.techniques.max_level) lines.push({ text: X.tech_max, gift: true, wrap: true });
       game.mungTang({ color: t.color, title: X.tech, name: fill(X.tech_name, { name: t.name, n: lv }), cells: { n: data.techniques.max_level, from: lv - 1, to: lv }, lines, gain: 0 });
       return true;

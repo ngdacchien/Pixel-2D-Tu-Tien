@@ -19,6 +19,7 @@ import { renderLoDan } from './lo-dan-view.js';
 import { renderTiem } from './tiem-nang-view.js';
 import { renderKyNang } from './ky-nang-view.js';
 import { renderThanPhap } from './than-phap-view.js';
+import { renderCongPhap } from './cong-phap-view.js';
 import { patch, patchList } from './morph.js';
 
 const PAGES = [['do', 'ui.nv-tab-trang-bi', 'Trang bị'], ['tiem', 'ui.nv-tu-luyen', 'Tiềm năng'], ['kho', 'ui.nv-tab-kho', 'Kho'], ['lt', 'ui.ic-linh-thu', 'Linh thú'], ['cp', 'ui.nv-tab-cong-phap', 'Công pháp'], ['tt', 'ui.nv-tab-thoi-trang', 'Thời trang'], ['ld', 'ui.k-i-lo-dan', 'Luyện đan']];   // biểu tượng mục; Luyện đan: lò luyện đan (chủ dự án 20/11/2026 13:3x, src/ui/lo-dan-view.js) (ảnh GPT 03:03)
@@ -49,7 +50,7 @@ export function createSelfPanel(game) {
   document.body.append(root);
   const st = { page: 'do', sub: 'all', sel: null, stock: null, coinLog: false, more: false, pickSocket: null, sort: 'moi', qs: false };
   const sub0 = page => (page === 'cp' && pbOn(game) && !knOn(game) ? 'cong-phap' : SUB0[page]);   // hệ pháp bảo mới: mục Chiêu cũ đã ẩn
-  const reset = () => { st.sel = null; st.stock = null; st.coinLog = false; st.more = false; st.pbSel = null; };
+  const reset = () => { st.sel = null; st.stock = null; st.coinLog = false; st.more = false; st.pbSel = null; st.knSel = null; st.tpSel = null; st.cpSel = null; };   // kn / tp / cp: tấm chi tiết Kỹ năng, Thân pháp, Công pháp
   function close() { unhost(); root.hidden = true; game.uiOpen = false; reset(); st.pickSocket = null; st.qs = false; }
   x.onclick = close;
   const go = (page, sub) => { st.page = page; st.sub = sub || sub0(page); reset(); st.qs = false; if (page !== 'kho') st.pickSocket = null; render(); };
@@ -103,16 +104,17 @@ export function createSelfPanel(game) {
     subs.classList.toggle('many', SB.length > 3);   // nhiều mục con: chỉ hiện hình cho khỏi cắt chữ
     patchList(subs, SB.map(([id, ico, name]) => tabBtn('sv-sb', st.sub === id, ico, name, () => {
       st.sub = id; reset(); st.qs = false;
-      if (HOSTS[st.page] && id !== 'chieu' && id !== 'than-phap') document.querySelector(`#${HOSTS[st.page][2]} [data-tab="${id}"]`)?.click();   // tab của bảng đang gắn
+      if (HOSTS[st.page] && id !== 'chieu' && id !== 'than-phap' && id !== 'cong-phap') document.querySelector(`#${HOSTS[st.page][2]} [data-tab="${id}"]`)?.click();   // tab của bảng đang gắn
       render();
     })));
-    const knTab = st.page === 'cp' && st.sub === 'chieu', tpTab = st.page === 'cp' && st.sub === 'than-phap';   // Kỹ năng (chủ dự án 21/11/2026 17:23): mục riêng tự vẽ (src/ui/ky-nang-view.js), không gắn bảng Chiêu cũ
-    const hosted = !!HOSTS[st.page] && !knTab && !tpTab;
+    const knTab = st.page === 'cp' && st.sub === 'chieu', tpTab = st.page === 'cp' && st.sub === 'than-phap', cpTab = st.page === 'cp' && st.sub === 'cong-phap';   // Kỹ năng (chủ dự án 21/11/2026 17:23): mục riêng tự vẽ (src/ui/ky-nang-view.js), không gắn bảng Chiêu cũ
+    const hosted = !!HOSTS[st.page] && !knTab && !tpTab && !cpTab;
     hostBox.hidden = !hosted; mid.hidden = hosted; bar.hidden = hosted;
     if (hosted) { host(hostBox, st.page, st.sub, game, hostedChanged); return; }
     unhost();
     if (knTab) { renderKyNang(game, st, mid, bar, changed); return; }
-    if (tpTab) { renderThanPhap(game, st, mid, bar); return; }   // Thân pháp: chuỗi liên hoàn đánh thường, hai ô khảm thức (src/ui/than-phap-view.js)
+    if (tpTab) { renderThanPhap(game, st, mid, bar); return; }
+    if (cpTab) { renderCongPhap(game, st, mid, bar, changed); return; }   // Công pháp: ô như Kho, số thật sau trần (chủ dự án 23/11/2026 12:43, src/ui/cong-phap-view.js)   // Thân pháp: chuỗi liên hoàn đánh thường, hai ô khảm thức (src/ui/than-phap-view.js)
     if (st.page === 'tiem') { renderTiem(game, st, mid, bar, changed); return; }   // Tiềm năng: huyết mạch và điểm tiềm năng (chủ dự án 21/11/2026 17:23, src/ui/tiem-nang-view.js)
     if (st.page === 'ld') { mid.classList.remove('sheet'); bar.hidden = false; renderLoDan(game, st, mid, bar, () => { if (!root.hidden && st.page === 'ld') render(); }); return; }
     const keep = mid.scrollTop, same = mid.classList.contains('sheet') && st.sel != null && st.sel === lastSel;   // vẽ lại cùng món (bấm −/+ ô mua): giữ chỗ đang cuộn

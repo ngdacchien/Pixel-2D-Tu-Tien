@@ -86,3 +86,9 @@ body .sv .sv-hosted .gc-tile.gc-eq.using { filter: drop-shadow(0 0 3px #ffc94a);
 .sv-mo.on { opacity: 1; outline: 2px solid #f2d27a; }
 .sv-mo.on b { font-size: 11px; }
 .sv-mo small { font: 600 8px/1 system-ui, sans-serif; color: #e9e3ff; }
+/* Đầu tấm chi tiết Kỹ năng / Thân pháp / Công pháp (src/ui/o-luoi.js hinhDau, chủ dự án 23/11/2026 12:43): ô khung phẩm nhỏ như ô Kho. Ở tệp gốc
+   vì var(--o), var(--ic) chứa url tương đối: dùng trong src/ui/*.css thì trình duyệt tìm ảnh dưới src/ui/ */
+.ol-dau { position: relative; flex: none; width: 34px; height: 34px; display: grid; place-items: center; background: var(--o, url("assets/art/ui-nv-o.png")) center / 100% 100% no-repeat; }
+.ol-dau[style*="--ic"] { background: var(--ic) center / 72% auto no-repeat, var(--o, url("assets/art/ui-nv-o.png")) center / 100% 100% no-repeat; }
+/* Bảng Nhân vật đang mở: Hệ Thống bay giữa màn thôi đè lên lưới, tấm chi tiết (chủ dự án 23/11/2026 12:43: "khó nhìn, vướng"); đóng bảng là hiện lại */
+body:has(.self-panel:not([hidden])) #ht-icon, body:has(.self-panel:not([hidden])) .ht-tip { visibility: hidden; }
