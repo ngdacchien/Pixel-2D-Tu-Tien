@@ -64,33 +64,35 @@ export function drawCoThu(ctx, game, t) {
   ctx.globalAlpha = 1;
 }
 
-// Lớp trên người: ma khí bốc lên (người đang sám hối) và các lần nổ bung mỗi phút
+// Ma khí bốc lên từ một người đang sám hối (mình hoặc người khác): draw-nguoi.js gọi ngay sau khi vẽ thân, trước tên, nên tên không bị khói che
+// và cây đứng trước / sau người đúng thứ tự. ma: điểm ma của người đó.
+export function drawMaKhiNgoi(ctx, game, e, t, ma) {
+  const c = game.data.pvp?.server?.ma?.co;
+  if (!c || !(ma > 0) || !e.meditating || game.map?.id !== c.map || Math.hypot(e.x - c.x, e.y - c.y) > c.r) return;
+  const x = e.x, y = e.y, lech = typeof e.id === 'string' ? [...e.id].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 7 : 0,   // mỗi người một nhịp khói riêng
+    A = ctx.globalAlpha;
+  for (let i = 0; i < 30; i++) {
+    const h = hash(i + lech), k = (t * (0.32 + h * 0.18) + i / 30 + h) % 1;
+    const sx = x + (i % 2 ? 1 : -1) * (7 + h * 8) * (1 - k * 0.6) + Math.sin(t * 3 + i * 1.7) * (2 + k * 7) + (c.x - x) * 0.3 * k * k;   // bốc từ hai bên vai, không che mặt nhân vật
+    const sy = y - 6 - hash(i + 3) * 8 - k * 58 + (c.y - 40 - y) * 0.15 * k * k;
+    const mau = MA[Math.min(MA.length - 1, Math.floor(k * MA.length * 0.999))];
+    ctx.globalAlpha = A * (k > 0.8 ? (1 - k) * 5 : k < 0.32 ? 0.8 : 0.92);
+    if (k < 0.32) { const r = 3 - Math.floor(k * 4); hat(ctx, sx - r - 1, sy - r - 1, MA[0], r * 2 + 2); hat(ctx, sx - r, sy - r, mau, r * 2); hat(ctx, sx - r, sy - r, MA[3], 1); }   // cụm khói đặc viền đen, đốm đỏ
+    else if (k < 0.62) { hat(ctx, sx - 2, sy - 2, MA[1], 4); hat(ctx, sx - 1, sy - 1, mau, 2); }
+    else hat(ctx, sx - 1, sy - 1, mau, k > 0.85 ? 3 : 2);   // tịnh hoá: điểm sáng
+  }
+  for (let i = 0; i < 3; i++) {   // vài tia ma khí giật quanh thân
+    const g = t * 1.3 + i * 2.1, k = 0.5 + 0.5 * Math.sin(t * 7 + i * 3);
+    ctx.globalAlpha = A * 0.5 * k;
+    for (let j = 0; j < 5; j++) hat(ctx, x + Math.cos(g) * (6 + j * 2), y - 10 + Math.sin(g) * (6 + j * 2) * 0.6 - j, j % 2 ? MA[3] : MA[1], 1);
+  }
+  ctx.globalAlpha = A;
+}
+
+// Lớp trên cùng: các lần nổ bung mỗi phút (ngắn, phải thấy rõ nên vẽ đè lên mọi thứ)
 export function drawCoThuTren(ctx, game, t) {
   const c = game.data.pvp?.server?.ma?.co;
   if (!c || game.map?.id !== c.map) return;
-  const ds = [], p = game.player;
-  if (p?.meditating && (game.pvp?.ma || 0) > 0 && Math.hypot(p.x - c.x, p.y - c.y) <= c.r) ds.push([p.x, p.y, 0]);
-  for (const o of game.others?.list?.values?.() || []) {
-    if (o.x != null && o.meditating && +o.ma > 0 && Math.hypot(o.x - c.x, o.y - c.y) <= c.r) ds.push([o.x, o.y, o.x * 0.13]);
-  }
-  for (const [x, y, lech] of ds) {
-    for (let i = 0; i < 30; i++) {
-      const h = hash(i + lech), k = (t * (0.32 + h * 0.18) + i / 30 + h) % 1;
-      const sx = x + (i % 2 ? 1 : -1) * (7 + h * 8) * (1 - k * 0.6) + Math.sin(t * 3 + i * 1.7) * (2 + k * 7) + (c.x - x) * 0.3 * k * k;   // bốc từ hai bên vai, không che mặt nhân vật
-      const sy = y - 6 - hash(i + 3) * 8 - k * 58 + (c.y - 40 - y) * 0.15 * k * k;
-      const mau = MA[Math.min(MA.length - 1, Math.floor(k * MA.length * 0.999))];
-      ctx.globalAlpha = k > 0.8 ? (1 - k) * 5 : k < 0.32 ? 0.8 : 0.92;
-      if (k < 0.32) { const r = 3 - Math.floor(k * 4); hat(ctx, sx - r - 1, sy - r - 1, MA[0], r * 2 + 2); hat(ctx, sx - r, sy - r, mau, r * 2); hat(ctx, sx - r, sy - r, MA[3], 1); }   // cụm khói đặc viền đen, đốm đỏ
-      else if (k < 0.62) { hat(ctx, sx - 2, sy - 2, MA[1], 4); hat(ctx, sx - 1, sy - 1, mau, 2); }
-      else hat(ctx, sx - 1, sy - 1, mau, k > 0.85 ? 3 : 2);   // tịnh hoá: điểm sáng
-    }
-    // vài tia ma khí giật quanh thân
-    for (let i = 0; i < 3; i++) {
-      const g = t * 1.3 + i * 2.1, k = 0.5 + 0.5 * Math.sin(t * 7 + i * 3);
-      ctx.globalAlpha = 0.5 * k;
-      for (let j = 0; j < 5; j++) hat(ctx, x + Math.cos(g) * (6 + j * 2), y - 10 + Math.sin(g) * (6 + j * 2) * 0.6 - j, j % 2 ? MA[3] : MA[1], 1);
-    }
-  }
   // nổ bung mỗi phút: ma khí văng ra quanh người (0–0,45 giây), tịnh hoá rồi bị hút về gốc cây
   const B = game.coThu?.bung;
   if (B?.length) {

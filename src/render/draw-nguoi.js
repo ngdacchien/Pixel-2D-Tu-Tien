@@ -33,6 +33,7 @@ import { ring } from './pixel-shapes.js';
 import { drawFlyWeapon, drawOtherWeapon } from './draw-flyweapon.js';
 import { drawPerson, INK } from './draw-person.js';
 import { drawMaKhi } from './draw-ma.js';
+import { drawMaKhiNgoi } from './draw-co-thu.js';   // ma sám hối dưới Cổ Thụ: ma khí bốc lên (vẽ trước tên)
 import { maCua, toiMa } from '../game/pvp-ma.js';   // hóa ma: điểm ma của mình ở game.pvp (không phải bản lưu), của người khác ở hồ sơ phòng
 
 export function drawNguoi(ctx, game, e, h, t) {
@@ -70,6 +71,7 @@ export function drawNguoi(ctx, game, e, h, t) {
   if (toi) drawFlyWeapon(ctx, game, 'front'); else drawOtherWeapon(ctx, game, e, t, true, h);
   if (e.shield > 0 && !vfxOf(game, e.shieldSk)) { ctx.globalAlpha = A * 0.7; ring(ctx, e.x, e.y - 6, 10, e.shieldColor); }   // khiên có hiệu ứng mới: vẽ ở lớp trên (src/render/vfx/)
   if (e.buffT > 0 && !vfxOf(game, e.buffSk)) { ctx.fillStyle = e.buffColor; ctx.globalAlpha = A * 0.25; circle(ctx, e.x, e.y - 6, 10); }
+  drawMaKhiNgoi(ctx, game, e, t, ma);
   ctx.globalAlpha = A;
   let ty = e.y - (e.top || 24) - (D.heroes.title_gap ?? 10);   // danh hiệu: tách hẳn khỏi đầu, tóc, vũ khí đeo vai (chủ dự án 29/10/2026)
   if (!toi) {   // tên + hình khiên PvP (draw-pvp-tag.js); tắt khiên thì tên đỏ, kèm thanh máu PvP khi vừa trúng đòn; danh hiệu nằm TRÊN tên (18/11/2026 09:49)

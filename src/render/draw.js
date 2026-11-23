@@ -244,7 +244,6 @@ export function drawWorld(game, screen, t) {
     else if (k === 'm') drawMob(ctx, e, t, game);
     else if (k === 'c') drawCorpse(ctx, game, e);
     else if (k === 'o') drawNguoi(ctx, game, e, e, t);   // người chơi khác: thân và hồ sơ là cùng một bản (game/others.js)
-    else if ((k === 'pet' || k === 'comp') && game.player.meditating && !e.target) continue;   // đả tọa: ẩn linh thú, đồng hành đang rảnh (đề xuất #24: run run nhức mắt)
     else if (k === 'pet') drawPet(ctx, e, t, game.data.art);
     else if (k === 'comp') drawComp(ctx, e, t, game.data.art);
     else drawNguoi(ctx, game, game.player, game.hoSo, t);   // mình: vẽ theo đúng hồ sơ gửi cho phòng (một hàm cho mình và người khác: draw-nguoi.js)
