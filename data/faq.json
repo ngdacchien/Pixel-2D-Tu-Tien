@@ -47,18 +47,19 @@
      ]
     },
     {
-     "q": "Xem bản đồ và bay nhanh trong tinh cầu thế nào?",
+     "q": "Xem bản đồ và đi nhanh trong tinh cầu thế nào?",
      "a": [
       "Chạm bản đồ tròn ở góc trên bên phải để mở Bản đồ.",
-      "Tab Tinh cầu này: chạm chỗ nào là ngự kiếm bay tới đó.",
-      "Tab Tinh hệ: chạm tinh cầu đã từng tới để bay sang."
+      "Tab Tinh cầu này: chạm chỗ nào là nhân vật tự đi tới đó; đang bay thì bay thẳng tới.",
+      "Tab Tinh hệ: chạm tinh cầu để xem. Bản đồ chỉ để xem, sang tinh cầu khác bằng pháp trận truyền tống."
      ]
     },
     {
      "q": "Đi sang tinh cầu khác, vào bí cảnh bằng cách nào?",
      "a": [
-      "Sang tinh cầu khác: chọn trong Bản đồ → Tinh hệ. Trên đường bay lượn lên xuống nhặt sao linh khí, sao vàng ra Linh Thạch, va mảnh vỡ chỉ bị chậm lại, không bao giờ thua.",
-      "Bí cảnh: đi vào truyền tống trận trên tinh cầu, hoặc bấm nút Bí cảnh để vào thẳng."
+      "Sang tinh cầu khác: đứng giữa pháp trận truyền tống (mỗi tinh cầu một trận, gần chỗ vào), bấm Dịch chuyển rồi chọn nơi tới; trận sáng vài giây là tới.",
+      "Ở Bản đồ → Tinh hệ chọn tinh cầu rồi bấm Tới pháp trận: nhân vật tự đi tới trận. Tự hành vẫn tự ngự kiếm bay, trên đường nhặt sao linh khí, sao vàng ra Linh Thạch.",
+      "Bí cảnh: đi vào cổng bí cảnh trên tinh cầu, hoặc bấm nút Bí cảnh để vào thẳng."
      ]
     },
     {
@@ -401,7 +402,7 @@
      "q": "Ngự kiếm là gì?",
      "a": [
       "Vũ khí không cầm tay mà bay sau lưng. Đánh thường thì vũ khí lao ra theo động tác của nhân vật rồi bay về; cung, đàn thì bắn từ trước mặt.",
-      "Ngự kiếm cũng là cách bay: chạm chỗ trên bản đồ tinh cầu là bay tới, và bay quanh boss Thôn Thiên Mãng."
+      "Ngự kiếm cũng là cách bay: nút Bay cho bay xuyên địa hình trong tinh cầu, và bay quanh boss Thôn Thiên Mãng."
      ]
     }
    ]

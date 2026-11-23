@@ -1,7 +1,8 @@
-// Nút Bản đồ (ngoài HUD): hai tab. "Tinh cầu này": bản đồ tinh cầu đang đứng, chạm chỗ nào là ngự kiếm bay tới (src/ui/planet-map.js).
-// "Tinh hệ": tinh đồ Thiên Kiếm Tinh Hệ vẽ bằng canvas; chạm thiên thể để xem, nơi đã tới hoặc đã mở đường bay thì bay tới (ngoài bí cảnh).
-// Chế độ truyền tống (open({ tt: true }), nút Dịch chuyển khi đứng giữa pháp trận, src/game/truyen-tong.js): chỉ tab Tinh hệ, nút trên thẻ là
-// Dịch chuyển (cùng luật nơi nào tới được như bay), chọn xong thì trận khởi thay cho chuyến bay.
+// Nút Bản đồ (ngoài HUD): hai tab. "Tinh cầu này": bản đồ tinh cầu đang đứng, chạm chỗ nào là nhân vật tự đi tới (src/ui/planet-map.js).
+// "Tinh hệ": tinh đồ Thiên Kiếm Tinh Hệ vẽ bằng canvas; chạm thiên thể để xem. Bản đồ chỉ để xem, không bay (chủ dự án 23/11/2026 21:41 "Bỏ bay ở
+// Tinh hệ"): nút trên thẻ đưa tới pháp trận truyền tống của tinh cầu đang đứng, đứng giữa trận rồi thì Dịch chuyển luôn (src/game/tran-sang.js).
+// Chế độ truyền tống (open({ tt: true, chon }), nút Dịch chuyển khi đứng giữa pháp trận, src/game/truyen-tong.js): chỉ tab Tinh hệ, nút trên thẻ
+// là Dịch chuyển (luật nơi nào tới được ở starmap.js whyNot), chọn xong thì trận khởi; chon: mã bản đồ chọn sẵn (tới trận từ nút Tới pháp trận).
 import { bodiesOf, dangerOf, whyNot, flyOpen } from '../game/starmap.js';
 import { drawStarmap } from '../render/draw-starmap.js';
 import { drawNgang } from '../render/draw-tv-ngang.js';   // giống video tinh-do-ngang (19/11/2026)
@@ -9,9 +10,9 @@ import { panZoom } from './pan-zoom.js';
 import { weekLine } from '../game/demon.js';
 import { drawPlanet, tapPlanet } from './planet-map.js';
 import { hopTo, hopWhy } from '../game/hop.js';
-import { every } from '../core/ticker.js';   // trang ẩn thì bỏ lượt
 import { goArena, mangOn } from '../game/thien-mang.js';
 import { ttChan, batDauTruyen, ttCfg } from '../game/truyen-tong.js';
+import { nutSang } from '../game/tran-sang.js';
 
 const $ = id => document.getElementById(id);
 
@@ -29,7 +30,7 @@ export function createWorldMap(game) {
   const hintText = { easy: H.easy_text, fair: H.fair_text, hard: H.hard_text };
   let canvas = null, ctx = null, raf = 0, pts = [], sel = null, t0 = 0, view = null, mode = 'sys', lay = null, tabs = null, tt = false;   // tt: mở từ pháp trận truyền tống
 
-  // Đang ở bí cảnh, đang độ kiếp hay truyện đang chạy thì không bay
+  // Đang ở bí cảnh, đang độ kiếp hay truyện đang chạy thì không sang tinh cầu khác
   const blocked = () => (game.map.def.rooms || []).length ? 'Đang ở bí cảnh, ra cổng trước đã.'
     : game.map.def.tower || game.map.def.res ? 'Đang trong tháp hoặc bí cảnh, ra cổng trước đã.'
     : game.trib.active ? 'Đang độ kiếp!' : game.story.busy ? 'Đang có chuyện, đợi xong đã.' : null;
@@ -74,15 +75,13 @@ export function createWorldMap(game) {
       kc.onclick = () => { close(); import('../game/kh-act.js').then(M => M.khChallenge(game, game.kh?.list.find(x => x.id === b.map) || { id: b.map, ten: b.name })); };
       box.append(kc);
     }
-    const here = game.map.id === b.map, why = tt ? ttChan(game, b) : here ? sm.texts.here : whyNot(game, b) || blocked();
-    const go = el('button', 'wc-go' + (tt ? ' wc-tt' : ''), why || (tt ? ttCfg(game).texts.go : sm.texts.fly));
-    go.disabled = !!why;
-    go.onclick = () => {
-      const m = data.maps[b.map];
-      close();
-      if (tt) { batDauTruyen(game, b); return; }   // trận khởi: cột sáng, tải nơi đến trong lúc đó (truyen-tong.js)
-      game.travel(b.map, 'vao', true, { text: sm.texts.trip.replace('{name}', b.name), kind: m.indoor || m.rooms?.length ? 'portal' : 'flight' });
-    };
+    const T = ttCfg(game).texts || {}, why = tt ? ttChan(game, b) : game.map.id === b.map ? sm.texts.here : whyNot(game, b) || blocked();
+    // truyền tống: Dịch chuyển (trận khởi, tải nơi đến trong lúc đó); Bản đồ thường: Tới pháp trận / Dịch chuyển / ra tinh cầu có trận
+    const n = tt ? { chu: why || T.go, tat: !!why, tt: true, lam: () => batDauTruyen(game, b) } : why ? { chu: why, tat: true } : nutSang(game, b);
+    if (n.di) box.append(el('p', 'wc-ghi', T.ghi));
+    const go = el('button', 'wc-go' + (n.tt ? ' wc-tt' : ''), n.chu);
+    go.disabled = !!n.tat;
+    go.onclick = () => { close(); n.lam?.(); };
     box.append(go);
   }
 
@@ -149,6 +148,7 @@ export function createWorldMap(game) {
     tabs.children[0].hidden = !game.map.def.planet || tt;   // trong bí cảnh, động phủ thì chỉ có tinh hệ; truyền tống: chỉ tinh hệ
     tabs.children[2].hidden = tt;
     setMode(game.map.def.planet && !tt ? 'here' : 'sys');
+    if (o.chon) { sel = bodies.find(b => b.map === o.chon) || null; card(); }   // tới trận từ nút Tới pháp trận: chọn sẵn nơi đã chọn
     t0 = performance.now();
     if (!raf) raf = requestAnimationFrame(frame);
   }
@@ -156,10 +156,6 @@ export function createWorldMap(game) {
 
   $('world-close').onclick = close;
   $('btn-world').addEventListener('pointerdown', ev => { ev.stopPropagation(); open(); });
-  // Truyện bảo sang tinh cầu khác (không còn cổng giẫm, chỉ bay bằng Bản đồ): nút Bản đồ sáng nhắc
-  every(() => {
-    const u = game.save && game.story?.current?.()?.until, to = u?.map, def = to && data.maps[to];
-    $('btn-world').classList.toggle('glow-hint', !!def?.world && to !== game.map?.id && !game.pilot && (flyOpen(game, to) || !!game.save.visited?.[to]));
-  }, 2000);
+  // Truyện bảo sang tinh cầu khác: mũi tên chỉ đường trỏ pháp trận (src/game/guide.js); nút Bản đồ thôi sáng nhắc vì Bản đồ không bay nữa
   return { open, close, get pts() { return pts; } }; // pts: chỗ vẽ từng thiên thể (kiểm thử tự động chạm theo)
 }

@@ -7,9 +7,9 @@ import { toward } from './auto.js';
 
 const T = game => game.data.starmap.texts;
 
-// Đặt đích (tọa độ điểm ảnh bản đồ) và báo đang đi
-export function batDauDi(game, x, y, name) {
-  game.diToi = { map: game.map.id, x, y, name: name || game.map.def.name, path: null, tinh: 0, ket: 0 };
+// Đặt đích (tọa độ điểm ảnh bản đồ) và báo đang đi. sau: việc làm khi tới nơi (Tới pháp trận ở Bản đồ: mở Tinh đồ truyền tống, tran-sang.js)
+export function batDauDi(game, x, y, name, sau) {
+  game.diToi = { map: game.map.id, x, y, name: name || game.map.def.name, path: null, tinh: 0, ket: 0, sau };
   game.toast?.(String(T(game).di_toi || '').replace('{name}', game.diToi.name), 1.8);
 }
 
@@ -28,6 +28,7 @@ export function diToiStep(game, ax, dt) {
   if (Math.hypot(d.x - p.x, d.y - p.y) < 5) {
     if (game.auto) game.autoHome = { x: p.x, y: p.y };   // Tự đánh: săn quanh chỗ mới
     thoiDi(game, String(T(game).di_xong || '').replace('{name}', d.name));
+    d.sau?.(game);
     return { ax: { x: 0, y: 0 } };
   }
   if (p.flying) return { ax: toward(p, d.x, d.y) };   // đang bay: thẳng tới

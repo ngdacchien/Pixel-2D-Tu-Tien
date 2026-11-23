@@ -493,7 +493,7 @@ bản thứ nhất, nhịp và phần thưởng không đổi. Nhiệm vụ 15 �
 | 15 | Ở lại | Gặp trưởng lão Vân Hạc | "Bàn tay ấy không giết ai. Nó giữ." Tông môn có lệ gióng chuông cho người bị giữ |
 | 16 | Tiếng chuông | Gióng chuông ở góc sân (việc tay) | Chuông ngân, ba vòng sóng lan ra. **Trấn Ma Kỷ chép:** "Chuông ngân một tiếng, người đi xa biết lối về." |
 | 17 | Hỏi đường | Hỏi Vân Hạc phải tìm ở đâu | Ông hỏi lại: "Ngươi đứng đây vì ai?" rồi chỉ tới Hỏa Quật |
-| 18 | Dấu vết | Qua pháp trận, bay tới Xích Diễm Tinh | "Đất ở đây nóng dưới chân." |
+| 18 | Dấu vết | Vào pháp trận, truyền tống tới Xích Diễm Tinh | "Đất ở đây nóng dưới chân." |
 | 19 | Người thợ rèn | Tìm Lão Thiết | "Thợ săn làng ta vào Hỏa Quật mười một người, chưa ai về." Lệ làng: lưỡi phải qua lửa làng |
 | 20 | Hỏa tinh thạch | Nhặt ba viên bên bờ dung nham | |
 | 21 | Qua lửa | Mang về cho Lão Thiết | Ba tiếng búa. Lệ thứ hai: tấm thẻ gỗ khắc tên, vào quật thì đặt lên bàn lễ, ra thì lấy lại |
@@ -504,7 +504,7 @@ bản thứ nhất, nhịp và phần thưởng không đổi. Nhiệm vụ 15 �
 | 26 | Người ở lại | Mang con dao tới cho Lão Than | "Nhà cháy rồi ta vẫn không đi. Sợ nó về, không thấy ai." "Giờ nó về rồi. …Đêm nay ta ngủ được." |
 | 27 | Đường tới Hắc Phong | Tu luyện tới Luyện Khí tầng 9 | "Đủ chín tầng rồi. Nhưng ký chủ, Hàn Băng không lạnh ở da thịt. Nó lạnh tới rễ." |
 | 28 | Cắm rễ | Độ kiếp, đột phá Trúc Cơ | "Rễ xuống đất rồi. Gió Hàn Băng không thổi bay được ký chủ nữa." |
-| 29 | Lạnh tới rễ | Qua pháp trận, bay tới Hàn Băng Tinh | Gió tuyết cuộn ngang (dàn cảnh mới `tuyet`): "Gió ở đây không thổi. Nó cứa." |
+| 29 | Lạnh tới rễ | Vào pháp trận, truyền tống tới Hàn Băng Tinh | Gió tuyết cuộn ngang (dàn cảnh mới `tuyet`): "Gió ở đây không thổi. Nó cứa." |
 | 30 | Người chài trên băng | Tìm trưởng làng Lão Ngư | "Áo trắng, kiếm sau lưng. Lâu lắm rồi mới có người Thiên Kiếm tới đây." Tinh hải đóng băng ba năm, chỉ còn một lỗ câu |
 | 31 | Lỗ câu | Đục băng, thả lưới ở hồ sau làng (việc tay "Thả lưới") | Lưới kéo lên một cái vòng cổ da có quả chuông rỉ: "…Tuyết Cầu." Con sói đầu đàn từng kéo xe cho lão. Lão Ngư dạy **Tinh Hải Thu Võng** (Thân pháp, nhân vật diễn thử ngay) |
 | 32 | Cái vòng cổ | Tiễn 6 con tuyết lang nhiễm ma khí | Con cuối nằm xuống tuyết, một đốm sáng bay về phía làng. "Bổn hệ thống không biết tên chúng. Lão Ngư thì biết." |
@@ -515,7 +515,7 @@ bản thứ nhất, nhịp và phần thưởng không đổi. Nhiệm vụ 15 �
 | 37 | Quy Căn | Về Thiên Kiếm Tinh báo trưởng lão Vân Hạc | "Ba năm trước lão sai nó đi gác Hàn Băng… Lão tưởng nó bỏ trốn. …Lão đã gạch tên nó khỏi sổ đệ tử." "Kiếm cắm rồi thì không rút." |
 | 38 | Sổ đệ tử | Gióng chuông cho Lâm Uyên (việc tay) | **Trấn Ma Kỷ chép:** "Chuông ngân tiếng thứ hai. Người đứng gác đã về." Trưởng lão viết lại cái tên đã gạch, nét chữ run |
 | 39 | Tiếng chuông thứ hai | Tu luyện tới Trúc Cơ tầng 5 | "Mạch tới Hắc Phong Tinh mở ở Trúc Cơ tầng năm. Người bị giữ được đưa tới đó." (người đã thấy cảnh mở đầu: "Thằng bé tóc đỏ cũng ở đó.") Hết: "Trúc Cơ tầng năm rồi. …Hắc Phong Tinh đang chờ." |
-| 40 | Gió đen | Qua pháp trận, bay tới Hắc Phong Tinh | Gió đen cuộn ngang màn (dàn cảnh mới `gio-den`): "Trong gió có mùi tro, như vừa thổi qua một cái làng cháy." Bên đường một khoảnh đất trống, cọc lều gãy |
+| 40 | Gió đen | Vào pháp trận, truyền tống tới Hắc Phong Tinh | Gió đen cuộn ngang màn (dàn cảnh mới `gio-den`): "Trong gió có mùi tro, như vừa thổi qua một cái làng cháy." Bên đường một khoảnh đất trống, cọc lều gãy |
 | 41 | Trại tán tu | Tìm trại trưởng tán tu | "Trại này dựng ba lần, đổ ba lần. Phong yêu theo gió đen tới, xé lều, kéo người đi." "Dẹp bớt yêu ma giùm. Bọn ta dựng lại lần thứ tư." |
 | 42 | Dẹp gió quanh trại | **Hạ 3 000 yêu ma trên Hắc Phong Tinh** (nhiệm vụ farm, số lưu trong bản lưu) | Bếp lửa giữa trại bùng lên (dấu truyện `bep`). **Trấn Ma Kỷ chép:** "Trại dựng lần thứ tư. Lần này có người đứng gác." Mỗi tháng ma tộc dắt một tốp trẻ con vào động; một thằng bé tóc đỏ hát suốt đường đi |
 | 43 | Người canh cửa | Tới cửa Hắc Phong Động | Mặc Ảnh ngồi xếp bằng, trước mặt là cái bát mẻ rửa sạch tới mức sáng lên (dấu `bat`): "Muốn vào thì cứ vào. Ta chỉ canh." "Sáng nào cũng rửa. Ta không biết vì sao ta giữ nó." Đáy bát đóng muối: từng đựng canh cá |
@@ -525,11 +525,11 @@ bản thứ nhất, nhịp và phần thưởng không đổi. Nhiệm vụ 15 �
 | 47 | Gió yếu | **Đánh quái trên Hắc Phong Tinh đủ 60 phút** (nhiệm vụ farm, chỉ đếm lúc đang chém) | Gió đen thưa dần, "nghe được tiếng mình thở". Bát canh đã cạn, rửa sạch, úp ngay ngắn: "Gió yếu rồi. Đi đi." |
 | 48 | Xích của Ma Quân | Vào Hắc Phong Động, hạ Hắc Phong Ma Quân | Xích đứt (dàn cảnh mới `xich`). Tiểu Hỏa: "…Cậu tới thật à? Tớ hát suốt. Trưởng thôn bảo hát to thì người đi xa tìm được đường." Hệ Thống: "…Nghe thấy rồi." |
 | 49 | Tiếng hát | Đưa Tiểu Hỏa ra gặp Mặc Ảnh | "Chú bát canh! Chú còn giữ cái bát à?" "…Còn. Rửa sạch rồi." Mặc Ảnh dạy **Huyền Vực Tỏa Hồn**: "Ma tộc khoá người bằng thức này. Ngươi lấy nó mà khoá ma." "Ta ở lại. Giờ ta canh cho không ai bị đưa vào nữa." |
-| 50 | Đường về | Đưa Tiểu Hỏa về Mảnh Vỡ Thanh Khê (bay bằng Tinh đồ) | Ở mép sân đá một chiếc giày nhỏ, mũi quay ra đường (dấu `giay`). "Giày của tớ…" |
+| 50 | Đường về | Đưa Tiểu Hỏa về Mảnh Vỡ Thanh Khê (qua pháp trận truyền tống) | Ở mép sân đá một chiếc giày nhỏ, mũi quay ra đường (dấu `giay`). "Giày của tớ…" |
 | 51 | Chiếc giày | Gặp trưởng thôn | "Về rồi à." Ông xỏ giày cho thằng bé, chỉnh cổ áo. "Giày để mũi quay ra đường thì người đi xa biết lối về." **Trấn Ma Kỷ chép:** "Thằng bé tóc đỏ đã về, đủ cả hai chiếc giày." "Con cũng vậy. Mệt thì về." |
 | 52 | Tiếng chuông thứ ba | Về Thiên Kiếm Tinh gióng chuông (việc tay) | **Trấn Ma Kỷ chép:** "Chuông ngân tiếng thứ ba. Người về còn hát được." Vân Hạc: "Ba tiếng chuông rồi. …Còn một người." (người chơi cũ: "Còn nhiều người chưa về lắm"). "Mạch tới Thanh Mộc Tinh mở khi ngươi kết đan. Ở đó có một cái cây biết nghe." |
 | 53 | Kết hạt | Tu luyện tới Kim Đan | "Kết đan. …Trang sau của Trấn Ma Kỷ ở Thanh Mộc." |
-| 54 | Cái cây biết nghe | Qua pháp trận, bay tới Thanh Mộc Tinh | "Kim Đan rồi. Mạch tới Thanh Mộc Tinh đã mở." "…Bổn hệ thống cũng muốn biết nó nghe thấy gì." |
+| 54 | Cái cây biết nghe | Vào pháp trận, truyền tống tới Thanh Mộc Tinh | "Kim Đan rồi. Mạch tới Thanh Mộc Tinh đã mở." "…Bổn hệ thống cũng muốn biết nó nghe thấy gì." |
 | 55 | Rừng im | Gặp Ông Hái Nấm ở bìa rừng phía nam | Lá rơi xuống vai (dàn cảnh `la`): "Rừng ở đây im tới mức nghe được tiếng lá rơi." |
 | 56 | Nấm phát sáng | Hái 5 cây nấm phát sáng quanh bìa rừng | "Đèn dầu thì ma khí ăn hết rồi." Câu thoại sẵn có của ông ("nấm phát sáng không ăn được, nhưng soi đường thì tuyệt") nay là việc |
 | 57 | Đèn mọc từ đất | Cắm nấm soi lối vào Làng Tinh Linh (việc tay "Cắm nấm") | "Đèn dầu thì hết dầu, đèn này thì không." "Từ dạo ma khí tràn tới, bọn trẻ trong làng không dám ra bìa rừng nữa." |
@@ -579,7 +579,7 @@ thức đã có (`src/game/doi-moi.js` xét một lần, cờ `tp-hv-xet`).
 thoát game, tải lại trang không mất; thẻ nhiệm vụ hiện "2990/3000", "59/60". Đo thật 3 ngày gần nhất: Trúc Cơ hạ trung vị khoảng 2 000 quái mỗi giờ chơi, nên
 hai nhiệm vụ mất khoảng 2–3 giờ với người Trúc Cơ. Có lý do trong truyện: trại tán tu cần người dẹp yêu để dựng lại; Ma Quân hút gió đen mà hồi sức. Không chèn
 vào chuỗi 28–39 đang chạy (bản lưu ghi số thứ tự bước). Tự hành: farm theo phút đánh con gần nhất trên bản đồ; tắt màn treo máy vẫn farm tiếp (việc khác của
-truyện thì chờ người xem); đích không có cổng nào nối tới (Mảnh Vỡ Thanh Khê) thì bay như người chơi chạm tinh cầu trên Tinh đồ, cùng luật chặn (`src/game/pilot.js`).
+truyện thì chờ người xem); đích không có cổng nào nối tới (Mảnh Vỡ Thanh Khê) thì tự ngự kiếm bay thẳng, cùng luật chặn như pháp trận (`src/game/pilot.js`; từ 23/11/2026 người chơi tự đi thì chỉ sang tinh cầu khác bằng pháp trận truyền tống).
 **NPC dời:** Mặc Ảnh và Tiểu Hỏa thôi đứng ở Ngoại Vực Vết Nứt (truyện cũ); Tiểu Hỏa về lại sân đá Thanh Khê sau nhiệm vụ 50 (cờ `tieu-hoa-ve-lang`).
 **Máy chủ:** số nhiệm vụ mới làm đổi mốc sách trống 40, 45, 50 (`p2d_ky_cfg` dòng `tn`, `kn.nv`): migration `20261122110000_p2d_tn_hac_phong.sql` phải áp TRƯỚC
 khi gộp bản này (sinh bằng `node tools/ky-cfg.mjs tn`, `tools/check.mjs` so với dữ liệu).

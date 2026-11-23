@@ -89,9 +89,8 @@
  "texts": {
   "unknown": "???",
   "here": "Bạn ở đây",
-  "fly": "Bay tới",
   "locked": "Chưa tới nơi này.",
-  "moon": "Vào bằng truyền tống trận trên {parent}.",
+  "moon": "Vào bằng cổng trên {parent}.",
   "lost": "Không còn gì để tới.",
   "soon": "Sắp mở.",
   "danger": "Độ nguy hiểm với bạn:",

@@ -1333,7 +1333,7 @@
      ]
     }
    ],
-   "goal": "Qua pháp trận, bay tới Xích Diễm Tinh",
+   "goal": "Vào pháp trận, truyền tống tới Xích Diễm Tinh",
    "target_map": "thien-kiem-phong",
    "target": "phap-tran",
    "until": {
@@ -1820,7 +1820,7 @@
      ]
     }
    ],
-   "goal": "Qua pháp trận, bay tới Hàn Băng Tinh",
+   "goal": "Vào pháp trận, truyền tống tới Hàn Băng Tinh",
    "until": {
     "map": "dao-han-bang"
    }
@@ -2434,7 +2434,7 @@
      ]
     }
    ],
-   "goal": "Qua pháp trận, bay tới Hắc Phong Tinh",
+   "goal": "Vào pháp trận, truyền tống tới Hắc Phong Tinh",
    "until": {
     "map": "hac-phong-dao"
    }
@@ -3055,7 +3055,7 @@
      "mo_bay": "thanh-khe"
     }
    ],
-   "goal": "Đưa Tiểu Hỏa về Mảnh Vỡ Thanh Khê (bay bằng Tinh đồ)",
+   "goal": "Đưa Tiểu Hỏa về Mảnh Vỡ Thanh Khê (qua pháp trận truyền tống)",
    "until": {
     "map": "thanh-khe"
    }
@@ -3275,7 +3275,7 @@
      ]
     }
    ],
-   "goal": "Qua pháp trận, bay tới Thanh Mộc Tinh",
+   "goal": "Vào pháp trận, truyền tống tới Thanh Mộc Tinh",
    "until": {
     "map": "dao-moc"
    }

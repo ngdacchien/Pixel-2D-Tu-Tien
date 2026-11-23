@@ -284,10 +284,10 @@ export function createStory(game) {
     goal() {
       const s = unit();
       if (!s || !game.save.stepDone || !s.goal || s.until.never) return null;   // hết truyện (cày bí cảnh + nhiệm vụ): không còn khung nhiệm vụ truyện, chỉ còn cột nhiệm vụ ngày
-      const u = s.until;   // talk, collect, hunt: cho mũi tên chỉ đường (src/game/guide.js) khi bước không có ô đích: gặp ai, nhặt gì, hay dọn quái / hạ trùm
+      const u = s.until;   // talk, collect, hunt, toi: cho mũi tên chỉ đường (src/game/guide.js) khi bước không có ô đích: gặp ai, nhặt gì, dọn quái / hạ trùm, sang tinh cầu nào
       const key = u.collect || (u.kill && 'kill:' + u.kill);
       const n = key ? Math.min(st.counters[key] || 0, u.n) : u.phut ? Math.min(Math.floor((st.counters.phut || 0) / 60), u.phut) : 0;   // phut: số phút đã đánh
-      return { so: s.nv || 0, ten: tenCua(s), goc: s.goal, xong: st.xong != null, text: s.goal.replace('{n}', n), target: (s.target_map || s.map || step().map) === game.map.id ? s.target : null, kill: u.kill || (u.phut ? '*' : null), talk: u.talk || null, collect: u.collect || null, hunt: !!(u.boss_dead || u.kill_all), n, of: key ? u.n : u.phut || 0 };
+      return { so: s.nv || 0, ten: tenCua(s), goc: s.goal, xong: st.xong != null, text: s.goal.replace('{n}', n), target: (s.target_map || s.map || step().map) === game.map.id ? s.target : null, kill: u.kill || (u.phut ? '*' : null), talk: u.talk || null, collect: u.collect || null, hunt: !!(u.boss_dead || u.kill_all), toi: u.map || null, n, of: key ? u.n : u.phut || 0 };
     },
     // Bậc đang leo của chặng leo bậc: { i: bậc thứ mấy, n: tổng số bậc, u: bậc (goal, until, thuong) }, null khi không ở chặng này. Đang leo bậc thì chưa dùng
     // Tự hành, Tự đánh (người chơi tự tay đánh): src/game/pilot.js, auto.js hỏi game.story.rung()

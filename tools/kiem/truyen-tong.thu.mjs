@@ -5,6 +5,8 @@
 //   2. bấm: Tinh đồ mở chế độ truyền tống (tiêu đề, không tab Tinh cầu này); chạm Xích Diễm Tinh, nút trên thẻ là Dịch chuyển
 //   3. trận chạy: người đứng yên giữa trận, có cảnh cột sáng, không đi được; tới nơi trong min…max giây (src/game/truyen-tong.js)
 //   4. tới nơi: KHÔNG có màn che Đang tải khung nào, đứng giữa trận bên kia, có cảnh cột sáng giáng, chốc lát sau đi được
+//   4b. Bản đồ chỉ để xem (23/11/2026 "Bỏ bay ở Tinh hệ"): thẻ tinh cầu là Tới pháp trận, đi bộ tới trận rồi Tinh đồ truyền tống tự mở chọn sẵn;
+//       giữa trận thì Dịch chuyển; truyện bảo sang tinh cầu khác thì mũi tên trỏ trận
 //   5. mạng chậm (ảnh trả chậm): trận chạy lâu hơn chờ ảnh, tới nơi vẫn không màn che
 //   6. gục giữa lúc trận chạy: trận tan, không bị đưa đi
 // Chạy ở gốc kho hoặc trong bản đã gói: node tools/kiem/truyen-tong.thu.mjs   (cần playwright; NODE_PATH nếu cài chỗ khác)
@@ -51,6 +53,23 @@ let hong = 0;
 const thu = (dk, ten) => { console.log(`${dk ? 'ĐẠT ' : 'HỎNG'}  ${ten}`); if (!dk) hong++; };
 const dung = (dx = 0, dy = 0) => p.evaluate(([dx, dy]) => { const g = window.__game, tr = window.__thu.tranCua(g); g.player.x = tr.x + dx; g.player.y = tr.y + dy; g.player.meditating = false; return { x: tr.x, y: tr.y, r: tr.r }; }, [dx, dy]);
 const nhan = () => p.evaluate(() => ({ act: window.__game.actLabel, nut: document.querySelector('#btn-act')?.textContent, an: document.querySelector('#btn-act')?.hidden }));
+// Chạm một tinh cầu trên Tinh đồ. Lần mở đầu trong phiên chữ, khung còn đổi cỡ nên chỗ vẽ tinh cầu xê dịch (máy chậm thì lâu hơn: chạm lệch, thẻ
+// không hiện): chờ chỗ vẽ đứng yên rồi mới chạm, chưa trúng thì chạm lại (tối đa 3 lần). Trả true nếu thẻ đúng tinh cầu đó.
+async function chonTinh(id, ten) {
+  await p.evaluate(() => document.fonts?.ready);
+  for (let lan = 0; lan < 3; lan++) {
+    let a = null;
+    for (let k = 0; k < 12; k++) {
+      const b = await p.evaluate(id => { const pt = window.__game.worldMap.pts.find(q => q.b.map === id), r = document.querySelector('#world-sky canvas').getBoundingClientRect(); return pt && { x: r.left + pt.x, y: r.top + pt.y }; }, id);
+      if (a && b && Math.hypot(a.x - b.x, a.y - b.y) < 0.5) break;
+      a = b; await p.waitForTimeout(250);
+    }
+    if (a) await p.mouse.click(a.x, a.y);
+    await p.waitForTimeout(350);
+    if (await p.evaluate(() => document.querySelector('#world-card b')?.textContent) === ten) return true;
+  }
+  return false;
+}
 
 // 1. nút Dịch chuyển giữa trận, ra ngoài thì không
 const tk = await dung();
@@ -69,9 +88,7 @@ await p.waitForTimeout(900);
 const tinhDo = await p.evaluate(() => ({ mo: !document.querySelector('#world').hidden, ten: document.querySelector('#world-title').textContent, tab: [...document.querySelectorAll('.world-tabs button')].map(x => !x.hidden) }));
 thu(tinhDo.mo && tinhDo.ten === 'Pháp Trận Truyền Tống', `bấm Dịch chuyển mở Tinh đồ chế độ truyền tống ("${tinhDo.ten}")`);
 thu(tinhDo.tab[0] === false, 'không có tab Tinh cầu này');
-const cho = await p.evaluate(() => { const pt = window.__game.worldMap.pts.find(q => q.b.map === 'dao-xich-dien'), r = document.querySelector('#world-sky canvas').getBoundingClientRect(); return pt && { x: r.left + pt.x, y: r.top + pt.y }; });
-if (cho) await p.mouse.click(cho.x, cho.y);
-await p.waitForTimeout(400);
+await chonTinh('dao-xich-dien', 'Xích Diễm Tinh');
 const nut = await p.evaluate(() => { const x = document.querySelector('#world-card .wc-go'); return x && { chu: x.textContent, tat: x.disabled, tt: x.classList.contains('wc-tt') }; });
 thu(nut && nut.chu === 'Dịch chuyển' && !nut.tat && nut.tt, `thẻ Xích Diễm Tinh: nút "${nut?.chu}"${nut?.tat ? ' (bị khoá)' : ''}`);
 
@@ -113,6 +130,48 @@ await p.keyboard.down('ArrowRight'); await p.waitForTimeout(500); await p.keyboa
 const x1 = await p.evaluate(() => window.__game.player.x);
 const sau = await p.evaluate(() => ({ tt: !!window.__game.tt, trav: window.__game.traveling }));
 thu(!sau.tt && !sau.trav && x1 - x0 > 5, `tới nơi chốc lát là đi được (đi ${(x1 - x0).toFixed(0)} đơn vị)`);
+
+// 4b. Bản đồ chỉ để xem (chủ dự án 23/11/2026 21:41 "Bỏ bay ở Tinh hệ"): nút Bản đồ → Tinh hệ → thẻ tinh cầu là Tới pháp trận (đi bộ tới giữa
+// trận, tới nơi Tinh đồ truyền tống mở chọn sẵn nơi đã chọn); đứng giữa trận rồi thì Dịch chuyển; truyện bảo sang tinh cầu khác thì mũi tên trỏ trận
+await p.evaluate(() => { const g = window.__game; g.save.visited['dao-han-bang'] = true; });
+const xa = await p.evaluate(() => {   // ô đi được cách tâm trận 5–9 ô (loang từ tâm trận nên chắc đi tới được)
+  const g = window.__game, m = g.map, tr = window.__thu.tranCua(g), T = m.T, x0 = Math.floor(tr.x / T), y0 = Math.floor(tr.y / T), seen = new Set([y0 * m.w + x0]), hang = [[x0, y0]];
+  while (hang.length) {
+    const [x, y] = hang.shift(), d = Math.hypot(x - x0, y - y0);
+    if (d >= 5 && d <= 9) { const c = m.center(x, y); g.player.x = c.x; g.player.y = c.y; return { d, trong: window.__thu.trongTran(g) }; }
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= m.w || ny >= m.h || seen.has(ny * m.w + nx) || m.solidTile(nx, ny)) continue; seen.add(ny * m.w + nx); hang.push([nx, ny]); }
+  }
+  return null;
+});
+thu(xa && !xa.trong, `đứng cách trận ${xa?.d?.toFixed?.(1)} ô, ngoài vùng đứng`);
+const moBanDo = () => p.evaluate(() => { document.getElementById('btn-world').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); document.querySelector('.world-tabs button[data-mode="sys"]')?.click(); });
+const theTinh = () => p.evaluate(() => { const c = document.querySelector('#world-card'), x = c?.querySelector('.wc-go:last-of-type'); return { ten: c?.querySelector('b')?.textContent, chu: x?.textContent, tat: x?.disabled, tt: x?.classList.contains('wc-tt'), ghi: c?.querySelector('.wc-ghi')?.textContent || '', bay: [...(c?.querySelectorAll('button') || [])].some(e => /Bay tới/.test(e.textContent)), mo: !document.querySelector('#world').hidden, tieuDe: document.querySelector('#world-title').textContent }; });
+await moBanDo(); await p.waitForTimeout(700);
+await chonTinh('dao-han-bang', 'Hàn Băng Tinh');
+let the = await theTinh();
+thu(the.mo && the.ten === 'Hàn Băng Tinh' && the.chu === 'Tới pháp trận' && !the.tat && the.tt && !the.bay && !!the.ghi, `Bản đồ → Tinh hệ → Hàn Băng Tinh: nút "${the.chu}", không có Bay tới, dòng "${the.ghi}"`);
+await p.tap('#world-card .wc-go:last-of-type');
+await p.waitForTimeout(300);
+const diBo = await p.evaluate(() => { const g = window.__game; return { di: !!g.diToi, dong: document.querySelector('#world').hidden, map: g.map.id, tt: !!g.tt }; });
+thu(diBo.di && diBo.dong && diBo.map === 'dao-xich-dien' && !diBo.tt, 'bấm Tới pháp trận: Bản đồ đóng, nhân vật tự đi bộ, chưa đi tinh cầu nào');
+const toiTran = await p.waitForFunction(() => window.__thu.trongTran(window.__game) && !document.querySelector('#world').hidden, null, { timeout: 15000 }).then(() => true).catch(() => false);
+await p.waitForTimeout(400);
+the = await theTinh();
+thu(toiTran && the.tieuDe === 'Pháp Trận Truyền Tống' && the.ten === 'Hàn Băng Tinh' && the.chu === 'Dịch chuyển' && !the.tat, `tới giữa trận: Tinh đồ truyền tống tự mở, chọn sẵn "${the.ten}", nút "${the.chu}"`);
+await p.tap('#world-close'); await p.waitForTimeout(400);
+await moBanDo(); await p.waitForTimeout(700);
+await chonTinh('dao-han-bang', 'Hàn Băng Tinh');
+the = await theTinh();
+thu(the.tieuDe !== 'Pháp Trận Truyền Tống' && the.chu === 'Dịch chuyển' && !the.tat && the.tt, `đứng giữa trận, mở Bản đồ thường: nút "${the.chu}" (truyền tống luôn)`);
+await p.tap('#world-close'); await p.waitForTimeout(300);
+const muiTen = await p.evaluate(() => {
+  const g = window.__game, cu = { step: g.save.step, done: g.save.stepDone }, i = g.data.story.steps.findIndex(s => s.id === 'nv-han-bang');
+  g.save.step = i; g.save.stepDone = true;
+  const goal = g.story.goal(), t = window.__thu.guideTarget(g), tr = window.__thu.tranCua(g);
+  g.save.step = cu.step; g.save.stepDone = cu.done;
+  return { chu: goal?.text, toi: goal?.toi, lech: t ? Math.hypot(t.x - tr.x, t.y - tr.y) : -1 };
+});
+thu(muiTen.toi === 'dao-han-bang' && muiTen.lech >= 0 && muiTen.lech < 1 && /truyền tống/.test(muiTen.chu || ''), `truyện "${muiTen.chu}": mũi tên trỏ giữa pháp trận Xích Diễm Tinh (lệch ${muiTen.lech})`);
 
 // 5. mạng chậm: ảnh Hàn Băng Tinh trả chậm 0,45 giây mỗi tấm (6 đường tải song song: vài giây mới đủ); trận chờ tải xong mới sang, không màn che
 await p.evaluate(() => { const g = window.__game; g.save.visited['dao-han-bang'] = true; });

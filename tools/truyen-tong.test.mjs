@@ -151,4 +151,52 @@ const body = id => data.starmap.bodies.find(b => b.map === id) || { map: id, nam
   g.player.hp = 100;
   assert.equal(huyTruyen(g), undefined);
 }
+
+// 4. Bản đồ chỉ để xem (chủ dự án 23/11/2026 21:41, bảng chọn "Bỏ bay ở Tinh hệ": sang tinh cầu khác chỉ bằng pháp trận, Tự hành vẫn tự bay)
+{
+  const { nutSang, nutTong } = await import('../src/game/tran-sang.js');
+  const { diToiStep } = await import('../src/game/di-toi.js');
+  const { guideList } = await import('../src/game/guide.js');
+  for (const k of ['di', 'xa', 'ghi']) assert.ok(C.texts?.[k], `truyen_tong.texts.${k} thiếu`);
+  const src = f => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8');
+  for (const f of ['ui/world-map.js', 'ui/kh-view.js']) assert.ok(!/\.travel\(/.test(src(f)), `${f}: Bản đồ / bảng Tông môn không được bay thẳng sang tinh cầu khác (game.travel)`);
+  assert.ok(!/khFly/.test(src('ui/kh-view.js') + src('game/khai-hoang.js').replace(/\/\/.*$/gm, '')), 'khFly (bay thẳng tới tinh cầu tông môn) đã bỏ');
+  const g = gia('thien-kiem-phong'), tr = tranCua(g);
+  g.dialog = { open: false }; g.npcs = []; g.mobs = []; g.pickups = [];
+  let mo = null;
+  g.worldMap = { open(o) { mo = o; } };
+  // đứng giữa trận: Dịch chuyển luôn
+  g.player.x = tr.x; g.player.y = tr.y;
+  let n = nutSang(g, body('dao-xich-dien'));
+  assert.ok(n.chu === C.texts.go && !n.tat && n.tt && !n.di, `giữa trận: nút phải là Dịch chuyển (${n.chu})`);
+  // ra khỏi trận: Tới pháp trận, đi bộ tới giữa trận, tới nơi mở Tinh đồ truyền tống chọn sẵn nơi đã chọn
+  g.player.x = tr.x + 200;
+  n = nutSang(g, body('dao-xich-dien'));
+  assert.ok(n.chu === C.texts.di && !n.tat && n.di, `ngoài trận: nút phải là Tới pháp trận (${n.chu})`);
+  n.lam();
+  assert.ok(g.diToi && Math.hypot(g.diToi.x - tr.x, g.diToi.y - tr.y) < 1 && !g.tt, 'Tới pháp trận: phải đi bộ tới giữa trận, chưa khởi trận');
+  g.player.x = tr.x; g.player.y = tr.y;
+  diToiStep(g, { x: 0, y: 0 }, 0.05);
+  assert.ok(!g.diToi && mo?.tt && mo.chon === 'dao-xich-dien', 'tới giữa trận phải mở Tinh đồ truyền tống, chọn sẵn nơi đã chọn');
+  // tông môn: nút như Bản đồ; chưa tải tinh cầu tông môn thì bấm mới tải; đang đứng ở đó thì "Bạn ở đây"
+  g.player.x = tr.x + 200;
+  assert.equal(nutTong(g, { id: 'dao-moc', ten: 'Thử' }).chu, C.texts.di, 'bảng Tông môn: ngoài trận là Tới pháp trận');
+  const chua = nutTong(g, { id: 'kh-chua-tai', ten: 'Thử' });
+  assert.ok(chua.chu === C.texts.di && !chua.tat && chua.lam, 'bảng Tông môn: tinh cầu chưa tải vẫn bấm được (tải rồi mới đi)');
+  assert.equal(nutTong(g, { id: 'thien-kiem-phong', ten: 'Thử' }).chu, data.starmap.texts.here, 'bảng Tông môn: đang đứng ở tinh cầu đó');
+  // nơi không có trận (động phủ): nút tắt
+  const g2 = gia('thien-kiem-phong');
+  g2.dialog = { open: false };
+  g2.map = buildMap(maps['dong-phu'], data.tiles, T, data);
+  n = nutSang(g2, body('dao-xich-dien'));
+  assert.ok(n.tat && n.chu === C.texts.xa, `nơi không có trận: nút tắt, chữ "${C.texts.xa}" (${n.chu})`);
+  // mũi tên chỉ đường: truyện đòi sang tinh cầu khác thì trỏ giữa trận; cùng tinh cầu, bí cảnh, động phủ thì không
+  const muiTen = toi => { g.story = { busy: false, goal: () => ({ text: 'x', toi }) }; return guideList(g)[0]?.pos; };
+  const pos = muiTen('dao-han-bang');
+  assert.ok(pos && Math.hypot(pos.x - tr.x, pos.y - tr.y) < 1, 'truyện bảo sang Hàn Băng Tinh: mũi tên phải trỏ giữa pháp trận');
+  for (const to of ['thien-kiem-phong', 'hoa-quat', 'dong-phu']) assert.equal(muiTen(to), null, `mũi tên không trỏ trận khi đích là ${to}`);
+  // chữ người chơi thấy không còn bảo bay bằng Bản đồ / Tinh đồ
+  for (const s of read('story.json').steps) if (s.goal && maps[s.until?.map]?.planet) assert.ok(!/bay|Tinh đồ/i.test(s.goal), `truyện ${s.id}: "${s.goal}" còn bảo bay`);
+  assert.ok(!/bay/i.test(read('hints.json').buttons['btn-world'].tip), 'lời nhắc nút Bản đồ còn bảo bay');
+}
 console.log('truyen-tong: đạt');
