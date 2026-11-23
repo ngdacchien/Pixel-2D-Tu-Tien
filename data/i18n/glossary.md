@@ -169,5 +169,7 @@ Toái Sơn Ma Tướng → Mountain-Shatter Demon General / 碎山魔將; Hư Kh
 | "Ngươi đứng đây vì ai?" / "Ở lại." | "For whom do you stand here?" / "Stay." | 「你站在這裡，是為了誰？」 / 「留下。」 |
 
 Tên người trong truyện: A Lực → A Li / 阿力; Lão Than → Old Tan / 老炭; Lão Thiết → Old Tie / 老鐵; (chặng sau) Lão Ngư → Old Yu / 老漁; Kiếm Lão → Sword Elder / 劍老; Thạch Bà → Granny Shi / 石婆.
+Thanh Mộc (nhiệm vụ 54–71, 23/11/2026): Diệp Nương (người giữ rễ) → Ye Niang / 葉娘; Ông Hái Nấm → Mushroom Picker / 採菇老伯; cây quế già đầu làng → the old osmanthus / 老桂樹;
+nấm phát sáng → glowing mushroom / 發光菇; Ma Chủng → the Demon Seed / 魔種; kỹ năng Mẫu Thụ Tán → Mother Tree Canopy / 母樹華蓋; thức Vạn Diệp Quy Căn → Myriad Leaves Return to Root / 萬葉歸根.
 Dòng chữ lớn (khẩu quyết, dòng chép sổ) tiếng Việt mỗi dòng ≤ 27 chữ; bản dịch dài hơn thì tự xuống dòng, nhưng nên giữ dưới 34 ký tự.
 Lời Hệ Thống giữ giọng tự xưng ngôi ba ("this System…", 「本系統…」), gọi người chơi là "the Host" / 「宿主」, không đổi thành "I / you".

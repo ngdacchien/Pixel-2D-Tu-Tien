@@ -125,8 +125,9 @@ function tao(game, kind, e, h, dir, own, c = {}) {
   if (!d || !H || !e) return null;
   if (!own && (!p || Math.hypot(e.x - p.x, e.y - p.y) > 330 || (game.tpFx || []).filter(I => !I.own).length >= (perf() ? 3 : 8))) return null;   // người khác ở xa ngoài màn, hay đã đủ màn diễn của người khác: thôi vẽ (máy yếu ít hơn)
   const he = h?.element || e.element || (own ? game.save?.element : null), el = game.data.elements[he]?.color || '#bff4ff';
+  // tpI / tpCuoi: nhát thứ mấy của chuỗi, nhát cuối chuỗi (màu số sát thương, so-nay.js). Không đặt tên I.nhat / I.cuoi: Bách Thứ dùng hai tên ấy (23/11/2026)
   const I = { kind, d, own, demo: !!c.demo, e, h, map: game.map?.id, x: e.x, y: e.y - 8, dir, ca: Math.cos(dir), sa: Math.sin(dir), t: 0, T: 1, an: d.an || 0,
-    el, mau: d.mau || el, dmg: c.dmg || 0, R: c.R || 36, tg0: c.tg || null, hat: [], seed: (Math.random() * 1e9) | 0, nhat: c.nhat, cuoi: !!c.cuoi,
+    el, mau: d.mau || el, dmg: c.dmg || 0, R: c.R || 36, tg0: c.tg || null, hat: [], seed: (Math.random() * 1e9) | 0, tpI: c.nhat, tpCuoi: !!c.cuoi,
     lon: ['cung', 'dan'].includes(h?.vkl || (own ? game.save?.weapon : '')) ? 0.6 : 1 };   // lon: cung, đàn hoá lớn ít hơn kiếm (cây cung khổng lồ cắm đất trông thô)
   H.bat(game, I);
   (game.tpFx ??= []).push(I);

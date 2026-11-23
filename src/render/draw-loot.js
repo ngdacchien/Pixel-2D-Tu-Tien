@@ -3,6 +3,7 @@
 // (tools/art/pickups.py; báo cáo #10: linh thảo trước là hạt tròn) có quầng sáng nhịp thở, thiếu hình thì về hạt tròn 5×5.
 import { lootColor } from '../game/loot.js';
 import { spriteImage } from './sprites.js';
+import { veNam } from '../game/dau-truyen.js';
 
 const INK = '#1b1830';
 const R = (ctx, c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
@@ -85,7 +86,7 @@ function drawIcon(ctx, c, x, y, I, col) {
 // màu theo phẩm của món. Cột mọc lên lúc món vừa nằm xuống. Số ở data/config.json → loot.beam.
 function beam(ctx, x, y, c, t, B, l) {
   const grow = Math.min(1, Math.max(0, (l.t - 0.3) / 0.35)), h = B.h * grow, a = B.a * (0.85 + 0.15 * Math.sin(t * 3 + x));
-  if (grow <= 0) return;
+  if (!(grow > 0) || !Number.isFinite(x + y + h + a)) return;   // chỗ / nhịp hỏng (NaN): bỏ cột sáng, kẻo createLinearGradient ném lỗi làm dừng cả khung vẽ
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   const g = ctx.createLinearGradient(0, y, 0, y - h);
   g.addColorStop(0, hexA(c, a)); g.addColorStop(0.35, hexA(c, a * 0.55)); g.addColorStop(1, hexA(c, 0));
@@ -101,6 +102,7 @@ export function drawQuestPickups(ctx, game, t) {
   for (const k of game.pickups) {
     const q = game.data.items.quest_items[k.item] || {}, bob = Math.sin(t * 4) > 0 ? -1 : 0;
     const spr = game.data.art.sprites['pickup.' + k.item], im = spr && spriteImage(spr);
+    if (!im && q.hinh === 'nam') { veNam(ctx, Math.round(k.x), Math.round(k.y + 2), q.color, t, k.x); continue; }   // nấm phát sáng (data/items.json quest_items, hinh: nam): vẽ như dấu nấm cắm đất
     if (!im) { orb(ctx, Math.round(k.x), Math.round(k.y + bob), q.base || '#2f7a44', q.color || '#9af0a8'); continue; }
     const x = Math.round(k.x), y = Math.round(k.y);
     ctx.globalAlpha = 0.22 + 0.12 * Math.sin(t * 3 + x);   // quầng sáng dưới chân cho dễ thấy trên cỏ

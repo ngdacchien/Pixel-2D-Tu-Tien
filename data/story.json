@@ -3254,6 +3254,965 @@
    }
   },
   {
+   "id": "nv-rung-nghe",
+   "once": true,
+   "ten": "Cái cây biết nghe",
+   "do": [
+    {
+     "say": [
+      [
+       "he-thong",
+       "Kim Đan rồi. Mạch tới Thanh Mộc Tinh đã mở."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Trưởng lão bảo ở đó có một cái cây biết nghe. ...Bổn hệ thống cũng muốn biết nó nghe thấy gì."
+      ]
+     ]
+    }
+   ],
+   "goal": "Qua pháp trận, bay tới Thanh Mộc Tinh",
+   "until": {
+    "map": "dao-moc"
+   }
+  },
+  {
+   "id": "nv-ong-hai-nam",
+   "once": true,
+   "ten": "Rừng im",
+   "do": [
+    {
+     "canh": {
+      "fx": "la",
+      "mau": "#9fd88a",
+      "tieng": [
+       "wind_cast",
+       0.5
+      ],
+      "cho": 1.4
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Rừng ở đây im tới mức nghe được tiếng lá rơi. Dọc gốc cây, nấm sáng lên xanh nhạt như có ai thắp."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Bìa rừng phía nam có khói bếp. Một ông già đang hái nấm."
+      ]
+     ]
+    }
+   ],
+   "goal": "Gặp Ông Hái Nấm ở bìa rừng phía nam",
+   "target_map": "dao-moc",
+   "target": [
+    21,
+    46
+   ],
+   "until": {
+    "talk": "ong-hai-nam"
+   }
+  },
+  {
+   "id": "nv-nam-sang",
+   "once": true,
+   "ten": "Nấm phát sáng",
+   "do": [
+    {
+     "say": [
+      [
+       "ong-hai-nam",
+       "Khách lạ à. Đi rừng này ban đêm phải có đèn, mà đèn dầu thì ma khí ăn hết rồi."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "ong-hai-nam",
+       "Nấm phát sáng không ăn được, nhưng soi đường thì tuyệt. Hái giùm lão năm cây quanh đây."
+      ]
+     ]
+    },
+    {
+     "pickups": "nam-sang",
+     "at": [
+      [
+       16,
+       44
+      ],
+      [
+       26,
+       42
+      ],
+      [
+       36,
+       44
+      ],
+      [
+       12,
+       40
+      ],
+      [
+       24,
+       37
+      ]
+     ]
+    }
+   ],
+   "goal": "Hái nấm phát sáng quanh bìa rừng ({n}/5)",
+   "target_map": "dao-moc",
+   "until": {
+    "collect": "nam-sang",
+    "n": 5
+   }
+  },
+  {
+   "id": "nv-den-dat",
+   "once": true,
+   "ten": "Đèn mọc từ đất",
+   "do": [
+    {
+     "say": [
+      [
+       "ong-hai-nam",
+       "Đủ rồi. Cắm xuống đất ẩm, nấm còn sống thì còn sáng. Đèn dầu thì hết dầu, đèn này thì không."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "ong-hai-nam",
+       "Cắm dọc lối vào Làng Tinh Linh giùm lão. Từ dạo ma khí tràn tới, bọn trẻ trong làng không dám ra bìa rừng nữa."
+      ]
+     ]
+    }
+   ],
+   "goal": "Cắm nấm soi lối vào Làng Tinh Linh",
+   "target_map": "dao-moc",
+   "target": [
+    41,
+    24
+   ],
+   "until": {
+    "reach": [
+     41,
+     24
+    ],
+    "r": 2,
+    "nut": "Cắm nấm"
+   }
+  },
+  {
+   "id": "nv-loi-vao-lang",
+   "once": true,
+   "ten": "Lối vào làng",
+   "do": [
+    {
+     "flag": "nam-soi-duong"
+    },
+    {
+     "canh": {
+      "fx": "vong",
+      "mau": "#8ae8ff",
+      "tieng": "sparkle",
+      "cho": 1.0
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Năm cây nấm sáng lên dọc lối đi, từng cây một, xanh và dịu. Cuối lối, có ai trong làng thò đầu ra nhìn."
+      ]
+     ]
+    },
+    {
+     "chu": {
+      "ky": true,
+      "cau": [
+       "Lối vào làng có đèn.",
+       "Đèn mọc từ đất."
+      ],
+      "mau": "#8ae8ff",
+      "giu": 2.4,
+      "cho": 3.2
+     }
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Trưởng làng Tinh Linh là Mộc Trưởng Lão. Vào chào một tiếng đi, ký chủ."
+      ]
+     ]
+    }
+   ],
+   "goal": "Vào Làng Tinh Linh gặp Mộc Trưởng Lão",
+   "target_map": "lang-tinh-linh",
+   "target": [
+    20,
+    16
+   ],
+   "until": {
+    "talk": "truong-lao-moc"
+   }
+  },
+  {
+   "id": "nv-ba-nghin-nam",
+   "once": true,
+   "ten": "Ba nghìn năm",
+   "do": [
+    {
+     "say": [
+      [
+       "truong-lao-moc",
+       "Bọn trẻ bảo có người lạ cắm nấm dọc lối vào làng. Là ngươi à."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "truong-lao-moc",
+       "Cổ thụ sống ba nghìn năm. Ma tộc thì muốn nó khô héo trong ba ngày."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "truong-lao-moc",
+       "Ngươi tới để nghe Cây mẹ phải không? Người nghe được là Thanh Diệp. Nó ngồi dưới gốc cây quế già đầu làng, chỗ rễ Cây mẹ trồi lên."
+      ]
+     ]
+    },
+    {
+     "flag": "re-cay-me"
+    },
+    {
+     "flag": "gap-thanh-diep"
+    },
+    {
+     "npc_add": "thanh-diep",
+     "at": [
+      21,
+      6
+     ]
+    }
+   ],
+   "goal": "Tìm Thanh Diệp dưới gốc cây quế già đầu làng",
+   "target_map": "lang-tinh-linh",
+   "target": [
+    21,
+    6
+   ],
+   "until": {
+    "talk": "thanh-diep"
+   }
+  },
+  {
+   "id": "nv-nguoi-nghe-cay",
+   "once": true,
+   "ten": "Người nghe cây",
+   "do": [
+    {
+     "say": [
+      [
+       "thanh-diep",
+       "Suỵt. Cây mẹ đang nói."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "",
+       "Cô gái áp má vào cái rễ trồi lên khỏi đất, mắt nhắm, như nghe ai thì thầm. Rất lâu sau mới ngẩng lên."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "thanh-diep",
+       "Ngươi muốn nghe thử à? Áp tai vào rễ đi. Đừng nghe bằng tai."
+      ]
+     ]
+    }
+   ],
+   "goal": "Áp tai vào rễ Cây mẹ",
+   "target_map": "lang-tinh-linh",
+   "target": [
+    22,
+    7
+   ],
+   "until": {
+    "reach": [
+     22,
+     7
+    ],
+    "r": 2,
+    "nut": "Áp tai nghe"
+   }
+  },
+  {
+   "id": "nv-mui-nang",
+   "once": true,
+   "ten": "Mùi nắng",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.3,
+      "cho": 1.6
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Bạn chỉ nghe thấy tiếng đất. Rất chậm, rất xa, như có ai đang thở dưới đó."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "thanh-diep",
+       "Cây mẹ nói ngươi có mùi nắng."
+      ]
+     ]
+    },
+    {
+     "flag": "mui-nang"
+    },
+    {
+     "npc_remove": "linh-nhi"
+    },
+    {
+     "npc_add": "linh-nhi",
+     "at": [
+      20,
+      7
+     ]
+    },
+    {
+     "hoi": {
+      "q": "Nắng là gì ạ?",
+      "ai": "linh-nhi",
+      "opts": [
+       {
+        "label": "Là ánh sáng trên trời, ấm lắm.",
+        "reply": "Như Linh Nhật ạ? ...Nhưng Linh Nhật lạnh mà.",
+        "flag": "nang-anh-sang"
+       },
+       {
+        "label": "Là thứ phơi khô áo, làm chín lúa.",
+        "reply": "Áo ở làng em phơi bằng gió ạ.",
+        "flag": "nang-phoi-ao"
+       },
+       {
+        "label": "Là... buổi sáng.",
+        "reply": "Buổi sáng là gì ạ?",
+        "flag": "nang-buoi-sang"
+       }
+      ],
+      "im": "{Anh|Chị} cũng không biết ạ?"
+     }
+    },
+    {
+     "chu": {
+      "ky": true,
+      "cau": [
+       "Ở tinh hệ này, nắng là chữ",
+       "người ta còn nói",
+       "nhưng không ai còn thấy."
+      ],
+      "mau": "#ffe9a8",
+      "giu": 3.0,
+      "cho": 4.0
+     }
+    },
+    {
+     "say": [
+      [
+       "thanh-diep",
+       "Cây mẹ đang sốt. Rừng ngoài kia đầy mộc yêu nhiễm ma khí. Ngươi dọn giùm, ta ở đây nghe tiếp."
+      ]
+     ]
+    }
+   ],
+   "goal": "Dọn mộc yêu nhiễm ma trên Thanh Mộc Tinh ({n}/3000)",
+   "target_map": "dao-moc",
+   "until": {
+    "kill": "*",
+    "n": 3000,
+    "in": "dao-moc"
+   }
+  },
+  {
+   "id": "nv-mam-cua-cay",
+   "once": true,
+   "ten": "Mầm của Cây",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.25,
+      "cho": 1.2
+     }
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Ba nghìn con. ...Ký chủ, lúc ký chủ áp tai vào rễ, Cây mẹ còn nói một câu nữa. Câu ấy không nói với ký chủ."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Cây mẹ nói: \"Mầm của ta, con về rồi.\""
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "...Phải. Bổn hệ thống là một cái mầm của Cây. Còn ký chủ là một linh hồn từ ngoài trời sao, được ghép vào thân xác này. Rễ ghép."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Vì sao lại là ký chủ? ...Để khi khác. Cây mẹ đang đau ở tim. Trong Cổ Thụ Tâm có thứ đang gặm rễ."
+      ]
+     ]
+    }
+   ],
+   "goal": "Vào Cổ Thụ Tâm, hạ Thực Mộc Ma Hậu",
+   "target_map": "lang-tinh-linh",
+   "target": [
+    20,
+    12
+   ],
+   "until": {
+    "kill": "thuc-moc-ma-hau",
+    "n": 1,
+    "in": "co-thu-tam"
+   }
+  },
+  {
+   "id": "nv-nguoi-giu-re",
+   "once": true,
+   "ten": "Người giữ rễ",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.45,
+      "fx": "la",
+      "mau": "#c8e8a0",
+      "cho": 1.4
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Thực Mộc Ma Hậu gục xuống, gai rụng như lá khô. Hai tay bà vẫn ôm chặt cái rễ, ôm tới mức rễ hằn lõm."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "",
+       "Trên cổ bà đeo một tấm thẻ gỗ đã mòn vẹt. Nét khắc còn đọc được: Diệp Nương."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Bà ấy không gặm rễ. Bà ấy giữ nó. ...Ma không biết làm gì khác ngoài giữ."
+      ]
+     ]
+    }
+   ],
+   "goal": "Mang tấm thẻ gỗ về cho Mộc Trưởng Lão",
+   "target_map": "lang-tinh-linh",
+   "target": [
+    20,
+    16
+   ],
+   "until": {
+    "talk": "truong-lao-moc"
+   }
+  },
+  {
+   "id": "nv-la-ve-coi",
+   "once": true,
+   "ten": "Lá rụng về cội",
+   "do": [
+    {
+     "say": [
+      [
+       "truong-lao-moc",
+       "Diệp Nương..."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "truong-lao-moc",
+       "Hồi ta còn bé bằng Linh Nhi, bà ấy vào Cổ Thụ Tâm canh rễ. Bà bảo ma khí lui thì ra. Làng chờ tới khi tóc ta bạc."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "truong-lao-moc",
+       "Lá rụng không phải là chết. Lá rụng là về cội. Diệp Nương dạy cả làng câu ấy, giờ ta dạy lại ngươi."
+      ]
+     ]
+    },
+    {
+     "than_phap": "van-diep"
+    },
+    {
+     "say": [
+      [
+       "truong-lao-moc",
+       "Mang thẻ về gốc rễ đi. Người giữ rễ thì phải về với rễ."
+      ]
+     ]
+    }
+   ],
+   "goal": "Đặt thẻ của Diệp Nương ở gốc rễ Cây mẹ",
+   "target_map": "lang-tinh-linh",
+   "target": [
+    22,
+    7
+   ],
+   "until": {
+    "reach": [
+     22,
+     7
+    ],
+    "r": 2,
+    "nut": "Trả thẻ"
+   }
+  },
+  {
+   "id": "nv-ve-coi",
+   "once": true,
+   "ten": "Về cội",
+   "do": [
+    {
+     "flag": "the-diep-nuong"
+    },
+    {
+     "canh": {
+      "fx": "dom",
+      "mau": "#bff0a0",
+      "tieng": "sparkle",
+      "cho": 2.0
+     }
+    },
+    {
+     "chu": {
+      "ky": true,
+      "cau": [
+       "Diệp Nương, người giữ rễ.",
+       "Đã về cội."
+      ],
+      "mau": "#bff0a0",
+      "giu": 2.6,
+      "cho": 3.6
+     }
+    },
+    {
+     "say": [
+      [
+       "thanh-diep",
+       "Cây mẹ nhận bà ấy rồi. Cây mẹ bảo: cảm ơn."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "thanh-diep",
+       "Bà Diệp Nương dạy ta thức này hồi ta còn bé. Giờ ta dạy ngươi. Đứng dưới tán của Cây thì đừng sợ gì cả."
+      ]
+     ]
+    },
+    {
+     "ky_nang": "mau-thu"
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Rễ Mẫu Thụ nằm sâu dưới Cổ Thụ Tâm, mở ở Kim Đan tầng bốn. Bổn hệ thống nghe thấy... dưới đó có thứ gì đang mọc."
+      ]
+     ]
+    }
+   ],
+   "goal": "Tu luyện tới Kim Đan tầng 4",
+   "until": {
+    "total": 21
+   }
+  },
+  {
+   "id": "nv-thu-dang-moc",
+   "once": true,
+   "ten": "Thứ đang mọc",
+   "do": [
+    {
+     "canh": {
+      "fx": "khoi",
+      "mau": "#5a3a7a",
+      "rung": 1.2,
+      "cho": 1.0
+     }
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Kim Đan tầng bốn. Rễ Mẫu Thụ mở rồi."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Thứ dưới đó không gặm rễ, ký chủ. Nó đang mọc rễ của riêng nó, cắm vào rễ cái."
+      ]
+     ]
+    }
+   ],
+   "goal": "Vào Rễ Mẫu Thụ, hạ Hắc Cức Ma Chủng",
+   "target_map": "lang-tinh-linh",
+   "target": [
+    20,
+    28
+   ],
+   "until": {
+    "kill": "hac-cuc-ma-chung",
+    "n": 1,
+    "in": "re-mau-thu"
+   }
+  },
+  {
+   "id": "nv-ma-cung-ghep",
+   "once": true,
+   "ten": "Ma cũng biết ghép",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.5,
+      "fx": "khoi",
+      "mau": "#5a3a7a",
+      "tieng": "wood_hit",
+      "cho": 1.2
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Ma Chủng vỡ ra. Bên trong không có gì ghê gớm: một hạt giống nhỏ, vỏ xanh, giống hệt mọi hạt của Cây mẹ."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "...Nó là một cái mầm của Cây. Có kẻ ngâm nó trong ma khí rồi ghép vào rễ cái. Ma cũng biết ghép."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Bổn hệ thống cũng là một cái mầm, ký chủ. Khác ở chỗ bổn hệ thống được ghép vào một người."
+      ]
+     ]
+    }
+   ],
+   "goal": "Mang hạt giống về cho Thanh Diệp",
+   "target_map": "lang-tinh-linh",
+   "target": [
+    21,
+    6
+   ],
+   "until": {
+    "talk": "thanh-diep"
+   }
+  },
+  {
+   "id": "nv-bong-duoi-goc",
+   "once": true,
+   "ten": "Bóng dưới gốc",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.6,
+      "cho": 1.0
+     }
+    },
+    {
+     "npc_add": "anh-ma-ton",
+     "at": [
+      22,
+      5
+     ]
+    },
+    {
+     "canh": {
+      "fx": "khoi",
+      "mau": "#3a1a4a",
+      "tieng": [
+       "thunder",
+       0.5
+      ],
+      "rung": 1.5,
+      "cho": 1.4
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Thanh Diệp vừa đỡ lấy hạt giống thì cái bóng dưới gốc cây đứng dậy. Không phải bóng của ai đang đứng đó."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "anh-ma-ton",
+       "Đừng sợ. Ta không giết cây, ai lại giết thứ mình cần. Ghép ma vào đủ năm rễ cái thì Linh Nhật sẽ nở ra đêm, và chẳng ai phải dệt tường nữa."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "anh-ma-ton",
+       "Rễ Mộc để sau. Chìa của nó đang đứng cạnh ngươi."
+      ]
+     ]
+    },
+    {
+     "canh": {
+      "fx": "khoi",
+      "mau": "#3a1a4a",
+      "cho": 1.0
+     }
+    },
+    {
+     "npc_remove": "anh-ma-ton"
+    },
+    {
+     "flag": "bong-ma-ton"
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "...Hắn nhìn Thanh Diệp như người ta nhìn một cái chìa khoá."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Bóng tan rồi, nhưng ma khí hắn để lại đang loang khắp rừng. Một giờ, ký chủ. Bổn hệ thống chỉ đếm lúc ký chủ đang chém."
+      ]
+     ]
+    }
+   ],
+   "goal": "Đánh quái trên Thanh Mộc Tinh 60 phút cho ma khí loãng đi ({n}/60)",
+   "target_map": "dao-moc",
+   "until": {
+    "phut": 60,
+    "in": "dao-moc"
+   }
+  },
+  {
+   "id": "nv-rung-tho",
+   "once": true,
+   "ten": "Rừng thở lại",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.15,
+      "cho": 0.9
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Ma khí thưa dần. Gió trong rừng lại có mùi lá, mùi đất ẩm."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Một giờ. Bổn hệ thống đếm đủ. ...Thanh Diệp đang gọi ký chủ về gốc cây quế."
+      ]
+     ]
+    }
+   ],
+   "goal": "Về gốc cây quế già gặp Thanh Diệp",
+   "target_map": "lang-tinh-linh",
+   "target": [
+    21,
+    6
+   ],
+   "until": {
+    "talk": "thanh-diep"
+   }
+  },
+  {
+   "id": "nv-o-lai",
+   "once": true,
+   "ten": "Ở lại",
+   "do": [
+    {
+     "say": [
+      [
+       "thanh-diep",
+       "Hắn gọi ta là chìa. ...Chìa thì nằm cạnh cửa. Diệp Nương canh rễ cả đời, giờ tới lượt ta. Ta ở lại."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "",
+       "Cô đặt vào tay bạn hạt giống lấy ra từ Ma Chủng. Ma khí đã sạch. Hạt ấm như vừa phơi nắng."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "thanh-diep",
+       "Cây mẹ bảo ngươi cầm lấy, gieo ở chỗ ngươi gọi là nhà. Đi đâu cũng được, miễn là có đất cho nó mọc."
+      ]
+     ]
+    }
+   ],
+   "goal": "Về Thiên Kiếm Tinh, gieo hạt cạnh quả chuông",
+   "target_map": "thien-kiem-phong",
+   "target": [
+    53,
+    50
+   ],
+   "until": {
+    "reach": [
+     53,
+     50
+    ],
+    "r": 2,
+    "nut": "Gieo hạt"
+   }
+  },
+  {
+   "id": "nv-mam-canh-chuong",
+   "once": true,
+   "ten": "Cái mầm cạnh quả chuông",
+   "do": [
+    {
+     "flag": "mam-canh-chuong"
+    },
+    {
+     "canh": {
+      "fx": "vong",
+      "tai": [
+       53.3,
+       50.4
+      ],
+      "mau": "#9ff0b0",
+      "tieng": "heal",
+      "cho": 1.0
+     }
+    },
+    {
+     "chu": {
+      "ky": true,
+      "cau": [
+       "Cạnh quả chuông có mầm.",
+       "Không có nắng,",
+       "nó mọc về phía người."
+      ],
+      "mau": "#9ff0b0",
+      "giu": 2.8,
+      "cho": 3.8
+     }
+    },
+    {
+     "say": [
+      [
+       "van-hac",
+       "Chuông thì gọi, cây thì chờ. ...Nó sẽ chờ cùng ta tới ngày {Lạc Tuyết|Tiêu Dao} về."
+      ]
+     ],
+     "neu": "{lac-tuyet-vang|tieu-dao-vang}"
+    },
+    {
+     "say": [
+      [
+       "van-hac",
+       "Chuông thì gọi, cây thì chờ. ...Nó sẽ chờ cùng ta, những người còn chưa về."
+      ]
+     ],
+     "neu": "!{lac-tuyet-vang|tieu-dao-vang}"
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Mạch tới Thiên Kim Tinh mở ở Kim Đan tầng bảy. Nghe nói ở đó có cả vạn thanh kiếm không chịu nằm yên."
+      ]
+     ]
+    }
+   ],
+   "goal": "Tu luyện tới Kim Đan tầng 7",
+   "until": {
+    "total": 24
+   }
+  },
+  {
    "id": "con-tiep",
    "once": true,
    "do": [
@@ -3261,7 +4220,7 @@
      "say": [
       [
        "he-thong",
-       "Kim Đan rồi. ...Thanh Mộc Tinh đang chờ. Bổn hệ thống đang chép tiếp, đừng đi đâu xa."
+       "Kim Đan tầng bảy rồi. ...Thiên Kim Tinh đang chờ. Bổn hệ thống đang chép tiếp, đừng đi đâu xa."
       ]
      ]
     }
@@ -3377,6 +4336,86 @@
    ],
    "kieu": "giay",
    "mau": "#ff7a3a"
+  },
+  {
+   "co": "nam-soi-duong",
+   "map": "dao-moc",
+   "at": [
+    39.4,
+    22.9
+   ],
+   "kieu": "nam",
+   "mau": "#8ae8ff"
+  },
+  {
+   "co": "nam-soi-duong",
+   "map": "dao-moc",
+   "at": [
+    40.6,
+    25.3
+   ],
+   "kieu": "nam",
+   "mau": "#8ae8ff"
+  },
+  {
+   "co": "nam-soi-duong",
+   "map": "dao-moc",
+   "at": [
+    41.8,
+    22.8
+   ],
+   "kieu": "nam",
+   "mau": "#8ae8ff"
+  },
+  {
+   "co": "nam-soi-duong",
+   "map": "dao-moc",
+   "at": [
+    43.0,
+    25.4
+   ],
+   "kieu": "nam",
+   "mau": "#8ae8ff"
+  },
+  {
+   "co": "nam-soi-duong",
+   "map": "dao-moc",
+   "at": [
+    44.1,
+    22.9
+   ],
+   "kieu": "nam",
+   "mau": "#8ae8ff"
+  },
+  {
+   "co": "re-cay-me",
+   "map": "lang-tinh-linh",
+   "at": [
+    21.97,
+    4.88
+   ],
+   "kieu": "re",
+   "mau": "#d8f08a"
+  },
+  {
+   "co": "the-diep-nuong",
+   "map": "lang-tinh-linh",
+   "at": [
+    22.0,
+    4.62
+   ],
+   "kieu": "the",
+   "mau": "#c8b088"
+  },
+  {
+   "co": "mam-canh-chuong",
+   "map": "thien-kiem-phong",
+   "at": [
+    53.3,
+    50.4
+   ],
+   "kieu": "mam",
+   "mau": "#9ff0b0"
   }
  ]
 }

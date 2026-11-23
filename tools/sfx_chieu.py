@@ -467,6 +467,16 @@ S['tp.khai_tu'] = {'to': -21, 'jit': 0.3, 'rev': 0.35, 'L': [   # Khai Thiên: t
 S['tp.khai_chem'] = {'to': -16, 'jit': 0.4, 'rev': 0.45, 'L': [   # vầng kiếm quang xẻ trời: xé gió rộng, nện, đuôi rít
     crack(0.7, 0.0, 0.03, 1200), swish(0.4, 400, 3000, 1.0, q=0.9, a=0.02, c=1.4), *boom(0.02, 1.0, 0.9),
     swish(0.5, 2400, 900, 0.35, 0.12, q=1.2, a=0.05, c=1.8)]}
+# Vạn Diệp Quy Căn (Mộc Trưởng Lão, truyện Thanh Mộc 23/11/2026): lá xoáy quanh người, lá bay về một chỗ, nổ ở cội. Tiếng gỗ (mộc cầm) thay chuông.
+S['tp.diep_xoay'] = {'to': -21, 'jit': 0.6, 'rev': 0.3, 'L': [   # vũ khí rụng thành lá, lá xoáy: xào xạc, gió cuộn, gõ gỗ nhẹ
+    N(0.55, 0.85, bp=1300, bp2=2400, bq=1.0, am=22, amd=0.6, a=0.06, c=1.2), swish(0.45, 500, 1500, 0.55, q=1.1, a=0.12, c=1.4),
+    M(SOL, 0.3, 0.32, 0.0), M(DO * 2, 0.3, 0.28, 0.07)]}
+S['tp.diep_tu'] = {'to': -22, 'jit': 0.5, 'rev': 0.25, 'L': [   # lá bay về một chỗ: gió hút vào, xào xạc dồn lại
+    swish(0.3, 700, 2200, 1.0, q=1.3, a=0.2, c=0.8), N(0.3, 0.55, bp=1800, bp2=900, bq=1.0, am=30, amd=0.5, a=0.24, c=0.7)]}
+S['tp.diep_no'] = {'to': -18, 'jit': 0.4, 'rev': 0.45, 'L': [   # nổ ở cội: nện gỗ, mộc cầm ngũ cung ngân lên, lá vụn toé
+    crack(0.45, 0.0, 0.02, 1100), *thump(170, 70, 0.26, 0.75),
+    *[M(f, 0.6, 0.3, 0.02 + k * 0.045) for k, f in enumerate([DO * 2, MI * 2, SOL * 2, LA * 2])],
+    N(0.42, 0.4, 0.03, hp=1200, lp=3600, crackle=0.02, a=0.01, c=1.6)]}
 
 
 BY = {

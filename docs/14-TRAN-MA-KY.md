@@ -528,7 +528,25 @@ bản thứ nhất, nhịp và phần thưởng không đổi. Nhiệm vụ 15 �
 | 50 | Đường về | Đưa Tiểu Hỏa về Mảnh Vỡ Thanh Khê (bay bằng Tinh đồ) | Ở mép sân đá một chiếc giày nhỏ, mũi quay ra đường (dấu `giay`). "Giày của tớ…" |
 | 51 | Chiếc giày | Gặp trưởng thôn | "Về rồi à." Ông xỏ giày cho thằng bé, chỉnh cổ áo. "Giày để mũi quay ra đường thì người đi xa biết lối về." **Trấn Ma Kỷ chép:** "Thằng bé tóc đỏ đã về, đủ cả hai chiếc giày." "Con cũng vậy. Mệt thì về." |
 | 52 | Tiếng chuông thứ ba | Về Thiên Kiếm Tinh gióng chuông (việc tay) | **Trấn Ma Kỷ chép:** "Chuông ngân tiếng thứ ba. Người về còn hát được." Vân Hạc: "Ba tiếng chuông rồi. …Còn một người." (người chơi cũ: "Còn nhiều người chưa về lắm"). "Mạch tới Thanh Mộc Tinh mở khi ngươi kết đan. Ở đó có một cái cây biết nghe." |
-| 53 | Kết hạt | Tu luyện tới Kim Đan | "Kim Đan rồi. …Thanh Mộc Tinh đang chờ." (cuối phần đã viết) |
+| 53 | Kết hạt | Tu luyện tới Kim Đan | "Kết đan. …Trang sau của Trấn Ma Kỷ ở Thanh Mộc." |
+| 54 | Cái cây biết nghe | Qua pháp trận, bay tới Thanh Mộc Tinh | "Kim Đan rồi. Mạch tới Thanh Mộc Tinh đã mở." "…Bổn hệ thống cũng muốn biết nó nghe thấy gì." |
+| 55 | Rừng im | Gặp Ông Hái Nấm ở bìa rừng phía nam | Lá rơi xuống vai (dàn cảnh `la`): "Rừng ở đây im tới mức nghe được tiếng lá rơi." |
+| 56 | Nấm phát sáng | Hái 5 cây nấm phát sáng quanh bìa rừng | "Đèn dầu thì ma khí ăn hết rồi." Câu thoại sẵn có của ông ("nấm phát sáng không ăn được, nhưng soi đường thì tuyệt") nay là việc |
+| 57 | Đèn mọc từ đất | Cắm nấm soi lối vào Làng Tinh Linh (việc tay "Cắm nấm") | "Đèn dầu thì hết dầu, đèn này thì không." "Từ dạo ma khí tràn tới, bọn trẻ trong làng không dám ra bìa rừng nữa." |
+| 58 | Lối vào làng | Vào Làng Tinh Linh gặp Mộc Trưởng Lão | Năm cây nấm sáng lên dọc lối (dấu truyện `nam`). **Trấn Ma Kỷ chép:** "Lối vào làng có đèn. Đèn mọc từ đất." |
+| 59 | Ba nghìn năm | Tìm Thanh Diệp dưới gốc cây quế già đầu làng | "Cổ thụ sống ba nghìn năm. Ma tộc thì muốn nó khô héo trong ba ngày." Rễ Cây mẹ trồi lên vắt ngang lối gỗ đầu làng (dấu `re`, mạch nhựa chạy dọc lưng rễ) |
+| 60 | Người nghe cây | Áp tai vào rễ Cây mẹ (việc tay "Áp tai nghe") | "Suỵt. Cây mẹ đang nói." "Áp tai vào rễ đi. Đừng nghe bằng tai." |
+| 61 | Mùi nắng | **Dọn 3 000 mộc yêu nhiễm ma trên Thanh Mộc Tinh** (nhiệm vụ farm) | Khoảnh khắc 5 của phần A: "Cây mẹ nói ngươi có mùi nắng." Linh Nhi hỏi **"Nắng là gì ạ?"** (ba cách đáp, cờ `nang-*`, câu nào bé cũng không hiểu). **Trấn Ma Kỷ chép:** "Ở tinh hệ này, nắng là chữ người ta còn nói nhưng không ai còn thấy." |
+| 62 | Mầm của Cây | Vào Cổ Thụ Tâm, hạ Thực Mộc Ma Hậu | Hệ Thống thú nhận: Cây mẹ gọi nó "Mầm của ta, con về rồi"; nó là một cái mầm của Cây, ký chủ là linh hồn từ ngoài trời sao ghép vào thân xác này, rễ ghép. "Vì sao lại là ký chủ? …Để khi khác." |
+| 63 | Người giữ rễ | Mang tấm thẻ gỗ về cho Mộc Trưởng Lão | (chờ người chơi xem đồ rơi) Ma Hậu gục, hai tay còn ôm chặt cái rễ; thẻ gỗ khắc "Diệp Nương". "Bà ấy không gặm rễ. Bà ấy giữ nó. …Ma không biết làm gì khác ngoài giữ." |
+| 64 | Lá rụng về cội | Đặt thẻ của Diệp Nương ở gốc rễ Cây mẹ (việc tay "Trả thẻ") | Làng chờ bà "tới khi tóc ta bạc". "Lá rụng không phải là chết. Lá rụng là về cội." Mộc Trưởng Lão dạy **Vạn Diệp Quy Căn** (Thân pháp, diễn thử ngay) |
+| 65 | Về cội | Tu luyện tới Kim Đan tầng 4 | Đốm sáng bay lên từ rễ, tấm thẻ nằm trên rễ mãi về sau (dấu `the`). **Trấn Ma Kỷ chép:** "Diệp Nương, người giữ rễ. Đã về cội." "Cây mẹ bảo: cảm ơn." Thanh Diệp dạy **Mẫu Thụ Tán** (Kỹ năng) |
+| 66 | Thứ đang mọc | Vào Rễ Mẫu Thụ, hạ Hắc Cức Ma Chủng | "Thứ dưới đó không gặm rễ. Nó đang mọc rễ của riêng nó, cắm vào rễ cái." |
+| 67 | Ma cũng biết ghép | Mang hạt giống về cho Thanh Diệp | Ma Chủng vỡ ra, bên trong là một hạt của Cây mẹ ngâm ma khí rồi ghép vào rễ. "Bổn hệ thống cũng là một cái mầm. Khác ở chỗ bổn hệ thống được ghép vào một người." |
+| 68 | Bóng dưới gốc | **Đánh quái trên Thanh Mộc Tinh đủ 60 phút** (nhiệm vụ farm) | Lặng một nhịp, Bóng Ma Tôn đứng dậy từ dưới rễ: "Ta không giết cây, ai lại giết thứ mình cần. Ghép ma vào đủ năm rễ cái thì Linh Nhật sẽ nở ra đêm." "Rễ Mộc để sau. Chìa của nó đang đứng cạnh ngươi." Hệ Thống: "Hắn nhìn Thanh Diệp như người ta nhìn một cái chìa khoá." |
+| 69 | Rừng thở lại | Về gốc cây quế già gặp Thanh Diệp | "Gió trong rừng lại có mùi lá, mùi đất ẩm." |
+| 70 | Ở lại | Về Thiên Kiếm Tinh, gieo hạt cạnh quả chuông (việc tay "Gieo hạt") | "Hắn gọi ta là chìa. …Chìa thì nằm cạnh cửa. Ta ở lại." Hạt lấy từ Ma Chủng, đã sạch, "ấm như vừa phơi nắng". "Gieo ở chỗ ngươi gọi là nhà." |
+| 71 | Cái mầm cạnh quả chuông | Tu luyện tới Kim Đan tầng 7 | Cái mầm hai lá cạnh quả chuông (dấu `mam`). **Trấn Ma Kỷ chép:** "Cạnh quả chuông có mầm. Không có nắng, nó mọc về phía người." Vân Hạc: "Chuông thì gọi, cây thì chờ." Hết: "Kim Đan tầng bảy rồi. …Thiên Kim Tinh đang chờ." (cuối phần đã viết) |
 
 Đoạn 15 → 27 khớp bản thiết lập thế nào: luật nhịp 3 "thắng không trọn" (Huyết Nha từng là một thợ săn bị giữ), luật 5 "vật nhỏ giữ chuyện lớn" (con dao đi qua bốn
 tay: Hệ Thống, bàn lễ, Lão Thiết, Lão Than; tấm thẻ đặt xuống rồi lấy lại), luật 6 "nói ít hơn một câu" (Lão Than). Mô-típ Tên (thẻ tên, dòng chép), ánh sáng do
@@ -569,6 +587,31 @@ khi gộp bản này (sinh bằng `node tools/ky-cfg.mjs tn`, `tools/check.mjs` 
 thấy số chạy, ghi số gần đủ vào bản lưu, tải lại trang, số còn nguyên rồi đánh nốt; `START=nv-chuong-ba` chạy 52 → cuối (Kim Đan). Bài soát cho quái yếu và người
 không trúng đòn bằng mã chạy trong trang mỗi 0,1 giây (bản trước chỉnh từ vòng ngoài mỗi 0,3–0,5 giây: người thử trần trụi 264 máu bị quái Hắc Phong đánh hai
 nhát trong khe đó là gục).
+
+**Đoạn Thanh Mộc (54 → 71, 23/11/2026)** khớp bản thiết lập thế nào: quyển 3 của phần A ("Vì cái cây đã chọn mình", cảm xúc chủ: biết ơn). Khoảnh khắc 5
+"Mùi nắng" đúng như phần A: Thanh Diệp nghiêng đầu nghe cây, Linh Nhi hỏi "Nắng là gì ạ?", người chơi là người duy nhất trả lời được mà không tìm ra chữ (ba câu
+đáp đều hỏng trước một đứa trẻ chưa từng thấy mặt trời: Luật Đêm). Hệ Thống nhận mình là một cái mầm của Cây và ký chủ là hồn ghép (Luật Ghép), còn điều nó giấu
+("chọn người có mùi nắng vì họ không nợ Cây thứ gì") vẫn giấu: "Để khi khác." Thắng không trọn (luật nhịp 3): Thực Mộc Ma Hậu từng là Diệp Nương, người giữ rễ
+vào Cổ Thụ Tâm canh rễ từ khi Mộc Trưởng Lão còn bé, chết trong ma khí nên thành ma; ma chỉ biết giữ (Luật Ma) nên bà ôm chặt cái rễ tới hằn lõm, người làng tưởng
+bà gặm. Hắc Cức Ma Chủng là một hạt của chính Cây mẹ bị ngâm ma khí rồi ghép vào rễ: "ma cũng biết ghép", soi ngược vào Hệ Thống (cũng là mầm, cũng bị ghép).
+Bóng Ma Tôn nói rõ ý đồ đúng phần A (không giết Cây; ghép ma vào năm rễ cái để Linh Nhật nở ra đêm) và chỉ gieo trước "chìa khoá sống" của quyển 4 bằng một câu
+("Chìa của nó đang đứng cạnh ngươi"), chưa giải thích. Vật nhỏ giữ chuyện lớn (luật 5): nấm phát sáng (hái, cắm thành đèn, sáng mãi ở lối vào làng: ánh sáng do
+người thắp), tấm thẻ gỗ của Diệp Nương (trên cổ ma, trong tay trưởng lão, nằm lại trên rễ), hạt giống (nhân của Ma Chủng, qua tay Thanh Diệp đã sạch, mọc thành cái
+mầm cạnh quả chuông). Kim Đan là "kết hạt" (bảng chín cảnh giới): người chơi vừa có hạt của riêng mình thì được Cây cho thêm một hạt. Hai chữ "Ở lại" thêm nghĩa
+thứ năm: Thanh Diệp ở lại canh rễ thay Diệp Nương. Câu sẵn có của Thanh Diệp "Đi đâu cũng được, miễn là có đất cho ta trồng hạt" nay là lời gửi hạt; quyển 7 cô
+đi trồng nhánh Cây mẹ lên các tinh cầu mới. Tiếng chuông có thêm người chờ: "Chuông thì gọi, cây thì chờ."
+**Chỗ đứng:** Thanh Diệp ngồi ở chân cây anh đào ngay dưới cây quế già đầu làng (bản đồ `lang-tinh-linh` → `npcs`, cờ `gap-thanh-diep`), rễ Cây mẹ vắt ngang
+đầu lối gỗ dẫn lên gốc quế (dấu `re`, vẽ bằng code, có từ nhiệm vụ 59). Cây quế ở sau cây anh đào nên dấu rễ đặt ở chỗ lối gỗ còn lộ ra, người chơi đứng ngay dưới
+rễ để "Áp tai nghe" / "Trả thẻ". Bóng Ma Tôn (NPC `anh-ma-ton`) đứng lên đúng chỗ rễ rồi tan (`npc_remove`).
+**Ai dạy:** Mộc Trưởng Lão dạy thức Thân pháp **Vạn Diệp Quy Căn** (nhiệm vụ 64, cờ `tp-van-diep`, `docs/17-THAN-PHAP.md`); Thanh Diệp dạy kỹ năng **Mẫu Thụ Tán**
+(nhiệm vụ 65, cờ `kn-mau-thu`, `docs/15-TIEM-NANG-KY-NANG.md`).
+**Hai nhiệm vụ farm** như Hắc Phong: nhiệm vụ 61 dọn 3 000 mộc yêu (Cây mẹ đang sốt), nhiệm vụ 68 đánh đủ 60 phút (ma khí Bóng Ma Tôn để lại loang khắp rừng).
+Đo 22/11: Kim Đan hạ trung vị khoảng 4 500 quái mỗi giờ chơi, nên hai nhiệm vụ mất khoảng 1,5–2 giờ; cộng hai chặng tu luyện (Kim Đan tầng 4 mở Rễ Mẫu Thụ,
+tầng 7 mở Thiên Kim) là phần dài nhất của đoạn này, đúng ý "farm vài tiếng ở một vùng".
+**Sửa kèm:** lệnh `npc_add` không thêm bản thứ hai khi NPC đã đứng trên bản đồ (mở lại game giữa cảnh, cờ `need` của bản đồ đã bật) (`src/game/story.js`).
+**Máy chủ:** mốc sách trống 55 / 60 / 65 / 70 và kỹ năng mới làm đổi dòng `tn` (`kn.nv`, `kn.co`, `kn.ids`): migration `20261123080000_p2d_tn_thanh_moc.sql`
+đã áp 23/11/2026 18:4x, TRƯỚC khi gộp bản này (sinh bằng `node tools/ky-cfg.mjs tn`, `tools/check.mjs` so với dữ liệu).
+**Soát:** `START=nv-rung-nghe CANH=2.1 node tools/do-don/thu-nv.mjs` chạy 54 → cuối bằng Tự hành (bài soát tự tua hai nhiệm vụ farm và hai chặng Kim Đan tầng 4 / 7).
 
 ## Hai bản lời: người đã thấy cảnh mở đầu và người chơi cũ
 
@@ -678,7 +721,7 @@ giây, bài hai máy 27/27.
 3. **Thẻ nhiệm vụ đảo một phần quyết định 12/11 11:05** (bỏ khung "Việc đang làm" và nút Dẫn đường của truyện cũ vì trùng nhiệm vụ Hệ Thống; `story_ui: false` vẫn giữ,
    khung `#goal` cũ vẫn tắt). Thẻ mới chỉ hiện nhiệm vụ chính của truyện, không trùng 110 nhiệm vụ Hệ Thống.
 4. **Thưởng cho nhiệm vụ chính 15+** (và nhiệm vụ Hệ Thống mới gắn theo truyện): cần bảng trên máy chủ, chưa làm.
-5. **Viết tiếp tới N**: Hàn Băng (nhiệm vụ 28–39) và Hắc Phong (40–53: Mặc Ảnh và bát canh cá, cứu Tiểu Hỏa) đã viết ngày 22/11/2026. Còn Thanh Mộc, Thiên Kim, Hậu Thổ, Vết Nứt. Mặc Ảnh,
+5. **Viết tiếp tới N**: Hàn Băng (nhiệm vụ 28–39) và Hắc Phong (40–53: Mặc Ảnh và bát canh cá, cứu Tiểu Hỏa) đã viết ngày 22/11/2026, Thanh Mộc (54–71: mùi nắng, Diệp Nương, Bóng Ma Tôn, hạt giống cạnh quả chuông) ngày 23/11/2026. Còn Thiên Kim, Hậu Thổ, Vết Nứt. Mặc Ảnh,
    Tiểu Hỏa đứng ở Ngoại Vực Vết Nứt từ truyện cũ đã dời theo truyện Hắc Phong.
 6. Các việc đụng máy chủ, phần thưởng hoặc tiền từ bản thứ nhất vẫn chờ: thọ nguyên là chỉ số thật và cấm kỵ thành chiêu chơi được; sự kiện cả máy chủ "vá Thiên
    Mạch"; thành tựu "Vá Thiên Mạch" (cờ `het-game`, có thưởng); hình minh hoạ SpriteCook cho cảnh lớn; tên tông môn thứ hai; tên game trên màn đăng nhập và cửa hàng;

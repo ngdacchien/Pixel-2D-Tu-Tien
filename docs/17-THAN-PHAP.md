@@ -28,7 +28,7 @@ Mỗi thức gắn với một người dạy trong truyện, mở theo nhiệm 
 - **Số sát thương theo nhát** (chủ dự án 23/11/2026 13:4x chọn "Cả 2"; `src/game/so-nay.js`, `data/juice.json → so`): số của mình vọt to rồi nảy, nhảy lên một chút; màu theo nhát của chuỗi (Chém trắng, Đâm lam, Xuyên tím, ô 1 hồng), **nhát cuối chuỗi bung vàng** (chữ vàng viền cam, to hơn, tia vàng toả); bạo kích vẫn vàng `#ffd84a`. Nhát nào là nhát mấy đi kèm đòn từ `tpNhat` (`i`, `cuoi`) qua `p.hitQ`, đạn, màn diễn thức (`I.nhat`) tới `hitMob`. Cùng đợt: bạo kích loé trắng ngắn ở chỗ trúng, rung máy quay nhẹ, vệt chém sáng hơn (`hit2.loe`, `crit_shake`, `slash`), không khựng hình.
 - Bảng Nhân vật → Công pháp → **Thân pháp** (giữa Kỹ năng và Công pháp): chuỗi năm nhát xếp dọc, chạm ô nhát 4 / 5 để chọn ô, chạm "Khảm vào nhát N" ở một thức.
 
-## 3. Sáu thức
+## 3. Bảy thức
 
 | Thức | Người dạy · mở ở | Hình | Số |
 |---|---|---|---|
@@ -38,6 +38,7 @@ Mỗi thức gắn với một người dạy trong truyện, mở theo nhiệm 
 | Tinh Hải Thu Võng | Lão Ngư · nhiệm vụ 32 (cờ `tp-thu-vong`) | Quăng vũ khí xoay tít, bung thành lưới sao tám bản sao, gom quái trong lưới rồi kéo cả về trước mặt, chém dọc đường kéo | 0,6 + 0,45 + 1,0; kéo quái thường (không kéo trùm, quái chung, quái của đội trưởng) |
 | Thiên Kiếm Trấn | Lâm Uyên · nhiệm vụ 36 (cờ `tp-thien-tran`) | Vũ khí vút lên trời, ấn trận hiện ở chỗ đông quái nhất, trời tối lại, kiếm khổng lồ (4,4 lần) lao xuống có bóng nối đuôi, nổ: vòng sóng, vết nứt sáng, đá vụn, bụi, cắm lại làm mốc rồi tan thành đốm sáng | 2,4 cả vùng bán kính 50, choáng 0,4 giây |
 | Huyền Vực Tỏa Hồn | Mặc Ảnh, ma tộc canh cửa Hắc Phong Động · nhiệm vụ chính 49 (cờ `tp-huyen-vuc`; trước 22/11 đợt Hắc Phong là tự mở ở Trúc Cơ tầng 5, ai đã tới tầng 5 lúc đổi giữ thức) | Ném vũ khí, hắc khí bung thành vùng tối có vành tím, vành đỏ thẫm xoay; dấu khoá trên từng mục tiêu; vũ khí chém xuyên qua lại 10 lần, dải hắc khí, dấu chém chéo; vùng sập lại, bùng sáng | 10 × 0,25 chia cho mục tiêu bị khoá |
+| Vạn Diệp Quy Căn | Mộc Trưởng Lão, Làng Tinh Linh · nhiệm vụ chính 64 (cờ `tp-van-diep`, Thanh Mộc 23/11/2026: "Lá rụng không phải là chết. Lá rụng là về cội.") | Vũ khí rụng thành chín chiếc lá (bản sao vũ khí nhuộm xanh) xoáy quanh người, quét ba vòng nở dần; rồi lá bay về một chỗ (con gần nhất trong tầm 110, không có thì phía trước) như lá rụng về cội, nổ ở đó: quầng sáng, vòng sóng, cánh hoa, rễ sáng đâm lên | 3 vòng × 0,3 (vòng bán kính 52) + nổ 1,3 (bán kính 30) |
 
 Ba nhát đầu: Chém (đường cũ, 1 lần), Đâm (tầm × 1,45, cung hẹp 18°, 1 lần), Xuyên (vũ khí đi tới, đi về, đi tới trên đường dài tầm × 1,75; 3 × 0,42).
 "Số" là lần sát thương so với một nhát chém thường (một lần trúng đi qua đúng đường đòn thường: bạo kích, Liên Kích, Bạo Nộ, quái chung đều như cũ).
@@ -64,7 +65,9 @@ Bách Thứ, Huyền Vực sập), chớp dịu ngắn ở hai thức lớn nh�
 **Tiếng** (làm bằng code, `tools/sfx_chieu.py` → `data/tieng-chieu.json`, tên `tp.*`, độ to đo trên loa điện thoại bằng `node tools/sfx-check.mjs tp. --chieu`):
 nhát đâm "phập", lượt xuyên vút đi vút về, Vạn Ảnh ngân như ngọc va theo ngũ cung Đô, mỗi bản sao vút một tiếng nhỏ; Thu Võng quăng dây, lưới bung tiếng nước
 toé, kéo nặng tay, thu lưới nện; Thiên Kiếm Trấn vút lên, gió rít lao xuống, nổ lớn đất nứt đá rơi rền dài (to nhất bộ, −16 dB); Bách Thứ 20 tiếng đâm nhỏ rồi nhát
-cuối nổ; Huyền Vực ném xoay tít, hắc khí hút ngược rồi ù trầm, mỗi nhát chém tối, vùng sập bùng; Khai Thiên tụ lực ngân dâng rồi chém xé gió rộng. Tiếng của người
+cuối nổ; Huyền Vực ném xoay tít, hắc khí hút ngược rồi ù trầm, mỗi nhát chém tối, vùng sập bùng; Khai Thiên tụ lực ngân dâng rồi chém xé gió rộng; Vạn Diệp
+lá xào xạc xoáy quanh người kèm hai nốt ngũ cung, lá tụ vút một tiếng, nổ trầm kèm bốn nốt Đô–Mi–Son–La rơi xuống như lá chạm đất (`tp.diep_xoay`, `tp.diep_tu`,
+`tp.diep_no`). Tiếng của người
 khác chỉ kêu khi họ ở gần (260 đơn vị), nhỏ hơn tiếng của mình.
 
 ## 4. Người khác thấy gì
@@ -82,8 +85,8 @@ người chơi.
 - Số, chữ: `data/than-phap.json`.
 - Luật: `src/game/than-phap.js` (chuỗi nhát `tpNhat`, ra đòn của mình `tpRa`, ô khảm `tpO` / `tpDat`, mở thức `tpThuc`, truyện dạy `tpHoc` (lệnh `{ "than_phap": "<mã>" }`
   trong `data/story.json`), diễn thử `tpDien`, nhịp `tpTick`, tin cho người xem); `src/game/than-phap-cu.js` (tìm quái, một lần trúng `danh`, hạt sáng, tiếng, lịch
-  màn diễn); `src/game/than-phap-thuc.js` (đâm, xuyên, Vạn Ảnh, Thu Võng), `src/game/than-phap-thuc2.js` (Thiên Kiếm Trấn, Bách Thứ, Huyền Vực, Khai Thiên).
-- Hình: `src/render/draw-than-phap.js`, `draw-than-phap2.js`, công cụ vẽ chung `draw-tp-cu.js` (vũ khí của người diễn, bóng sáng, đường, vòng, quầng); vẽ ở lớp trên
+  màn diễn); `src/game/than-phap-thuc.js` (đâm, xuyên, Vạn Ảnh, Thu Võng), `src/game/than-phap-thuc2.js` (Thiên Kiếm Trấn, Bách Thứ, Huyền Vực, Khai Thiên), `src/game/than-phap-thuc3.js` (Vạn Diệp, 23/11/2026).
+- Hình: `src/render/draw-than-phap.js`, `draw-than-phap2.js`, `draw-than-phap3.js` (Vạn Diệp), công cụ vẽ chung `draw-tp-cu.js` (vũ khí của người diễn, bóng sáng, đường, vòng, quầng); vẽ ở lớp trên
   cùng (`src/render/draw.js`, trên cả lớp tối ban đêm).
 - Nối vào: `src/game/player.js` (swing gọi `tpNhat` / `tpRa`; nhát đâm đâm xa bằng `q.R`; `tpTick` mỗi nhịp), `src/game/flyweapon.js` (`startStrike` nhận động tác ép),
   `src/render/draw-flyweapon.js` (giấu vũ khí bay khi đang làm thức; `blit` dùng chung), `src/game/story.js` (lệnh `than_phap`), `src/core/data.js` (nạp tệp).

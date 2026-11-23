@@ -73,7 +73,7 @@ while ((Date.now() - t0) / 1000 < MAX) {
   if (!THAT && s.done && s.goal?.includes('tầng 9') && !seen.has('t9')) { seen.add('t9'); await cho(1500); await ev(() => { window.__game.save.layer = 9; }); }   // nhiệm vụ cuối chờ tu luyện: cho đủ tầng để nghe câu kết
   if (!THAT && s.done && s.goal?.includes('đột phá Trúc Cơ') && !seen.has('tc')) { seen.add('tc'); await cho(1500); await ev(() => { const g = window.__game; Object.assign(g.save, { realm: 1, layer: 1, qi: 0 }); g.refreshStats?.(); }); }   // độ kiếp Trúc Cơ: cho thẳng cảnh giới (bài này soát truyện, không soát kiếp)
   if (!THAT && s.done && s.goal?.includes('Kim Đan') && !seen.has('kd')) { seen.add('kd'); await cho(1500); await ev(() => { const g = window.__game; Object.assign(g.save, { realm: 2, layer: 1, qi: 0 }); g.refreshStats?.(); }); }
-  const FARM = { 'nv-dep-gio': { 'kill:*': 2990 }, 'nv-gio-yeu': { phut: 3540 } }[s.id];
+  const FARM = { 'nv-dep-gio': { 'kill:*': 2990 }, 'nv-gio-yeu': { phut: 3540 }, 'nv-mui-nang': { 'kill:*': 2990 }, 'nv-bong-duoi-goc': { phut: 3540 } }[s.id];
   if (!THAT && s.done && !s.busy && FARM && !seen.has('ff:' + s.id)) {   // nhiệm vụ farm: thấy số chạy, ghi số gần đủ, tải lại trang, số phải còn
     seen.add('ff:' + s.id); let truoc = 0;
     for (let i = 0; i < 45 && !(truoc > 0); i++) {   // chờ con đầu tiên được đếm (Tự hành còn đi tới bãi quái); việc theo phút thì phút đầu vẫn là 0
@@ -90,6 +90,8 @@ while ((Date.now() - t0) / 1000 < MAX) {
     if (!(truoc > 0 || FARM.phut) || !sau || sau.n < can) { errs.push(`nhiệm vụ farm ${s.id}: số đếm không giữ qua lần tải lại (${JSON.stringify(sau)})`); console.log('LỖI', errs.at(-1)); }
     await chup('tua-' + s.id);
   }
+  { const kd = !THAT && s.done && /Kim Đan tầng (\d)/.exec(s.goal || '');   // Thanh Mộc: tu tới Kim Đan tầng 4 / tầng 7 (Rễ Mẫu Thụ, Thiên Kim)
+    if (kd && !seen.has('kd' + kd[1])) { seen.add('kd' + kd[1]); await cho(1500); await ev(t => { const g = window.__game; Object.assign(g.save, { realm: 2, layer: t }); g.refreshStats?.(); }, +kd[1]); } }
   if (!THAT && s.done && s.goal?.includes('Trúc Cơ tầng 5') && !seen.has('tc5')) { seen.add('tc5'); await cho(1500); await ev(() => { const g = window.__game; Object.assign(g.save, { realm: 1, layer: 5 }); g.refreshStats?.(); }); }
   if (s.id === cuoi && s.done) { await cho(1000); break; }
   await cho(250);
