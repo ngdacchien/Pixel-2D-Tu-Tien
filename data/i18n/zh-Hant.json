@@ -5310,5 +5310,9 @@
 "Phải đứng giữa pháp trận mới truyền tống được.": "須站在法陣中央才能傳送。",
 "Đang có việc, xong rồi hãy truyền tống.": "正有要事在身，辦完再傳送。",
 "Pháp trận tan.": "法陣消散。",
-"Đường xa, pháp trận đang tụ đủ linh lực…": "路途遙遠，法陣正聚足靈力……"
+"Đường xa, pháp trận đang tụ đủ linh lực…": "路途遙遠，法陣正聚足靈力……",
+"Bán ở Chợ Phiên": "於集市售出",
+"Bán được {mon}: +{n} {lt}": "售出{mon}：+{n} {lt}",
+"Bán được hàng ở Chợ Phiên: +{n} {lt}": "集市物品已售出：+{n} {lt}",
+"Bán được {k} món ở Chợ Phiên: +{n} {lt}": "集市售出{k}件物品：+{n} {lt}"
 }

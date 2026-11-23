@@ -445,6 +445,11 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   const r = spawnSync(process.execPath, [join('tools', 'pvp-thu.test.mjs')], { encoding: 'utf8' });
   if (r.status !== 0) errors.push(`pvp-thu: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
+// Tiền bán hàng ở Chợ Phiên (src/game/ban-thu.js, 23/11/2026): số bay lên, tiếng, chữ báo bán món gì được bao nhiêu, gộp nhiều thư, Lịch sử ghi cho-ban
+{
+  const r = spawnSync(process.execPath, [join('tools', 'ban-thu.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`ban-thu: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
 
 // Thân pháp (src/game/than-phap*.js, data/than-phap.json): chuỗi năm nhát, ô khảm, mở thức, mỗi thức trúng đúng số khai, chuỗi không làm sát thương lố tay
 {

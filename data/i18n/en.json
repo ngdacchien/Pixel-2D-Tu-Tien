@@ -5311,5 +5311,9 @@
 "Phải đứng giữa pháp trận mới truyền tống được.": "Stand in the middle of the array to teleport.",
 "Đang có việc, xong rồi hãy truyền tống.": "You are busy right now. Finish first, then teleport.",
 "Pháp trận tan.": "The array fades.",
-"Đường xa, pháp trận đang tụ đủ linh lực…": "A long way: the array is still gathering enough spirit power…"
+"Đường xa, pháp trận đang tụ đủ linh lực…": "A long way: the array is still gathering enough spirit power…",
+"Bán ở Chợ Phiên": "Sold at the Fair Market",
+"Bán được {mon}: +{n} {lt}": "Sold {mon}: +{n} {lt}",
+"Bán được hàng ở Chợ Phiên: +{n} {lt}": "Item sold at the Fair Market: +{n} {lt}",
+"Bán được {k} món ở Chợ Phiên: +{n} {lt}": "Sold {k} items at the Fair Market: +{n} {lt}"
 }
