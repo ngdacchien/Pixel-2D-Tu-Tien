@@ -24,6 +24,7 @@ import { drawKiemKhi } from '../render/draw-kiem-khi.js';
 import { dailyEvent } from './daily.js';
 import { autoStep } from './auto.js';
 import { pilotStep } from './pilot.js';
+import { diToiStep } from './di-toi.js';   // chạm bản đồ tinh cầu: tự đi tới chỗ đó (23/11/2026)
 import { noteQi } from './eta.js';
 import { pilotOpt } from './pilotopt.js';
 import { medPerSec } from './da-toa.js';
@@ -179,7 +180,7 @@ export function updatePlayer(game, dt) {
   if (p.kd) kdHold(game, inp);   // nghi lễ kết đan (ket-dan.js): ngồi yên, chỉ nút Đan còn dùng được
   const drift = updateFly(game, dt) || !!p.kd;   // nút Bay (src/game/fly.js): trừ linh lực, tự đáp; đang trôi vào bờ để đáp thì bỏ đi lại
   const mv = p.flying ? (dx, dy) => flyMove(game, dx, dy) : (dx, dy) => game.map.move(p, dx, dy);
-  const auto = game.pilot ? pilotStep(game, inp.axis(), dt) : autoStep(game, inp.axis(), dt), ax = drift ? { x: 0, y: 0 } : auto.ax;
+  const auto = diToiStep(game, inp.axis(), dt) || (game.pilot ? pilotStep(game, inp.axis(), dt) : autoStep(game, inp.axis(), dt)), ax = drift ? { x: 0, y: 0 } : auto.ax;   // đang đi tới chỗ chạm trên bản đồ: Tự hành / Tự đánh nhường
   p.moving = Math.hypot(ax.x, ax.y) > 0.1;
   // Lướt né: nút riêng, bất tử trong lúc lướt
   p.dashCd = (p.dashCd || 0) - dt;

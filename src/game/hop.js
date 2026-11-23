@@ -1,6 +1,7 @@
-// Ngự kiếm trong tinh cầu (chủ dự án xin 28/10/2026): mở Bản đồ, chạm vào chỗ nào trên tinh cầu đang đứng là bay tới đó.
-// Chạm trúng vách, cây, nước thì đáp xuống ô đi được gần nhất. Bản đồ vẽ ở src/ui/planet-map.js.
-import { addFx } from './combat.js';
+// Đi tới chỗ chạm trên bản đồ tinh cầu (chủ dự án xin 28/10/2026 bay ngay tới; 23/11/2026: "bỏ dịch chuyển tức thời trên map khi ấn vào map"):
+// mở Bản đồ, chạm vào chỗ nào trên tinh cầu đang đứng thì nhân vật TỰ ĐI tới đó (src/game/di-toi.js), không dịch chuyển nữa.
+// Chạm trúng vách, cây, nước thì đi tới ô đi được gần nhất. Bản đồ vẽ ở src/ui/planet-map.js.
+import { batDauDi } from './di-toi.js';
 
 const T = game => game.data.starmap.texts;
 
@@ -29,20 +30,14 @@ export function landTile(game, tx, ty) {
   return null;
 }
 
-// Bay tới ô (tx, ty). name: tên chỗ tới để báo (bãi quái, NPC...). Trả về true nếu đã bay.
+// Đi tới ô (tx, ty). name: tên chỗ tới để báo (bãi quái, NPC...). Trả về true nếu đã đặt đích.
 export function hopTo(game, tx, ty, name) {
   if (hopWhy(game)) return false;
   const land = landTile(game, tx, ty);
   if (!land) return false;
-  const p = game.player, to = game.map.center(land[0], land[1]), col = game.save.element ? game.data.elements[game.save.element].color : '#bff4ff';
-  addFx(game, { type: 'ring', x: p.x, y: p.y, r: 16, color: col, life: 0.45 });
-  p.x = to.x; p.y = to.y;
-  p.meditating = false; p.riding = false; p.hitQ = null; p.flying = false; p.landTo = null;
-  addFx(game, { type: 'ring', x: to.x, y: to.y, r: 18, color: col, life: 0.55, fill: true });
-  if (game.auto) game.autoHome = { x: to.x, y: to.y };   // Tự đánh: săn quanh chỗ mới
-  if (game.pilot) game.pilot.path = null;
-  game.portalLock = 0.8;
-  game.sfx('dash');
-  game.toast(T(game).hop_done.replace('{name}', name || game.map.def.name), 1.6);
+  const to = game.map.center(land[0], land[1]), p = game.player;
+  p.meditating = false;
+  batDauDi(game, to.x, to.y, name);
+  game.sfx('click');
   return true;
 }

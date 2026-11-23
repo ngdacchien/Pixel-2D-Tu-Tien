@@ -2458,9 +2458,7 @@
 "Bay tới {name}": "飛往{name}",
 "Tinh cầu này": "此星球",
 "Tinh hệ": "星系",
-"Chạm vào chỗ muốn tới, ngự kiếm bay ngay.": "點擊想去的地方，立即御劍飛過去。",
 "Ngự kiếm tới {name}": "御劍飛到{name}",
-"Chỉ bay trong tinh cầu được.": "只能在星球內飛行。",
 "Đang bay.": "飛行中。",
 "Bãi quái {name}": "{name}怪場",
 "Cổng {name}": "{name}傳送門",
@@ -5159,5 +5157,10 @@
 "Hồi máu/giây": "每秒回血",
 "Hồi linh lực/giây": "每秒回靈力",
 "Chạm một kỹ năng để xem chi tiết và mang vào ô": "點選技能查看詳情並裝備",
-"Hạ yêu": "降妖"
+"Hạ yêu": "降妖",
+"Chạm vào chỗ muốn tới, nhân vật tự đi tới đó.": "點選想去的地方，角色會自動走過去。",
+"Chỉ đi tới được trong tinh cầu.": "只能在星球上自動前往。",
+"Đang đi tới {name}. Đẩy cần điều khiển là dừng.": "正在前往{name}。推動搖桿即可停止。",
+"Đã tới {name}.": "已到達{name}。",
+"Không tìm được đường tới chỗ đó.": "找不到前往該處的路。"
 }

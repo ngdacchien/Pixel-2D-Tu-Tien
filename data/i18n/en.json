@@ -2458,9 +2458,7 @@
 "Bay tới {name}": "Fly to {name}",
 "Tinh cầu này": "This planet",
 "Tinh hệ": "Star system",
-"Chạm vào chỗ muốn tới, ngự kiếm bay ngay.": "Tap where you want to go and fly there on your sword.",
 "Ngự kiếm tới {name}": "Sword-flew to {name}",
-"Chỉ bay trong tinh cầu được.": "You can only fly within the planet.",
 "Đang bay.": "Already flying.",
 "Bãi quái {name}": "Monster grounds {name}",
 "Cổng {name}": "{name} gate",
@@ -5160,5 +5158,10 @@
 "Hồi máu/giây": "HP Regen/s",
 "Hồi linh lực/giây": "Mana Regen/s",
 "Chạm một kỹ năng để xem chi tiết và mang vào ô": "Tap a skill to see details and equip it",
-"Hạ yêu": "Demons Defeated"
+"Hạ yêu": "Demons Defeated",
+"Chạm vào chỗ muốn tới, nhân vật tự đi tới đó.": "Tap where you want to go and your character walks there.",
+"Chỉ đi tới được trong tinh cầu.": "You can only walk to places on a planet.",
+"Đang đi tới {name}. Đẩy cần điều khiển là dừng.": "Walking to {name}. Move the joystick to stop.",
+"Đã tới {name}.": "Arrived at {name}.",
+"Không tìm được đường tới chỗ đó.": "No path to that spot."
 }
