@@ -50,8 +50,8 @@ function thuCfg(read) {
     const pt = (f.from.shop && FB.price_tier?.find(([lim]) => f.from.shop < lim)) || (f.from.tn && FB.tn_tier?.find(([lim]) => f.from.tn < lim));
     return pt ? pt[1] : FB.tier[src] ?? 0;
   };
-  // [phẩm, chỉ số cố định, giá Linh Thạch, chỉ máy chủ ghi (Tiên Ngọc; quà sự kiện su_kien, chủ dự án 24/11/2026), chủ riêng]
-  const bo = Object.fromEntries(Object.entries(F.list).map(([id, f]) => [id, [tierOf(f), f.line?.s || null, f.from.shop ?? npc[id] ?? null, !!(f.from.tn || f.from.su_kien), f.from.uid || null]]));
+  // [phẩm (null: máy chủ bốc phẩm ngẫu nhiên, bộ Tiên Ngọc / quà sự kiện từ 24/11/2026 01:3x), chỉ số cố định, giá Linh Thạch, chỉ máy chủ ghi (Tiên Ngọc; quà sự kiện su_kien), chủ riêng]
+  const bo = Object.fromEntries(Object.entries(F.list).map(([id, f]) => [id, [!f.from.shop && (f.from.tn || f.from.su_kien) ? null : tierOf(f), f.line?.s || null, f.from.shop ?? npc[id] ?? null, !!(f.from.tn || f.from.su_kien), f.from.uid || null]]));
   const roi = [...new Set([...Object.values(P.mount_drops || {}).map(x => x[0]), ...Object.values(P.pets).filter(p => p.mount).map(p => p.mount[0])])].sort();
   return {
     pet: { ids: Object.keys(P.pets), max: P.max_level, evo_max: E.max_level, evo_lv: E.level, evo_lt: E.coins, evo_mats: E.cost, exp: [P.exp_base, P.exp_pow], starter: P.starter_pet },

@@ -3,6 +3,7 @@
 // số máy chủ trả về; hàng đổi được (đá, ngọc, rương, áo) vẫn trao ở máy này như cũ. Chơi thử không tài khoản thì tính ở máy.
 import { grant } from './daily.js';
 import { owned, grantOutfit } from './fashion.js';
+import { newKey } from './inst.js';
 
 const T = game => game.data.topup;
 const DAY = 86400000;
@@ -48,7 +49,7 @@ export async function claimCard(game) {
   return [`${c.daily.tn} ${T(game).name}`, ...grant(game, c.daily.give)];
 }
 
-export const shopOwned = (game, x) => !!x.outfit && owned(game, x.outfit);
+export const shopOwned = (game, x) => !!x.outfit && !x.nhieu && owned(game, x.outfit);   // nhieu: mua thêm được nhiều bản (chủ dự án 24/11/2026)
 // Bộ chỉ một giới (fashion only, vd Tử Liềm Y chỉ nữ): người giới khác không mua được (mua thì nhận bản không mặc được)
 export const shopWrongLook = (game, x) => { const o = x.outfit && game.data.fashion.list[x.outfit]?.only; return !!o && o !== versionsLook(game); };
 const versionsLook = game => (game.data.heroes.list[game.save?.look] ? game.save.look : game.data.heroes.default);
@@ -70,9 +71,13 @@ export async function buyTn(game, id) {
   if (!x || shopOwned(game, x) || shopWrongLook(game, x) || tnLeft(game, x) <= 0) return null;
   if (tn(game) < x.tn) return false;
   if (x.give?.thu_lenh && !game.cloud) return false;   // Thú Lệnh máy chủ giữ (p2d_ht_diem), không mua khi chưa có mạng
-  const give = () => {
+  const give = r => {
     if (x.give?.thu_lenh) { useTnDay(game, x); game.persist(); return [`${x.give.thu_lenh} ${game.data.pets.thu_lenh?.name || 'Thú Lệnh'}` + (game.thuLenh != null ? ` (đang có ${game.thuLenh})` : '')]; }
-    if (x.outfit) { grantOutfit(game, x.outfit); game.persist(); return [game.data.fashion.list[x.outfit].name]; }
+    if (x.outfit) {   // bộ thời trang: máy chủ trả khoá bản (mua lại bộ đã có là bản thêm 'bộ:giới#xxxxxx', phẩm dòng ngẫu nhiên)
+      const k = r?.key || (x.nhieu && owned(game, x.outfit) ? newKey(`${x.outfit}:${versionsLook(game)}`) : null);
+      if (k) (s.outfits ??= {})[k] = true; else grantOutfit(game, x.outfit);
+      game.persist(); const out = [game.data.fashion.list[x.outfit].name]; out.key = k || `${x.outfit}:${versionsLook(game)}`; return out;
+    }
     useTnDay(game, x);
     return grant(game, x.give);
   };
@@ -82,7 +87,7 @@ export async function buyTn(game, id) {
     try {
       const k = await calls(), khoa = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
       let got = null;
-      await game.cloud.run(() => k.buy(id, khoa), r => { s.tn = r.tn; if (r.thu_lenh != null) game.thuLenh = r.thu_lenh; got = give(); game.persist(); });
+      await game.cloud.run(() => k.buy(id, khoa), r => { s.tn = r.tn; if (r.thu_lenh != null) game.thuLenh = r.thu_lenh; got = give(r); game.persist(); });
       return got;
     } finally { dangDoi = false; }
   }

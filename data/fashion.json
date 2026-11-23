@@ -442,12 +442,12 @@
    }
   },
   "tp-18": {
-   "_note": "Bộ mới #18, #19 (SpriteCook 23–24/11/2026, thân ngắn nét như bộ #10). Chủ dự án 24/11/2026: \"Trang phục thì phải làm even mới có\": from.su_kien = chỉ là quà sự kiện, không bán ở tiệm; chưa có sự kiện thì chưa ai có. Máy chủ chỉ nhận bản do máy chủ ghi (p2d_ky_cfg → thu.thoi.bo cột 3 = true như bộ Tiên Ngọc, tools/ky-cfg.mjs). Tên do AI đặt, chờ chủ dự án đổi nếu muốn.",
+   "_note": "Bộ mới #18, #19 (SpriteCook 23–24/11/2026, thân ngắn nét như bộ #10). Chủ dự án 24/11/2026: \"Trang phục thì phải làm even mới có\": from.su_kien = chỉ là quà sự kiện, không bán ở tiệm; chưa có sự kiện thì chưa ai có. Máy chủ chỉ nhận bản do máy chủ ghi (p2d_ky_cfg → thu.thoi.bo cột 3 = true như bộ Tiên Ngọc, tools/ky-cfg.mjs). Tên do AI đặt, chờ chủ dự án đổi nếu muốn. Chủ dự án 24/11/2026 01:29: \"Thêm mục bán 2 trang phục mới giá 10 tiên ngọc trong shop thời trang\": from.tn 10, mua ở tiệm thời trang (data/topup.json → shop ao-tp-18 / ao-tp-19, noi thoi-trang; máy chủ p2d_doi_tn), vẫn nhận được qua sự kiện.",
    "name": "Bạch Lang Ma Quân",
    "gioi": "nam",
    "robe": "#ff5a3c",
    "hair": "#a8201f",
-   "from": { "su_kien": true },
+   "from": { "su_kien": true, "tn": 10 },
    "look": {
     "sprite": "hero.tp-18",
     "body": 53,
@@ -474,7 +474,7 @@
    "gioi": "nam",
    "robe": "#d8a03a",
    "hair": "#7a4a9a",
-   "from": { "su_kien": true },
+   "from": { "su_kien": true, "tn": 10 },
    "look": {
     "sprite": "hero.tp-19",
     "body": 52,

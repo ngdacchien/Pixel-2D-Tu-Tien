@@ -43,6 +43,7 @@ export function createTopupPanel(game) {
     box.append(el('b', 'tp-head', T.shop_head));
     if (T.rate) box.append(el('small', 'tp-note', T.rate));   // tỉ lệ đổi điểm QTV → Tiên Ngọc (chủ dự án 04/11)
     for (const x of T.shop) {
+      if (x.noi) continue;   // món bán ở quầy khác (noi: thoi-trang = tiệm thời trang, chủ dự án 24/11/2026)
       const have = shopOwned(game, x), left = tnLeft(game, x);
       const price = `${x.tn} ${T.name}` + (x.per_day ? ` · ${T.left.replace('{n}', Math.min(left, x.per_day)).replace('{max}', x.per_day)}` : '');
       box.append(row(x.label, price, have ? el('small', null, T.owned) : shopWrongLook(game, x) ? el('small', null, T.wrong_look) : left <= 0 ? el('small', null, T.limit) : btn(T.buy, async () => {

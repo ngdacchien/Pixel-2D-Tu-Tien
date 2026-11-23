@@ -67,8 +67,26 @@
    "give": {
     "item": "tien"
    }
+  },
+  {
+   "id": "ao-tp-18",
+   "label": "Trang phục Bạch Lang Ma Quân",
+   "tn": 10,
+   "outfit": "tp-18",
+   "noi": "thoi-trang",
+   "nhieu": true
+  },
+  {
+   "id": "ao-tp-19",
+   "label": "Trang phục Kim Giác Huyền Tôn",
+   "tn": 10,
+   "outfit": "tp-19",
+   "noi": "thoi-trang",
+   "nhieu": true
   }
  ],
+ "shop_text": {"ask": "Mua {name} giá {n} {tn}?", "yes": "Mua", "err": "Chưa mua được, thử lại sau."},
+ "_shop_24_11":"Chủ dự án 24/11/2026 01:29: bán 2 trang phục mới (tp-18, tp-19) giá 10 Tiên Ngọc trong tiệm thời trang (src/game/fashion-shop.js); noi: thoi-trang thì chỉ hiện ở tiệm thời trang, không hiện ở Quầy Tiên Ngọc. Máy chủ: p2d_tn_gia + p2d_ky_cfg thu.thoi.tn (p2d_thu_tn ghi bộ vào outfits), migration 20261124020000_p2d_ban_tp_tn.sql.",
  "_shop_19_11": "Chủ dự án 19/11/2026 13:33: rương Tiên phẩm ra món phẩm Tiên thật (rarity tien, chỉ số cơ bản Tiên), dòng màu ngẫu nhiên như đồ rơi (trước: món Thiên + dòng màu Tiên).",
  "_shop_17_11": "Chủ dự án 17/11/2026 03:51: bỏ 10 Tẩy Luyện Thạch (da-tay) và 3 viên ngọc khảm (ngoc-3) khỏi quầy; Rương trang bị Địa phẩm thành Tiên phẩm, giá giữ 180 (mã ruong-dia giữ nguyên để khớp bảng giá máy chủ p2d_tn_gia): món phẩm Thiên, dòng chỉ số màu Tiên (đỏ, line_tiers bậc 5).",
  "wrong_look": "Bộ này khác giới tính nhân vật",
