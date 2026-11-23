@@ -14,6 +14,7 @@ export function ensureCave(save, data) {
   else if (H?.start_home && save.flags['dong-phu'] && data.maps[H.map]) { save.map = H.map; save.spawn = Object.keys(data.maps[H.map].spawns || {})[0] || 'vao'; }
 }
 
+export { viTriVao } from './vi-tri.js';   // vào game đúng chỗ vừa thoát, chỗ mặc định ở trên là đường lùi (23/11/2026)
 export const matInfo = (data, id) => data.cave.materials[id] || data.items.materials[id];
 const has = (save, cost) => Object.entries(cost).every(([k, n]) => (save.mats[k] || 0) >= n);
 const pay = (save, cost) => { for (const [k, n] of Object.entries(cost)) save.mats[k] -= n; };

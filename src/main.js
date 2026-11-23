@@ -81,6 +81,7 @@ import { leHoi } from './ui/le-hoi.js';
 import { createFeed } from './ui/feed.js';
 import { startNetWatch } from './game/net-watch.js';
 import { startTreoMay } from './game/treo-may.js';
+import { startViTri } from './game/vi-tri.js';
 import { startCheckinNudge } from './game/checkin-nudge.js';
 import { createFarmTeamPanel } from './ui/farm-team-panel.js';
 import { createPhapBaoPanel } from './ui/phap-bao-panel.js';
@@ -174,6 +175,7 @@ async function boot() {
   startAnalyticsHook(game);   // đo người chơi bằng PostHog (data/config.json → analytics), bọc game.begin nên đặt trước màn đăng nhập
   watchTuVao(game);   // trang tự tải lại (bản mới, mất kết nối lâu) thì vào lại game, bật lại Tự đánh / Tự hành (src/ui/tu-vao.js)
   startTreoMay(game);   // đứng yên quá treo_may.phut phút mà không treo việc gì: lưu rồi về màn đăng nhập (src/game/treo-may.js)
+  startViTri(game);   // nhớ chỗ đứng trên máy này để vào lại đúng chỗ (src/game/vi-tri.js)
   const login = createLogin(opts => game.begin(opts), { google: !!game.data.config.auth?.google, tuVao: go => tuVao(game, go) });
   login.start();
 
