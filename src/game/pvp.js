@@ -14,6 +14,7 @@ import { danhDuoc, toiMa, maCua, maPkToi, maPkNguoi, maPd, maTra } from './pvp-m
 import { thuSauHa, nhanChienLoi } from './pvp-thu.js';   // thu chiến lợi phẩm sau khi hạ người (22/11/2026 11:09)
 import { thienPhatTick, tpTin } from './thien-phat.js';   // ma ở Thiên Kiếm Tinh: thiên phạt, phòng làm trọng tài (22/11/2026 11:4x, 16:14)
 import { tuiTick, tuiTin, tuiMoi } from './tui-lt.js';   // túi Linh Thạch trên đất (22/11/2026 16:14)
+import { coTick, coTin, coNhan, coTrong } from './co-thu.js';   // Cổ Thụ Ngàn Năm: sám hối, chia linh khí, vòng sáng không ai đánh ai (23/11/2026)
 
 const P = game => game.data.pvp;
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
@@ -21,11 +22,14 @@ const S = game => P(game).server;
 export const pvpNgoai = game => !!(P(game) && game.map?.id === S(game).map);   // Ngoại Vực: rơi món, khiên chỉ bật lại khi chết
 // Chỗ (x, y) trên bản đồ đang đứng có nằm trong vòng pháp trận an toàn không (máy chủ phòng kiểm lại, cloud/src/pvp.js inSafe)
 export const pvpSafe = (game, x, y) => { const z = P(game)?.server.safe; return !!(z && game.map?.id === z.map && Math.hypot(x - z.x, y - z.y) <= z.r); };
+// Chỗ không ai đánh được ai: vòng pháp trận, vòng sáng Cổ Thụ (máy chủ phòng kiểm lại)
+const anToan = (game, x, y) => pvpSafe(game, x, y) || coTrong(game, x, y);
 export const pvpMap = game => !!P(game) && !game.trip;   // đánh nhau được ở mọi bản đồ có phòng mạng
 
 export function createPvp(game) {
   game.pvp = { off: false, cd: 0, wasSwing: false, map: null, at: 0, ask: 0, safe: null, ma: 0 };   // at: lúc tắt khiên / giao chiến cuối (ms); ma: điểm ma của mình (pvp-ma.js)
-  game.chienLoi = (m, lines) => nhanChienLoi(game, m, lines);   // thư chiến lợi phẩm nhận ở đường nào cũng báo (src/game/market.js claimMail)
+  game.chienLoi = (m, lines) => nhanChienLoi(game, m, lines);
+  game.coThuNhan = q => coNhan(game, q);   // thư linh khí Cổ Thụ (market.js claimMail)   // thư chiến lợi phẩm nhận ở đường nào cũng báo (src/game/market.js claimMail)
   setTimeout(() => settle(game), 20000);   // nợ cũ (gục rồi thoát game)
 }
 
@@ -40,11 +44,11 @@ export function togglePvp(game, off = true) {
 // đó trên máy mình (máy chủ phòng kiểm lại: vị trí mình gửi kèm, vết vị trí người kia). Còn khiên vẫn đánh được ma (hóa ma 22/11/2026).
 export function pvpTryHit(game) {
   const s = game.pvp, p = game.player;
-  if (!s || s.cd > 0 || !p || !pvpMap(game) || !game.online?.pvpHit || pvpSafe(game, p.x, p.y)) return;
+  if (!s || s.cd > 0 || !p || !pvpMap(game) || !game.online?.pvpHit || anToan(game, p.x, p.y)) return;
   const R = P(game).server.range * 0.95;
   let best = null, bd = R;
   for (const o of game.others.list.values()) {
-    if (o.x === null || !danhDuoc(game, o) || pvpSafe(game, o.x, o.y)) continue;
+    if (o.x === null || !danhDuoc(game, o) || anToan(game, o.x, o.y)) continue;
     const d = Math.hypot(o.x - p.x, o.y - p.y);
     if (d < bd) { bd = d; best = o; }
   }
@@ -59,11 +63,11 @@ export function pvpTryHit(game) {
 // Tự đánh (auto.js) đuổi tới, chiêu và đòn thường (player.js) quay về phía người này.
 export function pvpUuTien(game, R = Infinity, view = null) {
   const p = game.player;
-  if (!game.pvp || !p || !pvpMap(game) || !game.others?.list || pvpSafe(game, p.x, p.y)) return null;
+  if (!game.pvp || !p || !pvpMap(game) || !game.others?.list || anToan(game, p.x, p.y)) return null;
   const ma = toiMa(game);
   let best = null, bd = R;
   for (const o of game.others.list.values()) {
-    if (o.x == null || (!ma && !maCua(o)) || !danhDuoc(game, o) || pvpSafe(game, o.x, o.y)) continue;
+    if (o.x == null || (!ma && !maCua(o)) || !danhDuoc(game, o) || anToan(game, o.x, o.y)) continue;
     if (view && (o.x < view.x0 || o.x > view.x1 || o.y < view.y0 || o.y > view.y1)) continue;
     const d = Math.hypot(o.x - p.x, o.y - p.y);
     if (d < bd) { bd = d; best = o; }
@@ -77,6 +81,7 @@ export function updatePvp(game, dt) {
   if (!s || !p) return;
   thienPhatTick(game, dt);
   tuiTick(game);
+  coTick(game);
   if (s.map !== game.map?.id) s.map = game.map?.id;   // đổi bản đồ: máy chủ phòng báo lại khiên (pk) lúc vào phòng mới
   s.cd = Math.max(0, s.cd - dt);
   // Ra đòn thường: vung đòn (swingT), hoặc đòn của thú cưỡi. Đòn của thú (player.js mountSwing) không đặt swingT, nên trước đợt sửa đêm 20/11/2026 người
@@ -100,6 +105,7 @@ export function onPvp(game, m) {
   const T = P(game)?.text, me = game.online?.me?.id, p = game.player;
   if (!T || !p) return;
   if (m.t === 'tp') { tpTin(game, m); return; }   // một đạo thiên phạt chưa gục (cloud/src/thien-phat.js)
+  if (m.t === 'sh' || m.t === 'ct' || m.t === 'ctl') { coTin(game, m, settle); return; }   // Cổ Thụ Ngàn Năm (cloud/src/co-thu.js)
   if (m.t === 'ltn' || m.t === 'lt-' || m.t === 'ltx' || m.t === 'ltm') { tuiTin(game, m); return; }   // túi Linh Thạch (cloud/src/tui.js)
   if (m.t === 'pe') { if (m.e === 'wait_on' && game.pvp.ask) { game.pvp.at = Date.now() - S(game).reshield_s * 1000 + m.s * 1000; return; } game.toast(fill(T[m.e] || T.offline, { s: m.s, n: m.n }), 2.4); return; }
   if (m.t === 'pk') {
@@ -148,7 +154,7 @@ export async function settle(game) {
     const T = P(game).text, s = game.save, lines = [];
     await game.cloud.run(() => settlePvp(), r => {
       for (const x of r?.mat || []) {
-        if (x.noi === 'ma_giet' || x.noi === 'ma_diet' || x.noi === 'ma_tp') {   // hóa ma: Linh Thạch, tu vi; ma gục thì Linh Thạch rơi thành túi (x.tui)
+        if (x.noi === 'ma_giet' || x.noi === 'ma_diet' || x.noi === 'ma_tp' || x.noi === 'ma_sh') {   // hóa ma (ma_sh: sám hối dưới Cổ Thụ); túi: x.tui
           if (x.lt > 0) addCoins(game, -x.lt, 'pvp');
           lines.push(maTra(game, x)); if (x.tui) tuiMoi(game, x.tui);
           continue;
@@ -164,7 +170,8 @@ export async function settle(game) {
       }
       game.refreshStats(); game.persist();
     });
-    if (lines.length) game.toast(lines.join(' · '), 4);
+    const ln = lines.filter(Boolean);
+    if (ln.length) game.toast(ln.join(' · '), 4);
   } catch { /* mạng lỗi: lần sau (vào game lại) */ }
   finally { game.pvpSettling = false; }
 }

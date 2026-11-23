@@ -385,6 +385,8 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   if (qk.status !== 0) { const out = (qk.stderr || qk.stdout).trim().split('\n'); errors.push(`cloud: bài thử quái chung tinh cầu tông môn trượt — ${(out.filter(l => /Error|at file/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
   const tp = spawnSync(process.execPath, [join('tools', 'cloud', 'thien-phat.test.mjs')], { encoding: 'utf8' });   // thiên phạt, túi Linh Thạch (cloud/src/thien-phat.js, tui.js; 22/11/2026)
   if (tp.status !== 0) { const out = (tp.stderr || tp.stdout).trim().split('\n'); errors.push(`cloud: bài thử thiên phạt / túi Linh Thạch trượt — ${(out.filter(l => /Error|at file|message/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
+  const ct = spawnSync(process.execPath, [join('tools', 'cloud', 'co-thu.test.mjs')], { encoding: 'utf8' });   // Cổ Thụ Ngàn Năm: sám hối, chia linh khí, vòng an toàn (cloud/src/co-thu.js; 23/11/2026)
+  if (ct.status !== 0) { const out = (ct.stderr || ct.stdout).trim().split('\n'); errors.push(`cloud: bài thử Cổ Thụ Ngàn Năm trượt — ${(out.filter(l => /Error|at file|message/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
   const n = spawnSync(process.execPath, [join('tools', 'cloud', 'nhip.test.mjs')], { encoding: 'utf8' });   // nhịp sống qua phòng (cloud/src/nhip.js)
   if (n.status !== 0) errors.push(`cloud: bài thử nhịp sống trượt — ${(n.stderr || n.stdout).trim().split('\n').slice(0, 3).join(' | ')}`);
   // Ba trận giả trên ĐÚNG mã máy chủ phòng (tools/cloud/tai-chien.mjs), có mạng giả (trễ, chập chờn) và mắt máy khách giả (hình người khác đi

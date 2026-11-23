@@ -104,11 +104,12 @@ export function maPd(game, m, me, o) {
 // Một dòng kết quả trả nợ (p2d_pvp_tra) kiểu hóa ma: sửa bản lưu trong máy y như máy chủ, trả chữ báo. x.tv: tu vi bị trừ (ma bị diệt).
 export function maTra(game, x) {
   const T = P(game).text, s = game.save, R = game.data.realms;
-  let line = fill(x.tui ? T.ma_lost_dat : T.ma_lost, { lt: x.lt || 0 });   // ma gục: Linh Thạch rơi thành túi trên đất (nợ ghi trước 22/11/2026 16:14 thì vẫn qua Hòm thư)
+  let line = x.noi === 'ma_sh' ? '' : fill(x.tui ? T.ma_lost_dat : T.ma_lost, { lt: x.lt || 0 });   // sám hối (Cổ Thụ): không mất Linh Thạch, co-thu.js đã báo   // ma gục: Linh Thạch rơi thành túi trên đất (nợ ghi trước 22/11/2026 16:14 thì vẫn qua Hòm thư)
   if (x.tv && Number.isFinite(x.tv.realm) && Number.isFinite(x.tv.layer) && Number.isFinite(x.tv.qi)) {
     if (s.tiem?.toc) s.tiem.max = Math.max(s.tiem.max | 0, s.realm | 0);   // cảnh giới cao nhất từng đạt: điểm tiềm năng không mất (máy chủ giữ canh_max)
     if (x.tv.tut && s.mocT) s.mocT.m = Math.max(s.mocT.m | 0, s.mocT.l | 0);   // quà mỗi 10% tầng không tặng lại khi lên lại tầng đã qua (moc-tang.js)
     s.realm = x.tv.realm; s.layer = x.tv.layer; s.qi = x.tv.qi;
+    if (x.noi === 'ma_sh') return x.tv.tut ? fill(P(game).ma.co_thu.text.tut, { canh: realmLabel(s, R) }) : '';
     line += T.ma_lost_tv + (x.tv.tut ? fill(T.ma_tut, { canh: realmLabel(s, R) }) : '');
   }
   return line;

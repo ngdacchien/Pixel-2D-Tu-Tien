@@ -5122,7 +5122,6 @@
 "Hôm nay đã thu đủ {n} lượt Linh Thạch ma hoá, lần này chỉ cộng điểm ma.": "今日已收足{n}次魔化靈石，這次只加魔值。",
 "{head}: {got} từ {name}.": "{head}：{got}，來自{name}。",
 "Chưa có chiến lợi phẩm từ {name}: họ có thể đã thoát game (vào lại là tự về Hòm thư của bạn) hoặc không còn Linh Thạch để rơi.": "尚未收到{name}的戰利品：對方可能已離開遊戲（重新登入後會自動送到你的信箱），或已沒有靈石可掉落。",
-"Thiên Kiếm Tinh không dung ma khí: cứ {s} giây một đạo thiên phạt, đạo sau nặng hơn đạo trước. Rời khỏi đây!": "天劍星不容魔氣：每{s}秒降下一道天罰，一道比一道重。快離開！",
 "Ma khí bị Thiên Kiếm Tinh đẩy đi: hồn bạn trôi tới {name}.": "天劍星驅散魔氣：你的魂魄飄往{name}。",
 "Hồn ma trôi tới {name}": "魔魂飄往{name}",
 "Thiên phạt đánh tan thân ma. Điểm ma còn {n}.": "天罰擊潰魔身。剩餘魔點：{n}。",
@@ -5162,5 +5161,16 @@
 "Chỉ đi tới được trong tinh cầu.": "只能在星球上自動前往。",
 "Đang đi tới {name}. Đẩy cần điều khiển là dừng.": "正在前往{name}。推動搖桿即可停止。",
 "Đã tới {name}.": "已到達{name}。",
-"Không tìm được đường tới chỗ đó.": "找不到前往該處的路。"
+"Không tìm được đường tới chỗ đó.": "找不到前往該處的路。",
+"Thiên Kiếm Tinh không dung ma khí: cứ {s} giây một đạo thiên phạt, đạo sau nặng hơn đạo trước. Rời khỏi đây, hoặc tới ngồi dưới Cổ Thụ Ngàn Năm mà sám hối.": "天劍星不容魔氣：每 {s} 秒降下一道天罰，一道比一道重。快離開，或到千年古樹下靜坐懺悔。",
+"Vòng sáng Cổ Thụ Ngàn Năm: ở đây không ai đánh được ai. Ngồi đả tọa để hấp thu linh khí cây đang giữ ({lk}).": "千年古樹光環：此處無人能互相攻擊。打坐即可吸收古樹所藏靈氣（{lk}）。",
+"Cổ Thụ Ngàn Năm che chở cả kẻ lạc đường: thiên phạt dừng, không ai đánh được ai. Ngồi đả tọa để sám hối, mỗi phút tan một điểm ma khí.": "千年古樹連迷途之人也庇護：天罰停止，無人能互相攻擊。打坐懺悔，每分鐘化去一點魔氣。",
+"Rời vòng sáng Cổ Thụ.": "離開古樹光環。",
+"Đả tọa dưới Cổ Thụ: mỗi phút chia nhau linh khí cây đang giữ ({lk}).": "在古樹下打坐：每分鐘與眾人分享古樹所藏靈氣（{lk}）。",
+"Sám hối dưới Cổ Thụ: còn {n} điểm ma, khoảng {p} phút. Mỗi phút gửi một phần tu vi lên cây. Đứng dậy vẫn giữ phần đã ngồi.": "在古樹下懺悔：尚餘 {n} 點魔氣，約 {p} 分鐘。每分鐘將一部分修為獻給古樹。起身也保留已坐的時間。",
+"Ma khí còn {n}": "魔氣尚餘 {n}",
+"Ma khí tan dưới gốc cây.": "魔氣在樹下消散。",
+"Trấn Ma Kỷ chép: một người đã quay về.": "鎮魔紀載：一人已回頭。",
+"linh khí Cổ Thụ": "古樹靈氣",
+"Tu vi gửi lên Cổ Thụ, tụt xuống {canh}": "修為獻給古樹，跌落至 {canh}"
 }

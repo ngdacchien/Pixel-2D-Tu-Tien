@@ -6,7 +6,8 @@ import { DurableObject } from 'cloudflare:workers';
 import { HEAD, NEAR } from './mang-cfg.js';
 import { pvpToggle, pvpHit, pvpLoad, pvpTrack } from './pvp.js';
 import { ganHoSo, pvpMa } from './ma.js';
-import { tpTin } from './thien-phat.js';   // thiên phạt: ma ở Thiên Kiếm Tinh, phòng làm trọng tài (22/11/2026 16:14)
+import { tpTin } from './thien-phat.js';
+import { coTin } from './co-thu.js';   // Cổ Thụ Ngàn Năm: đếm phút đả tọa trong vòng sáng (23/11/2026)   // thiên phạt: ma ở Thiên Kiếm Tinh, phòng làm trọng tài (22/11/2026 16:14)
 import { ltNhat, ltMoi } from './tui.js';   // túi Linh Thạch trên đất: nhặt qua lõi Mang, báo túi mới
 import { nhipVao, nhipGom } from './nhip.js';
 import { quaiChao, quaiTin, quaiLo, quaiRoi } from './quai.js';
@@ -53,7 +54,8 @@ export class Phong extends DurableObject {
     server.serializeAttachment(att);
     if (att.ma > 0) this.maAt = at;
     if (att.pk) server.send(JSON.stringify({ t: 'pk', id: uid, on: 1, ma: att.ma || 0 }));   // máy mình biết đang tắt khiên / đang là ma
-    if (kind === 'dao') tpTin(this, server, att, at);   // ma vào Thiên Kiếm Tinh: bắt đầu đếm thiên phạt (đang miễn thì chờ hết miễn)
+    if (kind === 'dao') tpTin(this, server, att, at);
+    if (kind === 'dao') coTin(this, server, att, at);   // ma vào Thiên Kiếm Tinh: bắt đầu đếm thiên phạt (đang miễn thì chờ hết miễn)
     const q = kind === 'dao' ? quaiChao(this, map, at) : undefined;   // quái chung của bản đồ (src/quai.js): chữ ký bảng + ô nào đang chết, mất máu
     server.send(JSON.stringify({ t: 'w', me: uid, at, l: here.map(m => ({ id: m.a.id, joined: m.a.at, ...m.a.p, ...(this.pos.has(m.a.id) ? xy(this.pos.get(m.a.id)) : {}) })), q }));
     return new Response(null, { status: 101, webSocket: client, headers: { 'Sec-WebSocket-Protocol': 'p2d' } });
@@ -109,6 +111,10 @@ export class Phong extends DurableObject {
         break;
       }
       default: break;
+    }
+    if (a.kind === 'dao' && (msg.t === 'm' || msg.t === 'p' || msg.t === 'h' || msg.t === 'bv' || msg.t === 'mh')) {   // sau khi đã cập nhật vị trí / hồ sơ
+      const b = ws.deserializeAttachment() || a;
+      coTin(this, ws, b, Date.now()); tpTin(this, ws, ws.deserializeAttachment() || b, Date.now());
     }
   }
 

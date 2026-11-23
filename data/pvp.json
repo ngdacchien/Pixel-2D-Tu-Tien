@@ -21,8 +21,18 @@
   },
   "reshield_s": 600,
   "ma": {
-   "tp": {"chu_ky": 10, "dao": 3},
-   "min_tl": 4
+   "tp": {
+    "chu_ky": 10,
+    "dao": 3
+   },
+   "min_tl": 4,
+   "co": {
+    "map": "thien-kiem-phong",
+    "x": 1912,
+    "y": 1236,
+    "r": 72,
+    "phut_s": 60
+   }
   }
  },
  "mail": {
@@ -63,7 +73,7 @@
   "ma_tag": "Ma · {n}",
   "ma_kill": "Ma hoá {name}! Điểm ma {n}.",
   "thu_cho": "Chiến lợi phẩm đang về Hòm thư…",
-  "thien_phat_bao": "Thiên Kiếm Tinh không dung ma khí: cứ {s} giây một đạo thiên phạt, đạo sau nặng hơn đạo trước. Rời khỏi đây!",
+  "thien_phat_bao": "Thiên Kiếm Tinh không dung ma khí: cứ {s} giây một đạo thiên phạt, đạo sau nặng hơn đạo trước. Rời khỏi đây, hoặc tới ngồi dưới Cổ Thụ Ngàn Năm mà sám hối.",
   "thien_phat_guc": "Thiên phạt đánh tan thân ma. Điểm ma còn {n}.",
   "lt_roi_dat": "Linh Thạch của ma rơi xuống đất, ai nhặt được là của người đó.",
   "lt_nhat": "Nhặt được túi {so} Linh Thạch.",
@@ -114,9 +124,15 @@
    "nguoi_lt": 0.02
   },
   "lt_ngay": 10,
-  "tui": {"r": 64},
+  "tui": {
+   "r": 64
+  },
   "_tui": "Túi Linh Thạch trên đất (chủ dự án 22/11/2026 11:4x, 16:14): ma gục vì bị diệt hoặc vì thiên phạt thì 1% Linh Thạch (mat.ma_lt) rơi thành túi ở chỗ gục, ai nhặt được là của người đó, không ai nhặt thì nằm mãi. r: người nhặt đứng cách túi không quá r đơn vị bản đồ (máy chủ phòng gửi chỗ đứng, Supabase p2d_lt_nhat xét; máy khách tự nhặt khi tới gần hơn nhiều). Màu cột sáng theo năm bậc Linh Thạch của triệu hồi (he-thong.json pool, bac), src/game/tui-lt.js.",
-  "thien_phat": {"pct": 0.25, "tang": 0.5, "_": "Từ 22/11/2026 16:14 máy chủ phòng làm trọng tài (server.ma.tp: cứ chu_ky giây một đạo, đạo thứ dao là gục, cloud/src/thien-phat.js); máy khách nghe tin 'tp' vẽ sét, đạo chưa gục trừ pct × (1 + tang × (n − 1)) máu tối đa nhưng không làm gục. Bản trước: Chủ dự án 22/11/2026 11:4x: ma đứng trên Thiên Kiếm Tinh (server.safe.map) cứ chu_ky giây một đạo thiên phạt; đạo thứ n mất pct × (1 + tang × (n − 1)) máu tối đa (không trừ phòng ngự, trong vòng pháp trận cũng bị; AI chọn tăng dần để ma đứng lì uống đan không trụ lâu được: khoảng 30 giây là gục); ma gục ở đó hồi sinh ở tinh cầu khác (src/game/thien-phat.js, ghost.js afterGhost)."},
+  "thien_phat": {
+   "pct": 0.25,
+   "tang": 0.5,
+   "_": "Từ 22/11/2026 16:14 máy chủ phòng làm trọng tài (server.ma.tp: cứ chu_ky giây một đạo, đạo thứ dao là gục, cloud/src/thien-phat.js); máy khách nghe tin 'tp' vẽ sét, đạo chưa gục trừ pct × (1 + tang × (n − 1)) máu tối đa nhưng không làm gục. Bản trước: Chủ dự án 22/11/2026 11:4x: ma đứng trên Thiên Kiếm Tinh (server.safe.map) cứ chu_ky giây một đạo thiên phạt; đạo thứ n mất pct × (1 + tang × (n − 1)) máu tối đa (không trừ phòng ngự, trong vòng pháp trận cũng bị; AI chọn tăng dần để ma đứng lì uống đan không trụ lâu được: khoảng 30 giây là gục); ma gục ở đó hồi sinh ở tinh cầu khác (src/game/thien-phat.js, ghost.js afterGhost)."
+  },
   "nghi_cap": 5,
   "mau": "#ff4040",
   "mau_dam": "#5a0a14",
@@ -126,6 +142,26 @@
    "ti_le": 0.6,
    "quai": 4,
    "it": 40
+  },
+  "co_thu": {
+   "_note": "Cổ Thụ Ngàn Năm (chủ dự án 23/11/2026 15:33 + bảng câu hỏi): ma ngồi đả tọa trong vòng sáng quanh gốc (server.ma.co: tâm x, y, bán kính r đơn vị bản đồ, Thiên Kiếm Tinh) là sám hối: mỗi phut_s giây ngồi liền −1 điểm ma và gửi tu_vi (0,5%) thanh linh khí tầng đang ở lên cây (thiếu thì tụt tầng như khi bị diệt); bỏ dở giữ phần đã đủ phút. Trong vòng: thiên phạt dừng, không ai đánh ai. Người thường đả tọa trong vòng thì mỗi phút chia đều linh khí cây đang tích, mỗi người tối đa share × tốc độ chém quái mỗi phút của cảnh giới mình (farm_h ở config.meditate, như đả tọa thường: cộng hai thứ vẫn không nhanh hơn chém quái). Máy chủ phòng đếm phút (cloud/src/co-thu.js), Supabase giữ điểm ma, trừ tu vi (p2d_ma_ghi 'sh', p2d_pvp_tra nợ 'ma_sh'), giữ kho linh khí cây (p2d_co_thu) và chia (p2d_co_thu_hap, linh khí qua Hòm thư lý do co_thu). Đang sám hối thì đả tọa không tự sinh linh khí.",
+   "tu_vi": 0.005,
+   "share": 0.5,
+   "ten": "Cổ Thụ Ngàn Năm",
+   "text": {
+    "vao": "Vòng sáng Cổ Thụ Ngàn Năm: ở đây không ai đánh được ai. Ngồi đả tọa để hấp thu linh khí cây đang giữ ({lk}).",
+    "vao_ma": "Cổ Thụ Ngàn Năm che chở cả kẻ lạc đường: thiên phạt dừng, không ai đánh được ai. Ngồi đả tọa để sám hối, mỗi phút tan một điểm ma khí.",
+    "ra": "Rời vòng sáng Cổ Thụ.",
+    "ngoi": "Đả tọa dưới Cổ Thụ: mỗi phút chia nhau linh khí cây đang giữ ({lk}).",
+    "ngoi_ma": "Sám hối dưới Cổ Thụ: còn {n} điểm ma, khoảng {p} phút. Mỗi phút gửi một phần tu vi lên cây. Đứng dậy vẫn giữ phần đã ngồi.",
+    "so_sh": "Ma khí còn {n}",
+    "het_chu": [
+     "Ma khí tan dưới gốc cây.",
+     "Trấn Ma Kỷ chép: một người đã quay về."
+    ],
+    "qi": "linh khí Cổ Thụ",
+    "tut": "Tu vi gửi lên Cổ Thụ, tụt xuống {canh}"
+   }
   }
  }
 }
