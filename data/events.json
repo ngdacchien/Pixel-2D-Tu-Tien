@@ -12,13 +12,13 @@
   "ms_title": "Mốc {pts} điểm săn yêu", "ms_have": "Đã có {n}/{pts} điểm", "ms_got": "Đã nhận thưởng", "ms_ok": "Đủ điểm, bấm nhận!", "ms_reward": "Thưởng: {r}."
  },
  "tong_mon": {
-  "_note": "Sự kiện Nhập Tông Môn (chủ dự án 24/11/2026 00:32: \"Sự kiện thì mở sự kiện mới, tham gia tông môn bất kỳ là nhận được trang phục này. Trang phục cũng xuất hiện trong cửa hàng thời trang nhưng không mua được mà chỉ nhận thông qua event\"). Đang ở tông môn bất kỳ (xin vào được duyệt hay tự lập) thì bấm Nhận ở bảng Sự kiện: máy chủ (p2d_sk_tm_nhan, migration 20261124010000_p2d_bo_moi_17_19.sql) kiểm p2d_bang_tv, ghi một lần vào p2d_su_kien_nhan (ma), gửi mỗi bộ trong outfits một thư quà (ly_do sk_tong_mon); nhận thư thì máy chủ ghi bộ vào outfits. Đổi outfits / ma thì đổi cả hàm máy chủ (tools/check.mjs so). Tiệm thời trang hiện các bộ này, không bán (src/game/fashion-shop.js).",
+  "_note": "Sự kiện Nhập Tông Môn (chủ dự án 24/11/2026 00:32: \"Sự kiện thì mở sự kiện mới, tham gia tông môn bất kỳ là nhận được trang phục này. Trang phục cũng xuất hiện trong cửa hàng thời trang nhưng không mua được mà chỉ nhận thông qua event\"). Đang ở tông môn bất kỳ (xin vào được duyệt hay tự lập) thì bấm Nhận ở bảng Sự kiện: máy chủ (p2d_sk_tm_nhan, migration 20261124010000_p2d_bo_moi_17_19.sql) kiểm p2d_bang_tv, ghi một lần vào p2d_su_kien_nhan (ma), gửi mỗi bộ trong outfits một thư quà (ly_do sk_tong_mon); nhận thư thì máy chủ ghi bộ vào outfits. Đổi outfits / ma thì đổi cả hàm máy chủ (tools/check.mjs so). Tiệm thời trang hiện các bộ này; 01:29 chủ dự án cho bán thêm 10 Tiên Ngọc mỗi bộ (data/topup.json → shop, noi thoi-trang).",
   "ma": "tm_trang_phuc",
   "outfits": ["tp-18", "tp-19"],
   "mail": "Quà sự kiện Nhập Tông Môn",
   "text": {
    "title": "Sự kiện: Nhập Tông Môn nhận pháp y",
-   "rule": "Gia nhập tông môn bất kỳ (xin vào hay tự lập đều được) nhận ngay {n} bộ trang phục không bán ở đâu: {list}. Mỗi tài khoản nhận một lần, quà gửi vào Thư.",
+   "rule": "Gia nhập tông môn bất kỳ (xin vào hay tự lập đều được) nhận miễn phí {n} bộ trang phục mới: {list}. Mỗi tài khoản nhận một lần, quà gửi vào Thư. Tiệm thời trang cũng bán hai bộ này bằng Tiên Ngọc.",
    "claim": "Nhận quà",
    "go": "Tìm tông môn",
    "busy": "Đang hỏi máy chủ…",
