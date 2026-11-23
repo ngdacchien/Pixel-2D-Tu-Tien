@@ -84,6 +84,16 @@ export function createScreen(canvas, cfg, dpr = () => Math.min(window.devicePixe
     s.ctx.setTransform(z, 0, 0, z, Math.round(s.w / 2 * s.dpr - (s.camX - s.sx) * z), Math.round(s.h / 2 * s.dpr - (s.camY - s.sy) * z));
   };
   s.screenTransform = () => s.ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
+  // Một lệnh vẽ lỗi giữa chừng (sau ctx.save(), trước ctx.restore()) để treo lớp vẽ cộng sáng 'lighter', độ mờ, phép dời: mọi khung sau vẽ
+  // chồng sáng thành cả màn trắng xoá (người chơi 23/11/2026). Gọi sau khi khung vẽ báo lỗi: trả hết lớp save còn treo (restore khi không
+  // còn lớp nào thì không làm gì), về cách vẽ thường. Không dùng ctx.reset() vì nó bật lại làm mịn ảnh, hình điểm ảnh bị nhoè.
+  s.lamSach = () => {
+    const c = s.ctx;
+    if (!c) return;
+    for (let i = 0; i < 64; i++) c.restore();
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.filter = 'none'; c.shadowBlur = 0; c.shadowColor = 'rgba(0,0,0,0)';
+    c.setTransform(1, 0, 0, 1, 0, 0);
+  };
 
   s.toWorld = (px, py) => ({ x: (px - s.w / 2) / s.zoom + s.camX, y: (py - s.h / 2) / s.zoom + s.camY });
   s.toScreen = (x, y) => ({ x: (x - s.camX) * s.zoom + s.w / 2, y: (y - s.camY) * s.zoom + s.h / 2 });

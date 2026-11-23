@@ -25,6 +25,7 @@ export function drawLoot(ctx, game, t) {
   const C = game.data.config.loot;
   if (C?.beam) for (const l of game.loot) beam(ctx, Math.round(l.x), Math.round(l.y), lootColor(game, l), t, C.beam, l);
   for (const l of game.loot) {
+    if (!Number.isFinite(l.x) || !Number.isFinite(l.y)) continue;
     const x = Math.round(l.x), y = Math.round(l.y + (l.down ? Math.sin(t * 3 + l.x) * 0.8 : 0)), ic = C?.icon && lootIcon(game, l, C.icon);
     if (ic) { drawIcon(ctx, ic, x, y, C.icon, lootColor(game, l)); continue; }
     gem(ctx, x, y, lootColor(game, l), t);   // chưa có hình (hoặc hình chưa tải): viên ngọc thoi như cũ
@@ -40,6 +41,7 @@ function drawTui(ctx, game, t, C) {
   if (!ds?.length) return;
   const I = C?.icon || { px: 28, size: 12 }, B = C?.beam, p = game.player, spr = game.data.art.sprites['ui.ic-linh-thach'], ic = spr && iconOf(spr, I);
   for (const k of ds) {
+    if (!Number.isFinite(+k.x) || !Number.isFinite(+k.y)) continue;
     const x = Math.round(k.x), y = Math.round(k.y), mau = /^#[0-9a-f]{6}$/i.test(k.color) ? k.color : '#c9ced8';   // màu hỏng: bậc Thường, không làm vỡ khung vẽ
     if (B) beam(ctx, x, y, mau, t, { ...B, h: B.h * 1.2 }, { t: 1 });
     if (ic) drawIcon(ctx, ic, x, y, I, mau); else gem(ctx, x, y, mau, t);

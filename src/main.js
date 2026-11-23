@@ -186,15 +186,16 @@ async function boot() {
     if (!perf.tick(now, game)) return;   // màn 120 Hz, đang mở bảng: bỏ bớt khung cho mát máy
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    const bao = e => { if (e.message !== lastErr) { lastErr = e.message; setTimeout(() => { throw e; }); } };   // báo một lần (core/catch-errors.js gửi về máy chủ)
     try {
       game.update(dt);
-      if (game.manToi || !screen.coVe()) { /* đang tắt màn (src/ui/man-toi.js) hoặc máy chưa cấp được khung vẽ: game vẫn chạy, không vẽ gì */ }
-      else if (game.trip) drawTrip(game, screen);
-      else { drawWorld(game, screen, now / 1000); drawOverlay(game, screen, input); }
+      try {
+        if (game.manToi || !screen.coVe()) { /* đang tắt màn (src/ui/man-toi.js) hoặc máy chưa cấp được khung vẽ: game vẫn chạy, không vẽ gì */ }
+        else if (game.trip) drawTrip(game, screen);
+        else { drawWorld(game, screen, now / 1000); drawOverlay(game, screen, input); }
+      } catch (e) { screen.lamSach(); bao(e); }   // vẽ lỗi: dọn lớp vẽ treo (không thì khung sau trắng xoá), chữ HUD vẫn chạy tiếp
       if (now - lastUi >= (game.manToi ? 1000 : data.config.perf.hud_ms)) { lastUi = now; ui.update(game); }   // chữ, thanh máu HUD: 15 lần mỗi giây là đủ (tắt màn: mỗi giây một lần)
-    } catch (e) {
-      if (e.message !== lastErr) { lastErr = e.message; setTimeout(() => { throw e; }); }   // báo một lần (core/catch-errors.js gửi về máy chủ)
-    }
+    } catch (e) { bao(e); }
   }
   requestAnimationFrame(frame);
 }

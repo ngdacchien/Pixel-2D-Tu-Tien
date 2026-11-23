@@ -49,13 +49,16 @@ export function updateLoot(game, dt) {
     }
     if (l.tx != null && !l.down) { l.x = l.tx; l.y = l.ty; l.down = true; }
     if (l.t < fly) continue;
+    if (!Number.isFinite(l.x) || !Number.isFinite(l.y)) { l.x = p.x; l.y = p.y + 8; }   // toạ độ hỏng (bản cũ để lại): đặt dưới chân, không vẽ hỏng
     const pd = Math.hypot(p.x - l.x, p.y - l.y);
     // đang bay (nút Bay) hoặc món kẹt chỗ không đứng được mà người chơi đã tới gần: món tự hút về chân
     const pull = (p.flying && pd < (C?.fly_pull || 160)) || (pd < (C?.stuck_pull || 48) && game.map?.blocked?.(l.x, l.y, 2));
     if (C?.walk && !pull) { if (pd < C.pick && (!l.nl || nlOk(game))) { l.taken = true; take(game, l); } continue; }   // chạy qua mới nhặt
-    const dx = p.x - l.x, dy = p.y - 6 - l.y, d = Math.hypot(dx, dy), s = Math.min(d, (120 + l.t * 200) * dt);
-    if (d > 0) { l.x += dx / d * s; l.y += dy / d * s; }   // món đã nằm đúng chân (d = 0): 0/0 thành NaN, món nguyên liệu chưa nhặt được kẹt NaN làm vỡ khung vẽ (p2d_loi 22–23/11/2026: createLinearGradient non-finite)
-    if (l.nl && d < 24 && !nlOk(game)) continue;   // nguyên liệu rơi bên đường: đủ phần giờ này thì nằm yên
+    const dx = p.x - l.x, dy = p.y - 6 - l.y, d = Math.hypot(dx, dy);
+    // nguyên liệu rơi bên đường: đủ phần giờ này thì nằm yên cách chân 24, không hút tiếp. Trước đây món vẫn bị hút tới đúng chỗ chân
+    // (d = 0) rồi chia 0 / 0 ra toạ độ NaN, cột sáng vỡ khung vẽ mỗi khung, cả màn trắng xoá (người chơi 23/11/2026: cưỡi thú đổi sang Bay)
+    if (l.nl && d < 24 && !nlOk(game)) continue;
+    if (d > 0.01) { const s = Math.min(d, (120 + l.t * 200) * dt); l.x += dx / d * s; l.y += dy / d * s; }
     if (d < 6) { l.taken = true; take(game, l); }
   }
   game.loot = game.loot.filter(l => !l.taken);
