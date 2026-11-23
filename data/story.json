@@ -3508,7 +3508,7 @@
      "npc_add": "thanh-diep",
      "at": [
       21,
-      4
+      6
      ]
     }
    ],
@@ -3516,7 +3516,7 @@
    "target_map": "lang-tinh-linh",
    "target": [
     21,
-    4
+    6
    ],
    "until": {
     "talk": "thanh-diep"
@@ -3556,12 +3556,12 @@
    "target_map": "lang-tinh-linh",
    "target": [
     22,
-    6
+    7
    ],
    "until": {
     "reach": [
      22,
-     6
+     7
     ],
     "r": 2,
     "nut": "Áp tai nghe"
@@ -3604,7 +3604,7 @@
      "npc_add": "linh-nhi",
      "at": [
       20,
-      6
+      7
      ]
     },
     {
@@ -3810,12 +3810,12 @@
    "target_map": "lang-tinh-linh",
    "target": [
     22,
-    6
+    7
    ],
    "until": {
     "reach": [
      22,
-     6
+     7
     ],
     "r": 2,
     "nut": "Trả thẻ"
@@ -3967,7 +3967,7 @@
    "target_map": "lang-tinh-linh",
    "target": [
     21,
-    4
+    6
    ],
    "until": {
     "talk": "thanh-diep"
@@ -3987,8 +3987,8 @@
     {
      "npc_add": "anh-ma-ton",
      "at": [
-      24,
-      7
+      22,
+      5
      ]
     },
     {
@@ -4096,7 +4096,7 @@
    "target_map": "lang-tinh-linh",
    "target": [
     21,
-    4
+    6
    ],
    "until": {
     "talk": "thanh-diep"
@@ -4391,8 +4391,8 @@
    "co": "re-cay-me",
    "map": "lang-tinh-linh",
    "at": [
-    23.1,
-    5.4
+    21.97,
+    4.88
    ],
    "kieu": "re",
    "mau": "#d8f08a"
@@ -4401,8 +4401,8 @@
    "co": "the-diep-nuong",
    "map": "lang-tinh-linh",
    "at": [
-    22.5,
-    5.8
+    22.0,
+    4.62
    ],
    "kieu": "the",
    "mau": "#c8b088"

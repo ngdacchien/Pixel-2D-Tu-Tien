@@ -46,6 +46,7 @@ Người mới: lệnh truyện `{ "le_toc": "truong-thon" }` ngay sau lễ linh
 | 18 Dấu vết | Trưởng lão Vân Hạc, ngay sau câu hỏi "Ngươi đứng đây vì ai?" | Phá Vân Thức: kiếm khí xuyên thẳng |
 | 22 Thẻ tên (cảnh tôi lưỡi) | Lão Thiết: linh căn theo lửa lò vào lưỡi thép | theo hệ: Viêm Nhận (lửa nổ lan), Hàn Nhận (băng làm chậm), Đằng Nhận (dây trói), Kim Nhận (ba lưỡi quạt), Thạch Nhận (choáng quanh mình) |
 | 26 Người ở lại | Lão Thiết chỉ bước chân của A Lực | Liệp Phong Bộ: lao tới chém xuyên |
+| 65 Về cội (Thanh Mộc, 23/11/2026) | Thanh Diệp, thức Diệp Nương dạy cô từ thuở bé | Mẫu Thụ Tán: vùng tán Cây mẹ quanh mình 5 giây, mỗi 0,5 giây quái bên dưới mất máu (0,14) và bị níu chân, mình đứng dưới tán hồi 1,2% máu tối đa mỗi nhịp; kiểu `zone` (`src/game/zones.js`), mượn hình và tiếng Thanh Mộc Lĩnh Vực. Khảm được Tốc Kích, Tiết Linh, Trọng Kích, Khoáng Vực (không Chấn Ý: vùng đánh mỗi 0,5 giây thành choáng mãi) |
 
 **Sách, ghép sách.** Mỗi kỹ năng là những cuốn sách có cấp (`save.knSach { mã: [số cuốn cấp 1, cấp 2, ...] }`). Truyện phát cuốn đầu. Xong mỗi 5 nhiệm vụ chính (5, 10, 15...) nhận 1 **sách trống** (`save.knTrong`, `save.knMoc` số mốc đã nhận), chép vào kỹ năng nào đã học cũng được; người đã qua mốc nhận bù ngay khi vào game (người đang ở nhiệm vụ 23 nhận 4 cuốn). Hai cuốn cùng cấp ghép thành một cuốn cấp trên ("cứ gấp đôi lên": cấp n cần 2^(n−1) cuốn cấp 1), tối đa cấp 10. Mỗi cấp trên 1: sát thương +8%.
 

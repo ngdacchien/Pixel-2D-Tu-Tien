@@ -54,7 +54,8 @@
      "projectile",
      "multi",
      "aoe",
-     "dash"
+     "dash",
+     "zone"
     ]
    },
    "khoang": {
@@ -66,7 +67,8 @@
      "aoe",
      "dash",
      "projectile",
-     "multi"
+     "multi",
+     "zone"
     ]
    },
    "han": {
