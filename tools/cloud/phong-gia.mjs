@@ -43,12 +43,14 @@ export async function taoPhongGia({ khDs } = {}) {
     ma: async (e, ke, nan) => {
       if (e === 'hoa') { const m = Math.max(maDb.get(ke) || 0, 1); maDb.set(ke, m); giuMa(ke, m); return { ma: m }; }
       if (e === 'giet') { const m = (maDb.get(ke) || 0) + 3; maDb.set(ke, m); giuMa(ke, m); return { ma: m, no: false }; }
+      if (e === 'sh') { const m = Math.max(0, (maDb.get(ke) || 0) - 1); maDb.set(ke, m); giuMa(ke, m); return { ma: m, no: false }; }   // sám hối dưới Cổ Thụ (23/11/2026)
       if (e === 'tp') { const m = Math.max(0, (maDb.get(ke) || 0) - 1); maDb.set(ke, m); giuMa(ke, m); return { ma: m, no: false }; }   // thiên phạt gục ma (22/11/2026 16:14)
       const m = Math.max(0, (maDb.get(nan) || 0) - 1); maDb.set(nan, m); giuMa(nan, m); cdDb.set(ke, (cdDb.get(ke) || 0) + 1);
       return { ma: m, cd: cdDb.get(ke), no: false };
     },
     // túi Linh Thạch (cloud/src/tui.js): như p2d_lt_nhat, cùng tinh cầu, đủ gần, ai tới trước; bài thử tự đặt túi vào `tui`
     ltNhat: async (u, id, m, x, y) => { const t = tui.get(id); if (!t || t.nhat) return { loi: 'het' }; if (t.map !== m || Math.hypot(t.x - x, t.y - y) > TUI_R) return { loi: 'xa' }; t.nhat = u; return { so: t.so }; },
+    coThu: async ids => ({ lk: 0, h: Object.fromEntries(ids.map(i => [i, 0])) }),   // Cổ Thụ: cây chưa tích gì
     pvp: async () => false, nhipGop: async () => null, add: async () => ({ top: [], n: 0, total: 0, ranks: {}, lt: {}, mo: 0 }) };
   const MANG_GIA = { MANG: { idFromName: () => 'cuu-dau', get: () => mang }, ...(khDs ? { SUPABASE_URL: 'https://gia.invalid', SUPABASE_KEY: 'gia' } : {}) };
   const lay = ten => {

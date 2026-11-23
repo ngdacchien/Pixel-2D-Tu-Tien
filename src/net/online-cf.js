@@ -39,7 +39,7 @@ export function createOnline(me, handlers, opts = {}) {
     //  nên máy người xem giữ mãi giá trị cũ: thấy người kia cưỡi thú / bay / ngồi / mờ mãi tới khi vào lại tinh cầu. Bài thử hai máy bắt được.)
     else if (m.t === 'l' && people.delete(m.id)) push();
     else if (m.t === 'bx') handlers.onBoss?.(m);   // bảng sát thương boss thế giới (cloud/src/mang.js)
-    else if (m.t === 'tp' || m.t === 'ltn' || m.t === 'lt-' || m.t === 'ltx' || m.t === 'ltm') handlers.onPvp?.(m);   // thiên phạt, túi Linh Thạch (cloud/src/thien-phat.js, tui.js)
+    else if (m.t === 'tp' || m.t === 'ltn' || m.t === 'lt-' || m.t === 'ltx' || m.t === 'ltm' || m.t === 'sh' || m.t === 'ct' || m.t === 'ctl') handlers.onPvp?.(m);   // thiên phạt, túi Linh Thạch, Cổ Thụ (cloud/src/thien-phat.js, tui.js, co-thu.js)
     else if (m.t === 'pk' || m.t === 'ph' || m.t === 'pd' || m.t === 'pe') {   // PvP Ngoại Vực (cloud/src/pvp.js)
       let cu = 0;   // hóa ma (cloud/src/ma.js): tin pk mang điểm ma; hồ sơ giữ dạng chuỗi số như máy chủ phòng gắn (data/dong-bo.json ma)
       if (m.t === 'pk' && people.has(m.id)) { const u = people.get(m.id); cu = +u.ma || 0; u.pk = m.on; if ('ma' in m) u.ma = m.ma > 0 ? String(m.ma) : null; push(); }

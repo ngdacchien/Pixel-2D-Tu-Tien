@@ -246,6 +246,31 @@ await A.p.evaluate(() => { window.__thu.epHoSo(null); window.__game.uiOpen = nul
   ok('A thấy B ở chỗ hồi sinh mới', !!thayMoi, thayMoi ? `A thấy B ở (${Math.round(thayMoi.x)}, ${Math.round(thayMoi.y)})` : `A vẫn thấy B ở ${JSON.stringify(await thay(A, 'may-b'))}`);
 }
 
+// 5c. Cổ Thụ Ngàn Năm (23/11/2026 15:33; cloud/src/co-thu.js chạy thật): B là ma 1 điểm, tới ngồi đả tọa trong vòng sáng: A đứng cạnh đánh không trúng,
+// đủ một phút thì B hết ma (máy B và máy A đều thấy), không bị thiên phạt. Bài này chờ thật khoảng một phút (phut_s 60).
+{
+  const co = await B.p.evaluate(() => window.__game.data.pvp.server.ma.co);
+  const veCay = X => X.p.evaluate(async () => {
+    const g = window.__game, c = g.data.pvp.server.ma.co, cho = ms => new Promise(r => setTimeout(r, ms));
+    if (g.map.id !== c.map) { await g.travel(c.map, 'vao', true); for (let i = 0; i < 100 && g.map?.id !== c.map; i++) await cho(100); }
+    return g.map.id;
+  });
+  for (const X of [A, B]) await veCay(X);
+  await B.p.evaluate(c => { const g = window.__game, p = g.player; p.x = c.x; p.y = c.y + 20; p.meditating = true; p.moving = false; g.auto = null; }, co);
+  await A.p.evaluate(c => { const g = window.__game, p = g.player; p.x = c.x + 30; p.y = c.y + 20; g.save.realm = 0; g.save.layer = 6; }, co);
+  const maTruoc = await B.p.evaluate(() => window.__game.pvp?.ma || 0);
+  const ngoi = await cho(async () => (await thay(A, 'may-b'))?.st === 'toa', 5000);
+  ok('B ngồi đả tọa dưới Cổ Thụ: A thấy B đang ngồi', !!ngoi, `điểm ma B ${maTruoc}`);
+  const ph0 = phong.dem.xuong.ph || 0;
+  await new Promise(r => setTimeout(r, 800));
+  await A.p.evaluate(() => window.__game.online.pvpHit('may-b', window.__game.player));
+  await new Promise(r => setTimeout(r, 1200));
+  ok('Trong vòng sáng Cổ Thụ: đánh ma không trúng', (phong.dem.xuong.ph || 0) === ph0, `tin trúng đòn: ${(phong.dem.xuong.ph || 0) - ph0}`);
+  const het = await cho(async () => (await B.p.evaluate(() => (window.__game.pvp?.ma || 0) === 0)) && !(+(await thay(A, 'may-b'))?.ma > 0), 80000, 500);
+  const tp = phong.dem.xuong.tp || 0;
+  ok('Ngồi đủ một phút: B hết ma (B và A cùng thấy), không bị thiên phạt', !!het && maTruoc === 1, `B ${JSON.stringify(await B.p.evaluate(() => window.__game.pvp))}, tin tp ${tp}`);
+}
+
 // 6. Rời tinh cầu: C đóng thì A, B không còn thấy C
 await C.dong();
 ok('C rời thì A không còn thấy C', !!(await cho(async () => !(await thay(A, 'may-c')), 4000)));

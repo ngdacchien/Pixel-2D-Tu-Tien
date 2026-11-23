@@ -14,3 +14,10 @@ export async function ltXem(map) {
   if (error) throw error;
   return Array.isArray(data) ? data : [];
 }
+
+// Linh khí Cổ Thụ Ngàn Năm đang tích (supabase/migrations/20261123070000_p2d_co_thu.sql p2d_co_thu_xem; src/game/co-thu.js): số
+export async function coThuXem() {
+  const { data, error } = await supabase.rpc('p2d_co_thu_xem');
+  if (error) throw error;
+  return Math.max(0, Number(data?.lk) || 0);
+}
