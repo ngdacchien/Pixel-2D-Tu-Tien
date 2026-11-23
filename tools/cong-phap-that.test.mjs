@@ -39,7 +39,15 @@ for (let lan = 0; lan < 300; lan++) {
     for (const x of cpCuon(save, data, ngoai)) gan((that.get(x.k)?.that || 0) + x.that, sau.get(x.k).that, `lần ${lan}: ${ngoai} báo phần mang thêm sai ở ${x.k}`);
   }
 }
-// Ví dụ chủ dự án hỏi: Kiếm Tông Tâm Pháp tầng 10 ghi Công +16% nhưng trần công pháp là +10%
-const vd = { techs: { 'kiem-tong-tam-phap': { lv: 10 } }, techSlots: ['kiem-tong-tam-phap'] }, cong = cpThat(vd, data).find(x => x.k === 'atk_pct');
-assert.ok(cong.tho > cong.tran && cong.that === cpTran(data, 'atk_pct'), 'Kiếm Tông tầng 10: Công phải bị kẹp đúng trần');
-console.log(`✅ Công pháp: số hiện khớp luật chiến đấu (300 tổ hợp), chia phần đúng; Kiếm Tông tầng 10 ghi +${cong.tho}% Công, nhận thật +${cong.that}%`);
+// Trần 40 (chủ dự án 23/11/2026 13:4x "nới trần hoặc bỏ trần"): một cuốn tầng cao nhất mang một mình không bao giờ bị cắt;
+// hai cuốn cùng chỉ số cũng nhận đủ, trừ đúng cặp phản đòn Kim Chung Tráo + Hậu Thổ (80 → 76); ba cuốn Công thì chạm trần.
+const mang = ds => ({ techs: Object.fromEntries(ds.map(id => [id, { lv: T.max_level }])), techSlots: ds });
+const bi = ds => cpThat(mang(ds), data).filter(x => x.tran != null && x.tho > x.that + 1e-9).map(x => x.k);
+for (const id of ids) assert.deepEqual(bi([id]), [], `${T.list[id].name} tầng ${T.max_level} mang một mình mà bị trần cắt`);
+for (const a of ids) for (const b of ids) if (a < b) {
+  const cat = bi([a, b]).filter(k => !(k === 'thorns' && [a, b].includes('kim-chung-trao') && [a, b].includes('hau-tho-quyet')));
+  assert.deepEqual(cat, [], `${T.list[a].name} + ${T.list[b].name}: hai cuốn bị cắt ở ${cat}`);
+}
+const ba = cpThat(mang(['hac-phong-quyet', 'canh-kim-kiem-quyet', 'thai-hu-quyet']), data).find(x => x.k === 'atk_pct');
+assert.ok(ba.tho > ba.tran && ba.that === cpTran(data, 'atk_pct'), 'ba cuốn Công tầng 10: Công phải bị kẹp đúng trần');
+console.log(`✅ Công pháp: số hiện khớp luật chiến đấu (300 tổ hợp), chia phần đúng; mỗi cuốn và mỗi cặp nhận đủ; ba cuốn Công ghi +${ba.tho}% nhận +${ba.that}%`);

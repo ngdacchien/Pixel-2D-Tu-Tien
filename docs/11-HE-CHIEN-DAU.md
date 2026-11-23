@@ -198,7 +198,7 @@ Chạy một lần trên máy chủ (migration, sao lưu `p2d_xu_ly` trước, t
 | Dòng tốc chạy, hấp thu linh khí | Giữ tác dụng cũ (đi lại, tu luyện), không tính vào số dòng |
 | Số dòng mỗi món | **Giữ đủ** (chủ dự án 16/11 16:20 "giữ hên xui"): trần ẩn 1–10 dòng của tẩy luyện giữ nguyên, mọi dòng đều tính (`lines_all`, tối đa `lines_max` 10); trần từng chỉ số chặn lố. Không cắt, không hoàn |
 | Thời trang | Giữ dòng của bộ đang mặc, tính như một dòng tẩy luyện cùng màu (16:20) |
-| Công pháp, bộ đồ, Đạo Vận, đan Bồi Nguyên | Đổi ra % (số phẳng theo tổng luật cũ), mỗi nguồn mỗi chỉ số tối đa `extra_cap` (công pháp 10, bộ đồ 6, Đạo Vận 6, đan 5; tính theo Công % tương đương × tỷ giá dòng). Cảnh giới gia trì máu, công bỏ (16:20) |
+| Công pháp, bộ đồ, Đạo Vận, đan Bồi Nguyên | Đổi ra % (số phẳng theo tổng luật cũ), mỗi nguồn mỗi chỉ số tối đa `extra_cap` (công pháp 40 từ 23/11/2026, trước 10; bộ đồ 6, Đạo Vận 6, đan 5; tính theo Công % tương đương × tỷ giá dòng). Công pháp 40: mang 1–2 cuốn cùng chỉ số luôn nhận đủ, cuốn thứ ba cùng chỉ số mới chạm trần. Cảnh giới gia trì máu, công bỏ (16:20) |
 | Linh thú, khôi lỗi | Sao + tiến hoá thành phẩm; cấp giữ, tính tới trần |
 | Pháp bảo | Giữ phẩm, giữ cấp (trần cấp pháp bảo vốn trùng trần mới) |
 | Ngọc khảm | Giữ nguyên ngọc đang khảm và cấp ngọc, chỉ đổi số theo bảng ngọc ở mục 10 |
