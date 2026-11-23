@@ -3,7 +3,7 @@
 // báo, nút sự kiện trên bảng điều khiển, tab Sự kiện). Dữ liệu từ game/referral.js; chữ người chơi chỉ gán textContent.
 import { loadRef, enterRef, pickRefGem, pendingCode, clearCode, refOn } from '../game/referral.js';
 import { every } from '../core/ticker.js';   // trang ẩn thì bỏ lượt
-import { tmCard } from './su-kien-tm.js';
+import { tmCard, tmDot } from './su-kien-tm.js';
 
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 function el(tag, cls, text) {
@@ -143,4 +143,5 @@ export function createReferral(game) {
     try { const info = await loadRef(game, true); if (info.nhap_duoc) open(false); else clearCode(); } catch { /* lần sau mở bảng thì thử lại */ }
   }, 3000);
   game.referralOn = () => refOn(game);
+  tmDot(game);   // chấm đỏ ở nút Sự kiện khi có quà sự kiện Nhập Tông Môn chờ nhận
 }
