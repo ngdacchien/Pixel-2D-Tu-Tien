@@ -68,6 +68,32 @@ Cách hiểu AI tự chọn, đã báo chủ dự án lúc bắt đầu (02:0x),
   - Túi Linh Thạch (22/11/2026 16:14): migration `20261122170000_p2d_tui_linh_thach.sql` (sinh bằng máy, có tự kiểm tra); máy chủ phòng `cloud/src/tui.js` (tin `lt` nhặt, `ltm` báo túi mới; mỗi người 0,4 giây một lần nhặt), `mang.js` `ltNhat`; máy khách `src/game/tui-lt.js` (hỏi `p2d_lt_xem` lúc vào tinh cầu và khi phòng báo túi mới, sau một quãng ngẫu nhiên kẻo cả phòng hỏi cùng lúc; trả lời tới muộn không đè túi vừa thêm, túi đã biết là hết không sống lại), vẽ ở `src/render/draw-loot.js` `drawTui`; `pvp.js` `settle` gặp nợ có `tui` thì hiện ngay và báo phòng; thư `lt_nhat` không hiện lại bảng chiến lợi phẩm (`market.js`).
   - Sửa kèm lỗi có sẵn (`src/game/player.js`): tin gục PvP từ phòng đặt máu 0, nhưng đòn PvP không đặt `invT` nên người lâu không bị quái đánh tự hồi 0,025 máu trước lúc `game.js` xét gục: thua PvP mà không gục, không về điểm hồi sinh. Nay máu 0 không tự hồi.
 
+## Cổ Thụ Ngàn Năm (23/11/2026)
+
+Chủ dự án 15:33: "ma tu điểm quá nhiều, không còn cách quay đầu nữa, đã có người xoá game… muốn điểm ma hoá giảm sẽ phải ngồi thiền dưới gốc cổ thụ,
+1 điểm sẽ mất 1 phút… mỗi một phút sẽ chia sẻ 0,5% tu vi lên cây cổ thụ, linh khí này tích luỹ ở đây để chính đạo có thể hấp thu". Bảng câu hỏi:
+"Ngừng sét, không ai đánh", "0,5% thanh tầng đang ở", "Đả tọa dưới cây, chia đều", "Giữ phần đã ngồi".
+
+- **Vòng sáng** quanh gốc Cổ Thụ Ngàn Năm ở Thiên Kiếm Tinh (tâm đo theo hình cây vẽ thật: giữa chân rễ): `data/pvp.json → server.ma.co` (tâm x, y, bán kính r đơn vị bản đồ; bản sao ở
+  `cloud/src/mang-cfg.js`). Trong vòng không ai đánh ai (người đánh hay người bị đánh đứng trong vòng thì máy chủ phòng bỏ đòn, như vòng pháp trận);
+  ma đứng trong vòng thì thiên phạt dừng, ra khỏi vòng đếm tiếp chỗ đang dở (không đếm lại từ đầu, ra vào không né được).
+- **Ma sám hối**: ngồi đả tọa trong vòng, mỗi `phut_s` (60) giây ngồi liền: −1 điểm ma, `ma.co_thu.tu_vi` (0,5%) thanh linh khí tầng đang ở gửi lên cây
+  (thiếu thì tụt một tầng như khi bị diệt), không mất Linh Thạch. Đứng dậy, ra khỏi vòng: phút chưa đủ không tính, phút đã đủ giữ. Đang sám hối thì đả tọa
+  không tự sinh linh khí. Hết điểm ma: thành người thường, khiên bật lại, lễ "Ma khí tan dưới gốc cây".
+- **Chính đạo hấp thu**: người thường ngồi đả tọa trong vòng, mỗi phút đủ thì chia đều linh khí cây đang tích, mỗi người tối đa `share` (1/2) × linh khí
+  chém quái mỗi phút của cảnh giới mình (`config.meditate.farm_h`), qua Hòm thư lý do `co_thu` (máy tự nhận ngay, số bay trên đầu, không thêm thư vào
+  Hòm thư). Đả tọa thường vẫn chạy song song. Người cờ đỏ không được chia; tu vi người cờ đỏ sám hối vẫn trừ nhưng không vào cây.
+- **Ai làm gì**: máy chủ phòng đếm phút (`cloud/src/co-thu.js`, mốc `a.coAt` / `a.coN` trong phần đính kèm kết nối), vòng an toàn ở `pvp.js`,
+  thiên phạt dừng ở `thien-phat.js`. Lõi Mang ký gửi Supabase: `p2d_ma_ghi` 'sh' (−1 điểm, nợ 'ma_sh'), máy người sám hối trả nợ `p2d_pvp_tra`
+  (trừ tu vi, cộng vào `p2d_co_thu`), `p2d_co_thu_hap` chia cho người thường, `p2d_co_thu_xem` cho máy khách vẽ (migration `20261123070000_p2d_co_thu.sql`).
+  Máy khách: `src/game/co-thu.js` (báo, lễ, nhận thư), `src/render/draw-co-thu.js` (ba vòng hạt sáng, sáng theo linh khí cây; sợi linh khí giữa gốc cây và
+  người ngồi: ma chảy lên cây, người thường chảy về người; chủ dự án 15:58 "hiệu ứng ma khí thoát ra cho vui mắt": ma đang sám hối bốc ma khí đỏ đen từ hai bên
+  vai, lên cao thì tịnh hoá thành điểm sáng trôi về cây; mỗi phút tan một điểm ma thì nổ bung rồi bị hút vào gốc, điểm cuối nổ lớn; người khác cũng thấy).
+- **Bài thử**: `tools/cloud/co-thu.test.mjs` (trong `tools/check.mjs`; phút đủ / đứng dậy / ra vòng / thiên phạt dừng không đếm lại / gom chia / phòng ngủ
+  dậy / không ai đánh ai), bài hai máy mục 5c (ma 1 điểm ngồi đủ một phút thì hết ma, đánh trong vòng không trúng). Migration chạy thử trên máy chủ thật trong
+  giao dịch huỷ ngược: ma 3 → 2, gửi trùng không trừ thêm, trả nợ trừ đúng 52 linh khí (0,5% thanh Luyện Khí tầng 9), cây +52, người Luyện Khí nhận 12
+  (trần), cây còn 40, 50 giây sau gọi lại không nhận thêm.
+
 ## Thứ tự đưa lên
 
 Áp migration TRƯỚC, rồi mới gộp (gộp `main` là Cloudflare tự đưa máy chủ phòng mới lên, GitHub Pages đưa máy khách mới). Phòng mới mà Supabase chưa có `p2d_ma_ghi` thì bấm Hóa ma chỉ báo "Ma khí chưa nhập được", không hỏng gì; máy khách mới gửi `tiem.max` mà trigger cũ chưa biết thì mỗi lần lưu bị sửa lại `tiem` (không cắm cờ), nên vẫn phải áp trước.

@@ -9,6 +9,7 @@
 // (2) bù trễ cho mục tiêu: trong lag_s giây vừa qua người kia TỪNG ở trong tầm là tính (inRange); (3) nhịp đòn nới gap_tol_s cho mạng chập chờn.
 import { PVP } from './mang-cfg.js';
 import { quyen, laMa, ganHoSo, maGuc } from './ma.js';   // hóa ma (22/11/2026): ai đánh được ai, gục thì tính điểm ma / công đức
+import { trongCo } from './co-thu.js';   // vòng sáng Cổ Thụ Ngàn Năm (23/11/2026)
 
 const pool = pw => Math.max(pw || 0, PVP.pw_min) * PVP.hp_k;
 
@@ -96,7 +97,7 @@ export async function pvpHit(room, ws, a, id) {
   const kieu = b && quyen(a, b);
   if (!kieu || Date.now() < (a.immune || 0) || Date.now() < (b.immune || 0)) return;
   const pa = room.pos.get(a.id) || a.xy, pb = room.pos.get(id) || b.xy;   // phòng vừa ngủ dậy thì quên this.pos: lấy chỗ ghi trong phần đính kèm
-  if (!pa || !pb || inSafe(a.map, pa) || inSafe(a.map, pb)) return;
+  if (!pa || !pb || inSafe(a.map, pa) || inSafe(a.map, pb) || trongCo(a.map, pa) || trongCo(a.map, pb)) return;   // vòng sáng Cổ Thụ: không ai đánh ai (23/11/2026)
   const now = Date.now(), hp = (room.php ??= new Map());
   if (!inRange(room, id, pa, pb, now)) return;
   // Nhịp: máy khách gửi cách nhau ít nhất gap_s, nhưng mạng chập chờn làm hai tin tới phòng sát nhau hơn lúc gửi; nới gap_tol_s kẻo bỏ oan.

@@ -5123,7 +5123,6 @@
 "Hôm nay đã thu đủ {n} lượt Linh Thạch ma hoá, lần này chỉ cộng điểm ma.": "You have already collected corruption Spirit Stones {n} times today; this one only adds demon points.",
 "{head}: {got} từ {name}.": "{head}: {got} from {name}.",
 "Chưa có chiến lợi phẩm từ {name}: họ có thể đã thoát game (vào lại là tự về Hòm thư của bạn) hoặc không còn Linh Thạch để rơi.": "No spoils from {name} yet: they may have left the game (it arrives in your Mailbox once they log back in) or have no Spirit Stones left to drop.",
-"Thiên Kiếm Tinh không dung ma khí: cứ {s} giây một đạo thiên phạt, đạo sau nặng hơn đạo trước. Rời khỏi đây!": "Heavenly Sword Star tolerates no demon qi: a bolt of heavenly punishment every {s} seconds, each heavier than the last. Leave now!",
 "Ma khí bị Thiên Kiếm Tinh đẩy đi: hồn bạn trôi tới {name}.": "Heavenly Sword Star drives the demon qi away: your soul drifts to {name}.",
 "Hồn ma trôi tới {name}": "A demon soul drifts to {name}",
 "Thiên phạt đánh tan thân ma. Điểm ma còn {n}.": "Heavenly punishment shatters your demon form. Demon points left: {n}.",
@@ -5163,5 +5162,16 @@
 "Chỉ đi tới được trong tinh cầu.": "You can only walk to places on a planet.",
 "Đang đi tới {name}. Đẩy cần điều khiển là dừng.": "Walking to {name}. Move the joystick to stop.",
 "Đã tới {name}.": "Arrived at {name}.",
-"Không tìm được đường tới chỗ đó.": "No path to that spot."
+"Không tìm được đường tới chỗ đó.": "No path to that spot.",
+"Thiên Kiếm Tinh không dung ma khí: cứ {s} giây một đạo thiên phạt, đạo sau nặng hơn đạo trước. Rời khỏi đây, hoặc tới ngồi dưới Cổ Thụ Ngàn Năm mà sám hối.": "Heavenly Sword Star tolerates no demon qi: a bolt of heavenly punishment every {s} seconds, each heavier than the last. Leave now, or go sit beneath the Thousand-Year Ancient Tree and repent.",
+"Vòng sáng Cổ Thụ Ngàn Năm: ở đây không ai đánh được ai. Ngồi đả tọa để hấp thu linh khí cây đang giữ ({lk}).": "Ring of the Thousand-Year Ancient Tree: no one can fight here. Meditate to absorb the qi the tree holds ({lk}).",
+"Cổ Thụ Ngàn Năm che chở cả kẻ lạc đường: thiên phạt dừng, không ai đánh được ai. Ngồi đả tọa để sám hối, mỗi phút tan một điểm ma khí.": "The Thousand-Year Ancient Tree shelters even the lost: heavenly punishment stops and no one can fight. Meditate to repent; each minute dissolves one demon point.",
+"Rời vòng sáng Cổ Thụ.": "Left the Ancient Tree's ring.",
+"Đả tọa dưới Cổ Thụ: mỗi phút chia nhau linh khí cây đang giữ ({lk}).": "Meditating under the Ancient Tree: each minute, everyone here shares the qi it holds ({lk}).",
+"Sám hối dưới Cổ Thụ: còn {n} điểm ma, khoảng {p} phút. Mỗi phút gửi một phần tu vi lên cây. Đứng dậy vẫn giữ phần đã ngồi.": "Repenting under the Ancient Tree: {n} demon points left, about {p} minutes. Each minute gives part of your cultivation to the tree. Standing up keeps the minutes already sat.",
+"Ma khí còn {n}": "Demon qi left: {n}",
+"Ma khí tan dưới gốc cây.": "The demon qi dissolves beneath the tree.",
+"Trấn Ma Kỷ chép: một người đã quay về.": "The Demon-Sealing Chronicle records: one has come back.",
+"linh khí Cổ Thụ": "Ancient Tree qi",
+"Tu vi gửi lên Cổ Thụ, tụt xuống {canh}": "Cultivation given to the Ancient Tree, fell to {canh}"
 }

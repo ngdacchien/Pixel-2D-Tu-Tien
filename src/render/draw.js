@@ -33,6 +33,7 @@ import { drawUltFx } from './draw-ult.js';
 import { drawMobSprite, drawRivalSprite, drawCorpse, corpseLife } from './draw-mob-sprite.js';
 import { drawMobBar, rankOf } from './draw-mob-bar.js';
 import { drawLoot, drawQuestPickups } from './draw-loot.js';
+import { drawCoThu, drawCoThuTren } from './draw-co-thu.js';
 import { ring, disc } from './pixel-shapes.js';
 import { drawFlyWeapon } from './draw-flyweapon.js'; import { theoEnts } from '../game/others-theo.js';
 import { drawNpcSprite } from './draw-npc-sprite.js';
@@ -232,6 +233,7 @@ export function drawWorld(game, screen, t) {
     ctx.globalAlpha = 0.6; ring(ctx, z.x, z.y, z.radius, z.color, z.t * 3, z.t * 3 + Math.PI * 1.5); ctx.globalAlpha = 1;
   }
   drawPxGround(ctx, game); drawAim(ctx, game);   // hiệu ứng chiêu điểm ảnh lớp dưới chân (vfx/draw-pfx.js); giữ / kéo nút chiêu: khung đúng hình và tầm của chiêu trên mặt đất
+  drawCoThu(ctx, game, t);   // vòng sáng linh khí quanh gốc Cổ Thụ Ngàn Năm (draw-co-thu.js)
   drawSongTu(ctx, game, t);
   if (game.corpses?.length) game.corpses = game.corpses.filter(c => game.time - c.t0 - (c.wait || 0) <= corpseLife(game));
   drawDen(ctx, game, t);   // đèn trang trí trên đất: đuốc, đèn đá, đá tím, bí ngô (draw-den.js)
@@ -250,6 +252,7 @@ export function drawWorld(game, screen, t) {
   drawStoryFx(ctx, game);   // dàn cảnh truyện: bàn tay ma khí (draw-story-fx.js)
   drawDowns(ctx, game);   // lượt gục: khung ngã nhạt dần, hồn bay lên (draw-act-fx.js)
   drawLoot(ctx, game, t);   // đồ rơi: viên ngọc thoi pixel theo màu độ hiếm
+  drawCoThuTren(ctx, game, t);   // ma khí bốc lên, nổ bung khi tan một điểm ma dưới Cổ Thụ (draw-co-thu.js)
   drawBullets(ctx, game, t);
   drawStrikeFalls(ctx, game);
   drawFx(ctx, game); drawAmbient(ctx, game, screen.viewRect(), t);   // lá rơi, bướm, cá quẫy, tàn lửa (draw-ambient.js)
