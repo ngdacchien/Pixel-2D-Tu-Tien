@@ -3,6 +3,7 @@
 // Lò mua ở NPC bán lò (data/cave.json → lo.npc), đều phẩm Phàm, chỉ nâng phẩm. Luật ở src/game/lo-dan.js. st.ldSel: mã lò đang chọn xem.
 import { el } from './bag-detail.js';
 import { loOf, loSpr, loTen, datLo, nangLo, upCost } from '../game/lo-dan.js';
+import { hoiNho } from './hoi-nho.js';
 import { coins } from '../game/shop.js';
 
 const vn = n => Math.floor(n || 0).toLocaleString('vi-VN');
@@ -19,9 +20,9 @@ export async function askNang(game, lo, refresh) {
   const D = game.data, s = game.save, T = D.cave.lo.text, g = upCost(game, lo);
   if (!g) { game.toast(T.maxed, 1.8); return; }
   const name = loTen(game, lo), next = rar(D, lo.ph + 1).name;
-  const ok = await game.dialog.choose(T.upto.replace('{name}', name).replace('{ph}', next).replace('{lt}', vn(g.lt)).replace('{tt}', vn(g.tt)), [
-    { id: 'ok', label: T.up, desc: `${vn(g.lt)} Linh Thạch · ${vn(g.tt)} Tinh Thiết (đang có ${vn(coins(s))} · ${vn(s.mats?.['tinh-thiet'])})`, color: '#f2c94c' },
-    { id: 'thoi', label: 'Thôi', desc: '' }]);
+  const ok = await hoiNho(T.upto.replace('{name}', name).replace('{ph}', next).replace('{lt}', vn(g.lt)).replace('{tt}', vn(g.tt)), [
+    { id: 'ok', label: T.up, desc: `${vn(g.lt)} Linh Thạch · ${vn(g.tt)} Tinh Thiết (đang có ${vn(coins(s))} · ${vn(s.mats?.['tinh-thiet'])})`, gold: true },
+    { id: 'thoi', label: 'Thôi', nho: true }]);   // hộp nhỏ khung bạc nổi trên bảng (hộp thoại chung nằm dưới bảng: 23/11/2026 14:35 "Nâng phẩm lò cũng bị ẩn")
   if (ok !== 'ok') return;
   const r = await nangLo(game, lo.id);
   if (r.lo) { game.sfx?.('levelup'); game.toast(T.upok.replace('{name}', name).replace('{ph}', next), 2); }

@@ -65,7 +65,7 @@ export function tpNhat(game, w) {
   if (now - st.last > S.cua_so || st.k >= ds.length) st.k = 0;
   const i = st.k, id = ds[i];
   st.k = (i + 1) % ds.length; st.last = now;
-  return { i, id, ra: id !== 'chem' && !(w?.attack === 'shot' && i < 3) };
+  return { i, id, ra: id !== 'chem' && !(w?.attack === 'shot' && i < 3), cuoi: i === ds.length - 1 };   // cuoi: nhát cuối chuỗi, số sát thương bung vàng
 }
 
 // Ra nhát thân pháp của mình. c: { w: vũ khí, dmg: sát thương một nhát chém thường, ang: hướng, half: nửa cung chém, R: tầm chém }. Trả giây tới nhát kế.
@@ -75,7 +75,7 @@ export function tpRa(game, tp, c) {
   game.player.tp.last = game.time || 0;
   if (tp.id === 'dam') {   // đâm: vẫn là vũ khí bay lao ra (flyweapon.js), tầm xa hơn, cung hẹp; sát thương tính lúc tới nơi (player.js strike)
     const N = S.nhat[1], R = c.R * N.tam, t = startStrike(game, 'arc', c.ang, R, 0, 'dam');
-    p.hitQ = { t, ang: c.ang, half: N.goc * Math.PI / 180, w: c.w, dmg: c.dmg * N.mul, move: 'dam', R };
+    p.hitQ = { t, ang: c.ang, half: N.goc * Math.PI / 180, w: c.w, dmg: c.dmg * N.mul, move: 'dam', R, nhat: tp.i, cuoi: tp.cuoi };
     tao(game, 'dam', p, game.hoSo, c.ang, true, { R });
     phat(game, 'hu-tp-dam', Math.cos(c.ang), Math.sin(c.ang));
     return c.w.cooldown;
@@ -83,7 +83,7 @@ export function tpRa(game, tp, c) {
   const d = tp.id === 'xuyen' ? S.nhat[2] : S.thuc[tp.id], fl = game.save?.flags;
   if (tp.i >= 3 && fl && !fl['tp-nhac']) { fl['tp-nhac'] = true; game.toast?.(S.text.nhac, 6); }   // lần đầu ra thức khảm: Hệ Thống chỉ chỗ đổi thức (một lần)
   startStrike(game, 'arc', c.ang, c.R, c.half);   // người ra động tác đánh của mình (khung đánh của nhân vật), vũ khí bay thì giấu đi làm thức
-  const I = tao(game, tp.id, p, game.hoSo, c.ang, true, { dmg: c.dmg, R: c.R, tg: c.target });
+  const I = tao(game, tp.id, p, game.hoSo, c.ang, true, { dmg: c.dmg, R: c.R, tg: c.target, nhat: tp.i, cuoi: tp.cuoi });
   if (!I) return c.w.cooldown;
   p.tpAn = I;
   phat(game, 'hu-tp-' + tp.id, Math.cos(c.ang), Math.sin(c.ang));
@@ -126,7 +126,7 @@ function tao(game, kind, e, h, dir, own, c = {}) {
   if (!own && (!p || Math.hypot(e.x - p.x, e.y - p.y) > 330 || (game.tpFx || []).filter(I => !I.own).length >= (perf() ? 3 : 8))) return null;   // người khác ở xa ngoài màn, hay đã đủ màn diễn của người khác: thôi vẽ (máy yếu ít hơn)
   const he = h?.element || e.element || (own ? game.save?.element : null), el = game.data.elements[he]?.color || '#bff4ff';
   const I = { kind, d, own, demo: !!c.demo, e, h, map: game.map?.id, x: e.x, y: e.y - 8, dir, ca: Math.cos(dir), sa: Math.sin(dir), t: 0, T: 1, an: d.an || 0,
-    el, mau: d.mau || el, dmg: c.dmg || 0, R: c.R || 36, tg0: c.tg || null, hat: [], seed: (Math.random() * 1e9) | 0,
+    el, mau: d.mau || el, dmg: c.dmg || 0, R: c.R || 36, tg0: c.tg || null, hat: [], seed: (Math.random() * 1e9) | 0, nhat: c.nhat, cuoi: !!c.cuoi,
     lon: ['cung', 'dan'].includes(h?.vkl || (own ? game.save?.weapon : '')) ? 0.6 : 1 };   // lon: cung, đàn hoá lớn ít hơn kiếm (cây cung khổng lồ cắm đất trông thô)
   H.bat(game, I);
   (game.tpFx ??= []).push(I);

@@ -33,7 +33,7 @@ import { checkUnlocks } from './skills.js';
 import { layerUp } from './len-tang.js';
 import { ensureTech, techDrop, gainTechExp, learnTech } from './techniques.js';
 import { createTribulation } from './tribulation.js';
-import { ensureCave, matDrop } from './cave.js';
+import { ensureCave, matDrop, viTriVao } from './cave.js';
 import { ensureDaily, dailyEvent, dailyKill } from './daily.js';
 import { updateDuel, duelFail, duelGoal } from './duel.js';
 import { pilotDialog, pilotDied } from './pilot.js';
@@ -292,7 +292,7 @@ export function createGame(data, screen, input, ui, audio) {
     game.story = createStory(game);
     game.trib = createTribulation(game);
     game.checkUnlocks = () => checkUnlocks(game);
-    loadMap(game.save.map, game.save.spawn);
+    viTriVao(game, loadMap);   // chỗ vừa thoát trên máy này nếu có (src/game/vi-tri.js), không thì chỗ mặc định
     game.refreshStats(); game.player.hp = game.player.maxHp;
     game.checkUnlocks(); // bản lưu cũ: ghi nhận chiêu đã có, không báo
     if (game.pendingTech) { learnTech(game, game.pendingTech); game.pendingTech = null; }

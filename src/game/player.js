@@ -24,6 +24,7 @@ import { drawKiemKhi } from '../render/draw-kiem-khi.js';
 import { dailyEvent } from './daily.js';
 import { autoStep } from './auto.js';
 import { pilotStep } from './pilot.js';
+import { diToiStep } from './di-toi.js';   // chạm bản đồ tinh cầu: tự đi tới chỗ đó (23/11/2026)
 import { noteQi } from './eta.js';
 import { pilotOpt } from './pilotopt.js';
 import { medPerSec } from './da-toa.js';
@@ -98,7 +99,7 @@ function swing(game) {
   const tp = tpNhat(game, w);   // Thân pháp (src/game/than-phap.js): nhát thứ mấy của chuỗi liên hoàn; nhát đâm, xuyên, hai ô khảm do tệp đó ra đòn
   if (tp?.ra) return tpRa(game, tp, { w, dmg, ang, half, R: shot ? w.range : reachW(game, w), target });
   const t = startStrike(game, shot ? 'shot' : 'arc', ang, shot ? w.range : reachW(game, w), half);   // chém: vũ khí bay tới đúng tầm vệt chém (chủ dự án 16/11/2026 23:35)
-  p.hitQ = { t, ang, half, w, dmg, move: p.fw.act.move };
+  p.hitQ = { t, ang, half, w, dmg, move: p.fw.act.move, nhat: tp?.i, cuoi: tp?.cuoi };   // nhat: số sát thương đổi màu theo nhát chuỗi Thân pháp (so-nay.js)
   p.swingT = 0.18;
   if (!shot) game.sfx('swing', 0.8);   // tiếng vút lúc vũ khí lao ra
   return w.cooldown;
@@ -129,7 +130,7 @@ function strike(game, q) {
   const p = game.player, w = q.w, ca = Math.cos(q.ang), sa = Math.sin(q.ang);
   if (q.move === 'ban') {   // đàn, cung: đạn bay ra từ vũ khí trước mặt
     const o = weaponPoint(game);
-    shoot(game, { from: 'player', x: o.x, y: o.y, vx: ca * w.speed, vy: sa * w.speed, r: w.radius, dmg: q.dmg, pierce: !!w.pierce, color: w.color, life: w.range / w.speed, fx: w.fx, normal: true });
+    shoot(game, { from: 'player', x: o.x, y: o.y, vx: ca * w.speed, vy: sa * w.speed, r: w.radius, dmg: q.dmg, pierce: !!w.pierce, color: w.color, life: w.range / w.speed, fx: w.fx, normal: true, nhat: q.nhat, cuoi: q.cuoi });
     game.sfx('shoot', 0.6);
     return;
   }
@@ -147,7 +148,7 @@ function strike(game, q) {
     if (d > R + m.r) continue;
     let da = Math.atan2(m.y - p.y, m.x - p.x) - q.ang;
     da = Math.atan2(Math.sin(da), Math.cos(da));
-    if (Math.abs(da) <= q.half || d < m.r + p.r + 2) { hitMob(game, m, q.dmg, { color: w.color, normal: true }); any = true; }
+    if (Math.abs(da) <= q.half || d < m.r + p.r + 2) { hitMob(game, m, q.dmg, { color: w.color, normal: true, nhat: q.nhat, cuoi: q.cuoi }); any = true; }
   }
   if (any) comboSwing(game);   // Liên Kích: mỗi nhát trúng tính một (src/game/juice.js, combo-moc.js)
 }
@@ -179,7 +180,7 @@ export function updatePlayer(game, dt) {
   if (p.kd) kdHold(game, inp);   // nghi lễ kết đan (ket-dan.js): ngồi yên, chỉ nút Đan còn dùng được
   const drift = updateFly(game, dt) || !!p.kd;   // nút Bay (src/game/fly.js): trừ linh lực, tự đáp; đang trôi vào bờ để đáp thì bỏ đi lại
   const mv = p.flying ? (dx, dy) => flyMove(game, dx, dy) : (dx, dy) => game.map.move(p, dx, dy);
-  const auto = game.pilot ? pilotStep(game, inp.axis(), dt) : autoStep(game, inp.axis(), dt), ax = drift ? { x: 0, y: 0 } : auto.ax;
+  const auto = diToiStep(game, inp.axis(), dt) || (game.pilot ? pilotStep(game, inp.axis(), dt) : autoStep(game, inp.axis(), dt)), ax = drift ? { x: 0, y: 0 } : auto.ax;   // đang đi tới chỗ chạm trên bản đồ: Tự hành / Tự đánh nhường
   p.moving = Math.hypot(ax.x, ax.y) > 0.1;
   // Lướt né: nút riêng, bất tử trong lúc lướt
   p.dashCd = (p.dashCd || 0) - dt;
