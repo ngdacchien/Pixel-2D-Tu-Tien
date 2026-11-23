@@ -128,7 +128,10 @@ export function sumStats(H, realm, list, avg = false, add = null) {
   // Dòng + chỉ số chính %: càng dồn càng ít thêm (như hyp của plunworld): x × M / (x + M), không bao giờ vượt M.
   // H.soft[k] = M; thiếu thì dùng trần cứng H.cap[k]. Ngọc có trần riêng, cộng ngoài.
   const soft = (k, x) => { const m = H.soft?.[k]; return Math.min(m ? x * m / (x + m) : x, H.cap?.[k] ?? 999); };   // càng dồn càng ít thêm, và không quá trần cứng
-  const cap = k => soft(k, (L[k] || 0) + (main[k] || 0)) + gem(k) + (add?.pct?.[k] || 0);
+  // tran[k]: phần dòng + chỉ số chính của k đã chạm trần cứng, thêm dòng k không cộng gì nữa (chủ dự án 23/11/2026: hiện chữ "trần" cho người
+  // chơi thấy; người chơi đổi giày Giảm hồi chiêu 25% ↔ 27% không thấy đổi). Ngọc, công pháp, bộ, Đạo Vận vẫn cộng ngoài trần này.
+  const tran = {};
+  const cap = k => { const v = soft(k, (L[k] || 0) + (main[k] || 0)); if (H.cap?.[k] != null && v >= H.cap[k] - 1e-6) tran[k] = H.cap[k]; return v + gem(k) + (add?.pct?.[k] || 0); };
   const s = {
     hp: Math.round((B.hp * g + (main.hp || 0)) * (1 + cap('hp_pct') / 100)),
     atk: Math.round((B.atk * g + (main.atk || 0)) * (1 + cap('atk_pct') / 100)),
@@ -136,6 +139,7 @@ export function sumStats(H, realm, list, avg = false, add = null) {
     crit: B.crit + cap('crit'), cd: cap('crit_dmg'), cdr: cap('cdr'), ls: cap('lifesteal'), thorns: cap('thorns'),
   };
   s.spd = B.spd * tempo(H, s.cdr);
+  s.tran = tran;
   return s;
 }
 

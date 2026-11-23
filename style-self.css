@@ -46,6 +46,10 @@ body .sv.panel::before, body .sv.panel::after { display: none !important; }
 .sv-row i { font-style: normal; text-align: center; }
 .sv-row span { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sv-row b { color: var(--ink); }
+.sv-row b:has(.sv-tran) { color: #ffd27a; position: relative; }   /* chỉ số đã chạm trần (src/ui/tran-chu.js): số vàng, chữ "trần" nhỏ */
+.sv-row b .sv-tran { margin-left: 3px; padding: 0 2px; border-radius: 2px; background: rgba(255, 200, 90, .18); color: #ffd27a; font-size: .85em; font-weight: 700; }
+.sv-grid .sv-row b .sv-tran { position: absolute; right: -1px; top: -3px; margin: 0; padding: 0 1px; font-size: 5px; line-height: 5.5px; background: rgba(40, 26, 6, .85); }   /* thẻ nhỏ: chữ nổi trên số, không chiếm chỗ tên chỉ số */
+.d-line.d-tran { color: #ffd27a; font-size: 11px; }
 .sv-row.c-hp i { color: #ff6b6b; } .sv-row.c-atk i { color: #ffc94a; } .sv-row.c-def i { color: #6ab8ff; } .sv-row.c-spd i { color: #7ae0a0; }
 .sv-row.c-cr i { color: #ff9a3a; } .sv-row.c-mp i { color: #b38aff; }
 

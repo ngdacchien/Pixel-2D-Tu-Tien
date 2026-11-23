@@ -150,6 +150,7 @@
     }
   },
   "_nhan": "Nhãn loại quái trên đầu (chủ dự án 16/11/2026 16:04: \"gắn chữ lên trên quái, thêm màu làm điểm nhấn để người chơi dễ nhận diện boss, tinh anh hay quái thường\"). Quái thường không nhãn. Màu theo thang màu dòng của game: lam, tím, cam, đỏ. Vai trò lấy từ bảng mobs bên dưới; quái boss chưa có trong bảng coi là Boss. big: chữ to hơn chữ lực chiến bao nhiêu; glow: độ đậm quầng màu dưới chân (src/render/draw.js).",
+  "tran_chu": {"_note": "Chữ trần (chủ dự án 23/11/2026, src/ui/tran-chu.js): nhan cạnh số chỉ số đã chạm trần ở bảng Nhân vật; mon dòng nhắc trong tấm chi tiết món có dòng chỉ số đó.", "nhan": "trần", "mon": "{ten} đang chạm trần {cap}%: thêm dòng này không mạnh hơn."},
   "ten": {
     "atk_pct": "Công",
     "hp_pct": "Sinh lực",
