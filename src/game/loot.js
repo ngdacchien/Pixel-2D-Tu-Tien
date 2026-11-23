@@ -54,7 +54,7 @@ export function updateLoot(game, dt) {
     const pull = (p.flying && pd < (C?.fly_pull || 160)) || (pd < (C?.stuck_pull || 48) && game.map?.blocked?.(l.x, l.y, 2));
     if (C?.walk && !pull) { if (pd < C.pick && (!l.nl || nlOk(game))) { l.taken = true; take(game, l); } continue; }   // chạy qua mới nhặt
     const dx = p.x - l.x, dy = p.y - 6 - l.y, d = Math.hypot(dx, dy), s = Math.min(d, (120 + l.t * 200) * dt);
-    l.x += dx / d * s; l.y += dy / d * s;
+    if (d > 0) { l.x += dx / d * s; l.y += dy / d * s; }   // món đã nằm đúng chân (d = 0): 0/0 thành NaN, món nguyên liệu chưa nhặt được kẹt NaN làm vỡ khung vẽ (p2d_loi 22–23/11/2026: createLinearGradient non-finite)
     if (l.nl && d < 24 && !nlOk(game)) continue;   // nguyên liệu rơi bên đường: đủ phần giờ này thì nằm yên
     if (d < 6) { l.taken = true; take(game, l); }
   }
