@@ -17,11 +17,13 @@ import { khState, khRebuild } from './khai-hoang.js';   // bài thử quái chun
 import { tpDien } from './than-phap.js';   // bài thử hai máy: A diễn một thức Thân pháp, máy B phải thấy
 import { tranCua, trongTran, batDauTruyen } from './truyen-tong.js';   // bài thử pháp trận truyền tống (tools/kiem/truyen-tong.thu.mjs)
 import { guideTarget } from './guide.js';   // bài thử pháp trận: truyện bảo sang tinh cầu khác thì mũi tên trỏ trận
+import { docBang, phongHaoNguoi, phongHaoToi } from './phong-hao.js';   // bài thử hai máy: phong hào người khác trước tên (bảng xếp hạng giả)
 
 export function mocThu() {
   const q = new URLSearchParams(location.search);
   if (!q.has('thu')) return;
   window.__thu = { togglePilot, dropLoot, updateLoot, phat, kiepWave, dien, cacHieuUng, demXem, hoSoCuaToi, epHoSo, togglePvp, hoaMa, hitMob, khState, khRebuild, tpDien, tranCua, trongTran, batDauTruyen, guideTarget,
+    phongHaoThu: (luc, ma) => { window.__game.phongHao = { luc: docBang(luc), ma: docBang(ma) }; }, phongHaoNguoi, phongHaoToi,
     veNhan: (ctx, game, o) => drawNameShield(ctx, game, o, 20, 1, '#000', '#fff') };
   // ?thu=1&phong=<mã>: khách này vào phòng người chơi như người đã đăng nhập, mang mã và tên thử (bài thử hai máy tools/hai-may.mjs dựng
   // phòng giả trong máy bằng đúng mã cloud/src/phong.js). Vé gửi đi là chính mã thử nên máy chủ phòng thật từ chối: không thêm quyền gì.

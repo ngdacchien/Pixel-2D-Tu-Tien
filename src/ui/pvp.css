@@ -27,6 +27,9 @@
    (tools/art/dau_lau.py), số cạnh đầu lâu là điểm ma (số lần còn phải chết). Nút Hóa ma đỏ sẫm; bảng luật hóa ma viền đỏ. */
 .pvp-tag em { font: 800 7px/1 var(--f-body); font-style: normal; color: #ff6a7a; }
 .pvp-tag em:empty { display: none; }
+.pvp-tag s { text-decoration: none; margin-right: 3px; font-weight: 800; }   /* phong hào trước tên (src/game/phong-hao.js): màu theo bậc */
+.pvp-tag s:empty { display: none; }
+.pvp-tag s.sang { text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000, 0 0 5px currentColor; }   /* bậc Tôn, Đế, Tổ phát sáng (giữ viền mực) */
 .pvp-tag.ma { color: #ff3344; }
 .pvp-tag.ma b { background-image: url("../../assets/art/ui-k-dau-lau.png"); image-rendering: pixelated; filter: drop-shadow(0 0 2px rgba(255, 40, 60, .85)); }
 .pvp-tag.ma .pvp-hp { background: #6a1e2a; }

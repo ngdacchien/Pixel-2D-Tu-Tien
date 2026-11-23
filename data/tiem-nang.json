@@ -207,12 +207,12 @@
   }
  },
  "text": {
-  "title": "Tiềm năng",
+  "title": "Huyết mạch",
   "chua": "Cây Thế Giới chưa gọi tên huyết mạch của bạn. Hãy thức tỉnh linh căn trước.",
   "goc": "Trời cho",
   "thien_phu": "Thiên phú",
   "khoa": "Huyết mạch đã định. Muốn đổi tộc phải qua nghi lễ, hiện chưa mở.",
-  "diem": "Điểm tiềm năng",
+  "diem": "Điểm huyết mạch",
   "con": "Còn {a} / {b} điểm",
   "nguon": "Mỗi lần đột phá một đại cảnh giới nhận {n} điểm.",
   "chua_diem": "Đột phá Trúc Cơ sẽ có {n} điểm đầu tiên.",
@@ -224,8 +224,8 @@
   "tay_hoi": "Thu hết điểm đã cộng về để chia lại?",
   "tay_ok": "Đã thu điểm về. Chia lại nhé.",
   "thieu_ls": "Không đủ Linh Thạch",
-  "moi": "Có {n} điểm tiềm năng chưa dùng. Mở Túi đồ → Tiềm năng để cộng.",
-  "len": "Điểm tiềm năng +{n}",
+  "moi": "Có {n} điểm huyết mạch chưa dùng. Mở Túi đồ → Huyết mạch để cộng.",
+  "len": "Điểm huyết mạch +{n}",
   "ngan": {
    "atk_pct": "Công",
    "hp_pct": "Sinh lực",

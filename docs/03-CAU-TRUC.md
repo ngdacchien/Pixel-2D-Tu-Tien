@@ -649,6 +649,27 @@ Trước đây cột `p2d_nhan_vat.luc_chien` là số máy người chơi tự 
 - **Công tắc** `p2d_lc_cai.dung` (migration đặt TẮT): bật thì trigger `p2d_lc_dung` giữ cột `luc_chien` = số máy chủ mỗi lần lưu, `p2d_lc_ghi` đặt luôn khi tính xong (chậm tối đa một nhịp 5 phút). Tắt là về như cũ ngay. Lệch giữa `khach` và `mc` chỉ để soát, không tự khoá ai.
 - **Sửa code làm đổi cách tính Lực chiến** (stats.js, he-chien.js, items.js, tiem-nang.js…): chạy `node tools/goi-luc-chien.mjs`, commit `game.js`, rồi đưa hàm lên lại Supabase (deploy_edge_function, `verify_jwt` false, gửi `index.ts` + `game.js`). CI bước "choi-thu" chạy `KIEM=1 node tools/goi-luc-chien.mjs`: gói lại giống chữ thì đạt; khác chữ thì so KẾT QUẢ bản trong kho với bản gói mới trên khoảng 200 bản lưu mẫu (`tools/luc-chien-mau.mjs`, hạt cố định): cùng số là đạt và **giữ nguyên `game.js` trong kho** (đúng bản đang chạy trên Supabase; chữ hay đổi vì đổi tên biến khi một tệp không liên quan trong cùng cây import đổi, 23/11/2026); khác số mới báo đỏ (cách tính đã đổi: gói lại, commit, đưa hàm lên lại). Đừng chạy `node tools/goi-luc-chien.mjs` khi CI không đòi: `game.js` mới mà chưa đưa lên thì kho lệch bản đang chạy. Cả đoạn gói nằm trong một hàm `LC`, `BAN` là băm của `LC.toString()`: hàm máy chủ băm lại lúc chạy, bản chép lên lệch một ký tự là trả `sai_ban` và không tính gì; gọi `?kiem=1` (có khoá) ra băm từng dòng để so với `bamDong` trong `tools/luc-chien-bam.mjs`, tìm dòng chép sai. Đưa lên xong gọi thử một lần (`net.http_post` với khoá vault, `?thu=1`) thấy `ban` đúng, `thieu` rỗng. Thêm tệp data mới mà code tính Lực chiến đọc tới thì thêm vào `TEP` (`tools/luc-chien.test.mjs` bắt).
 
+## Phong hào (`data/status.json` → `phong_hao`, chủ dự án 23/11/2026 22:47–22:57)
+
+Chủ dự án: "danh hiệu sẽ đứng trước tên người chơi… dựa theo lực chiến trên bxh để phong hào; all ai hoá ma đều dùng phong hào của ma, còn chưa hoá ma thì sẽ dùng phong hào của chủng tộc huyết mạch"; bảng chọn "7 bậc, ai cũng có phong hào"; "cái cũ là danh hiệu, cái mới là phong hào, cái mới nằm ngay trước tên và có màu, đặc trưng thể hiện địa vị"; 22:57 "ma tộc sẽ k xét theo sức mạnh mà xét theo điểm ma khí", bảng chọn "Theo hạng BXH Ma hóa".
+
+| Việc | Nơi |
+|---|---|
+| Bậc (Tổ hạng 1, Đế 2–3, Tôn 4–10, Hoàng 11–30, Vương 31–100, Hầu 101–300, Sĩ còn lại và người chưa có trên bảng), màu, phát sáng | `phong_hao.bac` |
+| Tên đủ từng tộc × bậc (8 × 7, viết đủ để dịch đúng nguyên tên, đổi riêng được tên nghe không hay) | `phong_hao.ten` (bảy tộc của `data/tiem-nang.json` + `ma`; chưa thức tỉnh: `mac_dinh`) |
+| Tải hai bảng (Sức mạnh `bxh`, Ma hóa `bxh_ma`) mỗi `lam_moi` giây (600: bảng Sức mạnh trả cả danh sách tới 2 000 dòng; đông người thì thay bằng hàm chỉ trả mã + hạng top 300), tra hạng theo mã công khai | `src/game/phong-hao.js` (`batPhongHao` gọi ở `src/main.js`) |
+| Tộc của người khác | hồ sơ phòng `data/dong-bo.json` → `toc` (máy chủ phòng chỉ nhận mã có trong bảng tộc) |
+| Vẽ trước tên người khác | `src/render/draw-pvp-tag.js` (`drawNameShield` nhận `ph`), gọi từ `src/render/draw-nguoi.js` |
+| Tên mình (nút HTML) | `src/ui/pvp-btn.js` (span `s.pvp-ph`), kiểu ở `src/ui/pvp.css` |
+
+Luật phải giữ khi sửa:
+
+- **Hạng lấy từ bảng của máy chủ**, máy nào tự tra (`p2d_bxh_het`, `p2d_bxh2_het` trả `k` = `p2d_chat_key`, máy khách tính lại từ mã tài khoản bằng `social.js chatKey`): không ai tự khai được bậc. Tộc thì người chơi gửi qua hồ sơ phòng (chỉ đổi được chữ đầu, không đổi được bậc). Người bị gắn cờ nghi vấn trên bảng (`co`) không có phong hào; người bị khoá không có trên bảng.
+- Đang hóa ma (điểm ma do máy chủ phòng gửi > 0): tên ở `ten.ma`, bậc theo hạng bảng Ma hóa, KHÔNG theo sức mạnh. Mình vừa hóa ma / hết ma thì tải lại bảng ngay.
+- Chưa tải được bảng (khách chưa đăng nhập, mạng lỗi): không hiện phong hào; bảng nào lỗi thì giữ bản cũ.
+- Danh hiệu cũ (`status.titles`, thành tựu, top tuần) giữ nguyên, vẫn nằm TRÊN tên; tên tông môn « … » nằm giữa.
+- Thêm tộc mới: thêm hàng vào `phong_hao.ten` và bản dịch en, zh-Hant; `node tools/phong-hao.test.mjs` (trong `tools/check.mjs`) báo thiếu. Bài thử hai máy có mục "B thấy phong hào của A".
+
 ## Pháp trận truyền tống (`data/config.json` → `truyen_tong`, chủ dự án 23/11/2026 19:31)
 
 Chủ dự án: "xây thêm mỗi khu 1 pháp trận truyền tống, khi chạy vào pháp trận sẽ có nút dịch chuyển (giống kiểu nút đả toạ); sau khi ấn dịch chuyển và mở map chọn tinh cầu, sẽ tạo hiệu ứng cột sáng mờ xung quanh chọc lên trời, sau đó trong 2–5 giây thì sẽ được đưa tới tinh cầu mới (lưu ý lúc load tinh cầu mới chính là cái time trận pháp tạo hiệu ứng truyền tống, chứ không nên truyền xong mới load)". Bay bằng nút Bản đồ vẫn giữ như cũ.

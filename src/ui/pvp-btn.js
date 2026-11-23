@@ -8,6 +8,7 @@
 import { goc } from '../core/build.js';
 import { togglePvp, pvpLeft } from '../game/pvp.js';
 import { hoaMa, toiMa, toiMoi } from '../game/pvp-ma.js';
+import { phongHaoToi } from '../game/phong-hao.js';   // phong hào trước tên mình (chủ dự án 23/11/2026 22:47)
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
@@ -19,10 +20,10 @@ export function createPvpBtn(game) {
   const css = el('link'); css.rel = 'stylesheet'; css.href = goc('src/ui/pvp.css');
   document.head.append(css);
   const tag = el('button', 'pvp-tag'); tag.id = 'pvp-tag'; tag.type = 'button'; tag.hidden = true;
-  const nm = el('span'), ic = el('b'), so = el('em');   // so: điểm ma cạnh đầu lâu
+  const ph = el('s', 'pvp-ph'), nm = el('span'), ic = el('b'), so = el('em');   // ph: phong hào trước tên; so: điểm ma cạnh đầu lâu
   const hp = el('i', 'pvp-hp'), hpIn = el('u');   // thanh máu dưới tên (chủ dự án 09/11/2026 10:42)
   hp.append(hpIn);
-  tag.append(nm, ic, so, hp);
+  tag.append(ph, nm, ic, so, hp);
   document.body.append(tag);
 
   // Bảng xác nhận: một khung, hai lượt (tắt khiên / hóa ma → luật hóa ma)
@@ -64,9 +65,10 @@ export function createPvpBtn(game) {
     if (t - tf < 32) return; tf = t;   // ~30 lần/giây là đủ bám nhân vật (máy nóng, 09/11/2026)
     const p = game.player, show = !!p && !!game.online && !game.trip && !!game.save && !game.dialog?.open && (!game.uiOpen || game.uiOpen === 'pvp-ask');
     if (!show) { if (!tag.hidden) tag.hidden = true; key = ''; return; }
-    const off = !!game.pvp?.off, ma = game.pvp?.ma || 0, name = game.online?.me?.name || game.save.name || '', k = `${off}|${ma}|${name}`;
+    const off = !!game.pvp?.off, ma = game.pvp?.ma || 0, name = game.online?.me?.name || game.save.name || '', hao = phongHaoToi(game), k = `${off}|${ma}|${name}|${hao?.chu}`;
     if (k !== key) {   // hình khiên bật / tắt, đầu lâu ở pvp.css (ảnh chủ dự án 07/11/2026; đầu lâu tools/art/dau_lau.py)
       key = k; nm.textContent = name; ic.textContent = ''; so.textContent = ma > 0 ? String(ma) : '';
+      ph.textContent = hao?.chu || ''; ph.style.color = hao?.mau || ''; ph.classList.toggle('sang', !!hao?.sang);
       tag.classList.toggle('off', off); tag.classList.toggle('ma', ma > 0);
       tag.title = ma > 0 ? fill(T.ma_tag, { n: ma }) : off ? T.off : T.on;
     }

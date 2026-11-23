@@ -284,6 +284,25 @@ await A.p.evaluate(() => { window.__thu.epHoSo(null); window.__game.uiOpen = nul
   ok('Ngồi đủ một phút: B hết ma (B và A cùng thấy), không bị thiên phạt', !!het && maTruoc === 1, `B ${JSON.stringify(await B.p.evaluate(() => window.__game.pvp))}, tin tp ${tp}`);
 }
 
+// 5d. Phong hào trước tên (23/11/2026 22:47; src/game/phong-hao.js): tộc của A đi qua hồ sơ phòng, hạng tra ở bảng xếp hạng (ở đây là bảng giả
+// đặt trên máy B theo mã công khai của A): B phải thấy A là "Linh Đế"; nhãn tên của chính B (nút HTML) hiện phong hào của B
+{
+  await A.p.evaluate(() => window.__thu.epHoSo({ toc: 'linh' }));
+  const toi = !!(await cho(async () => (await thay(B, 'may-a'))?.toc === 'linh', 5000));
+  const ph = await B.p.evaluate(() => {
+    const g = window.__game, T = window.__thu, o = g.others.list.get('may-a');
+    if (!o) return null;
+    T.phongHaoNguoi(g, o, o);   // tính sẵn mã công khai của A (o.chatK) để dựng bảng giả
+    T.phongHaoThu({ top: [{ hang: 2, k: o.chatK }], toi: { hang: 120 } }, { top: [] });
+    return { a: T.phongHaoNguoi(g, o, o)?.chu || null, mong: g.data.status.phong_hao.ten.linh[1], b: T.phongHaoToi(g)?.chu || null };   // mong: tên bậc 2 của Linh tộc (đã dịch theo ngôn ngữ máy)
+  });
+  ok('Tộc của A (phong hào) tới B qua hồ sơ phòng', toi);
+  ok('B thấy phong hào của A theo hạng bảng (Linh tộc hạng 2: Linh Đế)', !!ph?.a && ph.a === ph.mong, `B thấy: ${ph?.a}, đúng là: ${ph?.mong}`);
+  const nhan = await cho(async () => { const t = await B.p.evaluate(() => document.querySelector('#pvp-tag s')?.textContent || ''); return t === ph?.b ? t : null; }, 3000);
+  ok('Nhãn tên của B hiện phong hào của B', !!ph?.b && nhan === ph.b, `phong hào ${ph?.b}, nhãn "${nhan ?? await B.p.evaluate(() => document.querySelector('#pvp-tag s')?.textContent)}"`);
+  await A.p.evaluate(() => window.__thu.epHoSo(null));
+}
+
 // 6. Rời tinh cầu: C đóng thì A, B không còn thấy C
 await C.dong();
 ok('C rời thì A không còn thấy C', !!(await cho(async () => !(await thay(A, 'may-c')), 4000)));

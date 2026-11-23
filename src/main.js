@@ -88,6 +88,7 @@ import { createFarmTeamPanel } from './ui/farm-team-panel.js';
 import { createPhapBaoPanel } from './ui/phap-bao-panel.js';
 import { createMangPanel } from './ui/mang-panel.js';
 import { createPvpBtn } from './ui/pvp-btn.js';
+import { batPhongHao } from './game/phong-hao.js';   // phong hào trước tên: tải bảng Sức mạnh, Ma hóa để tra hạng (data/status.json → phong_hao)
 import { createOtherMenu } from './ui/other-menu.js';
 import { createDuelBtn } from './ui/duel-btn.js';
 import { createSapXep } from './ui/sap-xep.js';
@@ -152,6 +153,7 @@ async function boot() {
   createOtherMenu(game);   // chạm người chơi khác: Trò chuyện / Xem thông tin / Kết bạn
   game.dialog.iconOf = (k, size) => (k.startsWith('gem:') ? gemIcon(game, k.slice(4), size) : spriteIcon(game, k, 0, size, 'mt-ico', true));   // hình món ở lưới quầy bán (ui/dialog.js)
   createPvpBtn(game);   // nút Bảo vệ PvP ở Ngoại Vực Vết Nứt (data/pvp.json)
+  batPhongHao(game);
   createMangPanel(game);   // bảng boss thế giới Cửu Đầu Thôn Thiên Mãng bên phải (data/thien-mang.json)
   createPhapBaoPanel(game);   // Hệ Pháp Bảo Luyện Chế: game.openPhapBao mở Trang bị → Pháp bảo (src/ui/self-pb-page.js)
   createFarmTeamPanel(game);   // tổ đội farm ngoài thế giới mở: danh sách đội trên tinh cầu, thưởng +10% mỗi đồng đội cùng chỗ (data/doi-farm.json)

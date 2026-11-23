@@ -35,6 +35,7 @@ import { drawPerson, INK } from './draw-person.js';
 import { drawMaKhi } from './draw-ma.js';
 import { drawMaKhiNgoi } from './draw-co-thu.js';   // ma sám hối dưới Cổ Thụ: ma khí bốc lên (vẽ trước tên)
 import { maCua, toiMa } from '../game/pvp-ma.js';   // hóa ma: điểm ma của mình ở game.pvp (không phải bản lưu), của người khác ở hồ sơ phòng
+import { phongHaoNguoi } from '../game/phong-hao.js';   // phong hào trước tên (hạng bảng Sức mạnh + tộc huyết mạch / Ma)
 
 export function drawNguoi(ctx, game, e, h, t) {
   const toi = e === game.player, D = game.data;
@@ -77,7 +78,7 @@ export function drawNguoi(ctx, game, e, h, t) {
   if (!toi) {   // tên + hình khiên PvP (draw-pvp-tag.js); tắt khiên thì tên đỏ, kèm thanh máu PvP khi vừa trúng đòn; danh hiệu nằm TRÊN tên (18/11/2026 09:49)
     const q = textQ(game, 6), ny = e.y - (e.top || 22) - 3;
     ctx.font = `bold ${6 * q}px system-ui`; ctx.textAlign = 'center'; ctx.lineWidth = 2 * q; ctx.strokeStyle = INK;
-    drawNameShield(ctx, game, e, ny, q, INK, ma ? '#ff3344' : e.bm && toiMa(game) ? '#8c8c9a' : e.pk ? '#ff5a5a' : el);   // mình là ma: người mới được che hiện tên xám (không đánh được)
+    drawNameShield(ctx, game, e, ny, q, INK, ma ? '#ff3344' : e.bm && toiMa(game) ? '#8c8c9a' : e.pk ? '#ff5a5a' : el, phongHaoNguoi(game, e, h));   // mình là ma: người mới được che hiện tên xám (không đánh được)
     if (e.pvpR < 1 && game.time - (e.pvpAt || 0) < 10) {   // vừa trúng đòn PvP (cả người còn khiên bị ma đánh): thanh máu; ma: ruột đen trên rãnh đỏ sẫm (chủ dự án 02:20)
       ctx.fillStyle = ma ? '#6a1e2a' : INK; ctx.fillRect(e.x - 10, ny + 1.5, 20, 2.5); ctx.fillStyle = ma ? '#050507' : '#ff5a5a'; ctx.fillRect(e.x - 10, ny + 1.5, 20 * Math.max(0, e.pvpR), 2.5);
     }

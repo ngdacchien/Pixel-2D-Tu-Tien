@@ -3,6 +3,8 @@
 Chủ dự án 21/11/2026 17:23: "trc mắt là kỹ năng và tiềm năng". Làm trên nhánh `tran-ma-ky`, máy tạm, **chưa đẩy lên GitHub, chưa đổi máy chủ**.
 Phần này nói thiết kế đã chốt, số đang dùng, chỗ code, việc còn chờ chủ dự án. Quyết định và lời gốc ghi ở `CLAUDE.md`.
 
+**Đổi tên 23/11/2026 22:47** (chủ dự án: "đổi cái chữ tiềm năng trong game thành huyết mạch đi"): người chơi thấy mục **Huyết mạch**, **điểm huyết mạch** (data/tiem-nang.json → text, Túi đồ → Huyết mạch, nhật ký Linh Thạch "Tẩy điểm huyết mạch"). Tên trong code, bản lưu (`save.tiem`), máy chủ (`p2d_tiem_*`), tên tệp giữ chữ `tiem` / Tiềm năng, không đổi. Câu đùa của Hệ Thống "ký chủ có chút tiềm năng" (nhiệm vụ tầng 7) là nghĩa thường, giữ. Tộc huyết mạch cũng là chữ đầu của **phong hào** trước tên (`docs/03-CAU-TRUC.md` mục "Phong hào").
+
 ## 1. Lời chủ dự án
 
 - 17:23: "Tiềm năng là có thể lựa chọn khởi đầu random vài chỉ số cơ bản, mà trong đó random sẽ có ngẫu nhiên chọn đc tộc. Linh tộc, cổ tộc. Thần tộc yêu tộc hư tộc, nhân tộc, tiên tộc vân vân, và mỗi tộc sẽ có chỉ số random khác nhau lợi thế sức mạnh khác nhau, và sau này muốn đổi tộc sẽ phải làm 1 số nghi lễ phức tạp, hiện tại thì chưa đổi được. Và mỗi khi đột phá một đại cảnh giới đều có điểm tiềm năng để cộng thêm cho nhân vật."

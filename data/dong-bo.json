@@ -18,6 +18,7 @@
   "st": {"kieu": "chon", "gia_tri": ["bay", "toa", "guc"], "_": "đang bay / đả tọa / gục chờ hồi sinh"},
   "ri": {"kieu": "so", "dai": 2, "_": "cảnh giới (hào quang)"},
   "title": {"kieu": "ma", "bang": "status.titles", "_": "danh hiệu đang đeo"},
+  "toc": {"kieu": "ma", "bang": "tiem-nang.toc", "lay": "save.tiem.toc", "_": "tộc huyết mạch: chữ đầu phong hào trước tên (chủ dự án 23/11/2026 22:47; src/game/phong-hao.js; hạng tra ở bảng xếp hạng của máy chủ nên không tự khai được bậc)"},
   "pk": {"kieu": "co", "ai": "may-chu", "_": "đang tắt khiên PvP; máy chủ phòng giữ"},
   "ma": {"kieu": "so", "dai": 6, "ai": "may-chu", "_": "điểm ma khi đang hóa ma (data/pvp.json → ma; chữ số, không có là người thường); máy chủ phòng giữ (cloud/src/ma.js)"},
   "tong": {"kieu": "ten", "dai": 20, "ai": "may-chu", "_": "tên tông môn (góp ý #195, chủ dự án chọn kiểu A 23/11/2026): máy chủ phòng đọc từ Supabase (p2d_bang_ten_toi), không cho tự khai; vẽ « tên » giữa danh hiệu và tên"},
