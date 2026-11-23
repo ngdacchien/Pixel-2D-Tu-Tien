@@ -1385,16 +1385,16 @@
      "pickups": "hoa-tinh-thach",
      "at": [
       [
-       27,
-       41
+       45,
+       59
       ],
       [
-       39,
-       34
+       57,
+       52
       ],
       [
-       52,
-       37
+       70,
+       55
       ]
      ]
     }
@@ -1482,13 +1482,13 @@
    "goal": "Đặt thẻ tên lên bàn lễ trước cửa Hỏa Quật",
    "target_map": "dao-xich-dien",
    "target": [
-    48,
-    33
+    66,
+    51
    ],
    "until": {
     "reach": [
-     48,
-     33
+     66,
+     51
     ],
     "r": 2,
     "nut": "Đặt thẻ"
@@ -1528,8 +1528,8 @@
    "goal": "Vào Hỏa Quật, hạ Huyết Nha",
    "target_map": "dao-xich-dien",
    "target": [
-    46,
-    31
+    64,
+    49
    ],
    "until": {
     "kill": "huyet-nha-that",
@@ -1576,13 +1576,13 @@
    "goal": "Ra bàn lễ, lấy lại thẻ tên của mình",
    "target_map": "dao-xich-dien",
    "target": [
-    48,
-    33
+    66,
+    51
    ],
    "until": {
     "reach": [
-     48,
-     33
+     66,
+     51
     ],
     "r": 2,
     "nut": "Lấy lại thẻ"
@@ -1601,8 +1601,8 @@
       "toi": 0.5,
       "fx": "dom",
       "tai": [
-       47.8,
-       30.6
+       65.8,
+       48.6
       ],
       "tieng": "sparkle",
       "cho": 1.3
@@ -1896,13 +1896,13 @@
    "goal": "Đục băng, thả lưới ở hồ sau làng",
    "target_map": "dao-han-bang",
    "target": [
-    21,
-    37
+    39,
+    55
    ],
    "until": {
     "reach": [
-     21,
-     37
+     39,
+     55
     ],
     "r": 2,
     "nut": "Thả lưới"
@@ -1918,8 +1918,8 @@
       "tieng": "tp.vong_bung",
       "fx": "chuong",
       "tai": [
-       21,
-       34.8
+       39,
+       52.8
       ],
       "mau": "#9fdcff",
       "cho": 1.0
@@ -2058,13 +2058,13 @@
    "goal": "Thắp đèn ở cửa Băng Quật",
    "target_map": "dao-han-bang",
    "target": [
-    43,
-    33
+    61,
+    51
    ],
    "until": {
     "reach": [
-     43,
-     33
+     61,
+     51
     ],
     "r": 2,
     "nut": "Thắp đèn"
@@ -2083,8 +2083,8 @@
       "tieng": "sparkle",
       "fx": "vong",
       "tai": [
-       44.2,
-       32.2
+       62.2,
+       50.2
       ],
       "mau": "#ffd98a",
       "cho": 0.9
@@ -2110,8 +2110,8 @@
    "goal": "Vào Băng Quật, hạ Hàn Hồn Ma Tướng",
    "target_map": "dao-han-bang",
    "target": [
-    46,
-    31
+    64,
+    49
    ],
    "until": {
     "kill": "han-hon-ma-tuong",
@@ -2492,8 +2492,8 @@
    "goal": "Tìm trại trưởng tán tu",
    "target_map": "hac-phong-dao",
    "target": [
-    20,
-    24
+    30,
+    34
    ],
    "until": {
     "talk": "trai-truong"
@@ -2552,8 +2552,8 @@
      "canh": {
       "fx": "vong",
       "tai": [
-       17,
-       22.9
+       27,
+       32.9
       ],
       "mau": "#ffb060",
       "tieng": "anvil",
@@ -2603,8 +2603,8 @@
    "goal": "Tới cửa Hắc Phong Động",
    "target_map": "hac-phong-dao",
    "target": [
-    24,
-    16
+    34,
+    26
    ],
    "until": {
     "talk": "mac-anh"
@@ -2668,8 +2668,8 @@
    "goal": "Xin trại trưởng ít cá",
    "target_map": "hac-phong-dao",
    "target": [
-    20,
-    24
+    30,
+    34
    ],
    "until": {
     "talk": "trai-truong"
@@ -2700,13 +2700,13 @@
    "goal": "Nấu canh cá ở bếp trại",
    "target_map": "hac-phong-dao",
    "target": [
-    17,
-    23
+    27,
+    33
    ],
    "until": {
     "reach": [
-     17,
-     23
+     27,
+     33
     ],
     "r": 2,
     "nut": "Nấu canh"
@@ -2721,8 +2721,8 @@
      "canh": {
       "fx": "hoi",
       "tai": [
-       17,
-       22.7
+       27,
+       32.7
       ],
       "tieng": "brew",
       "cho": 1.6
@@ -2748,8 +2748,8 @@
    "goal": "Mang canh tới cho Mặc Ảnh",
    "target_map": "hac-phong-dao",
    "target": [
-    24,
-    16
+    34,
+    26
    ],
    "until": {
     "talk": "mac-anh"
@@ -2770,8 +2770,8 @@
      "canh": {
       "fx": "hoi",
       "tai": [
-       24.55,
-       16.1
+       34.55,
+       26.1
       ],
       "cho": 1.0
      }
@@ -2916,8 +2916,8 @@
    "goal": "Vào Hắc Phong Động, hạ Hắc Phong Ma Quân",
    "target_map": "hac-phong-dao",
    "target": [
-    25,
-    15
+    35,
+    25
    ],
    "until": {
     "kill": "hac-phong-ma-quan",
@@ -2985,8 +2985,8 @@
    "goal": "Đưa Tiểu Hỏa ra gặp Mặc Ảnh",
    "target_map": "hac-phong-dao",
    "target": [
-    24,
-    16
+    34,
+    26
    ],
    "until": {
     "talk": "mac-anh"
@@ -3316,8 +3316,8 @@
    "goal": "Gặp Ông Hái Nấm ở bìa rừng phía nam",
    "target_map": "dao-moc",
    "target": [
-    21,
-    46
+    32,
+    57
    ],
    "until": {
     "talk": "ong-hai-nam"
@@ -3348,24 +3348,24 @@
      "pickups": "nam-sang",
      "at": [
       [
-       16,
-       44
+       27,
+       55
       ],
       [
-       26,
-       42
+       37,
+       53
       ],
       [
-       36,
-       44
+       47,
+       55
       ],
       [
-       12,
-       40
+       23,
+       51
       ],
       [
-       24,
-       37
+       35,
+       48
       ]
      ]
     }
@@ -3402,13 +3402,13 @@
    "goal": "Cắm nấm soi lối vào Làng Tinh Linh",
    "target_map": "dao-moc",
    "target": [
-    41,
-    24
+    52,
+    35
    ],
    "until": {
     "reach": [
-     41,
-     24
+     52,
+     35
     ],
     "r": 2,
     "nut": "Cắm nấm"
@@ -3603,8 +3603,8 @@
     {
      "npc_add": "linh-nhi",
      "at": [
-      20,
-      7
+      31,
+      18
      ]
     },
     {
@@ -3987,8 +3987,8 @@
     {
      "npc_add": "anh-ma-ton",
      "at": [
-      22,
-      5
+      33,
+      16
      ]
     },
     {
@@ -4241,8 +4241,8 @@
    "co": "dat-the-ten",
    "map": "dao-xich-dien",
    "at": [
-    48.95,
-    31.05
+    66.95,
+    49.05
    ],
    "kieu": "the",
    "mau": "#e8c890"
@@ -4251,8 +4251,8 @@
    "co": "a-luc-ve",
    "map": "dao-xich-dien",
    "at": [
-    47.78,
-    30.2
+    65.78,
+    48.2
    ],
    "kieu": "nen",
    "mau": "#ffb060"
@@ -4261,8 +4261,8 @@
    "co": "den-cua-quat",
    "map": "dao-han-bang",
    "at": [
-    44.2,
-    32.2
+    62.2,
+    50.2
    ],
    "kieu": "nen",
    "mau": "#ffd98a"
@@ -4271,8 +4271,8 @@
    "co": "trai-dung",
    "map": "hac-phong-dao",
    "at": [
-    17.0,
-    22.9
+    27.0,
+    32.9
    ],
    "kieu": "bep",
    "mau": "#ffb060"
@@ -4281,8 +4281,8 @@
    "co": "trai-dung",
    "map": "hac-phong-dao",
    "at": [
-    14.6,
-    24.1
+    24.6,
+    34.1
    ],
    "kieu": "nen",
    "mau": "#ffd98a"
@@ -4291,8 +4291,8 @@
    "co": "trai-dung",
    "map": "hac-phong-dao",
    "at": [
-    21.3,
-    22.5
+    31.3,
+    32.5
    ],
    "kieu": "nen",
    "mau": "#ffd98a"
@@ -4301,8 +4301,8 @@
    "co": "trai-dung",
    "map": "hac-phong-dao",
    "at": [
-    19.3,
-    25.7
+    29.3,
+    35.7
    ],
    "kieu": "nen",
    "mau": "#ffd98a"
@@ -4311,8 +4311,8 @@
    "co": "bat-sach",
    "map": "hac-phong-dao",
    "at": [
-    24.55,
-    16.25
+    34.55,
+    26.25
    ],
    "kieu": "bat",
    "mau": "#c8c0e0"
@@ -4321,8 +4321,8 @@
    "co": "bat-canh",
    "map": "hac-phong-dao",
    "at": [
-    24.55,
-    16.25
+    34.55,
+    26.25
    ],
    "kieu": "bat-canh",
    "mau": "#ffd98a"
@@ -4341,8 +4341,8 @@
    "co": "nam-soi-duong",
    "map": "dao-moc",
    "at": [
-    39.4,
-    22.9
+    50.4,
+    33.9
    ],
    "kieu": "nam",
    "mau": "#8ae8ff"
@@ -4351,8 +4351,8 @@
    "co": "nam-soi-duong",
    "map": "dao-moc",
    "at": [
-    40.6,
-    25.3
+    51.6,
+    36.3
    ],
    "kieu": "nam",
    "mau": "#8ae8ff"
@@ -4361,8 +4361,8 @@
    "co": "nam-soi-duong",
    "map": "dao-moc",
    "at": [
-    41.8,
-    22.8
+    52.8,
+    33.8
    ],
    "kieu": "nam",
    "mau": "#8ae8ff"
@@ -4371,8 +4371,8 @@
    "co": "nam-soi-duong",
    "map": "dao-moc",
    "at": [
-    43.0,
-    25.4
+    54.0,
+    36.4
    ],
    "kieu": "nam",
    "mau": "#8ae8ff"
@@ -4381,8 +4381,8 @@
    "co": "nam-soi-duong",
    "map": "dao-moc",
    "at": [
-    44.1,
-    22.9
+    55.1,
+    33.9
    ],
    "kieu": "nam",
    "mau": "#8ae8ff"

@@ -50915,6 +50915,18 @@
     0
    ],
    "note": "SpriteCook bộ nền 15 mảnh lưới đôi, ô 32 điểm: phố gạch (Thiên Kiếm Tinh ngả tông) (tools/art/sc_tc.py)"
+  },
+  "tv.bach-luyen": {
+   "file": "assets/art/tv-bach-luyen.png",
+   "v": "eb335e48",
+   "w": 160,
+   "h": 160,
+   "frames": 16,
+   "anchor": [
+    80,
+    80
+   ],
+   "note": "Bách Luyện Tinh 24/11/2026: bảy lát quạt từ hình bảy tinh cầu farm (tools/art/tv_bach_luyen.py), 8 khung/giây"
   }
  }
 }

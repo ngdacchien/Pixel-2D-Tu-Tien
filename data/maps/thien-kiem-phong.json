@@ -211,6 +211,10 @@
   "tu-vet-nut": [
    67,
    78
+  ],
+  "tu-bach-luyen": [
+   64,
+   79
   ]
  },
  "phap_tran": {
@@ -317,6 +321,16 @@
    "spawn": "vao",
    "need": "vet-nut",
    "label": "Truyền tống tới Ngoại Vực Vết Nứt",
+   "fly": true
+  },
+  {
+   "at": [
+    64,
+    83
+   ],
+   "to": "bach-luyen",
+   "spawn": "vao",
+   "label": "Truyền tống tới Bách Luyện Tinh",
    "fly": true
   }
  ],
@@ -2077,6 +2091,15 @@
     "tk.da-nui-2-sc",
     23.5,
     26.2,
+    null,
+    {
+     "f": 1
+    }
+   ],
+   [
+    "tk.da-nui-2-sc",
+    35.3,
+    26.9,
     null,
     {
      "f": 1

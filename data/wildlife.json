@@ -18,6 +18,7 @@
   "hac-phong-dao": [["bird", 3], ["cat", 2]],
   "lang-tinh-linh": [["deer", 3], ["rabbit", 3], ["bird", 4], ["crane", 2]],
   "dao-moc": [["deer", 3], ["rabbit", 3], ["bird", 5]],
+  "bach-luyen": [["rabbit", 3], ["bird", 4], ["duck", 2]],
   "dao-thien-kim": [["bird", 3], ["cat", 3]],
   "dao-hau-tho": [["rabbit", 3], ["duck", 3], ["bird", 3]]
  }

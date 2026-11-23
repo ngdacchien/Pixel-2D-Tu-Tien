@@ -1931,6 +1931,15 @@
     ],
     "mood": "toi"
    },
+   "bach-luyen": {
+    "root": 220.0,
+    "bpm": 72,
+    "lead": "sao",
+    "amb": [
+     "gio"
+    ],
+    "mood": "sang"
+   },
    "dao-moc": {
     "root": 246.94,
     "bpm": 57,

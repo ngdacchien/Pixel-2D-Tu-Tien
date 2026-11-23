@@ -43,7 +43,8 @@ DA_TOA = [(58, 47), (22, 78)]                          # ô M bồ đoàn: sân 
 FLY = [('dao-xich-dien', 'ngu-kiem', 'Xích Diễm Tinh', 'tu-xich-dien'), ('dao-han-bang', 'han-bang', 'Hàn Băng Tinh', 'tu-han-bang'),
        ('hac-phong-dao', 'hac-phong', 'Hắc Phong Tinh', 'tu-hac-phong'), ('dao-moc', 'dao-moc', 'Thanh Mộc Tinh', 'tu-dao-moc'),
        ('dao-thien-kim', 'dao-kim', 'Thiên Kim Tinh', 'tu-thien-kim'), ('dao-hau-tho', 'dao-tho', 'Hậu Thổ Tinh', 'tu-hau-tho'),
-       ('vet-nut-ngoai', 'vet-nut', 'Ngoại Vực Vết Nứt', 'tu-vet-nut')]
+       ('vet-nut-ngoai', 'vet-nut', 'Ngoại Vực Vết Nứt', 'tu-vet-nut'),
+       ('bach-luyen', None, 'Bách Luyện Tinh', 'tu-bach-luyen')]   # 24/11/2026 (chủ dự án 00:29 "thêm khu cho mọi ng farm"): tinh cầu farm chung, ai cũng tới, cổng ở mép nam vành
 # bãi quái (x, y, thêm): bãi đầu cho người mới ở tây nam xóm dân; bốn bãi vòng trong; năm bãi sát mép quái gấp đôi (càng xa phố càng mạnh);
 # cách vùng phố từ 3 ô, cách cổng bí cảnh trên 9 ô
 CAMPS = [(46, 112, {'n': 4, 'spread': 6, 'respawn': 6}), (40, 51, {'farm': True}), (97, 54, {'farm': True}), (112, 58, {'farm': True}),
@@ -193,11 +194,11 @@ def data(S):
     spawns = {'vao': list(TRAN), 'tu-bi-canh': [gx, gy + 2], 'tu-bi-canh-tn': [gx - 1, gy + 2], 'tu-dong-phu': [dx + 2, dy], 'tu-thap': [62, 79], 'tu-luan-vo': [66, 79]}
     portals = [{'at': [gx, gy], 'to': 'bi-canh', 'spawn': 'vao', 'need': 'mo-bi-canh', 'label': 'Bí cảnh Huyết Nha'},
                {'at': [dx, dy], 'to': 'dong-phu', 'spawn': 'vao', 'need': 'dong-phu', 'kind': 'portal', 'label': 'Vào động phủ'}]
-    for i, (to, need, name, sp) in enumerate(FLY):   # bảy điểm bay quanh vành pháp trận (đài đá 12 × 11 ô), chừa phía nam cho điểm vào game
-        a = -math.pi / 2 + (i - 3) * 2 * math.pi / 8.4
+    for i, (to, need, name, sp) in enumerate(FLY):   # bảy điểm bay quanh vành pháp trận (đài đá 12 × 11 ô); khoảng trống phía nam: Bách Luyện Tinh (thứ tám, đúng nam)
+        a = -math.pi / 2 + (i - 3) * 2 * math.pi / 8.4 if i < 7 else math.pi / 2
         at = [math.floor(TRAN[0] + 8.6 * math.cos(a)), math.floor(TRAN[1] + 7.2 * math.sin(a))]
         spawns[sp] = [round(TRAN[0] + 3.6 * math.cos(a)), round(TRAN[1] + 3.2 * math.sin(a))]   # tới thì đứng trên đài, phía cổng của tinh cầu vừa rời
-        portals.append({'at': at, 'to': to, 'spawn': 'vao', 'need': need, 'label': f'Truyền tống tới {name}', 'fly': True})
+        portals.append({'at': at, 'to': to, 'spawn': 'vao', **({'need': need} if need else {}), 'label': f'Truyền tống tới {name}', 'fly': True})
     cells = [tuple(v) for v in spawns.values()]
     assert len(set(cells)) == len(cells) and all(S.passable(*c) for c in cells), 'điểm tới trùng nhau hoặc nằm trong vật cản'
     z = json.loads((ROOT / 'data/pvp.json').read_text(encoding='utf-8'))['server']['safe']

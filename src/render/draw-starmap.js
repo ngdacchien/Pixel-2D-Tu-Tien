@@ -124,8 +124,9 @@ export function drawStarmap(ctx, w, h, sm, bodies, st) {
   for (let i = 0; i < W * H / 700; i++) if ((i * 7) % 3) px(c, '#121032', hash(i + 99) * W, hash(i + 77) * H, 2, 1);
   stars(c, W, H, Math.round(sm.stars * W * H / 40000), t);
   const lo = { cx: u.cx / P, cy: u.cy / P, rx: u.rx / P, ry: u.ry / P };
-  const maxO = Math.max(...sm.bodies.filter(b => !b.kh).map(b => b.orbit));
+  const oo = sm.bodies.filter(b => !b.kh).map(b => b.orbit), maxO = Math.max(...oo);
   for (let o = 1; o <= maxO; o++) orbitDots(c, lo, orbitR(sm, o));
+  for (const o of new Set(oo.filter(o => o % 1))) orbitDots(c, lo, orbitR(sm, o));   // vòng xen giữa (Bách Luyện Tinh 4,5)
   c.restore();
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(low, 0, 0, W * P, H * P);

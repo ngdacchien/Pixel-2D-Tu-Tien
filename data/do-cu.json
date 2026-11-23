@@ -957,8 +957,8 @@
    "color": "#e8583a",
    "map": "dao-xich-dien",
    "at": [
-    52,
-    71
+    70,
+    89
    ],
    "lines": [
     "Bộ Hỏa bào Xích Diễm này giờ không ai may nữa, ta giữ làm kỷ niệm.",
@@ -972,8 +972,8 @@
    "color": "#e8583a",
    "map": "dao-xich-dien",
    "at": [
-    44,
-    51
+    62,
+    69
    ],
    "lines": [
     "Bộ Hỏa bào Xích Diễm này giờ không ai may nữa, ta giữ làm kỷ niệm.",
@@ -1047,8 +1047,8 @@
    "color": "#f0d070",
    "map": "dao-thien-kim",
    "at": [
-    36,
-    50
+    48,
+    62
    ],
    "lines": [
     "Bộ Kim y Thiên Kim này giờ không ai may nữa, ta giữ làm kỷ niệm.",
@@ -1062,8 +1062,8 @@
    "color": "#f0d070",
    "map": "dao-thien-kim",
    "at": [
-    20,
-    27
+    32,
+    39
    ],
    "lines": [
     "Bộ Kim y Thiên Kim này giờ không ai may nữa, ta giữ làm kỷ niệm.",
@@ -1077,8 +1077,8 @@
    "color": "#6a7a9a",
    "map": "hac-phong-dao",
    "at": [
-    34,
-    12
+    44,
+    22
    ],
    "lines": [
     "Bộ Phong bào Hắc Phong này giờ không ai may nữa, ta giữ làm kỷ niệm.",
@@ -1092,8 +1092,8 @@
    "color": "#6a7a9a",
    "map": "hac-phong-dao",
    "at": [
-    18,
-    26
+    28,
+    36
    ],
    "lines": [
     "Bộ Phong bào Hắc Phong này giờ không ai may nữa, ta giữ làm kỷ niệm.",

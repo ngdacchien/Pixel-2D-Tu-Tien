@@ -24,7 +24,7 @@ export function nhoDuoc(game, id) {
 export function ghiViTri(game) {
   const p = game.player, id = game.map?.id;
   if (C(game).on === false || !game.save || !p || !id || game.traveling || game.trip || game.dangVao || !nhoDuoc(game, id)) return;
-  try { localStorage.setItem(KEY, JSON.stringify({ ai: game.owner, map: id, x: Math.round(p.x), y: Math.round(p.y), t: Date.now() })); } catch { /* chế độ riêng tư */ }
+  try { localStorage.setItem(KEY, JSON.stringify({ ai: game.owner, map: id, x: Math.round(p.x), y: Math.round(p.y), w: game.map.w, t: Date.now() })); } catch { /* chế độ riêng tư */ }
   try { sessionStorage.setItem(PHIEN, String(game.owner ?? '')); } catch { /* không có sessionStorage */ }
 }
 
@@ -56,8 +56,11 @@ export async function viTriVao(game, loadMap) {
   game.save.map = vt.map;
   loadMap(game.save.map, game.save.spawn);
   const p = game.player, M = game.map;
-  if (!p || M?.id !== vt.map || !(vt.x >= 0 && vt.y >= 0 && vt.x < M.w * M.T && vt.y < M.h * M.T)) return;
-  let c = { x: vt.x, y: vt.y };
+  if (!p || M?.id !== vt.map) return;
+  // Tinh cầu đã nới vành ngoài (planet.vanh, tools/the-gioi/vanh_ngoai.py): đĩa cũ nằm giữa đĩa mới, chỗ nhớ trước lúc nới (không có w) dịch theo
+  const w0 = vt.w ?? M.def.planet?.vanh?.tu ?? M.w, o = (M.w - w0) / 2 * M.T, x = vt.x + o, y = vt.y + o;
+  if (!(x >= 0 && y >= 0 && x < M.w * M.T && y < M.h * M.T)) return;
+  let c = { x, y };
   if (M.blocked(c.x, c.y, p.r || 5)) c = M.freeNear(Math.floor(c.x / M.T), Math.floor(c.y / M.T), 0, p.r || 5) || null;
   if (!c) return;
   p.x = c.x; p.y = c.y;

@@ -122,7 +122,7 @@ await p.evaluate(() => { const g = window.__game; g.pvp = { ...(g.pvp || {}), ma
 // 4. Vào game: đứng ở một chỗ trên tinh cầu farm rồi tải lại cùng thẻ → đúng chỗ cũ
 await p.evaluate(async xa => { const g = window.__game; await g.travel(xa, 'vao', false, { force: true }); g.player.x += 3 * g.map.T; }, XA);
 await p.waitForTimeout(3800);   // vi-tri.js ghi chỗ đứng mỗi 3 giây
-const cu = await p.evaluate(() => ({ map: window.__game.map.id, x: Math.round(window.__game.player.x), y: Math.round(window.__game.player.y), ai: JSON.parse(localStorage.getItem('p2d-vi-tri') || 'null')?.ai }));
+const cu = await p.evaluate(() => ({ map: window.__game.map.id, x: Math.round(window.__game.player.x), y: Math.round(window.__game.player.y), ai: JSON.parse(localStorage.getItem('p2d-vi-tri') || 'null')?.ai, w: JSON.parse(localStorage.getItem('p2d-vi-tri') || 'null')?.w }));
 await p.reload();
 await vao(p);
 let o = await p.evaluate(() => ({ map: window.__game.map.id, x: Math.round(window.__game.player.x), y: Math.round(window.__game.player.y) }));
@@ -133,7 +133,7 @@ await p.close();
 async function theMoi(phut) {
   const q = await ctx.newPage();
   q.on('pageerror', e => errs.push(e.message));
-  await q.addInitScript(([cu, phut]) => { localStorage.setItem('p2d-vi-tri', JSON.stringify({ ai: cu.ai, map: cu.map, x: cu.x, y: cu.y, t: Date.now() - phut * 60e3 })); }, [cu, phut]);
+  await q.addInitScript(([cu, phut]) => { localStorage.setItem('p2d-vi-tri', JSON.stringify({ ai: cu.ai, map: cu.map, x: cu.x, y: cu.y, w: cu.w, t: Date.now() - phut * 60e3 })); }, [cu, phut]);
   await q.goto(`http://localhost:${PORT}/?thu=1`);
   await vao(q);
   const kq = { ...(await q.evaluate(() => ({ map: window.__game.map.id, x: Math.round(window.__game.player.x), y: Math.round(window.__game.player.y) }))), cach: await cachTran(q) };

@@ -24,6 +24,10 @@
    "kind": "bui",
    "rain": 0.15
   },
+  "bach-luyen": {
+   "kind": "hoa",
+   "rain": 0.2
+  },
   "dao-moc": {
    "kind": "la",
    "rain": 0.3
@@ -65,7 +69,8 @@
    "dao-moc": "#c8ffb0",
    "lang-tinh-linh": "#c8ffb0",
    "co-thu-tam": "#c8ffb0",
-   "boss": "#ffd0a0"
+   "boss": "#ffd0a0",
+   "bach-luyen": "#ffe8a8"
   },
   "off": []
  },
