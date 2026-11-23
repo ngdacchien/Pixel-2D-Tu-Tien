@@ -259,7 +259,7 @@ await A.p.evaluate(() => { window.__thu.epHoSo(null); window.__game.uiOpen = nul
   await B.p.evaluate(c => { const g = window.__game, p = g.player; p.x = c.x; p.y = c.y + 20; p.meditating = true; p.moving = false; g.auto = null; }, co);
   await A.p.evaluate(c => { const g = window.__game, p = g.player; p.x = c.x + 30; p.y = c.y + 20; g.save.realm = 0; g.save.layer = 6; }, co);
   const maTruoc = await B.p.evaluate(() => window.__game.pvp?.ma || 0);
-  const ngoi = await cho(async () => (await thay(A, 'may-b'))?.st === 'toa', 5000);
+  const ngoi = await cho(async () => { const o = await thay(A, 'may-b'); return o?.st === 'toa' && o.meditating === true; }, 5000);
   ok('B ngồi đả tọa dưới Cổ Thụ: A thấy B đang ngồi', !!ngoi, `điểm ma B ${maTruoc}`);
   const ph0 = phong.dem.xuong.ph || 0;
   await new Promise(r => setTimeout(r, 800));

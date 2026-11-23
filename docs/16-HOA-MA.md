@@ -89,6 +89,8 @@ Chủ dự án 15:33: "ma tu điểm quá nhiều, không còn cách quay đầu
   Máy khách: `src/game/co-thu.js` (báo, lễ, nhận thư), `src/render/draw-co-thu.js` (ba vòng hạt sáng, sáng theo linh khí cây; sợi linh khí giữa gốc cây và
   người ngồi: ma chảy lên cây, người thường chảy về người; chủ dự án 15:58 "hiệu ứng ma khí thoát ra cho vui mắt": ma đang sám hối bốc ma khí đỏ đen từ hai bên
   vai, lên cao thì tịnh hoá thành điểm sáng trôi về cây; mỗi phút tan một điểm ma thì nổ bung rồi bị hút vào gốc, điểm cuối nổ lớn; người khác cũng thấy).
+  16:44 chủ dự án: ngồi thiền hay đứng đều phải thấy linh thú, khôi lỗi của người khác như nhau → bỏ luật cũ ẩn kẻ đi theo khi mình đả tọa (`render/draw.js`);
+  ma khí của người đang sám hối vẽ ngay sau thân, trước tên (`draw-nguoi.js` gọi `drawMaKhiNgoi`), nên tên đọc được và cây đứng trước / sau đúng thứ tự.
 - **Bài thử**: `tools/cloud/co-thu.test.mjs` (trong `tools/check.mjs`; phút đủ / đứng dậy / ra vòng / thiên phạt dừng không đếm lại / gom chia / phòng ngủ
   dậy / không ai đánh ai), bài hai máy mục 5c (ma 1 điểm ngồi đủ một phút thì hết ma, đánh trong vòng không trúng). Migration chạy thử trên máy chủ thật trong
   giao dịch huỷ ngược: ma 3 → 2, gửi trùng không trừ thêm, trả nợ trừ đúng 52 linh khí (0,5% thanh Luyện Khí tầng 9), cây +52, người Luyện Khí nhận 12
