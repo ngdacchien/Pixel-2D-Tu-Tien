@@ -11,7 +11,8 @@ import { itemName } from './items.js';
 import { matInfo } from './cave.js';
 import { canTrade } from './market.js';
 import { danhDuoc, toiMa, maCua, maPkToi, maPkNguoi, maPd, maTra } from './pvp-ma.js';   // hóa ma (22/11/2026)
-import { thuSauHa, nhanChienLoi } from './pvp-thu.js';   // thu chiến lợi phẩm sau khi hạ người (22/11/2026 11:09)
+import { thuSauHa, nhanChienLoi } from './pvp-thu.js';
+import { kemMinh, honMinh } from './pvp-yeu.js';   // hạ người kém một đại cảnh giới: không ai mất, được gì (23/11/2026)   // thu chiến lợi phẩm sau khi hạ người (22/11/2026 11:09)
 import { thienPhatTick, tpTin } from './thien-phat.js';   // ma ở Thiên Kiếm Tinh: thiên phạt, phòng làm trọng tài (22/11/2026 11:4x, 16:14)
 import { tuiTick, tuiTin, tuiMoi } from './tui-lt.js';   // túi Linh Thạch trên đất (22/11/2026 16:14)
 import { coTick, coTin, coNhan, coTrong } from './co-thu.js';   // Cổ Thụ Ngàn Năm: sám hối, chia linh khí, vòng sáng không ai đánh ai (23/11/2026)
@@ -131,14 +132,14 @@ export function onPvp(game, m) {
     if (maPd(game, m, me, o)) { if (m.to === me && m.loot) setTimeout(() => settle(game), 800); return; }   // trận có ma (pvp-ma.js)
     if (m.to === me) {
       game.pvp.off = false;
-      game.toast(fill(T.killed, { name: m.by }), 3);
+      game.toast(fill(T.killed, { name: m.by }) + (!m.loot && honMinh(game, game.others.list.get(m.from)) ? ' ' + T.yeu_nan : ''), 3.5);
       p.hp = 0;   // game.js tự hồi sinh ở điểm hồi sinh
       if (m.loot) setTimeout(() => settle(game), 800);
     } else {
       if (o) { o.pk = 0; o.pvpR = 1; addFx(game, { type: 'puff', x: o.x, y: o.y, life: 0.5, r: 14, color: '#ff5a5a' }); }
       if (m.from === me) {
         const ten = o?.def?.name || 'Đạo hữu';
-        game.toast(fill(T.kill, { name: ten }) + (m.loot ? ' ' + T.thu_cho : ''), 3);
+        game.toast(fill(T.kill, { name: ten }) + (m.loot ? ' ' + T.thu_cho : kemMinh(game, o) ? ' ' + T.yeu_ke : ''), 3.5);
         if (m.loot) thuSauHa(game, ten);   // chiến lợi phẩm về Hòm thư khi máy người gục trả nợ: hỏi Hòm thư vài lần, nhận xong báo (pvp-thu.js)
       }
     }

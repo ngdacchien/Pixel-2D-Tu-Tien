@@ -6,6 +6,7 @@
 import { addFx } from './combat.js';
 import { totalLayer, realmLabel } from './stats.js';
 import { thuSauHa } from './pvp-thu.js';
+import { kemMinh, honMinh } from './pvp-yeu.js';   // ma hạ người kém một đại cảnh giới: không điểm, không Linh Thạch (23/11/2026)
 
 const P = game => game.data.pvp;
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
@@ -76,7 +77,7 @@ export function maPd(game, m, me, o) {
   const T = P(game).text, p = game.player, ten = o?.def?.name || 'Đạo hữu';
   if (m.to === me) {   // mình gục
     p.hp = 0;   // game.js tự hồi sinh ở điểm hồi sinh
-    if (m.k === 'giet') { game.pvp.off = false; game.toast(fill(T.ma_killed, { name: m.by }), 3.5); }
+    if (m.k === 'giet') { game.pvp.off = false; game.toast(fill(T.ma_killed, { name: m.by }) + (!m.loot && honMinh(game, game.others.list.get(m.from)) ? ' ' + T.yeu_nan : ''), 3.5); }
     else {
       game.pvp.ma = Math.max(0, m.ma | 0); game.pvp.off = game.pvp.ma > 0; lop(game);
       game.toast(m.k === 'tp' ? fill(T.thien_phat_guc, { n: game.pvp.ma }) : fill(T.ma_bi_diet, { name: m.by, n: game.pvp.ma }), 3.5);
@@ -89,7 +90,7 @@ export function maPd(game, m, me, o) {
     if (m.k === 'giet') {
       const cu = game.pvp.ma || 0, tinh = (m.ma | 0) > cu;   // điểm ma tăng: lần đồ sát này được tính; tính mà không ghi nợ là đã hết lượt thu hôm nay
       game.pvp.ma = Math.max(cu, m.ma | 0);
-      game.toast(fill(T.ma_kill, { name: ten, n: game.pvp.ma }) + (m.loot ? ' ' + T.thu_cho : tinh ? ' ' + fill(T.thu_het, { n: P(game).ma.lt_ngay }) : ''), 4);
+      game.toast(fill(T.ma_kill, { name: ten, n: game.pvp.ma }) + (m.loot ? ' ' + T.thu_cho : tinh ? ' ' + fill(T.thu_het, { n: P(game).ma.lt_ngay }) : kemMinh(game, o) ? ' ' + T.yeu_ma : ''), 4);
       game.sfx?.('roar');
     } else {
       game.chuLon?.({ ky: true, cau: [fill(T.diet_chu, { name: ten }), T.diet_chu2], mau: '#ffd98a', giu: 1.4 });

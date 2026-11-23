@@ -123,3 +123,16 @@ Chủ dự án 15:33: "ma tu điểm quá nhiều, không còn cách quay đầu
 
 - Ảnh GPT đầu lâu (nếu chủ dự án muốn thay bản vẽ bằng code).
 - Danh hiệu tuần cho hai bảng mới (`social.json → rank.titles`), cùng các danh hiệu tuần khác đang chờ.
+
+## Đánh người yếu hơn: đánh được, không có lợi (23/11/2026)
+
+Chủ dự án 20:4x chọn "Đánh được, không có lợi" sau bình luận người chơi (Kết Đan, người chơi lâu PK người mới không cày được) và số máy chủ 24 giờ: ma đồ sát 825 lần (328 lần người cảnh giới cao hạ người thấp hơn), PvP thường Kim Đan hạ Trúc Cơ 211 lần, Nguyên Anh hạ Trúc Cơ 69 lần.
+
+- Kẻ hạ có đại cảnh giới (cột `canh_gioi`) cao hơn người gục từ `data/pvp.json → yeu.cach` (1) trở lên: vẫn đánh, vẫn hạ được, nhưng **không ai mất, được gì**.
+  - PvP thường: `p2d_pvp_ghi` không ghi nợ, người gục không mất Linh Thạch / món.
+  - Ma đồ sát: `p2d_ma_ghi 'giet'` không cộng điểm ma, không tính lượt thu ngày, không ghi nợ; trận vẫn ghi `p2d_ma_tran` với `yeu = true` để đo.
+  - Diệt ma, thiên phạt, sám hối giữ như cũ (ma tự chọn làm ma).
+- Máy chủ dữ liệu quyết (`p2d_canh_hon`, migration `20261123110000_p2d_ha_yeu_khong_loi.sql`, dòng cấu hình `'ma'` có `yeu`). Máy chủ phòng không đổi: gục vẫn báo, `loot` = 0 vì không có nợ.
+- Máy người chơi chỉ báo chữ (`src/game/pvp-yeu.js`, cảnh giới người khác lấy từ hồ sơ phòng `ri`): kẻ hạ thấy "kém bạn một đại cảnh giới: không có chiến lợi phẩm / không cộng điểm ma", người gục thấy "kẻ hơn bạn một đại cảnh giới nên không lấy được gì của bạn".
+- Tắt luật: `yeu.cach` = 0 rồi `node tools/ky-cfg.mjs ma` và thêm migration ghi lại dòng `'ma'`. Bài thử: `tools/pvp-yeu.test.mjs`; phần máy chủ đã chạy thử trong giao dịch huỷ ngược trên máy chủ thật (PvP thường mạnh hạ yếu không nợ, yếu hạ mạnh có nợ; ma mạnh hạ yếu `{ma: 5, no: false, yeu: true}`, ngang cảnh giới +3 điểm có nợ; diệt ma giữ như cũ).
+

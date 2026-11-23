@@ -22,18 +22,26 @@ const server = createServer(async (req, res) => {
 
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 384, height: 757 }, hasTouch: true, isMobile: true, locale: 'vi-VN' });
+// Bản lưu khách đã qua phần mở đầu (23/11/2026: truyện mở đầu dài ra, hội thoại còn mở thì game dừng cập nhật đồ rơi, bài này trượt lúc được lúc không)
+const save = { step: 52, stepDone: true, mua: 2, map: 'thanh-khe', element: 'moc', weapon: 'kiem', realm: 2, layer: 5, qi: 0, gioi: 'nu',
+  visited: { 'thien-kiem-phong': true, 'thanh-khe': true }, tiem: { toc: 'nhan', goc: { atk_pct: 2 }, cong: {}, max: 2 } };
+await ctx.route(/supabase-js|posthog/, r => r.abort());
+await ctx.addInitScript(s => { try { localStorage.setItem('p2d.save.v1:guest', s); } catch { /* không có bộ nhớ */ } }, JSON.stringify(save));
 const p = await ctx.newPage(), errs = [];
 p.on('pageerror', e => errs.push(e.message));
 await p.goto(`http://localhost:${PORT}/?thu=1`);
 await p.waitForSelector('#btn-guest:not([disabled])', { timeout: 30000 });
 await p.waitForTimeout(800);
 await p.tap('#btn-guest');
-await p.waitForFunction(() => window.__game?.save && window.__game.map, null, { timeout: 30000 });
-for (let i = 0; i < 40 && await p.evaluate(() => window.__game.dialog.open); i++) {   // qua hội thoại truyện đầu game
-  const c = await p.$('#dlg-choices .choice');
-  if (c && await c.isVisible()) await c.tap().catch(() => {}); else await p.mouse.click(195, 700);
-  await p.waitForTimeout(250);
-}
+await p.waitForFunction(() => window.__game?.save && window.__game.map && window.__game.player, null, { timeout: 30000 });
+// hội thoại truyện, bảng chọn của Hệ Thống: thôi hiện (bài này chỉ thử bay hút đồ); bật lên giữa chừng thì đóng ngay (như truyen-tong.thu.mjs)
+await p.evaluate(() => {
+  const g = window.__game, d = g.dialog;
+  for (const k of Object.keys(d)) if (typeof d[k] === 'function' && k !== 'close') d[k] = async () => null;
+  const tat = () => { d.open = false; const box = document.getElementById('dialog'); if (box) box.hidden = true; g.closeAll?.(); g.uiOpen = false; for (const e of document.querySelectorAll('.ht-back')) e.hidden = true; };
+  tat(); setInterval(tat, 250);
+});
+await p.waitForFunction(() => !window.__game.cheMan, null, { timeout: 20000 }).catch(() => {});
 
 let hong = 0;
 const thu = (dk, ten) => { console.log(`${dk ? 'ĐẠT ' : 'HỎNG'}  ${ten}`); if (!dk) hong++; };
