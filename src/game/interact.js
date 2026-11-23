@@ -22,6 +22,7 @@ import { goodsOf, talkGoods } from './npc-goods.js';
 import { nearBeCa, talkBeCa } from './be-ca.js';
 import { talkFashionShop } from './fashion-shop.js';
 import { talkAlchemyNpc } from './npc-dan.js';
+import { trongTran, moTruyenTong, ttCfg } from './truyen-tong.js';
 
 function nearestNpc(game, range) {
   let best = null, bd = range;
@@ -88,8 +89,12 @@ function talkStall(game, npc) {
 // Nút tương tác theo ngữ cảnh: nói chuyện / độ kiếp (khi đầy tầng 9) / đả tọa / ngắm cảnh / câu cá / vuốt ve linh thú
 export function updateInteract(game) {
   const cfg = game.data.config, p = game.player;
+  if (game.tt) { game.actLabel = null; return; }   // đang trong pháp trận truyền tống (src/game/truyen-tong.js)
   const viec = game.story.viec?.();   // việc tay của nhiệm vụ chính đang làm (Gióng chuông, Đặt thẻ…): đứng đúng chỗ thì nút hành động là việc ấy, trước mọi việc khác
   if (viec) { game.actLabel = viec; if (game.input.consume('act')) { p.meditating = false; game.story.notify('lam'); } return; }
+  // Đứng giữa pháp trận truyền tống (chủ dự án 23/11/2026 19:31: "chạy vào pháp trận sẽ có nút dịch chuyển, giống kiểu nút đả toạ"): trước NPC,
+  // đả tọa (người đã bước vào giữa trận là muốn đi); đang ngồi thì nút vẫn là Dừng đả tọa
+  if (!p.meditating && trongTran(game)) { game.actLabel = ttCfg(game).texts.act; if (game.input.consume('act')) moTruyenTong(game); return; }
   const npc = nearestNpc(game, cfg.interact_range);
   const trib = !npc && game.trib.canStart();
   const st = !npc && !trib && nearStation(game);

@@ -22,7 +22,7 @@ import { caveRoom } from './friends.js';
 import { updateParty, partyGuest } from './party-sync.js';
 import { dropLoot, updateLoot, collectAll } from './loot.js';
 import { ensureInv, rollItem, addItem, equip, fixGearPct, bagCap } from './items.js';
-import { startTrip, updateTrip } from './travel.js';
+import { startTrip, updateTrip } from './travel.js'; import { ttTick } from './truyen-tong.js';   // pháp trận truyền tống
 import { updateBossMusic } from './boss-music.js';
 import { updatePowerPop } from './power-pop.js';
 import { updateSparks } from './sparks.js';
@@ -175,7 +175,7 @@ export function createGame(data, screen, input, ui, audio) {
     game.map = buildMap(def, data.tiles, cfg.tile, data);
     if (game.player) { game.player.flying = false; game.player.landTo = null; }   // sang bản đồ khác thì đáp (src/game/fly.js)
     game.mobs = []; game.bullets = []; game.pickups = []; game.loot = []; game.npcs = []; game.fx = []; game.numbers = []; game.strikes = []; game.zones = []; game.vfx = null;
-    const sp = def.spawns[spawnName || 'vao'] || def.spawns.vao;
+    const sp = def.spawns[spawnName || 'vao'] || (spawnName === 'phap-tran' && def.phap_tran?.at) || def.spawns.vao;   // phap-tran: giữa pháp trận (truyen-tong.js)
     let c = game.map.center(sp[0], sp[1]);
     if (game.map.blocked(c.x, c.y, game.player?.r || 5)) c = game.map.freeNear(sp[0], sp[1], 0, game.player?.r || 5);   // chỗ ra rơi vào chân cột, nhà: dời sang ô trống gần nhất (chủ dự án 12/11/2026 11:29: ra bí cảnh kẹt ở cổng Thiên Kiếm Phong)
     if (!game.player) game.player = createPlayer(game, c.x, c.y);
@@ -343,17 +343,17 @@ export function createGame(data, screen, input, ui, audio) {
     game.flashT -= dt;
     game.dark += (game.darkTarget - game.dark) * Math.min(1, dt * 2);
     if (game.trip) { updateTrip(game, dt); return; }
-    if (!game.save || game.traveling) return;
+    if (!game.save || (game.traveling && !game.tt)) return;   // pháp trận truyền tống (game.tt): traveling bật cho các hệ khác đứng chờ, thế giới vẫn chạy
     pilotDialog(game, dt);
     const keep = game.uiOpen && !game.dialog.open && (game.pilot || game.auto);   // tự hành, tự đánh chạy tiếp khi mở bảng (báo lỗi #6)
     const blocked = (game.dialog.open || game.uiOpen) && !keep;
     game.paused = blocked;
-    nhipMang(game, dt);   // người khác, hồ sơ và vị trí của mình: chạy cả lúc mở bảng / hội thoại (src/game/nhip-mang.js)
+    nhipMang(game, dt); const tt = ttTick(game, dt);   // người khác, hồ sơ và vị trí của mình: chạy cả lúc mở bảng / hội thoại (src/game/nhip-mang.js); trận truyền tống đang chạy: người đứng yên (truyen-tong.js)
     if (blocked || keep) game.input.clear();
     if (blocked) { if (game.uiOpen) camFollow(game, screen, dt); return; }
     if (game.hitstop > 0) { game.hitstop -= dt; return; }
     updateTaps(game, dt);
-    if (!game.ghost) updatePlayer(game, dt);   // gục: bong bóng linh hồn đứng yên chờ hồi sinh (ghost.js)
+    if (!game.ghost && !tt) updatePlayer(game, dt);   // gục: bong bóng linh hồn đứng yên chờ hồi sinh (ghost.js)
     updateRide(game, dt);
     updatePet(game, dt);
     updateCompanion(game, dt); updateCombo(game, dt);

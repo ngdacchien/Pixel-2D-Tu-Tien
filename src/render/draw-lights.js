@@ -6,6 +6,7 @@ import { skyPhase } from '../game/daynight.js';
 import { decorLights } from './draw-den.js';
 import { pbLights } from '../game/pb-px.js';
 import { teleLights } from './draw-tele.js';
+import { ttLights } from './draw-truyen-tong.js';
 
 const rgbOf = hex => {
   if (!hex || hex[0] !== '#') return null;
@@ -49,7 +50,7 @@ export function gatherLights(game, t) {
     if (c) out.push({ x: f.x, y: f.y - 4, r: f.lr, c, a: 1 - (f.t / f.dur) ** 2 });
   }
   pbLights(game, out, rgbOf);   // đòn pháp bảo điểm ảnh (src/game/pb-px.js)
-  teleLights(game, out);   // khung đỏ báo đòn của boss, vòng lửa rơi: không bị tối che (draw-tele.js)
+  teleLights(game, out); ttLights(game, out);   // khung đỏ báo đòn của boss, vòng lửa rơi: không bị tối che (draw-tele.js); pháp trận truyền tống đang chạy
   for (const z of game.zones) {
     const c = rgbOf(z.color);
     if (c) out.push({ x: z.x, y: z.y, r: z.radius * 1.3, c, a: G.zone.a * Math.min(1, (z.dur - z.t) * 2) });

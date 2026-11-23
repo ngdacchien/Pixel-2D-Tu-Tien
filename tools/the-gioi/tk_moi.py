@@ -256,7 +256,7 @@ def main():
                   'game bỏ qua. planet.luat: câu cá chỉ ở nước thật; các cờ terrain, settle, open, grown giữ để công cụ một lần cũ (tools/terrain.py…) không đụng vào.',
          'sky': '#b8d8f8', 'dark': 0, 'island': {'top': '#9cd08a', 'under': '#8a7a6a', 'hall': True}, 'world': True,
          'planet': {'d': D, 'luat': 1, 'terrain': 1, 'settle': 1, 'open': 1, 'grown': 1}, 'nen': NEN, 'prop_hide': '^P',
-         'grid': S.G.rows(), 'spawns': spawns, 'portals': portals, 'npcs': npcs, 'spawners': spawners, 'rooms': [],
+         'grid': S.G.rows(), 'spawns': spawns, 'phap_tran': {'at': list(TRAN), 've': False}, 'portals': portals, 'npcs': npcs, 'spawners': spawners, 'rooms': [],
          'hoi': {'le': 'cuu-tong-tranh-phong', 'bay_tu': BAY_TU, 'do': S.items},
          'moc': {'da-toa': list(DA_TOA[0]), 'bi-canh': list(GATES['bi-canh']), 'dong-phu': list(GATES['dong-phu']), 'phap-tran': list(TRAN), 'ben-cau': [36, 96]}}
     if nhap:

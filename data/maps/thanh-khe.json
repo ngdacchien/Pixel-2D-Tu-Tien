@@ -47,6 +47,7 @@
   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
  ],
  "spawns": {"vao": [18, 23]},
+ "phap_tran": {"at": [18, 23]},
  "portals": [],
  "npcs": [{"id": "truong-thon", "at": [16, 17]}, {"id": "tieu-hoa", "at": [20, 20], "unless": "mat-tieu-hoa"}, {"id": "tieu-hoa", "at": [20, 20], "need": "tieu-hoa-ve-lang"}],
  "spawners": [],

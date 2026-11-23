@@ -478,6 +478,26 @@ S['tp.diep_no'] = {'to': -18, 'jit': 0.4, 'rev': 0.45, 'L': [   # nổ ở cội
     *[M(f, 0.6, 0.3, 0.02 + k * 0.045) for k, f in enumerate([DO * 2, MI * 2, SOL * 2, LA * 2])],
     N(0.42, 0.4, 0.03, hp=1200, lp=3600, crackle=0.02, a=0.01, c=1.6)]}
 
+# Pháp trận truyền tống (chủ dự án 23/11/2026 19:31; src/game/truyen-tong.js): trận khởi (đá trận nghiến, tám đá cổ tự sáng lần lượt như chuỗi
+# ngọc gõ lên ngũ cung, gió dâng), nhịp ngân lúc cột sáng chọc trời (ù trong, khẽ, lặp mỗi data/config.json → truyen_tong.vang giây, to dần),
+# bùng sáng rời đi (hít vào, nổ sáng, hợp âm ngọc vút lên), tới nơi (cột sáng giáng xuống: vút từ cao xuống, nện êm, hợp âm ngân, lấp lánh).
+S['tt.khoi'] = {'to': -19.5, 'rev': 0.45, 'L': [
+    *thump(120, 60, 0.36, 0.55), N(0.5, 0.35, 0.0, bp=260, bp2=520, bq=1.1, crackle=0.004, a=0.01, c=1.6),
+    *[F(f, 0.75, 0.15, 0.06 + k * 0.07, r=2.0, i=1.1, c=2.3, lp=3600) for k, f in enumerate([DO, MI, SOL, LA, DO * 2, MI * 2, SOL * 2, LA * 2])],
+    swish(1.4, 300, 1500, 0.55, 0.05, q=0.9, a=0.8, c=1.1), O(SOL / 2, 1.5, 0.22, 0.1, f2=SOL, g=1.3, am=4, amd=0.3, a=0.5, c=1.3)]}
+S['tt.vang'] = {'to': -26, 'jit': 0.4, 'rev': 0.5, 'gap': 0.3, 'L': [
+    O(SOL / 2, 1.1, 0.5, 0.0, am=6, amd=0.35, a=0.35, c=1.3), O(SOL, 1.0, 0.18, 0.02, am=6, amd=0.4, a=0.4, c=1.5),
+    N(1.0, 0.45, 0.0, bp=700, bp2=1500, bq=1.2, a=0.45, c=1.2), F(SOL * 2, 0.9, 0.05, 0.12, r=2.0, i=0.8, a=0.2, c=2.0, lp=3400)]}
+S['tt.bay'] = {'to': -16.5, 'rev': 0.55, 'L': [
+    swish(0.32, 420, 1900, 0.8, 0.0, q=1.2, a=0.28, c=0.6), crack(0.45, 0.3, 0.025, 1200), *boom(0.3, 0.55, 0.7),
+    swish(0.65, 700, 3200, 0.9, 0.3, q=1.0, a=0.02, c=1.5),
+    *[F(f, 1.1, 0.16, 0.31 + k * 0.03, r=2.0, i=1.3, c=2.0, lp=4200) for k, f in enumerate([DO * 2, SOL * 2, DO * 4, MI * 4])],
+    N(0.9, 0.18, 0.34, hp=2500, lp=6000, crackle=0.012, a=0.01, c=1.5)]}
+S['tt.den'] = {'to': -17.5, 'rev': 0.55, 'L': [
+    swish(0.16, 3000, 600, 0.85, 0.0, q=1.3, a=0.05, c=1.2), *thump(150, 55, 0.3, 0.6, 0.14), crack(0.35, 0.14, 0.02, 1500),
+    *[F(f, 1.2, 0.15, 0.15 + k * 0.05, r=2.0, i=1.2, c=2.1, lp=4000) for k, f in enumerate([LA * 2, SOL * 2, MI * 2, DO * 2])],
+    N(1.0, 0.25, 0.16, hp=2200, lp=5600, crackle=0.01, a=0.02, c=1.6), swish(0.9, 1200, 500, 0.35, 0.2, q=0.9, a=0.1, c=1.6)]}
+
 
 BY = {
     'kiem-khi': {'c': 'sk.kiem_khi', 'h': 'sk.h_kiem'},

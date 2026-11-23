@@ -286,6 +286,7 @@ body:has(.panel:not([hidden])) #toast, body:has(#bag:not([hidden])) #toast { top
 .wc-go { display: block; width: 100%; margin-top: 6px; padding: 8px; border: 1px solid var(--trim-hi); border-radius: 6px; background: linear-gradient(#f6b45a, #c66a22); color: var(--torch-ink); font: 700 13px var(--f-body); }
 @media (orientation: landscape) { #world-card { left: auto; top: 8px; bottom: auto; width: 230px; max-height: calc(100% - 16px); overflow-y: auto; } }
 .wc-go:disabled { background: var(--panel-3); color: var(--muted); border-color: var(--line); }
+.wc-go.wc-tt:not(:disabled) { background: linear-gradient(#a8f0ff, #2b86d6); color: #06263f; border-color: #e8fbff; box-shadow: 0 0 10px #5fd8ffaa; }   /* Dịch chuyển (pháp trận truyền tống) */
 
 /* Ngắm cảnh: ẩn nút, chỉ còn cảnh */
 body.ngam-canh #hud, body.ngam-canh #buttons { opacity: 0; pointer-events: none; transition: opacity 1.2s; }

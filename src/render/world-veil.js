@@ -14,7 +14,7 @@ export function drawVeil(ctx, game, screen) {
   const V = game.data.config.veil, map = game.map;
   if (!V?.on || !map) { game.cheMan = false; return false; }
   const now = performance.now();
-  if (st.map !== map) st = { map, t0: now, done: 0 };
+  if (st.map !== map) { st = { map, t0: now, done: game.khongChe === map.id && ready(map, game) ? now - V.fade * 1000 : 0 }; game.khongChe = null; }   // tới bằng pháp trận truyền tống: đã tải trong lúc trận chạy, không che
   if (!st.done && (ready(map, game) || now - st.t0 > V.max * 1000)) st.done = now;
   const a = st.done ? 1 - (now - st.done) / (V.fade * 1000) : 1;
   game.cheMan = a > 0;   // màn còn che (kể cả lúc đang mờ dần): truyện chưa diễn cảnh, hàng chữ lớn chưa hiện (src/ui/nv-hud.js manLang, chu-lon.js)

@@ -14,6 +14,7 @@ import { drawWeather } from './draw-weather.js';
 import { drawAmbient } from './draw-ambient.js';
 import { drawHoiFlat, hoiEnts, drawHoiItem } from './draw-hoi.js';
 import { drawHoiSky } from './draw-hoi-sky.js'; import { drawVeil } from './world-veil.js';   // màn che lúc tải bản đồ
+import { drawTtNen, drawTtTren } from './draw-truyen-tong.js';   // pháp trận truyền tống: lớp đất, lớp trên cùng
 import { drawDatGlints } from '../world/draw-dat.js';
 import { drawSongTu } from './draw-songtu.js';
 import { drawDecor } from './draw-decor.js';
@@ -218,7 +219,7 @@ export function drawWorld(game, screen, t) {
   if (!game.map) return;
   drawSky(ctx, screen, game.map, t);
   screen.worldTransform();
-  drawMap(ctx, game.map, game.data.tiles, screen.viewRect(), t, game); drawHoiFlat(ctx, game, t);   // đồ hội phẳng: sân lát, gợn nước (tuyết lấp lánh đã bỏ: nền nhạt, ít chi tiết, chủ dự án 04/11/2026)
+  drawMap(ctx, game.map, game.data.tiles, screen.viewRect(), t, game); drawHoiFlat(ctx, game, t); drawTtNen(ctx, game);   // đồ hội phẳng: sân lát, gợn nước (tuyết lấp lánh đã bỏ: nền nhạt, ít chi tiết, chủ dự án 04/11/2026)
   drawTorches(ctx, game, screen.viewRect(), t);
   drawDecor(ctx, game, t);
   drawHamlets(ctx, game, t); drawLamps(ctx, game, t);   // đồ ở sân xóm, đèn xóm
@@ -280,7 +281,7 @@ export function drawWorld(game, screen, t) {
   }
   drawBloom(ctx, game, screen, lights);
   screen.worldTransform(); game.topPass = 1; for (const m of game.mobs) if (!m.dead && m.jolt && game.time - m.jolt.t < (game.data.juice.hit2?.top_t || 0)) drawMob(ctx, m, t, game); for (const c of game.corpses || []) if (c.wait && game.time - c.t0 < c.wait + 0.1) drawCorpse(ctx, game, c); game.topPass = 0;   // vệt chém nổi trên mọi thứ, nhát sau chồng lên nhát trước; quái vừa trúng đòn của mình vẽ lại đè lên vũ khí và vệt chém trong top_t giây (src/game/hit-feel.js)
-  drawVfx(ctx, game, t); screen.worldTransform(); drawMobFx(ctx, game); drawKdFront(ctx, game, t);
+  drawVfx(ctx, game, t); screen.worldTransform(); drawMobFx(ctx, game); drawKdFront(ctx, game, t); drawTtTren(ctx, game);
   drawThanPhap(ctx, game); drawSlashes(ctx, game); drawFlyWeapon(ctx, game, 'top'); screen.screenTransform();   // vệt chém và vũ khí đang ra đòn trên cùng, trên cả hiệu ứng chiêu (chủ dự án 16/11/2026 23:35)   // hiệu ứng chiêu: lớp trên cùng, đè nhà cửa, người (quy tắc chiêu 05/11/2026); đòn quái, dấu chấm than (draw-mob-fx.js)
   if (game.flashT > 0) {   // chớp dịu (config.comfort): màu ấm, không trắng toát cả màn
     const c = game.data.config.comfort || {};

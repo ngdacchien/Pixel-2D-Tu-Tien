@@ -155,6 +155,19 @@ for (const k of truongGui.filter(k => H[k].kieu === 'chon')) for (const gt of H[
   await A.p.evaluate(() => window.__thu.tpDien(window.__game, 'thien-tran'));
   const thayTp = await cho(async () => (await tpB()).includes('thien-tran'), 3000);
   ok('Thân pháp: A ra Thiên Kiếm Trấn, máy B thấy đúng thức ấy (chỉ để nhìn)', !!thayTp, String(await tpB()));
+  // Pháp trận truyền tống (src/game/truyen-tong.js, tin hu-tt-*): A khởi trận → máy B thấy cột sáng quanh A; A bùng sáng rời đi → máy B thấy bùng;
+  // A tới nơi (cột sáng giáng) → máy ở nơi đó thấy. Chỉ để nhìn: máy B không bị kéo đi đâu
+  const ttB = () => B.p.evaluate(() => (window.__game.ttFx || []).filter(f => f.e !== window.__game.player).map(f => f.loai + (f.bay ? '+bay' : '')));
+  await A.p.evaluate(() => window.__thu.dien(window.__game, 'tt-di'));
+  const thayTt = await cho(async () => (await ttB()).includes('di'), 3000);
+  ok('Pháp trận truyền tống: A khởi trận, máy B thấy cột sáng quanh A', !!thayTt, String(await ttB()));
+  await A.p.evaluate(() => window.__thu.dien(window.__game, 'tt-bay'));
+  const thayBay = await cho(async () => (await ttB()).includes('di+bay'), 3000);
+  ok('Pháp trận truyền tống: A bùng sáng rời đi, máy B thấy', !!thayBay, String(await ttB()));
+  await A.p.evaluate(() => window.__thu.dien(window.__game, 'tt-den'));
+  const thayDen = await cho(async () => (await ttB()).includes('den'), 3000);
+  const keoB = await B.p.evaluate(() => !!window.__game.tt);
+  ok('Pháp trận truyền tống: A tới nơi, máy B thấy cột sáng giáng; máy B không bị kéo đi', !!thayDen && !keoB, String(await ttB()));
 }
 
 // 4b. PvP qua phòng (cloud/src/pvp.js chạy thật, lõi Mang giả): cả hai tắt khiên thì nhịp gửi vị trí của A phải chuyển sang nhịp giao chiến

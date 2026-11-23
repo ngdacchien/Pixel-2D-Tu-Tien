@@ -82,7 +82,7 @@ for (const [id, O] of Object.entries(chieu.by_pb || {})) {   // bảng tiếng �
 }
 for (const id of Object.keys(pbT)) if (!chieu.by_pb?.[id]?.c) warn(id, 'pháp bảo chưa có tiếng riêng trong data/tieng-chieu.json → by_pb', true);
 const used = new Set([...Object.values(chieu.by_skill || {}), ...Object.values(chieu.by_pb || {})].flatMap(O => Object.values(O).map(v => (Array.isArray(v) ? v[0] : v))));
-for (const n of Object.keys(chieu.sfx || {})) if (!used.has(n) && !n.startsWith('tp.')) warn(n, 'tiếng trong data/tieng-chieu.json không chiêu nào dùng', true);   // tp.*: Thân pháp gọi thẳng tên (src/game/than-phap*.js; tools/than-phap.test.mjs soát tên có thật)
+for (const n of Object.keys(chieu.sfx || {})) if (!used.has(n) && !n.startsWith('tp.') && !n.startsWith('tt.')) warn(n, 'tiếng trong data/tieng-chieu.json không chiêu nào dùng', true);   // tp.*: Thân pháp gọi thẳng tên (src/game/than-phap*.js; tools/than-phap.test.mjs soát tên có thật); tt.*: pháp trận truyền tống (src/game/truyen-tong.js; tools/truyen-tong.test.mjs soát)
 
 const names = Object.keys(onlyChieu ? chieu.sfx : ALL).filter(n => !pick.length || pick.some(p => n === p || n.startsWith(p)));
 if (wavDir) mkdirSync(wavDir, { recursive: true });

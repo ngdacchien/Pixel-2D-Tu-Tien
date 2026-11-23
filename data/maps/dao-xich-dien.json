@@ -102,6 +102,7 @@
   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaa~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
  ],
  "spawns": {"vao": [28, 46], "tu-hoa-quat": [46, 34]},
+ "phap_tran": {"at": [33, 46]},
  "portals": [{"at": [25, 46], "to": "thien-kiem-phong", "spawn": "tu-xich-dien", "label": "Truyền tống về Thiên Kiếm Tinh", "fly": true}, {"at": [46, 31], "to": "hoa-quat", "spawn": "vao", "need": "mo-hoa-quat", "label": "Hỏa Quật"}],
  "npcs": [{"id": "lao-thiet", "at": [36, 43]}, {"id": "a-moc", "at": [45, 49]}, {"id": "lao-than", "at": [54, 73]}, {"id": "dc-hoa-bao-xich-diem-nam", "at": [52, 71]}, {"id": "dc-hoa-bao-xich-diem-nu", "at": [44, 51]}],
  "spawners": [{"mob": "hoa-lang", "at": [83, 35], "n": 4, "spread": 4, "respawn": 5}, {"mob": "viem-linh", "at": [65, 80], "n": 3, "spread": 4, "respawn": 7}, {"mob": "ma-binh", "at": [66, 12], "n": 1, "spread": 2, "respawn": 12, "need": "ngu-kiem"}, {"mob": "hoa-lang", "at": [24, 78], "farm": true}, {"mob": "hoa-lang", "at": [12, 24], "farm": true}, {"mob": "hoa-lang", "at": [65, 11], "farm": true}, {"mob": "hoa-lang", "at": [79, 66], "farm": true}, {"mob": "hoa-lang", "at": [29, 81], "farm": true, "mul": 2}, {"mob": "hoa-lang", "at": [6, 42], "farm": true, "mul": 2}, {"mob": "hoa-lang", "at": [36, 7], "farm": true, "mul": 2}, {"mob": "hoa-lang", "at": [79, 25], "farm": true, "mul": 2}, {"mob": "hoa-lang", "at": [75, 71], "farm": true, "mul": 2}],

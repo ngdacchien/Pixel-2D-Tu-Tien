@@ -648,3 +648,25 @@ Trước đây cột `p2d_nhan_vat.luc_chien` là số máy người chơi tự 
 - **Khoá gọi hàm**: vault `p2d_lc_khoa`, migration sinh ngẫu nhiên ngay trong cơ sở dữ liệu (không nằm trong kho); pg_cron đọc vault gửi kèm `x-khoa`, hàm hỏi lại `p2d_lc_khoa_dung`. `?thu=1` (có khoá): tính rồi trả kết quả, không ghi.
 - **Công tắc** `p2d_lc_cai.dung` (migration đặt TẮT): bật thì trigger `p2d_lc_dung` giữ cột `luc_chien` = số máy chủ mỗi lần lưu, `p2d_lc_ghi` đặt luôn khi tính xong (chậm tối đa một nhịp 5 phút). Tắt là về như cũ ngay. Lệch giữa `khach` và `mc` chỉ để soát, không tự khoá ai.
 - **Sửa code làm đổi cách tính Lực chiến** (stats.js, he-chien.js, items.js, tiem-nang.js…): chạy `node tools/goi-luc-chien.mjs`, commit `game.js`, rồi đưa hàm lên lại Supabase (deploy_edge_function, `verify_jwt` false, gửi `index.ts` + `game.js`). CI bước "choi-thu" chạy `KIEM=1 node tools/goi-luc-chien.mjs`: gói lại khác bản trong kho là báo đỏ. Cả đoạn gói nằm trong một hàm `LC`, `BAN` là băm của `LC.toString()`: hàm máy chủ băm lại lúc chạy, bản chép lên lệch một ký tự là trả `sai_ban` và không tính gì; gọi `?kiem=1` (có khoá) ra băm từng dòng để so với `bamDong` trong `tools/luc-chien-bam.mjs`, tìm dòng chép sai. Đưa lên xong gọi thử một lần (`net.http_post` với khoá vault, `?thu=1`) thấy `ban` đúng, `thieu` rỗng. Thêm tệp data mới mà code tính Lực chiến đọc tới thì thêm vào `TEP` (`tools/luc-chien.test.mjs` bắt).
+
+## Pháp trận truyền tống (`data/config.json` → `truyen_tong`, chủ dự án 23/11/2026 19:31)
+
+Chủ dự án: "xây thêm mỗi khu 1 pháp trận truyền tống, khi chạy vào pháp trận sẽ có nút dịch chuyển (giống kiểu nút đả toạ); sau khi ấn dịch chuyển và mở map chọn tinh cầu, sẽ tạo hiệu ứng cột sáng mờ xung quanh chọc lên trời, sau đó trong 2–5 giây thì sẽ được đưa tới tinh cầu mới (lưu ý lúc load tinh cầu mới chính là cái time trận pháp tạo hiệu ứng truyền tống, chứ không nên truyền xong mới load)". Bay bằng nút Bản đồ vẫn giữ như cũ.
+
+| Việc | Nơi |
+|---|---|
+| Trận trên bản đồ | `phap_tran: { at: [x, y] ô tâm đĩa, s: cỡ hình (mặc định 0,5), ve: false nếu hình đã bày trong hoi.do }` trong `data/maps/*.json`; tinh cầu tông môn: `src/game/kh-gen.js` (giữa sân, phủ ô cổng cũ). Máy sinh `tools/the-gioi/tc_nen.py` (`PHAP_TRAN`, để trống đĩa) và `tk_moi.py` cũng ghi |
+| Hình trận | `src/world/hoi-foot.js` thêm hình `tk.tran-truyen-tong-sc` nằm phẳng (idx âm riêng: Bày cảnh không chọn); Thiên Kiếm Tinh dùng hình bày sẵn ở quảng trường |
+| Tâm trận, vùng đứng, luật khởi trận, tải trước, sang nơi mới | `src/game/truyen-tong.js` (`tranCua`, `trongTran`, `ttChan`, `batDauTruyen`, `ttTick`) |
+| Nút Dịch chuyển | `src/game/interact.js` (đứng trong vùng giữa trận, trước Nói chuyện / Đả tọa; đang ngồi thì vẫn là Dừng đả tọa) |
+| Tinh đồ chế độ truyền tống | `src/ui/world-map.js` `open({ tt: true })`: chỉ tab Tinh hệ, nút thẻ là Dịch chuyển, cùng luật nơi nào tới được như bay (`whyNot`) |
+| Hình (cột sáng, ống sáng, linh quang, bùng, giáng) | `src/render/draw-truyen-tong.js`: `drawTtNen` sau đồ phẳng, `drawTtTren` lớp trên cùng sau ngày đêm, `ttLights` khoét tối |
+| Tiếng | `tt.khoi`, `tt.vang`, `tt.bay`, `tt.den` trong `tools/sfx_chieu.py` → `data/tieng-chieu.json` |
+
+Luật phải giữ khi sửa:
+
+- **Tải trong lúc trận chạy**: chọn tinh cầu là dựng ngay bản đồ nơi đến (`buildMap`) và gọi `nenReady` / `spriteImage` cho nền, đồ, NPC, quái của nó mỗi 0,1 giây (ảnh tải song song, tải xong thì `decode`). Trận sáng dần theo phần đã tải. Sang nơi mới khi đủ `min` giây VÀ nền + đồ đã xong (NPC, quái chưa xong thì chờ tới `max`), quá `cap` giây thì đi luôn. Lúc sang đặt `game.khongChe`: `src/render/world-veil.js` không phủ màn Đang tải nếu bản đồ đã sẵn. Đổi cách tải bản đồ (`loadMap`, `nenReady`, màn che) thì chạy `node tools/kiem/truyen-tong.thu.mjs` (có mục mạng chậm).
+- Trong lúc trận chạy `game.traveling` bật để mọi hệ khác (Tự hành, truyện, Tinh đồ, so tài, thông báo) đứng chờ như lúc bay, nhưng vòng game vẫn chạy (`game.js`: `traveling && !game.tt`), người đứng yên (`ttTick` trả true thì không gọi `updatePlayer`), đòn quái không trúng (`combat.js hitPlayer`). Gục (PvP, thiên phạt) thì trận tan (`huyTruyen`).
+- Tới nơi đứng giữa trận bên kia (`loadMap` nhận chỗ ra `phap-tran` = `phap_tran.at`), 0,45 giây đầu chưa đi được (hiện hình trong cột sáng), rồi truyện mới chạy tiếp.
+- Người khác thấy: `hieuUng('tt-di' | 'tt-bay' | 'tt-den')` (`src/game/dien.js`). Tin lúc tới (`hu-tt-den`) phải gửi SAU khi đã nối phòng bản đồ mới (`online-cf.js ready()`), gửi trước là mất. Bài thử hai máy có ba mục.
+- Thêm tinh cầu, dời trận, dời NPC / nhà gần trận: `node tools/truyen-tong.test.mjs` (mọi tinh cầu có trận, vùng đứng đi tới được, không đồ / NPC đứng trên đĩa, thời gian trận 2–5 giây, luồng trận).

@@ -29,7 +29,7 @@ export function genPlanet(K, p, opts = {}) {
     id: p.id, name: opts.fight ? T.fight_name.replace('{ten}', p.ten) : p.ten, kh: { cap, ground: p.mat_dat, fight: !!opts.fight, ticket: opts.ticket || null, zones: B.zones, npcs: B.npcs, tinh: opts.fight ? null : p.id,
       p: opts.fight ? null : { id: p.id, mat_dat: p.mat_dat, hat: p.hat, cap: p.cap, bay: p.bay || [], rieng: p.rieng || {} } },   // dòng tinh cầu: bảng quái chung (kh-bai.js khBangQuai)
     sky: Gd.sky, dark: opts.fight ? 0.45 : 0, ground: Gd.ground, island: Gd.island, world: !opts.fight, planet: { d, kh: 1 },
-    grid: g.map(r => r.join('')), spawns: { vao: [cx, cy + 1] },
+    grid: g.map(r => r.join('')), spawns: { vao: [cx, cy + 1] }, phap_tran: opts.fight ? null : { at: [cx, cy - 1] },   // pháp trận truyền tống giữa sân, phủ cổng cũ (src/game/truyen-tong.js)
     portals: [{ at: [cx, cy - 2], to: 'thien-kiem-phong', spawn: 'vao', label: T.back, fly: true }],
     npcs: [], spawners,   // NPC công trình thêm sau khi dựng bản đồ (khai-hoang.js khSpawn: tên, hình riêng)
     rooms: [], hoi: { do: opts.fight ? [] : (p.bay || []) },

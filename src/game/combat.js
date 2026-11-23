@@ -110,7 +110,7 @@ export function killMob(game, m) {
 
 export function hitPlayer(game, dmg, from) {
   const p = game.player, who = from?.def ? from : from?.src;   // quái vừa đánh trúng mình (tự hành gục thì tránh loài này)
-  if ((p.invT > 0 && !who?.duel) || p.dashT > 0 || game.paused) return;   // bản sao so tài (game/duel.js): đòn nào cũng trúng, như đòn mình đánh nó
+  if ((p.invT > 0 && !who?.duel) || p.dashT > 0 || game.paused || game.tt) return;   // bản sao so tài (game/duel.js): đòn nào cũng trúng, như đòn mình đánh nó; game.tt: đang trong pháp trận truyền tống (truyen-tong.js)
   if (who?.def) game.lastHit = who;
   if (p.st.hc) dmg = Math.max(1, Math.round(dmg * takeK(hitAtk(who, dmg), p.st.def) * (1 - (p.pbDr || 0))));   // luật mới (he-chien.js): Công kẻ đánh đọ Thủ của mình, Công gấp đôi Thủ thì ăn 2/3 đòn
   else dmg = Math.max(1, Math.round(Math.max(dmg * (game.data.config.player.def_min_take ?? 0), dmg - p.st.def) * (1 - (p.st.dr || 0)) * (1 - (p.pbDr || 0))));   // pbDr: đứng trong vùng Trận Kỳ (src/game/phap-bao-run.js)   // phòng ngự trừ thẳng nhưng luôn còn một phần đòn; dr: công pháp giảm sát thương %

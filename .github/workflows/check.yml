@@ -45,6 +45,9 @@ jobs:
       # Bay hút nguyên liệu đã đủ phần giờ (23/11/2026: toạ độ NaN, cột sáng vỡ khung vẽ, cả màn trắng xoá)
       - run: node ../tools/kiem/bay-nl.thu.mjs
         working-directory: _site
+      # Pháp trận truyền tống (23/11/2026): nút Dịch chuyển giữa trận, Tinh đồ chế độ truyền tống, trận 2–5 giây, tới nơi không màn che Đang tải
+      - run: node ../tools/kiem/truyen-tong.thu.mjs
+        working-directory: _site
       # Quái chung (đã bật 21/11/2026): hai máy cùng tinh cầu qua phòng giả chạy đúng mã cloud/src/quai.js: máu chung, chia công, hồi sinh
       - run: node ../tools/quai-chung.thu.mjs
         working-directory: _site

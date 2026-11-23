@@ -26,7 +26,7 @@ Ngoại lệ: khung giao diện của chủ dự án được dùng ảnh mịn.
 - **Ánh sáng:** đêm trăng lạnh. Nguồn ấm phải có vật phát sáng thật. Ánh lạnh xanh tím là linh khí. Phố sáng, hoang tối.
 - **Bóng:** một hướng theo trăng, dài theo chiều cao vật. Đồ phẳng không bóng.
 - **Tầng nổi chìm:** (1) nhân vật, đòn đánh; (2) quái, NPC nhiệm vụ, đồ rơi, cổng; (3) công trình, cây, trang trí; (4) nền.
-- **Pháp trận truyền tống:** một cái mỗi tinh cầu, ở quảng trường trung tâm. Đường lớn toả ra từ đó. Bí cảnh, hang, động phủ dùng cổng riêng ngoài phố.
+- **Pháp trận truyền tống:** một cái mỗi tinh cầu, ở quảng trường trung tâm. Đường lớn toả ra từ đó. Bí cảnh, hang, động phủ dùng cổng riêng ngoài phố. 23/11/2026 trận đã chạy được (đứng giữa trận có nút Dịch chuyển, `docs/03-CAU-TRUC.md` mục Pháp trận truyền tống): các tinh cầu chưa dựng lại theo luật này thì trận đặt sát điểm vào, trên đất trống (`phap_tran` trong bản đồ, chọn theo ảnh chụp); dựng lại tinh cầu nào thì dời trận về quảng trường và chạy `node tools/truyen-tong.test.mjs`.
 - **Rìa tinh cầu:** đất mỏng dần thành vách vỡ rơi ra trời sao. Không nhà, đèn, đường lát. Có đài ngắm sao.
 - **Câu cá:** chỉ ở nước thật (sông, hồ, hồ băng, hồ dung nham, khe hư không), **không câu ở mép tinh cầu**. Mỗi tinh cầu có 1–2 bến câu gần đường. Bản đồ có `planet.luat` thì game đã bỏ câu mép (`src/game/fishing.js`); tinh cầu cũ chưa có nước còn giữ câu mép tới khi dựng lại.
 

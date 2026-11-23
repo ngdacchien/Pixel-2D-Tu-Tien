@@ -92,6 +92,7 @@ export function createOnline(me, handlers, opts = {}) {
   function rename(name) { me.name = name; conn?.send({ t: 'p', p: { name, ...prof } }); }
   function setProfile(p) { prof = { ...prof, ...p }; conn?.send({ t: 'p', p: { name: me.name, ...prof } }); }
   const line = () => conn?.line() || 0;
+  const ready = () => !!conn?.ready();   // đã nối phòng bản đồ đang ở (tin gửi trước lúc nối là mất: pháp trận truyền tống gửi tin lúc tới sau khi nối)
 
-  return { me, join, leave, send, say, cast, bossDmg, pvpOff, pvpHit, pvpMa, ltNhat, ltMoi, quai, rename, setProfile, line };
+  return { me, join, leave, send, say, cast, bossDmg, pvpOff, pvpHit, pvpMa, ltNhat, ltMoi, quai, rename, setProfile, line, ready };
 }
