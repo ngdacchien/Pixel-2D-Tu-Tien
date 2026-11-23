@@ -661,6 +661,8 @@ Chủ dự án: "danh hiệu sẽ đứng trước tên người chơi… dựa 
 | Tộc của người khác | hồ sơ phòng `data/dong-bo.json` → `toc` (máy chủ phòng chỉ nhận mã có trong bảng tộc) |
 | Vẽ trước tên người khác | `src/render/draw-pvp-tag.js` (`drawNameShield` nhận `ph`), gọi từ `src/render/draw-nguoi.js` |
 | Tên mình (nút HTML) | `src/ui/pvp-btn.js` (span `s.pvp-ph`), kiểu ở `src/ui/pvp.css` |
+| Trước tên trên tab Xếp hạng (23:51 "phong hào cần hiện cả trên bxh nữa") | `src/ui/rank-view.js` gọi `phongHaoDong` (dòng của mình = nhãn tên mình); tộc mỗi dòng: `p2d_bxh_het` trả `toc` từ `p2d_tiem_nang` (migration `20261123235500_p2d_bxh_toc.sql`); kiểu `#rank-list .ph` ở `style.css` |
+| Tên tông môn « … » trên đầu mình (23:45) | `src/game/guild.js` `tenTongToi` (bản tông môn đã tải, lọc như máy người xem), vẽ ở `src/render/draw-nguoi.js` cách đỉnh thân `data/heroes.json` → `tong_gap`, danh hiệu lên trên nó |
 
 Luật phải giữ khi sửa:
 
@@ -669,6 +671,8 @@ Luật phải giữ khi sửa:
 - Chưa tải được bảng (khách chưa đăng nhập, mạng lỗi): không hiện phong hào; bảng nào lỗi thì giữ bản cũ.
 - Danh hiệu cũ (`status.titles`, thành tựu, top tuần) giữ nguyên, vẫn nằm TRÊN tên; tên tông môn « … » nằm giữa.
 - Thêm tộc mới: thêm hàng vào `phong_hao.ten` và bản dịch en, zh-Hant; `node tools/phong-hao.test.mjs` (trong `tools/check.mjs`) báo thiếu. Bài thử hai máy có mục "B thấy phong hào của A".
+- Bảng xếp hạng dùng CÙNG luật như trên đầu: có tên trên bảng Ma hóa thì phong hào Ma theo hạng bảng đó; không thì tộc + bậc theo hạng bảng Sức mạnh, kể cả khi đang xem bảng khác (Cảnh giới, Bí cảnh…); bị gắn cờ thì không. Bảng Sức mạnh / Ma hóa vừa tải ở tab Xếp hạng thì dùng luôn bản đó (`ganBang`), tab mở mà chưa có bảng nào thì tải (`canBang`). Máy chủ chưa trả `toc` (bản cũ) thì chỉ hiện phong hào Ma và của mình, không đoán tộc. Bài thử `tools/kiem/phong-hao-bxh.thu.mjs` (cả tên tông môn trên đầu mình; chạy trong CI).
+- Tên tông môn trên đầu mình chỉ vẽ khi đang nối phòng (`game.online`, như nút tên): phòng không gửi lại hồ sơ của chính mình nên không dùng `h.tong`; người khác vẫn thấy tên do máy chủ phòng gắn lúc vào phòng (đổi tông môn thì người khác thấy tên mới từ lần vào tinh cầu kế).
 
 ## Pháp trận truyền tống (`data/config.json` → `truyen_tong`, chủ dự án 23/11/2026 19:31)
 

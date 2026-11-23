@@ -3,6 +3,8 @@
  "char_height": 24,
  "title_gap": 26,
  "_title_gap": "Danh hiệu trên đầu nhân vật cách đỉnh thân title_gap đơn vị bản đồ (chủ dự án xin 29/10/2026: tách xa đầu một chút, khỏi đè tóc và vũ khí đeo vai). 18/11/2026 09:49: danh hiệu nằm TRÊN tên, tên sát đầu (src/ui/pvp-btn.js đặt tên ở 8), nên title_gap 10 → 26.",
+ "tong_gap": 22,
+ "_tong_gap": "Tên tông môn « … » trên đầu CHÍNH MÌNH (chủ dự án 23/11/2026 23:45) cách đỉnh thân tong_gap đơn vị bản đồ: ngay trên nút tên HTML (src/ui/pvp-btn.js), danh hiệu lên trên thêm một dòng như người khác thấy (src/render/draw-nguoi.js). Không có tông môn thì danh hiệu giữ ở title_gap.",
  "npc_cm": 180,
  "npc_kg": 70,
  "default": "nam",
