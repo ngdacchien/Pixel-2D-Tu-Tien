@@ -74,7 +74,7 @@ Chủ dự án 15:33: "ma tu điểm quá nhiều, không còn cách quay đầu
 1 điểm sẽ mất 1 phút… mỗi một phút sẽ chia sẻ 0,5% tu vi lên cây cổ thụ, linh khí này tích luỹ ở đây để chính đạo có thể hấp thu". Bảng câu hỏi:
 "Ngừng sét, không ai đánh", "0,5% thanh tầng đang ở", "Đả tọa dưới cây, chia đều", "Giữ phần đã ngồi".
 
-- **Vòng sáng** quanh gốc Cổ Thụ Ngàn Năm ở Thiên Kiếm Tinh: `data/pvp.json → server.ma.co` (tâm x, y, bán kính r đơn vị bản đồ; bản sao ở
+- **Vòng sáng** quanh gốc Cổ Thụ Ngàn Năm ở Thiên Kiếm Tinh (tâm đo theo hình cây vẽ thật: giữa chân rễ): `data/pvp.json → server.ma.co` (tâm x, y, bán kính r đơn vị bản đồ; bản sao ở
   `cloud/src/mang-cfg.js`). Trong vòng không ai đánh ai (người đánh hay người bị đánh đứng trong vòng thì máy chủ phòng bỏ đòn, như vòng pháp trận);
   ma đứng trong vòng thì thiên phạt dừng, ra khỏi vòng đếm tiếp chỗ đang dở (không đếm lại từ đầu, ra vào không né được).
 - **Ma sám hối**: ngồi đả tọa trong vòng, mỗi `phut_s` (60) giây ngồi liền: −1 điểm ma, `ma.co_thu.tu_vi` (0,5%) thanh linh khí tầng đang ở gửi lên cây
@@ -87,7 +87,8 @@ Chủ dự án 15:33: "ma tu điểm quá nhiều, không còn cách quay đầu
   thiên phạt dừng ở `thien-phat.js`. Lõi Mang ký gửi Supabase: `p2d_ma_ghi` 'sh' (−1 điểm, nợ 'ma_sh'), máy người sám hối trả nợ `p2d_pvp_tra`
   (trừ tu vi, cộng vào `p2d_co_thu`), `p2d_co_thu_hap` chia cho người thường, `p2d_co_thu_xem` cho máy khách vẽ (migration `20261123070000_p2d_co_thu.sql`).
   Máy khách: `src/game/co-thu.js` (báo, lễ, nhận thư), `src/render/draw-co-thu.js` (ba vòng hạt sáng, sáng theo linh khí cây; sợi linh khí giữa gốc cây và
-  người ngồi: ma chảy lên cây, người thường chảy về người).
+  người ngồi: ma chảy lên cây, người thường chảy về người; chủ dự án 15:58 "hiệu ứng ma khí thoát ra cho vui mắt": ma đang sám hối bốc ma khí đỏ đen từ hai bên
+  vai, lên cao thì tịnh hoá thành điểm sáng trôi về cây; mỗi phút tan một điểm ma thì nổ bung rồi bị hút vào gốc, điểm cuối nổ lớn; người khác cũng thấy).
 - **Bài thử**: `tools/cloud/co-thu.test.mjs` (trong `tools/check.mjs`; phút đủ / đứng dậy / ra vòng / thiên phạt dừng không đếm lại / gom chia / phòng ngủ
   dậy / không ai đánh ai), bài hai máy mục 5c (ma 1 điểm ngồi đủ một phút thì hết ma, đánh trong vòng không trúng). Migration chạy thử trên máy chủ thật trong
   giao dịch huỷ ngược: ma 3 → 2, gửi trùng không trừ thêm, trả nợ trừ đúng 52 linh khí (0,5% thanh Luyện Khí tầng 9), cây +52, người Luyện Khí nhận 12

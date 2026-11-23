@@ -22,7 +22,7 @@ export const coChanQi = game => toiMa(game) && dangNgoi(game);
 // Mỗi khung (pvp.js updatePvp)
 export function coTick(game) {
   const c = V(game), p = game.player, s = (game.coThu ??= { lk: null, hoi: 0, trong: false, ngoi: false });
-  if (!c || !p || game.map?.id !== c.map) { s.trong = s.ngoi = false; return; }
+  if (!c || !p || game.map?.id !== c.map) { s.trong = s.ngoi = false; s.maCu = null; return; }
   const T = P(game).ma.co_thu.text, now = Date.now();
   if (now - s.hoi > 60000 && game.online?.me?.id) { s.hoi = now; import('../net/pvp.js').then(N => N.coThuXem()).then(lk => { s.lk = lk; }).catch(() => {}); }
   const trong = coTrong(game, p.x, p.y), ngoi = trong && !!p.meditating;
@@ -32,6 +32,20 @@ export function coTick(game) {
     addFx(game, { type: 'ring', x: p.x, y: p.y - 6, r: 30, color: toiMa(game) ? '#e8d6ff' : MAU, life: 0.8 });
   }
   s.trong = trong; s.ngoi = ngoi;
+  bungKhiTan(game, s, c);
+}
+
+// Ai đang sám hối trong vòng (mình, người khác) vừa tan bớt điểm ma: nổ bung ma khí (vẽ ở draw-co-thu.js drawCoThuTren); hết hẳn thì nổ lớn
+function bungKhiTan(game, s, c) {
+  const cu = (s.maCu ??= new Map()), moi = new Map(), p = game.player, trong = (x, y) => Math.hypot(x - c.x, y - c.y) <= c.r;
+  const xet = (id, x, y, ma, ngoi) => {
+    moi.set(id, ma);
+    const truoc = cu.get(id);
+    if (truoc > ma && ngoi && trong(x, y)) (s.bung ??= []).push({ x, y, t0: game.time || 0, lon: ma === 0 });
+  };
+  xet('', p.x, p.y, game.pvp?.ma || 0, !!p.meditating);
+  for (const [id, o] of game.others?.list || []) if (o.x != null) xet(id, o.x, o.y, +o.ma || 0, !!o.meditating);
+  s.maCu = moi;
 }
 
 // Tin từ máy chủ phòng
@@ -43,7 +57,6 @@ export function coTin(game, m, settle) {
   const cu = game.pvp.ma || 0;
   game.pvp.ma = Math.max(0, m.ma | 0);
   if (m.no) setTimeout(() => settle(game), 300);   // máy chủ trừ 0,5% tu vi gửi lên cây
-  addFx(game, { type: 'ring', x: p.x, y: p.y - 8, r: 26, color: '#e8d6ff', life: 0.9 });
   addNumber(game, p.x, p.y - 22, fill(T.so_sh, { n: game.pvp.ma }), '#e8d6ff');
   game.sfx?.('chime', 0.5);
   if (cu > 0 && !game.pvp.ma) {   // ma khí tan hết dưới gốc cây: lễ trở lại làm người
