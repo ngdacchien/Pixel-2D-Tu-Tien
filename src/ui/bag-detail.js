@@ -20,6 +20,7 @@ import { power } from '../game/achieve.js';
 import { buyBlock } from './buy-mats.js';   // ô mua nguyên liệu nâng cấp ở cuối tấm chi tiết, mua theo số lượng
 import { trial } from '../game/autoequip.js';
 import { gemIcon } from './gem-icon.js';
+import { tranNote } from './tran-chu.js';   // chỉ số đã chạm trần (23/11/2026)
 import { mungEnhance, mungReroll, mungRefine } from './mung-mon.js';   // màn mừng mạnh lên (src/ui/mung.js): có game.mung thì diễn thay tiếng báo cũ
 
 const bonusText = (s, v) => ({ lifesteal: `hút máu ${v}%`, thorns: `phản đòn ${v}%`, regen: `hồi ${v} máu/giây`, regen_pct: `hồi ${v}% máu/giây`, dr: `giảm sát thương ${v}%`, mp_pct: `linh lực tối đa +${v}%`, mp_regen: `hồi linh lực +${v}%/giây` })[s] || null;
@@ -131,6 +132,7 @@ export function renderDetail(game, st, box, changed, close) {
     t.style.color = sd.color; stats.append(t);
   }
   it.lines.forEach(l => stats.append(tierLine(data, l)));   // tẩy luyện mới: mỗi dòng một màu
+  const tn = tranNote(game, it); if (tn) stats.append(tn);   // chỉ số của món đã chạm trần: thêm dòng không mạnh hơn (23/11/2026)
   stats.append(el('div', 'muted tiny', linesFull(data, it) ? `Đã mở đủ ${it.lines.length} dòng, món này không tẩy thêm được.` : `Đã mở ${it.lines.length} dòng. Mỗi lần tẩy mở thêm 1 dòng, màu ngẫu nhiên lục → đen và giữ cố định; món có từ 1 đến ${data.items.line_tiers.max} dòng, tẩy tới khi hết.`));
   if (it.sockets.length) {
     const row = el('div', 'd-sockets');

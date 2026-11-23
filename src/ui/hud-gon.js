@@ -3,6 +3,7 @@
 // khung trò chuyện, cột nhặt đồ (body.ui-an), chỉ chừa cụm nút đánh để vẫn farm được; chạm "Hiện" để bày lại. Cột nhiệm vụ riêng thì
 // thu / mở bằng nút Nhiệm vụ như cũ. Nhớ trên máy (localStorage, lỗi thì thôi). Kiểu ở style-ui-kit.css.
 import { every } from '../core/ticker.js';   // trang ẩn thì bỏ lượt
+import { onXoay } from '../core/xoay.js';
 const KEY = 'p2d.hudgon.v1';
 const ICO = { 'btn-bag': 1, 'btn-menu': 1, 'btn-skills': 1, 'hud-dun': 1, 'hud-event': 1, 'hud-quest': 1, 'hud-home': 1, 'btn-world': 1, 'hud-rank': 1 };
 
@@ -69,7 +70,7 @@ export function createHudGon(game) {
     document.body.style.setProperty('--cot-top', Math.round(top) + 'px');
     return Math.round(top);
   }
-  apply(); place(); every(place, 2000); addEventListener('resize', place);
+  apply(); place(); every(place, 2000); onXoay(place);   // xoay máy: xếp lại cả lúc cỡ màn đổi muộn (src/core/xoay.js)
   const hud = document.getElementById('hud');   // màn chơi vừa hiện: xếp ngay, không đợi lượt 2 giây
   if (hud) new MutationObserver(() => { if (!hud.hidden) place(); }).observe(hud, { attributes: true, attributeFilter: ['hidden'] });
 }

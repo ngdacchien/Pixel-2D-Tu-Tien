@@ -56,8 +56,12 @@ export async function signUp(account, password) {
   return signIn(username, password);
 }
 
+// Chỉ đăng xuất máy này (scope 'local'). Mặc định của supabase-js là 'global': thu hồi phiên của tài khoản trên MỌI máy. Trước 23/11/2026
+// máy bị đá vì "tài khoản vào ở máy khác" (src/game/net-watch.js kick) đăng xuất kiểu global, giết luôn phiên của máy vừa vào: chơi tiếp
+// tới khi mã đăng nhập hết hạn (≤ 1 giờ) thì mọi lời gọi máy chủ trả 401 (tổ đội bị cho rời đội, chat, thư, chợ hỏng). Nhật ký 22/11/2026:
+// 212 lần đăng xuất đều global, 34 lần "Refresh Token Not Found", 16 địa chỉ IP bị 401 hàng loạt.
 export async function signOut() {
-  await supabase.auth.signOut();
+  await supabase.auth.signOut({ scope: 'local' });
 }
 
 function translate(error) {

@@ -13,8 +13,8 @@ export function gemIcon(game, key, size = 28, cls = 'gem-ico') {
   cv.width = spr.w; cv.height = spr.h;
   const k = size >= spr.w ? Math.floor(size / spr.w) : size / spr.w;   // to: phóng nguyên lần; nhỏ (ô khảm, hồ sơ): thu lại
   cv.style.width = spr.w * k + 'px'; cv.style.height = spr.h * k + 'px';
-  const ctx = cv.getContext('2d');
-  const draw = f => { const im = spriteImage(spr); if (!im) return false; ctx.clearRect(0, 0, spr.w, spr.h); ctx.drawImage(im, f * spr.w, 0, spr.w, spr.h, 0, 0, spr.w, spr.h); return true; };
+  let ctx = null;   // xin lúc vẽ: máy hết bộ nhớ canvas (Safari đời cũ) thì null, lượt sau xin lại
+  const draw = f => { const im = spriteImage(spr); if (!im || !(ctx ||= cv.getContext('2d'))) return false; ctx.clearRect(0, 0, spr.w, spr.h); ctx.drawImage(im, f * spr.w, 0, spr.w, spr.h, 0, 0, spr.w, spr.h); return true; };
   let f = 0, tries = 0;
   const id = every(() => {
     if (tries > 4 && !cv.isConnected) return clearInterval(id);   // ô đã bị vẽ lại / đóng bảng

@@ -22,6 +22,7 @@ import { goodsOf, talkGoods } from './npc-goods.js';
 import { nearBeCa, talkBeCa } from './be-ca.js';
 import { talkFashionShop } from './fashion-shop.js';
 import { talkAlchemyNpc } from './npc-dan.js';
+import { trongTran, moTruyenTong, ttCfg } from './truyen-tong.js';
 
 function nearestNpc(game, range) {
   let best = null, bd = range;
@@ -64,21 +65,36 @@ export function talkTo(game, npc) {
   if (npc.home || npc.visit) { talkHome(game, npc); return; }
   if (canInvite(game, npc.id)) { talkCompanion(game, npc); return; }
   if (goodsOf(game.data, npc.id)) { talkGoods(game, npc); return; }   // mỗi NPC một món riêng (thay linh thực, data/shop.json → npc_goods)
-  const lines = npc.def.lines;
+  const lines = linesOf(game, npc.def);
   game.dialog.say([[npc.def.name, lines[Math.floor(Math.random() * lines.length)]]]);
+}
+
+// Lời thường của NPC đổi theo truyện (data/npcs.json → lines_neu: [{ co: 'cờ' hoặc '!cờ', lines: [...] }], 22/11/2026: Tiểu Hỏa về làng thì không
+// còn hỏi "cho tớ đi cùng"): mục cuối cùng khớp cờ trong save.flags thắng, không mục nào khớp thì dùng lines
+export function linesOf(game, def) {
+  const f = game.save?.flags || {};
+  let L = def.lines;
+  for (const e of def.lines_neu || []) { const no = e.co[0] === '!', k = no ? e.co.slice(1) : e.co; if (!!f[k] !== no && e.lines?.length) L = e.lines; }
+  return L;
 }
 
 // Người bán ở sạp phố hội: chỉ bán hàng (món riêng của người đó, Chủ Chợ Phiên mở chợ), không dính truyện
 function talkStall(game, npc) {
   if (npc.id === game.data.market.npc) { game.openMarket?.(); return; }
   if (goodsOf(game.data, npc.id)) { talkGoods(game, npc); return; }
-  const lines = npc.def.lines;
+  const lines = linesOf(game, npc.def);
   game.dialog.say([[npc.def.name, lines[Math.floor(Math.random() * lines.length)]]]);
 }
 
 // Nút tương tác theo ngữ cảnh: nói chuyện / độ kiếp (khi đầy tầng 9) / đả tọa / ngắm cảnh / câu cá / vuốt ve linh thú
 export function updateInteract(game) {
   const cfg = game.data.config, p = game.player;
+  if (game.tt) { game.actLabel = null; return; }   // đang trong pháp trận truyền tống (src/game/truyen-tong.js)
+  const viec = game.story.viec?.();   // việc tay của nhiệm vụ chính đang làm (Gióng chuông, Đặt thẻ…): đứng đúng chỗ thì nút hành động là việc ấy, trước mọi việc khác
+  if (viec) { game.actLabel = viec; if (game.input.consume('act')) { p.meditating = false; game.story.notify('lam'); } return; }
+  // Đứng giữa pháp trận truyền tống (chủ dự án 23/11/2026 19:31: "chạy vào pháp trận sẽ có nút dịch chuyển, giống kiểu nút đả toạ"): trước NPC,
+  // đả tọa (người đã bước vào giữa trận là muốn đi); đang ngồi thì nút vẫn là Dừng đả tọa
+  if (!p.meditating && trongTran(game)) { game.actLabel = ttCfg(game).texts.act; if (game.input.consume('act')) moTruyenTong(game); return; }
   const npc = nearestNpc(game, cfg.interact_range);
   const trib = !npc && game.trib.canStart();
   const st = !npc && !trib && nearStation(game);
@@ -124,7 +140,9 @@ export function updatePortals(game, dt) {
     const gate = mapGate(game, pt.to); if (gate) { game.toast(gate, 2); game.portalLock = 2; return; }   // mở theo tu vi (src/game/map-gate.js)
     if ((game.data.dungeon.closed || []).includes(pt.to)) { game.toast(game.data.menu.dungeon.closed + '.', 1.2); game.portalLock = 1.5; return; }
     const go = () => game.travel(pt.to, pt.spawn, true, { text: pt.label, kind: pt.kind });
-    if (!isDungeon(game, pt.to) || game.story.busy || game.pilot) { game.dunMode = 0; go(); return; }
+    // Nhiệm vụ chính đang cần hạ trùm ở chính bí cảnh này (until.in): vào thẳng bậc 1 như Tự hành vẫn vào, không hỏi vượt bậc / càn quét (càn quét không tính là hạ trùm,
+    // bậc kế có thể quá sức, hết lượt ngày thì bảng chọn không cho vào). Thưởng lượt vẫn theo luật cũ ở dungeonDone: còn lượt mới có.
+    if (!isDungeon(game, pt.to) || game.story.busy || game.pilot || game.story.current()?.until?.in === pt.to) { game.dunMode = 0; go(); return; }
     game.portalLock = 99;  // đợi chọn độ khó
     pickMode(game, pt.to).then(ok => { if (ok) go(); else game.portalLock = 2; });
     return;

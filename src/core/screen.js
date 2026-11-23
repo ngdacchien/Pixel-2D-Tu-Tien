@@ -12,6 +12,8 @@ const snapZ = (cfg, want, d) => {
   const z = want * d, k = Math.max(1, Math.round(z));
   return cfg.pixel_snap && Math.abs(k - z) / z <= (cfg.snap_tol ?? 0.08) ? k / d : want;
 };
+import { onXoay } from './xoay.js';
+
 export function createScreen(canvas, cfg, dpr = () => Math.min(window.devicePixelRatio || 1, 2)) {
   const s = {
     canvas, ctx: canvas.getContext('2d'),
@@ -20,16 +22,21 @@ export function createScreen(canvas, cfg, dpr = () => Math.min(window.devicePixe
   };
 
   function resize() {
-    s.dpr = dpr();
-    s.w = window.innerWidth; s.h = window.innerHeight;
+    const d = dpr(), w = window.innerWidth, h = window.innerHeight;
+    if (d === s.dpr && w === s.w && h === s.h && canvas.width) return;   // gọi lại muộn sau khi xoay (core/xoay.js): cỡ không đổi thì thôi, khỏi xoá khung vẽ
+    s.dpr = d;
+    s.w = w; s.h = h;
     canvas.width = Math.round(s.w * s.dpr); canvas.height = Math.round(s.h * s.dpr);
     canvas.style.width = s.w + 'px'; canvas.style.height = s.h + 'px';
     const ngang = s.w > s.h && s.h < 520 && cfg.view_tiles_ngang;   // điện thoại cầm ngang (chủ dự án 19/11/2026: Galaxy S22 780 × 360): nhân vật cùng cỡ như cầm dọc
     s.base = snapZ(cfg, ngang ? s.h / (cfg.tile * cfg.view_tiles_ngang) : Math.min(s.w, s.h * 0.75) / (cfg.tile * cfg.view_tiles), s.dpr); s.zoom = s.mul === 1 ? s.base : snapZ(cfg, s.base * s.mul, s.dpr);
   }
-  window.addEventListener('resize', resize);
+  onXoay(resize);   // resize, xoay máy, khung nhìn đổi: đo lại ngay và đo lại muộn (Safari báo cỡ cũ lúc vừa xoay, src/core/xoay.js)
   resize();
   s.resize = resize;
+  // Safari hết bộ nhớ canvas (iPhone đời cũ, nhất là ngay sau F5 khi trang trước chưa trả bộ nhớ) thì getContext trả null: không vẽ
+  // khung này, khung sau xin lại (23/11/2026, người chơi báo "F5 lại thì đen xì"; src/render/canvas-kho.js)
+  s.coVe = () => s.ctx || (s.ctx = canvas.getContext('2d'));
 
   // Rung dịu mắt (config.comfort): nhỏ lại, có trần, lắc mượt và nhỏ dần tới hết thay vì nhảy ngẫu nhiên mỗi khung
   // Hích máy quay theo hướng đòn rồi trả về (src/game/hit-feel.js): lệch (dx, dy) đơn vị, tắt dần trong time giây; cùng hệ số dịu mắt với rung
@@ -77,6 +84,16 @@ export function createScreen(canvas, cfg, dpr = () => Math.min(window.devicePixe
     s.ctx.setTransform(z, 0, 0, z, Math.round(s.w / 2 * s.dpr - (s.camX - s.sx) * z), Math.round(s.h / 2 * s.dpr - (s.camY - s.sy) * z));
   };
   s.screenTransform = () => s.ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
+  // Một lệnh vẽ lỗi giữa chừng (sau ctx.save(), trước ctx.restore()) để treo lớp vẽ cộng sáng 'lighter', độ mờ, phép dời: mọi khung sau vẽ
+  // chồng sáng thành cả màn trắng xoá (người chơi 23/11/2026). Gọi sau khi khung vẽ báo lỗi: trả hết lớp save còn treo (restore khi không
+  // còn lớp nào thì không làm gì), về cách vẽ thường. Không dùng ctx.reset() vì nó bật lại làm mịn ảnh, hình điểm ảnh bị nhoè.
+  s.lamSach = () => {
+    const c = s.ctx;
+    if (!c) return;
+    for (let i = 0; i < 64; i++) c.restore();
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.filter = 'none'; c.shadowBlur = 0; c.shadowColor = 'rgba(0,0,0,0)';
+    c.setTransform(1, 0, 0, 1, 0, 0);
+  };
 
   s.toWorld = (px, py) => ({ x: (px - s.w / 2) / s.zoom + s.camX, y: (py - s.h / 2) / s.zoom + s.camY });
   s.toScreen = (x, y) => ({ x: (x - s.camX) * s.zoom + s.w / 2, y: (y - s.camY) * s.zoom + s.h / 2 });

@@ -150,6 +150,24 @@ for (const k of truongGui.filter(k => H[k].kieu === 'chon')) for (const gt of H[
     await new Promise(r => setTimeout(r, 300));
   }
   ok('dien("tu-linh") gọi một lần: máy A diễn, máy B cũng thấy', !!cuaA && !!cuaB, `máy A ${cuaA ? 'có' : 'không'}, máy B ${cuaB ? 'có' : 'không'}`);
+  // Thân pháp (src/game/than-phap.js, tin hu-tp-<thức>): A diễn một thức → máy B dựng lại đúng thức ấy quanh A, chỉ để nhìn (không phải màn của chính B)
+  const tpB = () => B.p.evaluate(() => (window.__game.tpFx || []).filter(I => !I.own).map(I => I.kind));
+  await A.p.evaluate(() => window.__thu.tpDien(window.__game, 'thien-tran'));
+  const thayTp = await cho(async () => (await tpB()).includes('thien-tran'), 3000);
+  ok('Thân pháp: A ra Thiên Kiếm Trấn, máy B thấy đúng thức ấy (chỉ để nhìn)', !!thayTp, String(await tpB()));
+  // Pháp trận truyền tống (src/game/truyen-tong.js, tin hu-tt-*): A khởi trận → máy B thấy cột sáng quanh A; A bùng sáng rời đi → máy B thấy bùng;
+  // A tới nơi (cột sáng giáng) → máy ở nơi đó thấy. Chỉ để nhìn: máy B không bị kéo đi đâu
+  const ttB = () => B.p.evaluate(() => (window.__game.ttFx || []).filter(f => f.e !== window.__game.player).map(f => f.loai + (f.bay ? '+bay' : '')));
+  await A.p.evaluate(() => window.__thu.dien(window.__game, 'tt-di'));
+  const thayTt = await cho(async () => (await ttB()).includes('di'), 3000);
+  ok('Pháp trận truyền tống: A khởi trận, máy B thấy cột sáng quanh A', !!thayTt, String(await ttB()));
+  await A.p.evaluate(() => window.__thu.dien(window.__game, 'tt-bay'));
+  const thayBay = await cho(async () => (await ttB()).includes('di+bay'), 3000);
+  ok('Pháp trận truyền tống: A bùng sáng rời đi, máy B thấy', !!thayBay, String(await ttB()));
+  await A.p.evaluate(() => window.__thu.dien(window.__game, 'tt-den'));
+  const thayDen = await cho(async () => (await ttB()).includes('den'), 3000);
+  const keoB = await B.p.evaluate(() => !!window.__game.tt);
+  ok('Pháp trận truyền tống: A tới nơi, máy B thấy cột sáng giáng; máy B không bị kéo đi', !!thayDen && !keoB, String(await ttB()));
 }
 
 // 4b. PvP qua phòng (cloud/src/pvp.js chạy thật, lõi Mang giả): cả hai tắt khiên thì nhịp gửi vị trí của A phải chuyển sang nhịp giao chiến
@@ -195,6 +213,95 @@ ok('A đang mở bảng, C vào sau vẫn thấy A có toạ độ', !!cThayA &&
 await A.p.evaluate(m => window.__thu.epHoSo(m), { st: 'toa' });
 ok('A đổi trạng thái lúc đang mở bảng, C vẫn nhận', !!(await cho(async () => (await thay(C, 'may-a'))?.st === 'toa', 4000)));
 await A.p.evaluate(() => { window.__thu.epHoSo(null); window.__game.uiOpen = null; });
+
+// 5b. Hóa ma qua phòng (cloud/src/ma.js chạy thật; phòng giả giữ điểm ma như Supabase, tools/cloud/phong-gia.mjs): B bấm Hóa ma bằng đúng hàm
+// của nút (src/game/pvp-ma.js hoaMa) thì thành ma (thân ma, đầu lâu ở nhãn tên), A và C thấy điểm ma của B. C còn khiên mà ma ở gần thì C cũng gửi
+// vị trí theo nhịp giao chiến (ma đánh được cả người còn khiên), và B đánh C được: máy chủ phòng tính đòn.
+{
+  const nhip = X => X.p.evaluate(() => { const O = window.__game.others; O.sendGap(); return O.sendGap(); });
+  const pvpMs = await B.p.evaluate(() => window.__game.data.config.realtime.pvp_ms);
+  for (const X of [B, C]) await X.p.evaluate(() => { const s = window.__game.save; s.realm = 0; s.layer = 6; });   // máy thử mới vào game ở Luyện Khí tầng 1 (người mới): lên tầng 6 cho khớp phòng giả (x-tl 30)
+  await B.p.evaluate(() => window.__thu.hoaMa(window.__game));
+  const thanh = await cho(async () => (await B.p.evaluate(() => window.__game.pvp?.ma === 1 && document.body.classList.contains('la-ma')))
+    && (await thay(A, 'may-b'))?.ma === '1' && (await thay(C, 'may-b'))?.ma === '1', 5000);
+  ok('B bấm Hóa ma: B thành ma, A và C thấy điểm ma của B', !!thanh, `B: ${JSON.stringify(await B.p.evaluate(() => window.__game.pvp))}`);
+  const veNhan = () => A.p.evaluate(() => { const g = window.__game, o = g.others.list.get('may-b'), c = document.createElement('canvas').getContext('2d'); let id = '';
+    const goc = c.drawImage.bind(c); c.drawImage = (im, ...r) => { id ||= Object.entries(g.data.art.sprites).find(([, s]) => im?.src?.includes(s.file))?.[0] || ''; return goc(im, ...r); };
+    return o ? (window.__thu.veNhan(c, g, o), id) : 'không thấy B'; });
+  const nhan = (await cho(async () => ((await veNhan()) === 'ui.k-dau-lau' ? 'ui.k-dau-lau' : null), 4000)) || await veNhan();   // hình tải lần đầu thì chờ
+  ok('Nhãn tên B trên máy A là đầu lâu', nhan === 'ui.k-dau-lau', nhan || '(chưa vẽ hình nào)');
+  const nc = await nhip(C);
+  ok('C còn khiên, có ma ở gần: gửi vị trí theo nhịp giao chiến', nc === pvpMs, `${nc} ms (pvp_ms ${pvpMs})`);
+  const noi = await B.p.evaluate(() => { const g = window.__game, z = g.data.pvp.server.safe; return g.map.id === z.map && Math.hypot(g.player.x - z.x, g.player.y - z.y) <= z.r; });
+  const ph0 = phong.dem.xuong.ph || 0;
+  await new Promise(r => setTimeout(r, 600));
+  await B.p.evaluate(() => window.__game.online.pvpHit('may-c', window.__game.player));
+  const trung = await cho(async () => (phong.dem.xuong.ph || 0) > ph0, 3000);
+  ok('Ma đánh người còn khiên: máy chủ phòng tính đòn', noi ? !trung : !!trung, noi ? 'trong vòng pháp trận: phòng phải bỏ đòn' : `tin trúng đòn: ${(phong.dem.xuong.ph || 0) - ph0}`);
+  // Ma gục (22/11/2026 03:2x: "Chỗ ngẫu nhiên xa làng", "ma phải hồi sinh ở chỗ của ma"): có động phủ cũng không hỏi Về động phủ, hồi sinh xa điểm vào,
+  // mỗi lần một chỗ khác, vẫn là ma; A thấy B ở chỗ mới (src/game/ghost.js maHoiSinh, src/game/ma-hoi-sinh.js). Bắt luôn lỗi có sẵn: tin gục PvP đặt máu 0
+  // mà người đó lâu không bị quái đánh thì máu tự hồi trước lúc xét gục, không gục (src/game/player.js, sửa 22/11/2026)
+  const gucMa = () => B.p.evaluate(async () => {
+    const g = window.__game, cho = ms => new Promise(r => setTimeout(r, ms));
+    g.save.flags['dong-phu'] = true; g.player.hp = 0;   // như tin gục từ máy chủ phòng (pvp-ma.js maPd); đứng lâu không bị quái đánh nên máu tự hồi nếu không chặn
+    for (let i = 0; i < 40 && !g.ghost; i++) await cho(50);
+    const hoi = g.ghost?.ask;
+    for (let i = 0; i < 160 && g.ghost; i++) await cho(50);
+    const sp = g.map.def.spawns.vao, v = g.map.center(sp[0], sp[1]), T = g.map.T, H = g.data.pvp.ma.hoi_sinh;
+    return { hoi, xong: !g.ghost && g.player.hp > 0, map: g.map.id, x: Math.round(g.player.x), y: Math.round(g.player.y), cach: Math.hypot(g.player.x - v.x, g.player.y - v.y) / T,
+      chan: g.map.blocked(g.player.x, g.player.y, g.player.r), xa: H.xa, ma: g.pvp.ma, tg: g.map.def.planet && g.map.def.world };
+  });
+  const h1 = await gucMa(), h0 = await gucMa(), h2 = h0.x !== h1.x || h0.y !== h1.y ? h0 : await gucMa();   // trùng đúng ô (khoảng 1/370) thì gục thêm lần nữa, khỏi trượt oan
+  ok('Ma gục: không hỏi Về động phủ, hồi sinh xa điểm vào, vẫn là ma', h1.hoi === false && h1.xong && !h1.chan && h1.ma === 1 && (!h1.tg || h1.cach >= Math.min(h1.xa, 10)),
+    `${h1.map}: hỏi ${h1.hoi}, xong ${h1.xong}, cách điểm vào ${h1.cach.toFixed(1)} ô, chạm vách ${h1.chan}, điểm ma ${h1.ma}`);
+  ok('Ma gục lần hai: hồi sinh ở chỗ khác', h2.xong && (h2.x !== h1.x || h2.y !== h1.y), `lần 1 (${h1.x}, ${h1.y}), lần 2 (${h2.x}, ${h2.y})`);
+  const thayMoi = await cho(async () => { const o = await thay(A, 'may-b'); return o && Math.hypot(o.x - h2.x, o.y - h2.y) < 48 ? o : null; }, 5000);
+  ok('A thấy B ở chỗ hồi sinh mới', !!thayMoi, thayMoi ? `A thấy B ở (${Math.round(thayMoi.x)}, ${Math.round(thayMoi.y)})` : `A vẫn thấy B ở ${JSON.stringify(await thay(A, 'may-b'))}`);
+}
+
+// 5c. Cổ Thụ Ngàn Năm (23/11/2026 15:33; cloud/src/co-thu.js chạy thật): B là ma 1 điểm, tới ngồi đả tọa trong vòng sáng: A đứng cạnh đánh không trúng,
+// đủ một phút thì B hết ma (máy B và máy A đều thấy), không bị thiên phạt. Bài này chờ thật khoảng một phút (phut_s 60).
+{
+  const co = await B.p.evaluate(() => window.__game.data.pvp.server.ma.co);
+  const veCay = X => X.p.evaluate(async () => {
+    const g = window.__game, c = g.data.pvp.server.ma.co, cho = ms => new Promise(r => setTimeout(r, ms));
+    if (g.map.id !== c.map) { await g.travel(c.map, 'vao', true); for (let i = 0; i < 100 && g.map?.id !== c.map; i++) await cho(100); }
+    return g.map.id;
+  });
+  for (const X of [A, B]) await veCay(X);
+  await B.p.evaluate(c => { const g = window.__game, p = g.player; p.x = c.x; p.y = c.y + 20; p.meditating = true; p.moving = false; g.auto = null; }, co);
+  await A.p.evaluate(c => { const g = window.__game, p = g.player; p.x = c.x + 30; p.y = c.y + 20; g.save.realm = 0; g.save.layer = 6; }, co);
+  const maTruoc = await B.p.evaluate(() => window.__game.pvp?.ma || 0);
+  const ngoi = await cho(async () => { const o = await thay(A, 'may-b'); return o?.st === 'toa' && o.meditating === true; }, 5000);
+  ok('B ngồi đả tọa dưới Cổ Thụ: A thấy B đang ngồi', !!ngoi, `điểm ma B ${maTruoc}`);
+  const ph0 = phong.dem.xuong.ph || 0;
+  await new Promise(r => setTimeout(r, 800));
+  await A.p.evaluate(() => window.__game.online.pvpHit('may-b', window.__game.player));
+  await new Promise(r => setTimeout(r, 1200));
+  ok('Trong vòng sáng Cổ Thụ: đánh ma không trúng', (phong.dem.xuong.ph || 0) === ph0, `tin trúng đòn: ${(phong.dem.xuong.ph || 0) - ph0}`);
+  const het = await cho(async () => (await B.p.evaluate(() => (window.__game.pvp?.ma || 0) === 0)) && !(+(await thay(A, 'may-b'))?.ma > 0), 80000, 500);
+  const tp = phong.dem.xuong.tp || 0;
+  ok('Ngồi đủ một phút: B hết ma (B và A cùng thấy), không bị thiên phạt', !!het && maTruoc === 1, `B ${JSON.stringify(await B.p.evaluate(() => window.__game.pvp))}, tin tp ${tp}`);
+}
+
+// 5d. Phong hào trước tên (23/11/2026 22:47; src/game/phong-hao.js): tộc của A đi qua hồ sơ phòng, hạng tra ở bảng xếp hạng (ở đây là bảng giả
+// đặt trên máy B theo mã công khai của A): B phải thấy A là "Linh Đế"; nhãn tên của chính B (nút HTML) hiện phong hào của B
+{
+  await A.p.evaluate(() => window.__thu.epHoSo({ toc: 'linh' }));
+  const toi = !!(await cho(async () => (await thay(B, 'may-a'))?.toc === 'linh', 5000));
+  const ph = await B.p.evaluate(() => {
+    const g = window.__game, T = window.__thu, o = g.others.list.get('may-a');
+    if (!o) return null;
+    T.phongHaoNguoi(g, o, o);   // tính sẵn mã công khai của A (o.chatK) để dựng bảng giả
+    T.phongHaoThu({ top: [{ hang: 2, k: o.chatK }], toi: { hang: 120 } }, { top: [] });
+    return { a: T.phongHaoNguoi(g, o, o)?.chu || null, mong: g.data.status.phong_hao.ten.linh[1], b: T.phongHaoToi(g)?.chu || null };   // mong: tên bậc 2 của Linh tộc (đã dịch theo ngôn ngữ máy)
+  });
+  ok('Tộc của A (phong hào) tới B qua hồ sơ phòng', toi);
+  ok('B thấy phong hào của A theo hạng bảng (Linh tộc hạng 2: Linh Đế)', !!ph?.a && ph.a === ph.mong, `B thấy: ${ph?.a}, đúng là: ${ph?.mong}`);
+  const nhan = await cho(async () => { const t = await B.p.evaluate(() => document.querySelector('#pvp-tag s')?.textContent || ''); return t === ph?.b ? t : null; }, 3000);
+  ok('Nhãn tên của B hiện phong hào của B', !!ph?.b && nhan === ph.b, `phong hào ${ph?.b}, nhãn "${nhan ?? await B.p.evaluate(() => document.querySelector('#pvp-tag s')?.textContent)}"`);
+  await A.p.evaluate(() => window.__thu.epHoSo(null));
+}
 
 // 6. Rời tinh cầu: C đóng thì A, B không còn thấy C
 await C.dong();

@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { kyCfg, bcCfg, sameJson } from './ky-cfg.mjs';
+import { kyCfg, bcCfg, tnCfg, maCfg, sameJson } from './ky-cfg.mjs';
 
 const errors = [];
 const SKIP = new Set(['.git', 'node_modules']);
@@ -148,6 +148,11 @@ try {
     for (const m of [b, ...(b.moons || [])]) if (m.map) { need(!smMaps.has(m.map) && maps[m.map] && sm.kinds[m.kind], `starmap/${m.map}: trùng hoặc không có`); smMaps.add(m.map); }
   }
   for (const [id, m] of Object.entries(maps)) need(!m.world || smMaps.has(id), `maps/${id}: có world nhưng không có trên tinh đồ (starmap.json)`);
+  // Vòng pháp trận an toàn (data/pvp.json → server.safe): điểm vào game / hồi sinh (spawns.vao), điểm tới bằng cổng bay và từ tháp, đài nằm TRONG vòng,
+  // chừa 12 cho người đứng lệch tâm ô (chủ dự án 22/11/2026 11:29: hồi sinh, đăng nhập ở dưới pháp trận nên bị ma đánh mãi; tools/the-gioi/tk_moi.py)
+  { const z = read('pvp.json').server.safe, M = maps[z.map], T = read('config.json').tile, toi = new Set(['vao', 'tu-thap', 'tu-luan-vo']);
+    for (const m of Object.values(maps)) for (const pt of m.portals || []) if (pt.to === z.map && pt.fly) toi.add(pt.spawn || 'vao');
+    for (const k of toi) { const at = M?.spawns[k]; need(at && Math.hypot((at[0] + 0.5) * T - z.x, (at[1] + 0.5) * T - z.y) <= z.r - 12, `maps/${z.map}: điểm ${k} ${at} nằm ngoài vòng pháp trận an toàn`); } }
   for (const [id, f] of Object.entries(read('fashion.json').list)) need(!f.from.elite || (maps[f.from.elite.map]?.spawners.some(sp => sp.mul > 1) && f.from.elite.n > 0), `fashion/${id}: tinh cầu không có bãi quái nhiễm ma khí`);
   need(Object.values(read('techniques.json').list).every(t => elements[t.el]), 'techniques: mỗi công pháp phải có hệ (el) hợp lệ');   // Đạo Vận mới
   { const MK = read('planets.json').makhi;   // vùng ma khí
@@ -166,7 +171,7 @@ try {
   need(maps[dm.map]?.demon && maps[dm.map].rooms?.some(r => r.boss) && dm.bosses.every(x => mobs[x.mob]?.ai === 'boss' && x.name) && /^\d{4}-\d\d-\d\d$/.test(dm.epoch) && new Date(dm.epoch + 'T00:00:00Z').getUTCDay() === 1 && dm.need_realm < nRealm && sm.bodies.some(b => b.map === dm.map), 'demon: bản đồ, boss, ngày bắt đầu (thứ Hai) hoặc tinh đồ sai');
   const wl = read('wildlife.json');
   for (const [mp, list] of Object.entries(wl.maps)) for (const [k, n] of list) need(maps[mp] && wl.kinds[k] && n > 0, `wildlife/${mp}: bản đồ hoặc kiểu thú "${k}" sai`);
-  const ev =read('events.json'), giftOk = g => (!g.item || items.rarities.some(r => r.id === g.item)) && (g.tier == null || (g.item && items.line_tiers.list[g.tier])) && Object.keys(g).every(k => ['coins', 'stones', 'gem', 'item', 'tier', 'qi', 'contrib', 'mats', 'pills'].includes(k));   // tier: màu dòng định sẵn (rương Tiên phẩm, 17/11/2026)
+  const ev =read('events.json'), giftOk = g => (!g.item || items.rarities.some(r => r.id === g.item)) && (g.tier == null || (g.item && items.line_tiers.list[g.tier])) && Object.keys(g).every(k => ['coins', 'stones', 'gem', 'item', 'tier', 'qi', 'contrib', 'mats', 'pills', 'thu_lenh'].includes(k));   // thu_lenh: Thú Lệnh quầy Tiên Ngọc, máy chủ cộng (22/11/2026)   // tier: màu dòng định sẵn (rương Tiên phẩm, 17/11/2026)
   for (const w of ev.weekly) need((w.mul || w.points) && (w.milestones || []).every(m => giftOk(m.give)), `events/${w.id}: thiếu mul/points hoặc thưởng mốc sai`);
   const tp = read('topup.json'), fl = read('fashion.json').list;
   for (const x of tp.shop) need(x.tn > 0 && (x.outfit ? fl[x.outfit]?.from.tn === x.tn : giftOk(x.give)), `topup/${x.id}: giá, thời trang hoặc quà sai`);
@@ -200,6 +205,13 @@ try {
     && JSON.stringify(khc.do) === JSON.stringify(khd.do) && khc.do_lt === khd.do_lt && khc.kc_wait === khd.kc_wait
     && JSON.stringify(khc.anh) === JSON.stringify(Object.fromEntries(Object.entries(khd.anh).filter(([k]) => !k.startsWith('_'))))
     && JSON.stringify(khc.loai_anh) === JSON.stringify([...new Set(Object.values(khd.ct).filter(c => c.loai === 'cn').map(c => c.npc))].sort().concat('nha')), `khai-hoang: số khác bảng p2d_kh_cfg trên máy chủ; đổi số thì thêm migration mới`);
+  // Tiềm năng, sách Kỹ năng: máy chủ quay huyết mạch và kiểm sách theo bảng p2d_ky_cfg dòng 'tn' (tools/ky-cfg.mjs tn dựng); đổi tộc, điểm, kỹ năng, mốc, bước truyện thì thêm migration mới
+  { const m = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('tn'/).match(/values \('tn', '(\{[^']*\})'::jsonb\)/);
+    need(m && sameJson(JSON.parse(m[1]), tnCfg(read)), 'tiem-nang / ky-nang / story: số khác bảng p2d_ky_cfg dòng tn trên máy chủ; chạy node tools/ky-cfg.mjs tn rồi thêm migration mới'); }
+  // Hóa ma: máy chủ tính điểm ma, công đức, trần Linh Thạch mỗi ngày, mức mất (Linh Thạch, tu vi theo thanh linh khí máy khách) theo dòng 'ma'
+  // (tools/ky-cfg.mjs ma dựng từ data/pvp.json → ma, server.ma và data/realms.json); đổi số thì thêm migration mới
+  { const m = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('ma'/).match(/values \('ma', '(\{[^']*\})'::jsonb\)/);
+    need(m && sameJson(JSON.parse(m[1]), maCfg(read)), "pvp.ma / realms: số khác bảng p2d_ky_cfg dòng 'ma' trên máy chủ; chạy node tools/ky-cfg.mjs ma rồi thêm migration mới"); }
   // Chữ ký món: máy chủ tự tẩy luyện, cường hoá, đổi hệ theo bảng p2d_ky_cfg; số phải khớp data/ (tools/ky-cfg.mjs dựng)
   { const km = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('cfg'/).match(/values \('cfg', '(\{[^']*\})'::jsonb\)/), want = kyCfg(read);
     need(km && sameJson(JSON.parse(km[1]), want), 'items / gear / elements / daovan: số tẩy luyện, cường hoá, đổi hệ khác bảng p2d_ky_cfg trên máy chủ; chạy node tools/ky-cfg.mjs rồi thêm migration mới');
@@ -285,6 +297,7 @@ try {
       if (a.say) for (const [w] of a.say) for (const who of both(w)) need(!who || who === 'he-thong' || npcs[who], `story/${s.id}: NPC "${who}" không có`);
       if (a.spawn && !a.fly) need(mobs[a.spawn], `story/${s.id}: quái "${a.spawn}" không có`);
       if (a.fly) need(maps[a.fly], `story/${s.id}: bản đồ "${a.fly}" không có`);
+      if (a.mo_bay) need(maps[a.mo_bay], `story/${s.id}: mở đường bay tới bản đồ "${a.mo_bay}" không có`);
       if (a.weapon) for (const w of both(a.weapon)) need(weapons[w], `story/${s.id}: vũ khí "${w}" không có`);
       if (a.npc_add) for (const n of both(a.npc_add)) need(npcs[n], `story/${s.id}: NPC "${n}" không có`);
       for (const b of (a.gear || []).flatMap(both)) need(items.bases[b], `story/${s.id}: trang bị "${b}" không có`);
@@ -296,7 +309,7 @@ try {
       if (a.technique) need(techs.list[a.technique], `story/${s.id}: công pháp "${a.technique}" không có`);
     }
     if (s.until.talk) for (const n of both(s.until.talk)) need(npcs[n], `story/${s.id}: NPC "${n}" không có`);
-    if (s.until.kill) need(mobs[s.until.kill], `story/${s.id}: quái "${s.until.kill}" không có`);
+    if (s.until.kill && s.until.kill !== '*') need(mobs[s.until.kill], `story/${s.id}: quái "${s.until.kill}" không có`);   // '*': con nào cũng tính (nhiệm vụ farm)
   }
 } catch (e) {
   errors.push(`Kiểm tra tham chiếu lỗi — ${e.message}`);
@@ -368,6 +381,12 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   if (pv.status !== 0) { const out = (pv.stderr || pv.stdout).trim().split('\n'); errors.push(`cloud: bài thử trọng tài PvP trượt — ${(out.filter(l => /Error|at file/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
   const qc = spawnSync(process.execPath, [join('tools', 'cloud', 'quai.test.mjs')], { encoding: 'utf8' });   // trọng tài quái chung (cloud/src/quai.js)
   if (qc.status !== 0) { const out = (qc.stderr || qc.stdout).trim().split('\n'); errors.push(`cloud: bài thử trọng tài quái chung trượt — ${(out.filter(l => /Error|at file/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
+  const qk = spawnSync(process.execPath, [join('tools', 'cloud', 'quai-kh.test.mjs')], { encoding: 'utf8' });   // quái chung tinh cầu tông môn (cloud/src/quai-kh.js, src/game/kh-bai.js)
+  if (qk.status !== 0) { const out = (qk.stderr || qk.stdout).trim().split('\n'); errors.push(`cloud: bài thử quái chung tinh cầu tông môn trượt — ${(out.filter(l => /Error|at file/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
+  const tp = spawnSync(process.execPath, [join('tools', 'cloud', 'thien-phat.test.mjs')], { encoding: 'utf8' });   // thiên phạt, túi Linh Thạch (cloud/src/thien-phat.js, tui.js; 22/11/2026)
+  if (tp.status !== 0) { const out = (tp.stderr || tp.stdout).trim().split('\n'); errors.push(`cloud: bài thử thiên phạt / túi Linh Thạch trượt — ${(out.filter(l => /Error|at file|message/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
+  const ct = spawnSync(process.execPath, [join('tools', 'cloud', 'co-thu.test.mjs')], { encoding: 'utf8' });   // Cổ Thụ Ngàn Năm: sám hối, chia linh khí, vòng an toàn (cloud/src/co-thu.js; 23/11/2026)
+  if (ct.status !== 0) { const out = (ct.stderr || ct.stdout).trim().split('\n'); errors.push(`cloud: bài thử Cổ Thụ Ngàn Năm trượt — ${(out.filter(l => /Error|at file|message/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
   const n = spawnSync(process.execPath, [join('tools', 'cloud', 'nhip.test.mjs')], { encoding: 'utf8' });   // nhịp sống qua phòng (cloud/src/nhip.js)
   if (n.status !== 0) errors.push(`cloud: bài thử nhịp sống trượt — ${(n.stderr || n.stdout).trim().split('\n').slice(0, 3).join(' | ')}`);
   // Ba trận giả trên ĐÚNG mã máy chủ phòng (tools/cloud/tai-chien.mjs), có mạng giả (trễ, chập chờn) và mắt máy khách giả (hình người khác đi
@@ -391,6 +410,58 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
 {
   const r = spawnSync(process.execPath, [join('tools', 'he-chien.test.mjs')], { encoding: 'utf8' });
   if (r.status !== 0) errors.push(`he-chien: bài thử luật chiến đấu mới trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+
+// Chuỗi nhiệm vụ chính của truyện (data/story.json, data/tran-ma-ky.json): dữ liệu trỏ đúng người, bản đồ, ô đi được, quái, vật nhặt, tiếng (bài thử thuần Node)
+{
+  const r = spawnSync(process.execPath, [join('tools', 'truyen.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`truyen: bài thử chuỗi nhiệm vụ trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+
+// Tiềm năng (data/tiem-nang.json, src/game/tiem-nang.js): tỉ lệ tộc, khoảng quay, các tộc ngang sức, bản lưu sửa tay không vượt luật (bài thử thuần Node)
+{
+  const r = spawnSync(process.execPath, [join('tools', 'tiem-nang.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`tiem-nang: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+
+// Chỗ hồi sinh của ma (src/game/ma-hoi-sinh.js, ghost.js maHoiSinh; data/pvp.json → ma.hoi_sinh): mọi tinh cầu, xa làng, đi tới được, nhiều chỗ, không hỏi Về động phủ
+{
+  const r = spawnSync(process.execPath, [join('tools', 'ma-hoi-sinh.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`ma-hoi-sinh: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+
+// Thiên phạt phía máy khách (src/game/thien-phat.js, 22/11/2026): báo trước, đạo theo tin phòng không tự làm gục; ma gục ở đó hồi sinh ở tinh cầu khác
+{
+  const r = spawnSync(process.execPath, [join('tools', 'thien-phat.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`thien-phat: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+// Túi Linh Thạch trên đất (src/game/tui-lt.js, 22/11/2026 16:14): năm màu như triệu hồi, nhặt khi chạy qua, hỏi lại khi có túi mới, trả lời muộn không đè
+{
+  const r = spawnSync(process.execPath, [join('tools', 'tui-lt.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`tui-lt: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+// Thu chiến lợi phẩm sau khi hạ người (src/game/pvp-thu.js, 22/11/2026): báo lúc hạ, nhận thư người gục trả, báo của ai, hết lượt, không có thư
+{
+  const r = spawnSync(process.execPath, [join('tools', 'pvp-thu.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`pvp-thu: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+// Tiền bán hàng ở Chợ Phiên (src/game/ban-thu.js, 23/11/2026): số bay lên, tiếng, chữ báo bán món gì được bao nhiêu, gộp nhiều thư, Lịch sử ghi cho-ban
+{
+  const r = spawnSync(process.execPath, [join('tools', 'ban-thu.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`ban-thu: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+
+// Thân pháp (src/game/than-phap*.js, data/than-phap.json): chuỗi năm nhát, ô khảm, mở thức, mỗi thức trúng đúng số khai, chuỗi không làm sát thương lố tay
+{
+  const r = spawnSync(process.execPath, [join('tools', 'than-phap.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`than-phap: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
+
+// Trang ẩn thì tắt tiếng (src/core/audio.js), treo máy không làm gì thì về màn đăng nhập (src/game/treo-may.js), bảng Công pháp hiện số thật
+// sau trần (src/game/cong-phap-that.js); chủ dự án 23/11/2026 12:43
+for (const t of ['am-thanh-an', 'treo-may', 'cong-phap-that', 'tran-chi-so', 'ho-so', 'luc-chien', 'truyen-tong', 'pvp-yeu', 'phong-hao']) {   // tran-chi-so: chữ "trần" của chỉ số % (23/11/2026 19:1x); truyen-tong: pháp trận truyền tống (23/11/2026 19:31); pvp-yeu: hạ người kém một đại cảnh giới không ai mất / được gì (23/11/2026 20:4x)   // phong-hao: phong hào trước tên theo hạng bảng Sức mạnh / Ma hóa (23/11/2026 22:47)
+  const r = spawnSync(process.execPath, [join('tools', `${t}.test.mjs`)], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`${t}: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
 
 // Chớp mắt lúc đứng nghỉ (src/render/chop-mat.js): bài thử thuần Node

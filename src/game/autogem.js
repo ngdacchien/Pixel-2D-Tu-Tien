@@ -35,18 +35,19 @@ export async function bestGems(game) {
   return { n, gain };
 }
 
-export async function autoGem(game) {
+// kham: tự khảm / thay viên; ghep: tự ghép ngọc dư (hai việc bật tắt riêng ở Menu → Tự động, góp ý #183 23/11/2026)
+export async function autoGem(game, kham = true, ghep = true) {
   const s = game.save, d = game.data, keys = Object.keys(s.gems || {}).filter(k => s.gems[k] > 0);
   if (!keys.length || game.kyBusy || performance.now() < (game.agWait || 0)) return;
   const wait = () => { game.agWait = performance.now() + 30000; };   // máy chủ từ chối: 30 giây sau mới thử lại
-  const best = bestStep(game);
+  const best = kham && bestStep(game);
   if (best) {
     if (!(await kySocket(game, best.it.uid, best.i, best.k, true))) return wait();
     game.refreshStats(); game.persist();
     game.autoNote(`Tự khảm ${gemInfo(d, best.k).name} vào ${itemName(d, best.it)}: lực chiến +${best.v.toLocaleString('vi-VN')}`, 2.2);
     return;
   }
-  if (equipped(s).some(it => it.sockets.includes(null))) return;
+  if (!ghep || (kham && equipped(s).some(it => it.sockets.includes(null)))) return;   // đang tự khảm: khảm đủ lỗ rồi mới ghép
   const k = keys.find(x => canMerge(d, s, x, d.config.pilot.garden_keep));   // luôn chừa lại một ít Linh Thạch
   if (!k) return;
   if (!(await kyMerge(game, k, d.config.pilot.garden_keep, 1, true))) return wait();

@@ -29,7 +29,7 @@ export const hoSoSprite = (game, h) => spriteOf(game, h?.vk, h?.vkl || game.data
 // cưỡi thú thì treo xa vai, vẽ trên người; vừa vung đòn (o.swingT) thì lao ra trước mặt theo hướng nhìn. front: lớp trước thân người
 export function drawOtherWeapon(ctx, game, o, t, front, fit) {
   const ws = hoSoSprite(game, fit);
-  if (!ws?.im || o.flying) return;   // đang bay: vũ khí nằm dưới chân làm phi kiếm (draw-fly.js)
+  if (!ws?.im || o.flying || o.tpAnT > (game.time || 0)) return;   // đang bay: vũ khí nằm dưới chân làm phi kiếm (draw-fly.js); đang làm thức Thân pháp: vũ khí ở trong màn diễn (draw-than-phap.js)
   const c = game.data.heroes.fly, k = heroLook(game, fit).fw_scale || c.scale, side = (o.face?.x ?? 0) < 0 ? -1 : 1;
   const sw = o.swingT > 0 ? Math.sin(Math.PI * Math.min(1, 1 - o.swingT / 0.18)) : 0;   // 0 → 1 → 0 trong một nhát
   const q = t * Math.PI * 2 * (c.orbit?.speed || 0.5), med = o.meditating && !sw && c.orbit;   // đả tọa: vũ khí lượn vòng quanh người như của mình (flyweapon.js rest)
@@ -46,8 +46,9 @@ export function drawOtherWeapon(ctx, game, o, t, front, fit) {
   ctx.restore();
 }
 
-// Vẽ một bản tại (x, y) góc a: hình xoay sẵn thì chọn khung gần góc nhất, không thì xoay biểu tượng (mũi gốc chĩa lên phải)
-function blit(ctx, ws, im, x, y, a, k) {
+// Vẽ một bản tại (x, y) góc a: hình xoay sẵn thì chọn khung gần góc nhất, không thì xoay biểu tượng (mũi gốc chĩa lên phải). Thân pháp dùng chung (draw-tp-cu.js)
+export function blit(ctx, ws, im, x, y, a, k) {
+  if (!im) return;   // bản phủ màu chưa tạo được (máy hết bộ nhớ canvas, src/render/canvas-kho.js): bỏ lớp phủ
   const { spr, dirs } = ws;
   ctx.save();
   if (ws.smooth) ctx.imageSmoothingEnabled = true;   // ảnh to thu nhỏ: làm mịn kẻo vỡ
@@ -81,7 +82,7 @@ export function drawWeaponAt(ctx, game, x, y, a, k, red, tint, h) {
 
 export function drawFlyWeapon(ctx, game, layer) {
   const p = game.player, fw = p?.fw, ws = fw && !p.charge && weaponSprite(game);
-  if (p?.flying) return;   // đang bay: vũ khí nằm dưới chân làm phi kiếm (draw-fly.js)   // đang tụ lực Phá Thiên: vũ khí vẽ ở lớp trên (draw-charge.js)
+  if (p?.flying || p?.tpAn) return;   // đang làm thức Thân pháp: vũ khí đang ở trong màn diễn (src/render/draw-than-phap.js); đang bay: vũ khí nằm dưới chân làm phi kiếm (draw-fly.js)   // đang tụ lực Phá Thiên: vũ khí vẽ ở lớp trên (draw-charge.js)
   if (!ws?.im) return;
   // Đang ra đòn: vẽ ở lớp trên cùng (layer 'top', src/render/draw.js), trên quái, thú, pháp tượng, hiệu ứng (chủ dự án 16/11/2026 23:35:
   // "vũ khí phải hiện lên trên tất cả, hiệu ứng chém cũng vậy"); lúc treo sau lưng vẫn theo trước / sau thân người như cũ

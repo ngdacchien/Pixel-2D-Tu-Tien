@@ -33,14 +33,17 @@ export function createOnline(me, handlers, opts = {}) {
       for (const [id, c] of m.k || []) if (id !== me.id) handlers.onCast?.({ id, ...c });
       if (m.q || m.qh) handlers.onQuai?.(m);   // quái chung: vị trí quái người khác đang giữ, máu vừa đổi
     } else if (m.t === 'qa' || m.t === 'qk') handlers.onQuai?.(m);   // quái chung: lời đáp đòn của mình, tin hạ quái kèm phần công
+    else if (m.t === 'qv') handlers.onQuai?.({ t: 'w', q: m.q, me: me.id, map: mapId });   // phòng vừa đổi bảng quái chung (tinh cầu tông môn bày lại): như vào phòng mới
     else if (m.t === 'j' && m.u?.id && m.u.id !== me.id) { people.set(m.u.id, m.u); push(); }   // tin 'j' mang TRỌN hồ sơ mới: thay hẳn, không trộn với bản cũ.
     // (Trước 20/11/2026 trộn { ...cũ, ...mới }: trường vừa về trống (xuống thú, hạ cánh, thôi đả tọa, hồi sinh) bị máy chủ phòng lược khỏi tin
     //  nên máy người xem giữ mãi giá trị cũ: thấy người kia cưỡi thú / bay / ngồi / mờ mãi tới khi vào lại tinh cầu. Bài thử hai máy bắt được.)
     else if (m.t === 'l' && people.delete(m.id)) push();
     else if (m.t === 'bx') handlers.onBoss?.(m);   // bảng sát thương boss thế giới (cloud/src/mang.js)
+    else if (m.t === 'tp' || m.t === 'ltn' || m.t === 'lt-' || m.t === 'ltx' || m.t === 'ltm' || m.t === 'sh' || m.t === 'ct' || m.t === 'ctl') handlers.onPvp?.(m);   // thiên phạt, túi Linh Thạch, Cổ Thụ (cloud/src/thien-phat.js, tui.js, co-thu.js)
     else if (m.t === 'pk' || m.t === 'ph' || m.t === 'pd' || m.t === 'pe') {   // PvP Ngoại Vực (cloud/src/pvp.js)
-      if (m.t === 'pk' && people.has(m.id)) { people.get(m.id).pk = m.on; push(); }
-      handlers.onPvp?.(m);
+      let cu = 0;   // hóa ma (cloud/src/ma.js): tin pk mang điểm ma; hồ sơ giữ dạng chuỗi số như máy chủ phòng gắn (data/dong-bo.json ma)
+      if (m.t === 'pk' && people.has(m.id)) { const u = people.get(m.id); cu = +u.ma || 0; u.pk = m.on; if ('ma' in m) u.ma = m.ma > 0 ? String(m.ma) : null; push(); }
+      handlers.onPvp?.(m.t === 'pk' ? { ...m, cu } : m);
     }
   }
 
@@ -79,11 +82,17 @@ export function createOnline(me, handlers, opts = {}) {
   // Đòn PvP kèm vị trí mình lúc ra đòn (20/11/2026): máy chủ phòng xét tầm theo đó. Trước đây nó xét theo lần gửi vị trí gần nhất, cũ tới
   // 0,2 giây + trễ mạng: vừa lao vào tầm mà đánh là bị bỏ oan (thử thật hai tài khoản: 9/16 đòn được tính).
   function pvpHit(to, p) { conn?.send({ t: 'h', to, ...(p ? { x: Math.round(p.x), y: Math.round(p.y) } : {}) }); }
+  // Hóa ma (22/11/2026, cloud/src/ma.js): kèm chỗ đang đứng như lúc tắt khiên. false: chưa nối được phòng
+  function pvpMa(p) { if (!conn?.ready()) return false; conn.send({ t: 'mh', ...(p ? { x: Math.round(p.x), y: Math.round(p.y) } : {}) }); return true; }
+  // Túi Linh Thạch (22/11/2026, cloud/src/tui.js): nhặt túi id kèm chỗ mình đứng (phòng gửi lõi Mang ký, Supabase xét gần đủ chưa); báo túi mới cho người khác
+  function ltNhat(id, p) { if (!conn?.ready()) return false; conn.send({ t: 'lt', id, x: Math.round(p.x), y: Math.round(p.y) }); return true; }
+  function ltMoi() { conn?.send({ t: 'ltm' }); }
   // Quái chung: quái mình đang giữ (m) và đòn mình đánh (h), kèm số thứ tự tin n và chỗ mình đứng (phòng xét tầm theo đó). false: chưa nối được
   function quai(body, p) { return !!(conn?.ready() && conn.send({ t: 'q', x: Math.round(p.x), y: Math.round(p.y), ...body })); }
   function rename(name) { me.name = name; conn?.send({ t: 'p', p: { name, ...prof } }); }
   function setProfile(p) { prof = { ...prof, ...p }; conn?.send({ t: 'p', p: { name: me.name, ...prof } }); }
   const line = () => conn?.line() || 0;
+  const ready = () => !!conn?.ready();   // đã nối phòng bản đồ đang ở (tin gửi trước lúc nối là mất: pháp trận truyền tống gửi tin lúc tới sau khi nối)
 
-  return { me, join, leave, send, say, cast, bossDmg, pvpOff, pvpHit, quai, rename, setProfile, line };
+  return { me, join, leave, send, say, cast, bossDmg, pvpOff, pvpHit, pvpMa, ltNhat, ltMoi, quai, rename, setProfile, line, ready };
 }

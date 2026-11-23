@@ -4,10 +4,13 @@
 // (chạm xem lịch sử), Khảm tốt nhất. Chạm ô: phần mặc / rèn / ghép / dùng hiện ngay trong khung (src/ui/self-panel.js vẽ).
 // Đang chọn ngọc để khảm (st.pickSocket): Kho → Ngọc hiện dòng nhắc, chạm viên nào là khảm viên đó.
 import { pbOn } from '../game/phap-bao.js';
+import { knOn } from '../game/ky-nang.js';
 import { el, icon, powerGain } from './bag-detail.js';
-import { renderGemGrid, renderMatGrid, renderPillGrid } from './bag-stock.js';
+import { renderGemGrid, renderMatGrid, renderPillGrid, matEmpty } from './bag-stock.js';
 import { gradeColor, gradeId, uiIco, socketCol } from './self-gear.js';
 import { kySocket } from '../game/ky-ngoc.js';
+import { mungSocket } from './mung-them.js';   // màn mừng khảm ngọc (docs/10-CAI-HON.md việc 4b)
+import { power } from '../game/achieve.js';
 import { bestGems } from '../game/autogem.js';
 import { bestGear } from '../game/autogear.js';
 import { itemName, bagCap } from '../game/items.js';
@@ -20,14 +23,15 @@ import { coins } from '../game/shop.js';
 const GROUPS = { all: null, vk: ['vu-khi'], pc: ['mu', 'giap', 'giay'], ts: ['ngoc-boi', 'nhan'], pb: ['phap-bao'] };
 export const SUBS = {   // biểu tượng mục con (ảnh GPT 11/11/2026 03:03, tools/art/ui_nhan_vat.py)
   do: [['all', 'ui.nv-tab-tat-ca', 'Tất cả'], ['vk', 'ui.nv-tab-vu-khi', 'B.mệnh'], ['pc', 'ui.nv-tab-giap', 'Giáp'], ['ts', 'ui.nv-tab-nhan', 'Nhẫn'], ['pb', 'ui.nv-tab-phap-bao', 'P.bảo']],   // Giáp: mũ, giáp, giày; Nhẫn: nhẫn, ngọc bội
+  tiem: [['tiem', 'ui.nv-tu-luyen', 'Huyết mạch']],   // Tiềm năng: một mục, tự vẽ (src/ui/tiem-nang-view.js)
   kho: [['ngoc', 'ui.nv-tab-ngoc', 'Ngọc'], ['nl', 'ui.nv-tab-nguyen-lieu', 'N.liệu'], ['ca', 'ui.nv-tab-ca', 'Cá'], ['dan', 'ui.nv-tab-dan', 'Đan']],
-  cp: [['chieu', 'ui.nv-tab-chieu', 'Chiêu'], ['cong-phap', 'ui.nv-tab-bi-kip', 'Công pháp']],
+  cp: [['chieu', 'ui.nv-tab-chieu', 'Kỹ năng'], ['than-phap', 'ui.nv-tab-vu-khi', 'Thân pháp'], ['cong-phap', 'ui.nv-tab-bi-kip', 'Công pháp']],   // Thân pháp: chủ dự án 22/11/2026 04:25 "gần ô công pháp chiêu thức, thêm 1 ô thân pháp" (src/ui/than-phap-view.js)   // Kỹ năng nằm trong phần Công pháp (chủ dự án 21/11/2026 17:23)
   lt: [['linh-thu', 'ui.ic-linh-thu', 'Linh thú'], ['thu-cuoi', 'ui.ic-thu-cuoi', 'Thú cưỡi'], ['dong-hanh', 'ui.nv-khoi-loi', 'Khôi lỗi']],
   tt: [['thoi-trang', 'ui.nv-tab-thoi-trang', 'Thời trang'], ['danh-hieu', 'ui.nv-tab-danh-hieu', 'Danh hiệu']],
   ld: [['lo', 'ui.k-i-lo-dan', 'Lò đan'], ['nl', 'ui.nv-tab-nguyen-lieu', 'Nguyên liệu']],   // chủ dự án 20/11/2026 14:5x: hai mục ngang như Vũ khí / Pháp bảo
 };
 // Mục con hiện được: hệ Pháp Bảo Luyện Chế (src/game/phap-bao.js pbOn) ẩn mục Chiêu cũ (chủ dự án 12/11/2026 03:35; 04:07 trả lại mục P.bảo cho hệ mới)
-export const subsOf = (game, page) => (pbOn(game) ? SUBS[page].filter(([id]) => !(page === 'cp' && id === 'chieu')) : SUBS[page]);   // mục P.bảo giữ: hiện hệ mới (self-pb-page.js)
+export const subsOf = (game, page) => (pbOn(game) && !knOn(game) ? SUBS[page].filter(([id]) => !(page === 'cp' && id === 'chieu')) : SUBS[page]);   // có Kỹ năng thì mục này trở lại   // mục P.bảo giữ: hiện hệ mới (self-pb-page.js)
 export const groupOf = slot => Object.keys(GROUPS).find(g => GROUPS[g]?.includes(slot)) || 'all';
 const worn = (save, uid) => Object.values(save.equip || {}).includes(uid);
 const SORTS = [['moi', 'Mới', 'mới nhất'], ['manh', 'Mạnh', 'mạnh nhất'], ['pham', 'Phẩm', 'phẩm cao'], ['cap', 'Cấp', 'cấp cao']];
@@ -59,6 +63,31 @@ function gearGrid(game, st, box, refresh) {
   const free = Math.max(0, bagCap(data, save) - save.bag.length);
   for (let i = 0; i < free; i++) box.append(el('i', 'sv-empty'));   // ô trống như mẫu: thấy túi còn bao nhiêu chỗ
   const mo = moTile(game, refresh); if (mo) box.append(mo);   // ô khoá "+": mở thêm ô bằng Linh Thạch (src/ui/bag-mo.js)
+}
+
+// Kho (Ngọc, Nguyên liệu, Cá, Đan): dựng lại ô thành ô như kho trang bị (chủ dự án 23/11/2026 12:43: "đồ hoạ đồng bộ khung trong kho, ảnh
+// kho 1 đang làm rất tốt"): khung ảnh theo phẩm (data-o, như .sv-bagc), hình giữa lòng khung, số lượng góc dưới, ngọc có cấp góc trên;
+// lấp ô trống tới đủ lưới như kho trang bị. Ngọc cấp thấp vẽ nhỏ trong tấm 28 điểm (tools/art/gems_ai.py): phóng cho cỡ nhìn gần đều nhau.
+function khoO(grid) {
+  const cells = [...grid.querySelectorAll('.item.stock')];
+  for (const c of cells) {
+    const t = el('button', 'sv-stk' + (c.classList.contains('sel') ? ' sel' : ''));
+    t.dataset.o = c.dataset.pham || 'luc';
+    t.style.setProperty('--rar', c.style.getPropertyValue('--rar') || '#8a84b0');
+    t.title = c.querySelector('b')?.textContent || '';
+    const ico = c.querySelector('.ico, canvas');
+    if (ico?.tagName === 'CANVAS' && c.dataset.cap) {
+      const lv = +c.dataset.cap, to = Math.min(1, 0.25 + 0.0625 * (lv - 1)), z = Math.min(2.4, (0.5 + 0.012 * (lv - 1)) / to);
+      ico.style.setProperty('--z', z.toFixed(2)); ico.style.setProperty('--dy', ((Math.max(0.5, 0.7 - 0.02 * (lv - 1)) - 0.5) * 100).toFixed(1) + '%');
+      t.append(el('b', 'sv-plus sv-cap', String(lv)));
+    }
+    if (ico) t.prepend(ico);
+    t.append(el('small', null, (c.querySelector('small')?.textContent || '').split(' · ')[0]));
+    t.onclick = c.onclick; c.replaceWith(t);
+  }
+  for (const p of grid.querySelectorAll(':scope > p')) grid.before(p);   // lời "chưa có" nằm trên lưới, không chiếm một ô
+  const du = Math.max(40, Math.ceil(cells.length / 5) * 5) - cells.length;
+  for (let i = 0; i < du; i++) grid.append(el('i', 'sv-empty'));
 }
 
 // Phần giữa (lưới) và thanh dưới cho trang Trang bị / Kho. changed(): lưu + vẽ lại; refresh(): chỉ vẽ lại
@@ -95,20 +124,15 @@ export function renderStore(game, st, changed, refresh) {
   if (st.sub === 'ngoc') {
     if (!renderGemGrid(game, grid, st, pickStock, async k => {
       const p = st.pickSocket; if (!p) return;
-      await kySocket(game, p.uid, p.idx, k);
+      const p0 = power(game);
+      if (await kySocket(game, p.uid, p.idx, k)) game.mung?.(mungSocket(game, k, p0));
       st.sel = p.uid; st.pickSocket = null; st.page = 'do'; changed();
     })) wrap.append(el('p', 'muted sv-none', 'Chưa có ngọc. Quái và boss có thể rơi ngọc.'));
-  } else if (st.sub === 'nl' || st.sub === 'ca') renderMatGrid(game, grid, st, pickStock, st.sub === 'ca');
+  } else if (st.sub === 'nl' || st.sub === 'ca') { if (!renderMatGrid(game, grid, st, pickStock, st.sub === 'ca')) wrap.append(el('p', 'muted sv-none', matEmpty(st.sub === 'ca'))); }
   else renderPillGrid(game, grid, st, pickStock);
   grid.classList.add('stock'); wrap.append(grid);
-  for (const c of [...grid.querySelectorAll('.item.stock')]) {   // dựng lại thành ô vuông khung ô kho: hình toả màu phẩm, số lượng góc dưới (03:26)
-    const t = el('button', 'sv-stk' + (c.classList.contains('sel') ? ' sel' : '') + (c.classList.contains('none') ? ' none' : ''));
-    t.style.setProperty('--rar', c.style.getPropertyValue('--rar') || '#8a84b0');
-    t.title = c.querySelector('b')?.textContent || '';
-    const ico = c.querySelector('.ico, canvas'); if (ico) t.append(ico);
-    t.append(el('small', null, (c.querySelector('small')?.textContent || '').split(' · ')[0]));
-    t.onclick = c.onclick; c.replaceWith(t);
-  }
+  khoO(grid);
+
   const money = el('button', 'sv-money');   // Linh Thạch, chạm xem lịch sử vào ra (đề xuất #137)
   money.append(uiIco(data, 'ui.ic-linh-thach', 'sv-bico'), `${coins(save).toLocaleString('vi-VN')}`, uiIco(data, 'ui.nv-lich-su', 'sv-bico'));
   money.onclick = () => { st.coinLog = true; st.sel = null; st.stock = null; refresh(); };

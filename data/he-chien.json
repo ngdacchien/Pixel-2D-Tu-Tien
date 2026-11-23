@@ -11,12 +11,13 @@
   "lines_max": 10,
   "_lines_all": "Chủ dự án 16/11/2026 16:20 chọn \"giữ hên xui\": số dòng mỗi món vẫn theo trần ẩn 1–10 của tẩy luyện (items.json line_tiers.cap_w), mọi dòng đều tính; trần từng chỉ số (soft, cap) chặn không cho lố. lines[] bên dưới chỉ dùng cho tu sĩ chuẩn (mốc làm quái).",
   "extra_cap": {
-    "tech": 10,
+    "tech": 40,
     "set": 6,
     "dao": 6,
-    "pill": 5
+    "pill": 5,
+    "tiem": 24
   },
-  "_extra_cap": "Chủ dự án 16/11/2026 16:20 \"thưởng nhỏ có trần\": công pháp, bộ đồ, Đạo Vận, đan Bồi Nguyên theo luật cũ đổi ra %, mỗi nguồn mỗi chỉ số tối đa số này tính theo Công % tương đương (nhân tỷ giá dòng line_f: Máu × 1,52, Thủ × 3,9, ST bạo × 12…). Thời trang: dòng của bộ đang mặc tính như một dòng tẩy luyện cùng màu. Cảnh giới gia trì (máu, công × %) bỏ vì thang cảnh giới mới đã thay.",
+  "_extra_cap": "Chủ dự án 16/11/2026 16:20 \"thưởng nhỏ có trần\": công pháp, bộ đồ, Đạo Vận, đan Bồi Nguyên theo luật cũ đổi ra %, mỗi nguồn mỗi chỉ số tối đa số này tính theo Công % tương đương (nhân tỷ giá dòng line_f: Máu × 1,52, Thủ × 3,9, ST bạo × 12…). Thời trang: dòng của bộ đang mặc tính như một dòng tẩy luyện cùng màu. Cảnh giới gia trì (máu, công × %) bỏ vì thang cảnh giới mới đã thay. Công pháp nới 10 → 40 (chủ dự án 23/11/2026 13:4x \"kiểm xem hợp lý chưa, sau đó nới trần hoặc bỏ trần\"): đo 376 người mang công pháp 14 ngày qua (68% số cuốn ở tầng 10), trần 10 cắt bớt của 73% số người, một cuốn Công tầng 10 (+16–20%) đã quá trần nên tầng 6–10 không thêm gì. 40 = hai cuốn Công mạnh nhất tầng 10 (20 + 20): mang 1–2 cuốn cùng chỉ số luôn nhận đủ (riêng Kim Chung Tráo + Hậu Thổ Bất Động Quyết phản đòn 80 → 76), chỉ cuốn thứ ba cùng chỉ số mới chạm trần; còn 3% số người bị cắt; lực chiến người đang chơi tăng trung bình +5,2%, nhiều nhất +19%. Không bỏ hẳn: ba cuốn Công sẽ +60% Công (gấp 2,5 trần dòng đồ 24), +45% lực chiến so với không mang.",
   "summon_k": {
     "hp": 0.5,
     "atk": 0.3
@@ -149,6 +150,7 @@
     }
   },
   "_nhan": "Nhãn loại quái trên đầu (chủ dự án 16/11/2026 16:04: \"gắn chữ lên trên quái, thêm màu làm điểm nhấn để người chơi dễ nhận diện boss, tinh anh hay quái thường\"). Quái thường không nhãn. Màu theo thang màu dòng của game: lam, tím, cam, đỏ. Vai trò lấy từ bảng mobs bên dưới; quái boss chưa có trong bảng coi là Boss. big: chữ to hơn chữ lực chiến bao nhiêu; glow: độ đậm quầng màu dưới chân (src/render/draw.js).",
+  "tran_chu": {"_note": "Chữ trần (chủ dự án 23/11/2026, src/ui/tran-chu.js): nhan cạnh số chỉ số đã chạm trần ở bảng Nhân vật; mon dòng nhắc trong tấm chi tiết món có dòng chỉ số đó.", "nhan": "trần", "mon": "{ten} đang chạm trần {cap}%: thêm dòng này không mạnh hơn."},
   "ten": {
     "atk_pct": "Công",
     "hp_pct": "Sinh lực",

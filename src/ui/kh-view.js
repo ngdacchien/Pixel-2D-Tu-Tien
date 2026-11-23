@@ -2,7 +2,8 @@
 // góp vào kho (mọi chức), mở trận Khai Tinh / nâng cấp (chỉ tông chủ, chọn tên và mặt đất khi khai), vào trận đang mở (đồng môn), người góp nhiều.
 import { guildState } from '../game/guild.js';
 import { coins } from '../game/shop.js';
-import { khState, khErr, khGive, khOpen, khEnter, khQuit, khFly, myShards } from '../game/khai-hoang.js';
+import { khState, khErr, khGive, khOpen, khEnter, khQuit, myShards } from '../game/khai-hoang.js';
+import { nutTong } from '../game/tran-sang.js';   // tới tinh cầu tông môn bằng pháp trận, không bay (23/11/2026)
 import { khChallenge } from '../game/kh-act.js';
 import { renderKhMore } from './kh-view2.js';
 import { inKhTeam, khTeamJoin, khTeamLeave } from '../game/kh-doi.js';
@@ -20,10 +21,11 @@ export function renderKh(ctx, redraw) {
   const act = (fn, ok) => ctx.run(async () => { try { return fill(ok, await fn() || {}); } catch (e) { return khErr(game, e); } }, r => r);
   const chu = km.chuc === 'chu', p = km.tinh, G = K.grounds;
 
-  // tinh cầu
+  // tinh cầu: sang bằng pháp trận như mọi tinh cầu khác (chủ dự án 23/11/2026 21:41 "Bỏ bay ở Tinh hệ"; src/game/tran-sang.js)
+  const sang = p && nutTong(game, p);
   list.append(p
     ? card(G[p.mat_dat]?.ground || '#6a4ab8', fill(T.planet, { ten: p.ten, cap: p.cap, ground: G[p.mat_dat]?.name || '' }), [],
-      mini(T.fly, () => { game.ui?.closeAll?.(); document.getElementById('guild-close')?.click(); khFly(game, p.id); }, game.map.id === p.id))
+      mini(sang.chu, () => { game.ui?.closeAll?.(); document.getElementById('guild-close')?.click(); sang.lam?.(); }, sang.tat))
     : card('#c8c4d0', T.tab, [T.none]));
 
   // kho

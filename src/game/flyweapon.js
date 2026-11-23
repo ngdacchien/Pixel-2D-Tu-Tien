@@ -21,13 +21,13 @@ function rest(game, p, t) {
 
 // Bắt đầu một đòn. kind: 'arc' (cận chiến) | 'shot' (bắn). Chọn động tác kế tiếp trong chuỗi của nhân vật (p.heroAnim cho
 // render/draw-hero.js chạy khung cùng lúc) và đường bay vũ khí tương ứng. Trả về số giây tới lúc trúng (player.js tính sát thương).
-export function startStrike(game, kind, dir, reach, half) {
+export function startStrike(game, kind, dir, reach, half, force) {   // force: động tác ép (Thân pháp nhát đâm: 'dam', src/game/than-phap.js)
   const p = game.player, c = C(game), fw = ensure(game), H = game.data.heroes;
   const look = heroLook(game), atks = look?.sprite && look.attacks?.length ? look.attacks : null;
   const fresh = game.time - (fw.last ?? -99) > (H.combo_reset || 1.2);
   fw.n = fresh ? 0 : (fw.n + 1) % (atks ? atks.length : c.combo.length);
   fw.last = game.time;
-  const anim = atks ? atks[fw.n] : null, move = kind === 'shot' ? 'ban' : (anim && c.moves[anim]) || c.combo[fw.n % c.combo.length];
+  const anim = atks ? atks[fw.n] : null, move = kind === 'shot' ? 'ban' : force || (anim && c.moves[anim]) || c.combo[fw.n % c.combo.length];
   p.heroAnim = anim ? { name: anim, t0: game.time } : null;
   fw.act = { move, dir, reach, half, front: c.front, side: Math.cos(dir) >= 0 ? 1 : -1, t: 0, sx: fw.x, sy: fw.y, sa: fw.a };
   fw.trail = [];

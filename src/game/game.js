@@ -7,7 +7,7 @@ import { loadSave, newSave, writeSave } from '../core/save.js';
 import { createPlayer, updatePlayer, refreshStats } from './player.js';
 import { spawnMob, updateMobs, scaleMobBy } from './mobs.js';
 import { zonePower } from './mob-power.js';
-import { startGhost, ghostTick, afterGhost } from './ghost.js';
+import { startGhost, ghostTick, afterGhost, maHoiSinh } from './ghost.js';
 import { updateBullets, updateFx, addNumber, dist } from './combat.js';
 import { addQi, totalLayer, rollRoot } from './stats.js';
 import { mocTang } from './moc-tang.js';
@@ -22,7 +22,7 @@ import { caveRoom } from './friends.js';
 import { updateParty, partyGuest } from './party-sync.js';
 import { dropLoot, updateLoot, collectAll } from './loot.js';
 import { ensureInv, rollItem, addItem, equip, fixGearPct, bagCap } from './items.js';
-import { startTrip, updateTrip } from './travel.js';
+import { startTrip, updateTrip } from './travel.js'; import { ttTick } from './truyen-tong.js';   // pháp trận truyền tống
 import { updateBossMusic } from './boss-music.js';
 import { updatePowerPop } from './power-pop.js';
 import { updateSparks } from './sparks.js';
@@ -33,7 +33,7 @@ import { checkUnlocks } from './skills.js';
 import { layerUp } from './len-tang.js';
 import { ensureTech, techDrop, gainTechExp, learnTech } from './techniques.js';
 import { createTribulation } from './tribulation.js';
-import { ensureCave, matDrop } from './cave.js';
+import { ensureCave, matDrop, viTriVao } from './cave.js';
 import { ensureDaily, dailyEvent, dailyKill } from './daily.js';
 import { updateDuel, duelFail, duelGoal } from './duel.js';
 import { pilotDialog, pilotDied } from './pilot.js';
@@ -68,7 +68,7 @@ import { initRank } from './rank.js';
 import { updateWorldBoss } from './worldboss.js';
 import { spawnMang, updateMang, onMangBoard, arenaGuard } from './thien-mang.js';
 import { createPvp, updatePvp, onPvp } from './pvp.js';
-import { qcTin, qcTick } from './quai-chung.js';   // quái chung: máu, chết, hồi sinh, công do máy chủ phòng giữ
+import { qcTin, qcTick, qcNapLai } from './quai-chung.js';   // quái chung: máu, chết, hồi sinh, công do máy chủ phòng giữ
 import { stamp, offlineGains } from './offline.js';
 import { spawnHome } from './home.js';
 import { spawnCompanion, updateCompanion, gainCompExp, downFx } from './companion.js';
@@ -169,12 +169,13 @@ export function createGame(data, screen, input, ui, audio) {
 
   function loadMap(id, spawnName) {
     id = arenaGuard(game, id);   // vùng Thôn Thiên Mãng lúc boss ngủ: về tinh cầu cũ
+    const qcCu = game.qc;   // quái chung đang có: nạp lại tại chỗ (cùng bản đồ, cùng phòng) thì xin phòng gửi lại (quai-chung.js qcNapLai)
     if (game.loot.length && game.save) collectAll(game);
     const def = data.maps[id];
     game.map = buildMap(def, data.tiles, cfg.tile, data);
     if (game.player) { game.player.flying = false; game.player.landTo = null; }   // sang bản đồ khác thì đáp (src/game/fly.js)
     game.mobs = []; game.bullets = []; game.pickups = []; game.loot = []; game.npcs = []; game.fx = []; game.numbers = []; game.strikes = []; game.zones = []; game.vfx = null;
-    const sp = def.spawns[spawnName || 'vao'] || def.spawns.vao;
+    const sp = def.spawns[spawnName || 'vao'] || (spawnName === 'phap-tran' && def.phap_tran?.at) || def.spawns.vao;   // phap-tran: giữa pháp trận (truyen-tong.js)
     let c = game.map.center(sp[0], sp[1]);
     if (game.map.blocked(c.x, c.y, game.player?.r || 5)) c = game.map.freeNear(sp[0], sp[1], 0, game.player?.r || 5);   // chỗ ra rơi vào chân cột, nhà: dời sang ô trống gần nhất (chủ dự án 12/11/2026 11:29: ra bí cảnh kẹt ở cổng Thiên Kiếm Phong)
     if (!game.player) game.player = createPlayer(game, c.x, c.y);
@@ -186,6 +187,7 @@ export function createGame(data, screen, input, ui, audio) {
     }
     spawnPet(game); spawnCompanion(game); spawnHome(game); spawnWild(game); spawnMang(game); game.onMapLoad?.(game);   // onMapLoad: NPC công trình tinh cầu khai hoang (khai-hoang.js)
     game.spawners = def.spawners.map(s => ({ ...(s.farm ? data.planets.farm : {}), ...s, alive: [], timer: 0 }));   // bãi treo máy: số con, tốc hồi ở planets.json
+    qcNapLai(game, qcCu);
     festSpawn(game, def);
     game.dungeon = createDungeon(game);
     game.darkTarget = def.dark || 0; game.dark = game.darkTarget;
@@ -290,7 +292,7 @@ export function createGame(data, screen, input, ui, audio) {
     game.story = createStory(game);
     game.trib = createTribulation(game);
     game.checkUnlocks = () => checkUnlocks(game);
-    loadMap(game.save.map, game.save.spawn);
+    viTriVao(game, loadMap);   // chỗ vừa thoát trên máy này nếu có (src/game/vi-tri.js), không thì chỗ mặc định
     game.refreshStats(); game.player.hp = game.player.maxHp;
     game.checkUnlocks(); // bản lưu cũ: ghi nhận chiêu đã có, không báo
     if (game.pendingTech) { learnTech(game, game.pendingTech); game.pendingTech = null; }
@@ -303,13 +305,14 @@ export function createGame(data, screen, input, ui, audio) {
     await game.story.start();
   }
 
-  function respawn() {
+  function respawn(o) {   // o.im: không báo chữ hồi sinh (ma bị Thiên Kiếm Tinh đẩy đi đã có chữ riêng, thien-phat.js)
     game.cheer = null;   // gục thì chuỗi hạ quái tính lại
     if (!game.duel) pilotDied(game);   // gục trên đài so tài thì chỉ là thua; việc vặt ngoài trời thì tự hành đi tiếp
+    const ma = maHoiSinh(game);   // đang là ma, gục trên tinh cầu ngoài trời: chỗ ngẫu nhiên xa làng (ghost.js); null: điểm vào như cũ
     if (game.trib.active) game.trib.fail();
-    else if (!(game.duel && duelFail(game))) game.toast('Bạn đã gục... hồi phục ở điểm hồi sinh.', 2);
+    else if (!(game.duel && duelFail(game)) && !o?.im) game.toast(ma ? game.data.pvp.text.ma_hoi_sinh : 'Bạn đã gục... hồi phục ở điểm hồi sinh.', ma ? 3 : 2);
     downFx(game);   // hiệu ứng gục tại chỗ: hồn người chơi bay lên, bạn đồng hành ngã theo (render/draw-act-fx.js)
-    const p = game.player, sp = game.map.def.spawns.vao, c = game.map.center(sp[0], sp[1]);
+    const p = game.player, sp = game.map.def.spawns.vao, c = ma || game.map.center(sp[0], sp[1]);
     p.x = c.x; p.y = c.y; p.hp = p.maxHp; p.shield = 0; p.kx = p.ky = 0; p.invT = 1.5;
     game.bullets = [];
     for (const m of game.mobs) { m.x = m.hx; m.y = m.hy; m.state = 'idle'; m.tele = null; }
@@ -340,17 +343,17 @@ export function createGame(data, screen, input, ui, audio) {
     game.flashT -= dt;
     game.dark += (game.darkTarget - game.dark) * Math.min(1, dt * 2);
     if (game.trip) { updateTrip(game, dt); return; }
-    if (!game.save || game.traveling) return;
+    if (!game.save || (game.traveling && !game.tt)) return;   // pháp trận truyền tống (game.tt): traveling bật cho các hệ khác đứng chờ, thế giới vẫn chạy
     pilotDialog(game, dt);
     const keep = game.uiOpen && !game.dialog.open && (game.pilot || game.auto);   // tự hành, tự đánh chạy tiếp khi mở bảng (báo lỗi #6)
     const blocked = (game.dialog.open || game.uiOpen) && !keep;
     game.paused = blocked;
-    nhipMang(game, dt);   // người khác, hồ sơ và vị trí của mình: chạy cả lúc mở bảng / hội thoại (src/game/nhip-mang.js)
+    nhipMang(game, dt); const tt = ttTick(game, dt);   // người khác, hồ sơ và vị trí của mình: chạy cả lúc mở bảng / hội thoại (src/game/nhip-mang.js); trận truyền tống đang chạy: người đứng yên (truyen-tong.js)
     if (blocked || keep) game.input.clear();
     if (blocked) { if (game.uiOpen) camFollow(game, screen, dt); return; }
     if (game.hitstop > 0) { game.hitstop -= dt; return; }
     updateTaps(game, dt);
-    if (!game.ghost) updatePlayer(game, dt);   // gục: bong bóng linh hồn đứng yên chờ hồi sinh (ghost.js)
+    if (!game.ghost && !tt) updatePlayer(game, dt);   // gục: bong bóng linh hồn đứng yên chờ hồi sinh (ghost.js)
     updateRide(game, dt);
     updatePet(game, dt);
     updateCompanion(game, dt); updateCombo(game, dt);

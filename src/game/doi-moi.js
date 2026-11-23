@@ -3,8 +3,12 @@
 // 4 thú mới ngẫu nhiên cho ai từng có thú cưỡi hoặc thời trang cũ, ghi danh sách vào denBu16). Ở đây đổi bản lưu trong máy (chơi thử, chưa
 // lưu máy chủ) cho khỏi lỗi, và báo một lần các thú đền bù.
 import { baseOf } from './inst.js';
+import { totalLayer } from './stats.js';
 export function doiMoi(game) {
   const s = game.save, D = game.data, map = D.items.doi_ten || {};
+  // Huyền Vực Tỏa Hồn (Thân pháp) mở ở Trúc Cơ tầng 5 từ 22/11/2026 09:53; từ đợt Hắc Phong (22/11/2026) Mặc Ảnh dạy ở nhiệm vụ chính 50 (cờ
+  // tp-huyen-vuc). Bản lưu đã tới Trúc Cơ tầng 5 lúc chạy bản này lần đầu giữ thức đã có; xét một lần (cờ tp-hv-xet), lên tầng 5 sau đó thì theo truyện.
+  if (s.flags && !s.flags['tp-hv-xet']) { if (totalLayer(s, D.realms) >= 13) s.flags['tp-huyen-vuc'] = true; s.flags['tp-hv-xet'] = true; }
   for (const it of s.bag || []) if (it && map[it.base] && typeof map[it.base] === 'string') it.base = map[it.base];
   for (const k of Object.keys(s.mounts || {})) if (!D.pets.mounts[baseOf(k)]) delete s.mounts[k];   // bản thêm 'thú#xxxx' (src/game/inst.js)
   for (const k of Object.keys(s.mountLine || {})) if (!D.pets.mounts[baseOf(k)]) delete s.mountLine[k];

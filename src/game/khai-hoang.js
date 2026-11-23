@@ -124,10 +124,7 @@ async function fightWon(game) {
   } catch (e) { game.toast(khErr(game, e), 3); }
 }
 
-export async function khFly(game, id) {
-  if (!game.data.maps[id]) await khLoad(game);
-  if (game.data.maps[id]) await game.travel(id, 'vao', true, { force: true });
-}
+// Tới tinh cầu tông môn: bằng pháp trận như mọi tinh cầu khác (khFly bay thẳng đã bỏ 23/11/2026 "Bỏ bay ở Tinh hệ"; src/game/tran-sang.js nutTong)
 
 // Ghé tinh cầu tông môn mình: báo máy chủ (giữ khỏi ma khí); kiểm mỗi 20 giây, máy chủ tự bỏ qua nếu chưa đủ một giờ
 export function khWatch(game) {

@@ -1,13 +1,15 @@
 // Túi đồ → Luyện đan (chủ dự án 20/11/2026 13:3x–13:4x): bên trái ô lò (viền màu theo phẩm lò, cấp, nút Nâng lò) và 9 ô nguyên liệu,
 // bên phải / bên dưới kho nguyên liệu dạng lưới; chạm nguyên liệu thì chọn số lượng bỏ vào, chạm ô trong lò thì lấy ra.
 // Không báo trước đan gì, tỉ lệ bao nhiêu; một mẻ ra được nhiều loại đan; thành thì bảng nhận thưởng. Luật ở src/game/lo-dan.js.
-// st.ld = { put: { mã: số }, last: chữ kết quả lần trước }
+// st.ld = { put: { mã: số }, last: chữ kết quả lần trước, dan / danN: đan đã chọn ở dải Đan đã biết (lo-dan-biet.js) và số bộ }
 import { goc } from '../core/build.js';
 import { el } from './bag-detail.js';
 import { uiIco } from './self-gear.js';
-import { loOf, loDung, loSpr, loTen, luyen, syncLo } from '../game/lo-dan.js';
+import { loOf, loDung, loSpr, loTen, luyen, syncLo, toiDaBo } from '../game/lo-dan.js';
 import { renderLoList, askNang } from './lo-dan-lo.js';
 import { brewFx, resultFx } from './lo-dan-fx.js';
+import { renderBiet, chonDan, chonInfo } from './lo-dan-biet.js';
+import { hoiNho } from './hoi-nho.js';   // hộp hỏi nhỏ khung bạc, nổi trên bảng (23/11/2026 14:34)
 
 const vn = n => Math.floor(n || 0).toLocaleString('vi-VN');
 let cssOn = false;
@@ -74,22 +76,23 @@ export function renderLoDan(game, st, mid, bar, refresh) {
     if (!k) { slots.append(el('i', 'ld-trong')); continue; }
     const b = el('button', 'ld-co'); b.title = matName(D, k);
     b.append(ico(D, k, 'ld-ico'), el('small', null, '×' + vn(ld.put[k])));
-    b.onclick = () => { if (ld.busy) return; delete ld.put[k]; ld.last = ''; refresh(); };
+    b.onclick = () => { if (ld.busy) return; delete ld.put[k]; ld.last = ''; ld.dan = null; refresh(); };
     slots.append(b);
   }
   top.append(box, slots);
   colL.append(top);
   // Không báo trước đan gì, tỉ lệ bao nhiêu (chủ dự án 14:10): chỉ hiện kết quả lần luyện trước; đan phương xem ở Tàng Thư (nút ! góc kho)
   const info = el('div', 'ld-info');
-  info.append(el('p', ld.last ? 'ld-kq' : 'muted', ld.last || (keys.length ? T.ready : T.none)));
+  info.append(el('p', ld.last ? 'ld-kq' : 'muted', ld.last || (ld.dan ? chonInfo(game, ld) : keys.length ? T.ready : T.none)));
   colR.append(info);   // dự kiến nằm đầu cột phải cho khỏi phải cuộn
   // Kho nguyên liệu: món đang có, trừ phần đã bỏ vào lò
   const head = el('div', 'ld-h'), bang = el('button', 'ld-hoi', '!');   // chấm than: đan phương tham khảo ở Tàng Thư Hệ Thống
   bang.title = T.book;
   bang.onclick = async () => {
-    const pick = await game.dialog.choose(T.book_tip, [{ id: 'mo', label: T.book_open, desc: '' }, { id: 'thoi', label: 'Đóng', desc: '' }]);
+    const pick = await hoiNho(T.book_tip, [{ id: 'mo', label: T.book_open, gold: true }, { id: 'thoi', label: 'Đóng', nho: true }]);
     if (pick === 'mo') game.openTangThu?.('pill:' + Object.keys(D.cave.pills)[0]);
   };
+  renderBiet(game, ld, colR, refresh, askQty, ico);   // dải Đan đã biết: chọn đan, luyện nhanh, mua đan phương
   head.append(el('span', null, T.kho), bang);
   colR.append(head);
   const grid = el('div', 'ld-kho'), M = D.cave.materials;
@@ -102,7 +105,7 @@ export function renderLoDan(game, st, mid, bar, refresh) {
       if (left <= 0 || ld.busy) return;
       if (!ld.put[k] && Object.keys(ld.put).length >= C.slots) { game.toast(T.full, 1.8); return; }
       const n = await askQty(game, k, left);
-      if (n > 0) { ld.put[k] = (ld.put[k] || 0) + n; ld.last = ''; refresh(); }
+      if (n > 0) { ld.put[k] = (ld.put[k] || 0) + n; ld.last = ''; ld.dan = null; refresh(); }
     };
     grid.append(b);
   }
@@ -113,16 +116,17 @@ export function renderLoDan(game, st, mid, bar, refresh) {
   // Thanh dưới: Bỏ ra hết, Luyện
   const clear = el('button', 'sv-bbtn', T.clear);
   clear.disabled = !keys.length;
-  clear.onclick = () => { ld.put = {}; ld.last = ''; refresh(); };
+  clear.onclick = () => { ld.put = {}; ld.last = ''; ld.dan = null; refresh(); };
   const go = el('button', 'sv-bbtn gold ld-go', T.go);
   go.disabled = !keys.length || !lo;
   go.onclick = async () => {
     go.disabled = true; clear.disabled = true; up.disabled = true; go.textContent = T.busy; ld.busy = true;
-    const put = { ...ld.put };   // máy chủ tự ghép đan phương (một mẻ ra được nhiều loại đan)
-    const r = await brewFx(game, box, [...slots.querySelectorAll('.ld-co')], () => luyen(game, put));   // nguyên liệu bay vào lò, lửa bùng (src/ui/lo-dan-fx.js)
-    if (r.err) { ld.busy = false; game.toast(r.err === 'thieu_nl' ? 'Kho không còn đủ nguyên liệu.' : r.err === 'chua_co_lo' ? T.chua_dat : T.net, 2); refresh(); return; }
+    const put = { ...ld.put }, dan = ld.dan || null;   // chọn đan: chỉ ra đúng đan đó; không chọn: máy chủ tự ghép (một mẻ ra được nhiều loại đan)
+    const r = await brewFx(game, box, [...slots.querySelectorAll('.ld-co')], () => luyen(game, put, dan));   // nguyên liệu bay vào lò, lửa bùng (src/ui/lo-dan-fx.js)
+    if (r.err) { ld.busy = false; game.toast(r.err === 'thieu_nl' ? 'Kho không còn đủ nguyên liệu.' : r.err === 'chua_co_lo' ? T.chua_dat : r.err === 'chua_biet' ? T.chua_biet : T.net, 2); refresh(); return; }
     const ten = d => D.cave.pills[d.dan]?.name || d.dan, ok = (r.ds || []).filter(d => d.thanh);
     ld.put = {}; ld.last = '';
+    if (dan) { const n = Math.min(ld.danN || 1, toiDaBo(game, dan)); if (n >= 1) chonDan(game, ld, dan, n); else ld.dan = null; }   // luyện nhanh: bỏ sẵn nguyên liệu cho mẻ sau
     refresh();   // dựng lại bảng (kho đã trừ), chữ kết quả chỉ hiện sau khi lò diễn xong
     const nb = mid.querySelector('.ld-lo'), kq = ok.length ? T.ok_nhieu.replace('{list}', ok.map(d => `${ten(d)} ×${d.vien}`).join(', ')) : T.fail;
     if (!ok.length) { if (nb) await resultFx(game, nb, r); game.toast(T.fail, 2.4); ld.busy = false; ld.last = kq; refresh(); return; }

@@ -59,14 +59,14 @@
  "nudge": {
   "idle": "Ký chủ đứng ngẩn ra đó làm gì? Chạm Dẫn đường, bổn hệ thống dắt đi làm nhiệm vụ.",
   "death": "Lại gục? Ký chủ ơi... Mặc trang bị tốt nhất, nâng cấp pháp bảo, hoặc đi đánh quái yếu hơn mà lên cấp đi.",
+  "nv_moi": "Đinh! Trấn Ma Kỷ còn trang trống, ký chủ. Trưởng lão Vân Hạc đang đợi. Chạm thẻ nhiệm vụ ở góc trái, bổn hệ thống dẫn đường.",
   "step": "Có nhiệm vụ mới. Chạm vào đây.",
   "kiep": "Đinh! Linh khí ký chủ đã đầy, đủ sức phá cảnh giới! Bấm nút Độ thiên kiếp trên màn hình rồi né sét cho khéo. Tự hành không độ hộ đâu.",
   "claim": "Đinh! Ký chủ có nhiệm vụ đã xong mà chưa nhận điểm. Chạm vào đây nhận đi, đủ điểm là triệu hồi quà được rồi."
  },
  "steps": {
   "5": "Biết đánh nhau rồi đấy. Mở Túi mặc đồ vừa nhặt vào đi, bổn hệ thống không muốn thấy ký chủ gục vì lười thay đồ.",
-  "10": "Đinh! Ký chủ đã vượt chặng đầu. Phần khó nhất là bắt đầu, ký chủ làm được rồi. Quà lớn đang ở phía trước, đừng bỏ cuộc.",
-  "20": "Bí cảnh mở rồi. Mỗi ngày có lượt, vào vét trang bị và đan dược."
+  "10": "Đinh! Ký chủ đã vượt chặng đầu. Phần khó nhất là bắt đầu, ký chủ làm được rồi. Quà lớn đang ở phía trước, đừng bỏ cuộc."
  },
  "_persona": "Giọng hệ thống (chủ dự án 06/11/2026 16:49 'nói chuyện phải như người có hồn'): xưng 'bổn hệ thống', gọi 'ký chủ', hơi kiêu, hay trêu nhưng thật lòng muốn ký chủ mạnh lên; mở đầu thông báo bằng 'Đinh!'. Lời dẫn cốt truyện (data/story.json, người nói 'he-thong') theo cùng giọng.",
  "missions": [
@@ -98,7 +98,7 @@
      "n": 10
     }
    ],
-   "xong": "Đinh! Thức thời là tuấn kiệt. Quà tân thủ đã gửi vào Hòm thư: Linh Thạch và Hồi Xuân Đan. Máu tụt thì bấm nút Đan, đừng có chết lãng xẹt."
+   "xong": "Đinh! Thức thời là tuấn kiệt. Quà tân thủ đã gửi vào Hòm thư: Linh Thạch và Hồi Xuân Đan. Máu tụt thì bấm nút Đan, đừng có gục lãng xẹt."
   },
   {
    "id": "truyen-1",
@@ -395,7 +395,7 @@
     "dap": 0,
     "sai": [
      null,
-     "Lao vào boss với một phần ba máu? Dũng cảm đấy... rồi chết. Chọn lại!",
+     "Lao vào boss với một phần ba máu? Dũng cảm đấy... rồi gục. Chọn lại!",
      "Cầu nguyện ai? Bổn hệ thống không nhận lời cầu nguyện. Chọn lại."
     ]
    },
@@ -813,7 +813,7 @@
      "coins": 5000
     }
    ],
-   "xong": "Đinh! Khiên hiện sau tên. Tắt khiên mới đánh nhau với người khác được, chết rồi hồi sinh khiên tự bật lại."
+   "xong": "Đinh! Khiên hiện sau tên. Tắt khiên mới đánh nhau với người khác được, gục rồi hồi sinh khiên tự bật lại."
   },
   {
    "id": "linh-thu-1",
@@ -2598,6 +2598,10 @@
   "claimed": "Đinh! +{p} điểm hệ thống.",
   "todo": "Chưa xong",
   "story_hint": "Việc đang làm:",
+  "nv_head": "Nhiệm vụ chính {so}",
+  "nv_log": "Hành trình",
+  "nv_log_dong": "Thu gọn",
+  "nv_het": "Bổn hệ thống đang chép tiếp phần sau. Lo tu luyện đi, ký chủ.",
   "summon": "Triệu hồi ({c} điểm)",
   "summon_need": "Cần {c} điểm (đang có {p})",
   "summon_title": "Triệu hồi quà hệ thống",
@@ -2643,7 +2647,7 @@
   "_note": "Mốc quà (chủ dự án 19/11/2026 03:26 \"làm thêm nhiệm vụ chạm mốc nhận quà: giết bao nhiêu quái, onl bao nhiêu tiếng, triệu hồi bao nhiêu lần, thăng tới cảnh giới nào… quà đặt icon và số lượng, tối kị chỉ viết nhận được gì\"). Mỗi mốc là một nhiệm vụ hệ thống trên máy chủ (p2d_ht_nv, id moc-*; sinh migration bằng python3 tools/moc-sql.py): máy chủ kiểm số quái trong bản lưu, giờ chơi choi_giay, số lần triệu hồi so_lan, cảnh giới; nhận xong cộng điểm như mọi nhiệm vụ (points, 4 mốc đủ 1 lượt triệu hồi) và gửi quà vào Hòm thư. gear: hộp trang bị bí ẩn (ô chưa mặc, máy chủ bốc). qi_pct: linh khí theo phần trăm tầng đang tu, máy khách cộng sau khi máy chủ nhận (src/ui/he-thong-moc.js).", "_hue": "Hộp quà mỗi nhóm một màu: xoay màu ảnh hộp quà của chủ dự án (ui.ic-qua) bằng CSS, không vẽ hình mới.", "head": "Mốc quà", "intro": "Chạm mốc là nhận quà. Mỗi mốc còn kèm điểm Triệu hồi như nhiệm vụ.", "gear_name": "Hộp trang bị {t}", "gear_tip": "Mở ra trang bị phẩm {t} cho ô còn trống, chưa biết là món gì", "qi_name": "Linh khí", "qi_tip": "tính theo tầng đang tu lúc nhận, lên cao nhận nhiều hơn", "pts_unit": "điểm", "pts_name": "Điểm Triệu hồi", "claim_all": "Nhận hết", "next": "Mốc kế: {a} / {b} {u}", "all_done": "Đã nhận hết mốc nhóm này", "need_login": "Đăng nhập để nhận mốc quà",
   "tang": {"_note": "Mốc nhỏ trong tầng (chủ dự án 19/11/2026 03:21–03:26, cách 1): linh khí qua mỗi 10% của tầng đang tu thì tặng một quà nhỏ ngay (src/game/moc-tang.js), mỗi tầng 9 lần (10%…90%; 100% là lên tầng). coins_r: Linh Thạch × (cảnh giới + 1). Mỗi tầng chỉ tặng một lần (save.mocT).", "say": "Linh khí {p}%", "list": [{"pill": "hoi-xuan-dan", "n": 2}, {"coins_r": 300}, {"pill": "hoi-linh-dan", "n": 2}, {"coins_r": 300}, {"pill": "tu-khi-dan", "n": 2}, {"coins_r": 500}, {"pill": "hoi-xuan-dan", "n": 3}, {"coins_r": 500}, {"pill": "hoi-linh-dan", "n": 3}]},
   "groups": [
-   {"k": "kills", "name": "Diệt yêu", "unit": "quái", "goal": "Hạ {n} quái", "mau": "#e0484a", "hue": 60, "list": [
+   {"k": "kills", "name": "Hạ yêu", "unit": "quái", "goal": "Hạ {n} quái", "mau": "#e0484a", "hue": 60, "list": [
     {"id": "moc-q-100", "n": 100, "qua": [{"coins": 2000}, {"pill": "hoi-xuan-dan", "n": 5}]},
     {"id": "moc-q-500", "n": 500, "qua": [{"coins": 5000}, {"pill": "tu-khi-dan", "n": 5}]},
     {"id": "moc-q-1000", "n": 1000, "qua": [{"coins": 10000}, {"gem": "hong-ngoc:2", "n": 1}]},

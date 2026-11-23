@@ -5,14 +5,17 @@
 
 const KILL_PER_S = 6;
 
-// Giờ chơi máy chủ đã đếm (giây), hỏi lại mỗi 10 phút; chưa hỏi được thì null
+// Giờ chơi máy chủ đã đếm (giây), hỏi lại mỗi 10 phút; chưa hỏi được thì null. Hỏi hỏng thì 60 giây sau mới hỏi lại (nhật ký 22/11/2026:
+// máy mất phiên đăng nhập hỏi lại liên tục ngay khi lần trước hỏng, một máy 4 252 lệnh gọi 401 trong một ngày).
 export function playSec(game) {
   const P = game.mocPlay;
   if (P && Date.now() - P.at < 600000) return P.giay + (Date.now() - P.at) / 1000;
-  if (game.cloud && !playSec.busy) {
+  if (game.cloud && !playSec.busy && Date.now() >= (playSec.lai || 0)) {
     playSec.busy = true;
-    import('../net/market.js').then(N => N.marketLock()).then(r => { if (r?.giay != null) game.mocPlay = { giay: r.giay, at: Date.now() }; })
-      .catch(() => {}).finally(() => { playSec.busy = false; });
+    import('../net/market.js').then(N => N.marketLock()).then(r => {
+      if (r?.giay != null) game.mocPlay = { giay: r.giay, at: Date.now() };
+      else playSec.lai = Date.now() + 60000;
+    }).catch(() => { playSec.lai = Date.now() + 60000; }).finally(() => { playSec.busy = false; });
   }
   return P ? P.giay : null;
 }

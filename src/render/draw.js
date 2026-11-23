@@ -14,6 +14,7 @@ import { drawWeather } from './draw-weather.js';
 import { drawAmbient } from './draw-ambient.js';
 import { drawHoiFlat, hoiEnts, drawHoiItem } from './draw-hoi.js';
 import { drawHoiSky } from './draw-hoi-sky.js'; import { drawVeil } from './world-veil.js';   // màn che lúc tải bản đồ
+import { drawTtNen, drawTtTren } from './draw-truyen-tong.js';   // pháp trận truyền tống: lớp đất, lớp trên cùng
 import { drawDatGlints } from '../world/draw-dat.js';
 import { drawSongTu } from './draw-songtu.js';
 import { drawDecor } from './draw-decor.js';
@@ -33,6 +34,7 @@ import { drawUltFx } from './draw-ult.js';
 import { drawMobSprite, drawRivalSprite, drawCorpse, corpseLife } from './draw-mob-sprite.js';
 import { drawMobBar, rankOf } from './draw-mob-bar.js';
 import { drawLoot, drawQuestPickups } from './draw-loot.js';
+import { drawCoThu, drawCoThuTren } from './draw-co-thu.js';
 import { ring, disc } from './pixel-shapes.js';
 import { drawFlyWeapon } from './draw-flyweapon.js'; import { theoEnts } from '../game/others-theo.js';
 import { drawNpcSprite } from './draw-npc-sprite.js';
@@ -47,6 +49,7 @@ import { drawDuelist } from './draw-duel.js';
 import { drawDummy } from './draw-dummy.js';
 import { drawMang } from './draw-mang.js';
 import { duelFoes } from '../game/duel.js';
+import { drawThanPhap } from './draw-than-phap.js';   // Thân pháp: chuỗi liên hoàn đánh thường (src/game/than-phap.js)
 import { drawVfx } from './vfx/draw-vfx.js'; import { drawPxGround } from './vfx/draw-pfx.js';
 import { vfxOf } from '../game/vfx.js';
 import { drawTele, drawStrikeMarks } from './draw-tele.js'; import { drawMobFx } from './draw-mob-fx.js';   // khung đỏ báo đòn boss; đòn quái, dấu chấm than
@@ -216,7 +219,7 @@ export function drawWorld(game, screen, t) {
   if (!game.map) return;
   drawSky(ctx, screen, game.map, t);
   screen.worldTransform();
-  drawMap(ctx, game.map, game.data.tiles, screen.viewRect(), t, game); drawHoiFlat(ctx, game, t);   // đồ hội phẳng: sân lát, gợn nước (tuyết lấp lánh đã bỏ: nền nhạt, ít chi tiết, chủ dự án 04/11/2026)
+  drawMap(ctx, game.map, game.data.tiles, screen.viewRect(), t, game); drawHoiFlat(ctx, game, t); drawTtNen(ctx, game);   // đồ hội phẳng: sân lát, gợn nước (tuyết lấp lánh đã bỏ: nền nhạt, ít chi tiết, chủ dự án 04/11/2026)
   drawTorches(ctx, game, screen.viewRect(), t);
   drawDecor(ctx, game, t);
   drawHamlets(ctx, game, t); drawLamps(ctx, game, t);   // đồ ở sân xóm, đèn xóm
@@ -231,6 +234,7 @@ export function drawWorld(game, screen, t) {
     ctx.globalAlpha = 0.6; ring(ctx, z.x, z.y, z.radius, z.color, z.t * 3, z.t * 3 + Math.PI * 1.5); ctx.globalAlpha = 1;
   }
   drawPxGround(ctx, game); drawAim(ctx, game);   // hiệu ứng chiêu điểm ảnh lớp dưới chân (vfx/draw-pfx.js); giữ / kéo nút chiêu: khung đúng hình và tầm của chiêu trên mặt đất
+  drawCoThu(ctx, game, t);   // vòng sáng linh khí quanh gốc Cổ Thụ Ngàn Năm (draw-co-thu.js)
   drawSongTu(ctx, game, t);
   if (game.corpses?.length) game.corpses = game.corpses.filter(c => game.time - c.t0 - (c.wait || 0) <= corpseLife(game));
   drawDen(ctx, game, t);   // đèn trang trí trên đất: đuốc, đèn đá, đá tím, bí ngô (draw-den.js)
@@ -241,7 +245,6 @@ export function drawWorld(game, screen, t) {
     else if (k === 'm') drawMob(ctx, e, t, game);
     else if (k === 'c') drawCorpse(ctx, game, e);
     else if (k === 'o') drawNguoi(ctx, game, e, e, t);   // người chơi khác: thân và hồ sơ là cùng một bản (game/others.js)
-    else if ((k === 'pet' || k === 'comp') && game.player.meditating && !e.target) continue;   // đả tọa: ẩn linh thú, đồng hành đang rảnh (đề xuất #24: run run nhức mắt)
     else if (k === 'pet') drawPet(ctx, e, t, game.data.art);
     else if (k === 'comp') drawComp(ctx, e, t, game.data.art);
     else drawNguoi(ctx, game, game.player, game.hoSo, t);   // mình: vẽ theo đúng hồ sơ gửi cho phòng (một hàm cho mình và người khác: draw-nguoi.js)
@@ -249,6 +252,7 @@ export function drawWorld(game, screen, t) {
   drawStoryFx(ctx, game);   // dàn cảnh truyện: bàn tay ma khí (draw-story-fx.js)
   drawDowns(ctx, game);   // lượt gục: khung ngã nhạt dần, hồn bay lên (draw-act-fx.js)
   drawLoot(ctx, game, t);   // đồ rơi: viên ngọc thoi pixel theo màu độ hiếm
+  drawCoThuTren(ctx, game, t);   // ma khí bốc lên, nổ bung khi tan một điểm ma dưới Cổ Thụ (draw-co-thu.js)
   drawBullets(ctx, game, t);
   drawStrikeFalls(ctx, game);
   drawFx(ctx, game); drawAmbient(ctx, game, screen.viewRect(), t);   // lá rơi, bướm, cá quẫy, tàn lửa (draw-ambient.js)
@@ -277,8 +281,8 @@ export function drawWorld(game, screen, t) {
   }
   drawBloom(ctx, game, screen, lights);
   screen.worldTransform(); game.topPass = 1; for (const m of game.mobs) if (!m.dead && m.jolt && game.time - m.jolt.t < (game.data.juice.hit2?.top_t || 0)) drawMob(ctx, m, t, game); for (const c of game.corpses || []) if (c.wait && game.time - c.t0 < c.wait + 0.1) drawCorpse(ctx, game, c); game.topPass = 0;   // vệt chém nổi trên mọi thứ, nhát sau chồng lên nhát trước; quái vừa trúng đòn của mình vẽ lại đè lên vũ khí và vệt chém trong top_t giây (src/game/hit-feel.js)
-  drawVfx(ctx, game, t); screen.worldTransform(); drawMobFx(ctx, game); drawKdFront(ctx, game, t);
-  drawSlashes(ctx, game); drawFlyWeapon(ctx, game, 'top'); screen.screenTransform();   // vệt chém và vũ khí đang ra đòn trên cùng, trên cả hiệu ứng chiêu (chủ dự án 16/11/2026 23:35)   // hiệu ứng chiêu: lớp trên cùng, đè nhà cửa, người (quy tắc chiêu 05/11/2026); đòn quái, dấu chấm than (draw-mob-fx.js)
+  drawVfx(ctx, game, t); screen.worldTransform(); drawMobFx(ctx, game); drawKdFront(ctx, game, t); drawTtTren(ctx, game);
+  drawThanPhap(ctx, game); drawSlashes(ctx, game); drawFlyWeapon(ctx, game, 'top'); screen.screenTransform();   // vệt chém và vũ khí đang ra đòn trên cùng, trên cả hiệu ứng chiêu (chủ dự án 16/11/2026 23:35)   // hiệu ứng chiêu: lớp trên cùng, đè nhà cửa, người (quy tắc chiêu 05/11/2026); đòn quái, dấu chấm than (draw-mob-fx.js)
   if (game.flashT > 0) {   // chớp dịu (config.comfort): màu ấm, không trắng toát cả màn
     const c = game.data.config.comfort || {};
     ctx.fillStyle = `rgba(${c.flash_rgb || '255,255,255'},${Math.min(1, game.flashT / 0.35) * (c.flash_max ?? 1)})`; ctx.fillRect(0, 0, screen.w, screen.h);

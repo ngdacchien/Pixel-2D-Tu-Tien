@@ -2,6 +2,8 @@
 // Phần mạng nạp lười: mất mạng thì vẫn chơi thử được.
 import { loadSave } from '../core/save.js';
 import { boDauChoi } from './tu-vao.js';
+import { baoDangNhap } from '../game/treo-may.js';
+import { t } from '../core/i18n.js';   // câu ghép với lời báo treo máy: dịch từng câu trước khi ghép
 import { langRow } from './lang-pick.js';
 
 const $ = id => document.getElementById(id);
@@ -98,17 +100,18 @@ export function createLogin(onPlay0, opts = {}) {   // opts.google: hiện nút 
   return {
     async start() {
       render();
+      const treo = baoDangNhap();   // vừa rời thế giới vì treo máy không làm gì (src/game/treo-may.js): báo vì sao, không tự vào lại
       $('login-form').hidden = false; msg('Đang kết nối máy chủ...');
       for (const id of ['btn-login', 'btn-signup', 'btn-google']) $(id).disabled = true;
       try {
         auth = await withTimeout(import('../net/auth.js'), NET_TIMEOUT);
         session = await withTimeout(auth.getSession(), NET_TIMEOUT);
-        msg(session ? await welcomeBack() : '');
-        if (session && !played && opts.tuVao?.(() => $('menu-continue').onclick())) return;   // vừa tự tải lại lúc đang chơi: vào thẳng (src/ui/tu-vao.js)
+        msg([session ? t(await welcomeBack()) : '', treo].filter(Boolean).join(' '));
+        if (session && !played && !treo && opts.tuVao?.(() => $('menu-continue').onclick())) return;   // vừa tự tải lại lúc đang chơi: vào thẳng (src/ui/tu-vao.js)
         for (const id of ['btn-login', 'btn-signup', 'btn-google']) $(id).disabled = false;
       } catch {
         auth = null;
-        msg('Không kết nối được máy chủ. Bạn vẫn chơi thử được (không mạng).', true);
+        msg([treo, t('Không kết nối được máy chủ. Bạn vẫn chơi thử được (không mạng).')].filter(Boolean).join(' '), true);
       }
       render();
       if (!auth && !played) { $('login-form').hidden = true; $('logged').hidden = true; }

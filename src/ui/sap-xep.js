@@ -5,12 +5,13 @@
 import { goc } from '../core/build.js';
 import { sapApply, sapLoad, sapStore, sapMode, groupBox } from './sap-ap.js';
 import { every } from '../core/ticker.js';
+import { onXoay } from '../core/xoay.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 export function createSapXep(game) {
   const S = game.data.menu?.hud?.sap;
-  if (!S || !game.data.menu.hud.bang) return;
+  if (!S) return;
   const css = el('link'); css.rel = 'stylesheet'; css.href = goc('src/ui/sap-xep.css'); document.head.append(css);
   const T = S.text, [KMIN, KMAX] = S.k;
 
@@ -18,7 +19,7 @@ export function createSapXep(game) {
   let mode = '', busy = false;
   const apply = () => { if (!busy) sapApply(game); };
   const onSize = () => { mode = sapMode(); apply(); };
-  addEventListener('resize', () => setTimeout(onSize, 120));
+  onXoay(onSize);   // đổi cỡ, xoay máy: áp lại ngay và áp lại muộn (src/core/xoay.js)
   every(() => { if (game.player && !busy) apply(); }, 2000);
 
   const root = el('div', 'sap-root'); root.hidden = true;

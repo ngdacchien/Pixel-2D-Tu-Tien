@@ -19,7 +19,9 @@ const STARS = [[47, 0.5, 0], [55, 1.9, 2], [42, 3.35, 4], [56, 4.4, 1], [46, 5.6
 // Trả { canvas, draw(t, k) }: t giây kể từ lúc hiện, k độ nở của vầng sáng (0 chưa có … 1 đủ; quá 1 một chút là nở quá đà rồi thu về).
 export function createRays(color, lvl = 1, n = 216) {
   const canvas = document.createElement('canvas'); canvas.width = canvas.height = n;
-  const g = canvas.getContext('2d'), img = g.createImageData(n, n), d = img.data, { ang, rad } = polar(n);
+  const g = canvas.getContext('2d');
+  if (!g) return { canvas, draw() {} };   // máy hết bộ nhớ canvas (Safari đời cũ): bỏ vầng sáng, bảng nhận quà vẫn hiện
+  const img = g.createImageData(n, n), d = img.data, { ang, rad } = polar(n);
   const base = rgb(color), dark = Math.max(...base) < 90;   // phẩm đen (Thượng Cổ): tia đỏ sẫm cho thấy được trên nền tối
   const c1 = dark ? [150, 8, 14] : base, hi = mix(c1, [255, 250, 232], 0.55), lo = mix(c1, [14, 8, 26], 0.5), W = dark ? [255, 214, 214] : [255, 252, 236];
   const NA = lvl >= 3 ? 16 : lvl >= 1 ? 12 : 8, NB = NA * 2, sa = TAU / NA, sb = TAU / NB, WA = 0.44, ring = lvl >= 2, ring2 = lvl >= 3;   // WA: bề ngang tia so với khe lúc còn gần lõi

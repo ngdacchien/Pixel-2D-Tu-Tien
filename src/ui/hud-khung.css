@@ -4,7 +4,9 @@
    (--s = điểm CSS cho mỗi điểm ảnh gốc), các nút, thanh, ảnh đặt đúng vào ô vẽ sẵn theo số đo trên ảnh gốc (khung_kg.py).
    Vị trí phần còn lại ở src/ui/hud-bang.css (nạp trước). Thay bản khung SpriteCook 02:1x (chủ dự án chê không giống). */
 html body.hud-bang {
-  --pw: calc(100vw - var(--sl) - var(--sr) - 8px);   /* bề ngang bảng trên */
+  /* bề ngang bảng trên: theo bề ngang màn điện thoại; máy tính / màn ngang cao thì chặn (tối đa 640, cao không quá ~22% màn), trước co theo
+     cả bề ngang nên trên máy tính 1517 × 683 bảng trên che nửa màn, che cả cờ Trận Kỳ cắm phía trên (góp ý #182, 23/11/2026) */
+  --pw: min(calc(100vw - var(--sl) - var(--sr) - 8px), 640px, calc(100vh * .9));
   --s: calc(var(--pw) / 1585);   /* ảnh gốc bảng trên rộng 1585 */
   --L: calc(var(--sl) + 4px); --T: calc(var(--st) + 2px);   /* góc trái trên của tấm (điểm 23, 3 trên ảnh gốc) */
   --tren-h: calc(var(--s) * 387);
@@ -55,7 +57,7 @@ html body.hud-bang .uk-tog#uk-an { left: calc(var(--L) + 1524 * var(--s) - 20px)
   width: 20px !important; height: 20px !important; background-color: rgba(30, 16, 50, .75) !important; border-radius: 4px !important; }
 
 /* ---- dưới bảng trên: thẻ bậc dùng khung thẻ dài ---- */
-html body.hud-bang #bac-hud { border-image: url("../../assets/art/ui-kg-the.webp") 30 fill / calc(30 * var(--s) * 1.6) / 0 stretch !important; background: none !important; box-shadow: none !important; }
+html body.hud-bang #nv-hud { border-image: url("../../assets/art/ui-kg-the.webp") 30 fill / calc(30 * var(--s) * 1.6) / 0 stretch !important; background: none !important; box-shadow: none !important; }
 
 /* ---- bảng dưới: khung tím lớn cắt 9 mảnh (đá góc cùng cỡ đá bảng trên) ---- */
 #bang-duoi { border: 0; border-radius: 0; box-shadow: none; background: none; filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, .45));
@@ -90,16 +92,20 @@ html body.hud-bang #btn-man-toi { height: 28px !important; padding: 0 12px 0 24p
   background: url("../../assets/art/ui-kg-vien-tron.webp") 0 0 / 100% 100% no-repeat !important; }
 html body.hud-bang #btn-man-toi::before { left: 10px !important; }
 
-/* thẻ bậc (Bậc 1/6 · việc · 0/1) nhỏ lại cỡ thẻ trong ảnh mẫu (chủ dự án 17/11/2026 02:28: "giảm xuống nhỏ bằng 1/4 ảnh kia": ~1/2 mỗi chiều) */
-html body.hud-bang #bac-hud { width: 98px !important; height: 30px !important; padding: 0 2px !important; gap: 1px !important; border-width: 4px 5px !important;
+/* thẻ nhiệm vụ chính (Nhiệm vụ 17 · tên · việc · 0/3). Trước 21/11/2026 chỗ này là thẻ bậc 98 × 30 (chủ dự án 17/11/2026 02:28: "giảm xuống nhỏ bằng 1/4 ảnh kia").
+   Thẻ nhiệm vụ phải đọc được tên và việc ("truyền đạt một cách rõ ràng", chủ dự án 21/11/2026 08:51) nên rộng 204, chữ 10–11; việc dài thì xuống dòng thứ hai,
+   thẻ cao thêm theo chữ (JS ghi chiều cao vào --nv-h để dòng Tự hành bên dưới lùi theo). CHỜ CHỦ DỰ ÁN XEM CLIP CHỐT CỠ. */
+html body.hud-bang #nv-hud { width: 204px !important; height: auto !important; min-height: 44px !important; padding: 3px 4px !important; gap: 3px !important; border-width: 5px 7px !important;
   border-image: url("../../assets/art/ui-kg-the.webp") 30 fill / 7px / 0 stretch !important; }
-html body.hud-bang #bac-hud .bh-row { gap: 3px !important; }
-html body.hud-bang #bac-hud .bh-tag { font-size: 7px !important; }
-html body.hud-bang #bac-hud small { font-size: 6px !important; }
-html body.hud-bang #bac-hud .bh-goal { font-size: 8px !important; }
-html body.hud-bang #bac-hud .bh-cnt { font-size: 10px !important; min-width: 12px !important; }
-html body.hud-bang #bac-hud .bh-gift, html body.hud-bang #bac-hud .bh-gift canvas { width: 11px !important; height: 11px !important; }
-body.hud-bang:has(#bac-hud:not([hidden])) #goal { top: calc(var(--st) + var(--tren-h) + 44px) !important; }
+html body.hud-bang #nv-hud .bh-row { gap: 3px !important; }
+html body.hud-bang #nv-hud .bh-tag { font-size: 9px !important; }
+html body.hud-bang #nv-hud small { font-size: 6px !important; }
+html body.hud-bang #nv-hud .bh-goal { font-size: 10px !important; line-height: 1.2 !important; }
+html body.hud-bang #nv-hud .bh-goal.nho { font-size: 9px !important; }
+html body.hud-bang #nv-hud .bh-name { font-size: 11px !important; }
+html body.hud-bang #nv-hud .bh-cnt { font-size: 13px !important; min-width: 16px !important; }
+html body.hud-bang #nv-hud .bh-gift, html body.hud-bang #nv-hud .bh-gift canvas { width: 11px !important; height: 11px !important; }
+body.hud-bang:has(#nv-hud:not([hidden])) #goal { top: calc(var(--st) + var(--tren-h) + 14px + var(--nv-h, 44px)) !important; }
 
 /* ---- bảng (Menu, Chợ, Xếp hạng, Túi đồ… mọi .panel trừ bảng Nhân vật) theo bộ khung bảng chủ dự án (02:35, bo-khung-bang.png):
    bảng nội dung có vương miện, hoa văn góc dưới (ui-kg-bang-to.webp, cắt 9 mảnh, hệ số 0,32); nút tắt là nút X đỏ (ui-kg-x.webp);
@@ -142,3 +148,6 @@ html body.hud-bang #hud .hud-btns > button.tron > i { top: 0 !important; right: 
   border-radius: 50% !important; background: #e0484a !important; border: 1.5px solid #1b1830 !important; box-shadow: none !important; }
 html body.hud-bang #hud .hud-btns > button.tron#hud-thu.co { background: none !important; }   /* chấm vẽ bằng nền cũ nằm dưới biểu tượng: thay bằng chấm <i> (src/ui/hop-thu.js) */
 html body.hud-bang #hud .hud-btns > button.tron > i[hidden] { display: none !important; }
+
+/* Mốc kiểm tệp đã nạp (src/ui/hud-bang.js, 21/11/2026) */
+html body.hud-bang { --nap-khung: 1; }

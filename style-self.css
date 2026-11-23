@@ -46,6 +46,10 @@ body .sv.panel::before, body .sv.panel::after { display: none !important; }
 .sv-row i { font-style: normal; text-align: center; }
 .sv-row span { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sv-row b { color: var(--ink); }
+.sv-row b:has(.sv-tran) { color: #ffd27a; position: relative; }   /* chỉ số đã chạm trần (src/ui/tran-chu.js): số vàng, chữ "trần" nhỏ */
+.sv-row b .sv-tran { margin-left: 3px; padding: 0 2px; border-radius: 2px; background: rgba(255, 200, 90, .18); color: #ffd27a; font-size: .85em; font-weight: 700; }
+.sv-grid .sv-row b .sv-tran { position: absolute; right: -1px; top: -3px; margin: 0; padding: 0 1px; font-size: 5px; line-height: 5.5px; background: rgba(40, 26, 6, .85); }   /* thẻ nhỏ: chữ nổi trên số, không chiếm chỗ tên chỉ số */
+.d-line.d-tran { color: #ffd27a; font-size: 11px; }
 .sv-row.c-hp i { color: #ff6b6b; } .sv-row.c-atk i { color: #ffc94a; } .sv-row.c-def i { color: #6ab8ff; } .sv-row.c-spd i { color: #7ae0a0; }
 .sv-row.c-cr i { color: #ff9a3a; } .sv-row.c-mp i { color: #b38aff; }
 
@@ -301,15 +305,17 @@ body .sv .sv-hosted .gc-tile.using { filter: drop-shadow(0 0 3px #ffc94a); }
 body .sv .sv-hosted .gc-tile.gc-big .gc-ico { max-height: 52px; }
 body .sv .sv-hosted #skills-slots button { padding: 3px 2px !important; font-size: 11px !important; line-height: 1.15; }
 body .sv .sv-hosted .gc-sheet { max-height: 92%; }
-/* 03:35: ô kho dựng lại (self-bag.js → .sv-stk), nút rèn luyện: tên ngắn một dòng, giá tối đa hai dòng */
-.sv-stk { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; cursor: pointer; display: grid; place-items: center;
-  background: url("assets/art/ui-nv-o.png") center / 100% 100% no-repeat; }
-.sv-stk > .ico, .sv-stk > canvas { position: static !important; width: 62% !important; height: 62% !important; max-width: none; margin: 0 !important; border: 0 !important;
-  background-position: center !important; background-size: contain !important; background-repeat: no-repeat !important; image-rendering: pixelated;
-  filter: drop-shadow(0 0 1.5px var(--rar)) drop-shadow(0 0 3px var(--rar)); }
+/* Ô Kho (Ngọc, Nguyên liệu, Cá, Đan; self-bag.js khoO): như ô kho trang bị (.sv-bagc): khung ảnh theo phẩm (data-o → --o, style-ui-hoa-dao.css),
+   hình giữa lòng khung, số lượng góc dưới phải, cấp ngọc góc trên trái (chủ dự án 23/11/2026 12:43: khung kho đồng bộ với kho trang bị) */
+.sv-stk { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; cursor: pointer; display: grid; place-items: center; overflow: hidden;
+  background: var(--o, url("assets/art/ui-nv-o.png")) center / 100% 100% no-repeat; }
+.sv-stk > .ico { position: static !important; width: 74% !important; height: 74% !important; max-width: none; margin: 0 !important; border: 0 !important; }
+.sv-stk > .ico[style*="--ic"] { background: var(--ic) center / contain no-repeat !important; image-rendering: auto !important; }
 .sv-stk > .ico.mat-sq { width: 42% !important; height: 42% !important; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5); }
-.sv-stk small { position: absolute; right: 3px; bottom: 1px; font: 800 7.5px var(--f-body); color: #fff; text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; }
-.sv-stk.none { opacity: .3; filter: grayscale(.8); }
+.sv-stk > canvas.gem-ico { position: absolute !important; left: 50%; top: 50%; width: calc(100% * var(--z, 1)) !important; height: calc(100% * var(--z, 1)) !important;
+  transform: translate(-50%, calc(-50% - var(--dy, 0%))); image-rendering: pixelated; }
+.sv-stk small { position: absolute; right: 3px; bottom: 1px; z-index: 1; font: 800 7.5px var(--f-body); color: #fff; text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; }
+.sv-stk .sv-cap { left: 3px; right: auto; z-index: 1; }
 .sv-stk.sel { filter: brightness(1.4); }
 .sv-stk:active { transform: scale(.94); }
 body .sv .sv-mid.sheet .act-btn { border-width: 3px !important; padding: 2px !important; min-height: 26px !important; }
@@ -324,7 +330,6 @@ body .sv .sv-mid.sheet .act-btn { display: flex !important; flex-direction: colu
 body .sv .sv-mid.sheet .act-btn .sv-aico { width: 14px; height: 14px; flex: none; }
 body .sv .sv-mid.sheet .act-btn b { font-size: 7.5px !important; max-width: 100%; }
 body .sv .sv-mid.sheet .act-btn small { font-size: 6px !important; max-width: 100%; text-align: center; }
-.sv-stk > canvas { width: 82% !important; height: 82% !important; }
 body .sv .sv-hosted .gc-on { grid-auto-rows: auto !important; align-items: start !important; }
 body .sv .sv-hosted .gc-tile { aspect-ratio: auto !important; height: 78px !important; min-height: 78px !important; justify-content: flex-start !important; padding-top: 7px !important; }
 body .sv .sv-hosted .gc-tile canvas.gc-ico { max-height: 44px !important; }

@@ -2,6 +2,7 @@
 // Bản lưu trả về chỉ gồm những gì cần để xem và dựng bản sao so tài (cảnh giới, đồ đang mặc, công pháp, chiêu, linh thú,
 // đồng hành, hình dáng). Đó là dữ liệu người khác: lọc lại theo data/ của bản game này trước khi dùng (món lạ, chỉ số lạ bỏ đi).
 import { mountKeyOf } from './inst.js';
+import { outfitKeyOf } from './beast.js';   // khoá bản thời trang đang mặc (dòng chỉ số của bộ)
 const cache = new Map(), inflight = new Map();
 const num = (v, d = 0) => (Number.isFinite(+v) ? +v : d);
 const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
@@ -56,6 +57,14 @@ export function cleanSave(data, s) {
   const comps = {};
   for (const id of [comp, comp2]) if (id) comps[id] = beast(obj(s.comps)[id]);
   const ml = mount && obj(obj(s.mountLine)[mountKeyOf(s) || mount]);   // bản đang chọn (src/game/inst.js)
+  // Hồ sơ đúng chỉ số thực tế (chủ dự án 23/11/2026 19:35; máy chủ trả thêm từ migration 20261123090000_p2d_xem_nguoi_du.sql): Tiềm năng
+  // (tộc, điểm) và dòng thời trang đang mặc cũng tính vào HP / Công / Thủ như bảng Nhân vật của chính họ (src/game/stats.js)
+  const TN = data['tiem-nang'], ti = obj(s.tiem), toc = TN?.toc?.[ti.toc] ? ti.toc : null;
+  const so = (o, keys, max) => Object.fromEntries(keys.map(k => [k, Math.max(0, Math.min(max, num(obj(o)[k])))]).filter(([, v]) => v > 0));
+  const tiem = toc ? { toc, goc: so(ti.goc, Object.keys(TN.toc[toc].huong || {}), TN.quay?.tong?.[1] ?? 10), cong: so(ti.cong, TN.diem?.chi_so || [], TN.diem?.tran ?? 20),
+    max: Math.max(0, Math.min(R.names.length - 1, Math.floor(num(ti.max)))) } : undefined;
+  const look = data.heroes.list[s.look] ? s.look : data.heroes.default, outfit = typeof s.outfit === 'string' ? s.outfit : undefined;
+  const ok = outfit && outfitKeyOf({ ...s, look, outfit }, data), ol = ok && lines([obj(obj(s.outfitLine)[ok])])[0];
   const techs = {};
   for (const [id, t] of Object.entries(obj(s.techs))) if (data.techniques.list[id]) techs[id] = { lv: num(obj(t).lv) };
   const skillLv = {};
@@ -80,8 +89,9 @@ export function cleanSave(data, s) {
     skillLv,
     pet, pets: pet ? { [pet]: beast(pst) } : {},
     companion: comp, companion2: comp2, comps,
-    mount, mountLine: ml && data.items.stats[ml.s] && Number.isFinite(ml.v) ? { [mount]: lines([ml])[0] } : {},
+    mount, mounts: mount ? { [mount]: 1 } : {}, mountLine: ml && data.items.stats[ml.s] && Number.isFinite(ml.v) ? { [mount]: lines([ml])[0] } : {},   // mounts: để mountKeyOf ra đúng bản (trước thiếu nên dòng thú cưỡi không được tính)
+    tiem, outfitKey: ol ? ok : undefined, outfits: ol ? { [ok]: 1 } : {}, outfitLine: ol ? { [ok]: ol } : {},
     phapBao,
-    look: data.heroes.list[s.look] ? s.look : data.heroes.default, outfit: typeof s.outfit === 'string' ? s.outfit : undefined, gioi: s.gioi,
+    look, outfit, gioi: s.gioi,
   };
 }

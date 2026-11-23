@@ -3,6 +3,7 @@
 // (tools/art/pickups.py; báo cáo #10: linh thảo trước là hạt tròn) có quầng sáng nhịp thở, thiếu hình thì về hạt tròn 5×5.
 import { lootColor } from '../game/loot.js';
 import { spriteImage } from './sprites.js';
+import { veNam } from '../game/dau-truyen.js';
 
 const INK = '#1b1830';
 const R = (ctx, c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
@@ -24,9 +25,31 @@ export function drawLoot(ctx, game, t) {
   const C = game.data.config.loot;
   if (C?.beam) for (const l of game.loot) beam(ctx, Math.round(l.x), Math.round(l.y), lootColor(game, l), t, C.beam, l);
   for (const l of game.loot) {
+    if (!Number.isFinite(l.x) || !Number.isFinite(l.y)) continue;
     const x = Math.round(l.x), y = Math.round(l.y + (l.down ? Math.sin(t * 3 + l.x) * 0.8 : 0)), ic = C?.icon && lootIcon(game, l, C.icon);
     if (ic) { drawIcon(ctx, ic, x, y, C.icon, lootColor(game, l)); continue; }
     gem(ctx, x, y, lootColor(game, l), t);   // chưa có hình (hoặc hình chưa tải): viên ngọc thoi như cũ
+  }
+  drawTui(ctx, game, t, C);
+}
+
+// Túi Linh Thạch trên đất (src/game/tui-lt.js; chủ dự án 22/11/2026): hình Linh Thạch, cột sáng màu theo năm bậc Linh Thạch của triệu hồi (cao hơn
+// cột đồ rơi một chút), số Linh Thạch hiện khi mình đứng trong 120 đơn vị.
+const GAN = 120;
+function drawTui(ctx, game, t, C) {
+  const ds = game.tui?.map === game.map?.id ? game.tui.ds : null;
+  if (!ds?.length) return;
+  const I = C?.icon || { px: 28, size: 12 }, B = C?.beam, p = game.player, spr = game.data.art.sprites['ui.ic-linh-thach'], ic = spr && iconOf(spr, I);
+  for (const k of ds) {
+    if (!Number.isFinite(+k.x) || !Number.isFinite(+k.y)) continue;
+    const x = Math.round(k.x), y = Math.round(k.y), mau = /^#[0-9a-f]{6}$/i.test(k.color) ? k.color : '#c9ced8';   // màu hỏng: bậc Thường, không làm vỡ khung vẽ
+    if (B) beam(ctx, x, y, mau, t, { ...B, h: B.h * 1.2 }, { t: 1 });
+    if (ic) drawIcon(ctx, ic, x, y, I, mau); else gem(ctx, x, y, mau, t);
+    if (!p || Math.hypot(p.x - x, p.y - y) > GAN) continue;
+    const s = Math.round(k.so).toLocaleString('vi-VN'), ny = y - (ic ? I.size : 6) - 3;
+    ctx.save(); ctx.font = 'bold 8px "Unifont VN", system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.strokeText(s, x, ny); ctx.fillStyle = mau === '#c9ced8' ? '#ffe9a8' : mau; ctx.fillText(s, x, ny);
+    ctx.restore();
   }
 }
 
@@ -38,7 +61,9 @@ function lootIcon(game, l, I) {
   const S = game.data.art.sprites, p = l.payload;
   const spr = l.kind === 'item' ? (S['ui.vk-' + p.base] || S['ui.ic-' + (game.data.items.bases[p.base]?.slot || '')])
     : l.kind === 'gem' ? S['gem.' + String(p).replace(':', '-')] : S['ui.vk-' + (l.kind === 'mat' ? p.id : 'tay-luyen-thach')];
-  if (!spr) return null;
+  return spr ? iconOf(spr, I) : null;
+}
+function iconOf(spr, I) {
   const key = spr.file + '|' + I.px;
   let c = small.get(key);
   if (c) return c;
@@ -63,7 +88,7 @@ function drawIcon(ctx, c, x, y, I, col) {
 // màu theo phẩm của món. Cột mọc lên lúc món vừa nằm xuống. Số ở data/config.json → loot.beam.
 function beam(ctx, x, y, c, t, B, l) {
   const grow = Math.min(1, Math.max(0, (l.t - 0.3) / 0.35)), h = B.h * grow, a = B.a * (0.85 + 0.15 * Math.sin(t * 3 + x));
-  if (grow <= 0) return;
+  if (!(grow > 0) || !Number.isFinite(x + y + h + a)) return;   // chỗ / nhịp hỏng (NaN): bỏ cột sáng, kẻo createLinearGradient ném lỗi làm dừng cả khung vẽ
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   const g = ctx.createLinearGradient(0, y, 0, y - h);
   g.addColorStop(0, hexA(c, a)); g.addColorStop(0.35, hexA(c, a * 0.55)); g.addColorStop(1, hexA(c, 0));
@@ -79,6 +104,7 @@ export function drawQuestPickups(ctx, game, t) {
   for (const k of game.pickups) {
     const q = game.data.items.quest_items[k.item] || {}, bob = Math.sin(t * 4) > 0 ? -1 : 0;
     const spr = game.data.art.sprites['pickup.' + k.item], im = spr && spriteImage(spr);
+    if (!im && q.hinh === 'nam') { veNam(ctx, Math.round(k.x), Math.round(k.y + 2), q.color, t, k.x); continue; }   // nấm phát sáng (data/items.json quest_items, hinh: nam): vẽ như dấu nấm cắm đất
     if (!im) { orb(ctx, Math.round(k.x), Math.round(k.y + bob), q.base || '#2f7a44', q.color || '#9af0a8'); continue; }
     const x = Math.round(k.x), y = Math.round(k.y);
     ctx.globalAlpha = 0.22 + 0.12 * Math.sin(t * 3 + x);   // quầng sáng dưới chân cho dễ thấy trên cỏ

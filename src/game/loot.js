@@ -49,13 +49,16 @@ export function updateLoot(game, dt) {
     }
     if (l.tx != null && !l.down) { l.x = l.tx; l.y = l.ty; l.down = true; }
     if (l.t < fly) continue;
+    if (!Number.isFinite(l.x) || !Number.isFinite(l.y)) { l.x = p.x; l.y = p.y + 8; }   // toạ độ hỏng (bản cũ để lại): đặt dưới chân, không vẽ hỏng
     const pd = Math.hypot(p.x - l.x, p.y - l.y);
     // đang bay (nút Bay) hoặc món kẹt chỗ không đứng được mà người chơi đã tới gần: món tự hút về chân
     const pull = (p.flying && pd < (C?.fly_pull || 160)) || (pd < (C?.stuck_pull || 48) && game.map?.blocked?.(l.x, l.y, 2));
     if (C?.walk && !pull) { if (pd < C.pick && (!l.nl || nlOk(game))) { l.taken = true; take(game, l); } continue; }   // chạy qua mới nhặt
-    const dx = p.x - l.x, dy = p.y - 6 - l.y, d = Math.hypot(dx, dy), s = Math.min(d, (120 + l.t * 200) * dt);
-    l.x += dx / d * s; l.y += dy / d * s;
-    if (l.nl && d < 24 && !nlOk(game)) continue;   // nguyên liệu rơi bên đường: đủ phần giờ này thì nằm yên
+    const dx = p.x - l.x, dy = p.y - 6 - l.y, d = Math.hypot(dx, dy);
+    // nguyên liệu rơi bên đường: đủ phần giờ này thì nằm yên cách chân 24, không hút tiếp. Trước đây món vẫn bị hút tới đúng chỗ chân
+    // (d = 0) rồi chia 0 / 0 ra toạ độ NaN, cột sáng vỡ khung vẽ mỗi khung, cả màn trắng xoá (người chơi 23/11/2026: cưỡi thú đổi sang Bay)
+    if (l.nl && d < 24 && !nlOk(game)) continue;
+    if (d > 0.01) { const s = Math.min(d, (120 + l.t * 200) * dt); l.x += dx / d * s; l.y += dy / d * s; }
     if (d < 6) { l.taken = true; take(game, l); }
   }
   game.loot = game.loot.filter(l => !l.taken);
@@ -114,11 +117,12 @@ export function lootColor(game, l) {
 
 // Tự đánh / Tự hành: quanh mình không còn quái đang đánh mình (trong busy đơn vị) thì đi nhặt món gần nhất trong seek đơn vị.
 // Trả về hướng đi, hoặc null nếu không có gì để nhặt.
-export function lootStep(game) {
+// o.seek: tầm tìm (mặc định C.seek; Tự đánh dùng cả khung đang nhìn); o.busy: bán kính "đang bị đánh" (mặc định C.busy)
+export function lootStep(game, o = {}) {
   const C = game.data.config.loot, p = game.player;
   if (!C?.walk || !game.loot.length || !p) return null;
-  if (game.mobs.some(m => !m.dead && m.aggro && !m.dummy && Math.hypot(m.x - p.x, m.y - p.y) < C.busy)) return null;
-  let best = null, bd = C.seek;
+  if (game.mobs.some(m => !m.dead && m.aggro && !m.dummy && Math.hypot(m.x - p.x, m.y - p.y) < (o.busy ?? C.busy))) return null;
+  let best = null, bd = o.seek ?? C.seek;
   for (const l of game.loot) { if (l.t < 0.45 || (l.seek || 0) > C.give_up || (l.nl && (game.pilot || nlCapped(game)))) continue; const d = Math.hypot(l.x - p.x, l.y - p.y); if (d < bd) { bd = d; best = l; } }
   if (!best) return null;
   best.seek = (best.seek || 0) + (game.dt || 1 / 60);   // đi mãi không tới (kẹt sau vật cản) thì thôi, rời bản đồ vẫn tự vào túi

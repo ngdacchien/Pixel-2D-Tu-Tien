@@ -8,9 +8,9 @@ export function spriteIcon(game, id, frame = 0, size = 34, cls = 'mt-ico', byH =
   if (!spr) return cv;
   cv.width = spr.w; cv.height = spr.h;
   const paint = (tries = 0) => {
-    const im = spriteImage(spr);
-    if (!im) { if (tries < 20) setTimeout(() => paint(tries + 1), 250); return; }
-    cv.getContext('2d').drawImage(im, Math.min(frame, spr.frames - 1) * spr.w, 0, spr.w, spr.h, 0, 0, spr.w, spr.h);
+    const im = spriteImage(spr), g = im && cv.getContext('2d');   // g null: máy hết bộ nhớ canvas (Safari đời cũ), thử lại sau
+    if (!g) { if (tries < 20) setTimeout(() => paint(tries + 1), 250); return; }
+    g.drawImage(im, Math.min(frame, spr.frames - 1) * spr.w, 0, spr.w, spr.h, 0, 0, spr.w, spr.h);
   };
   paint();
   const big = byH ? spr.h : Math.max(spr.w, spr.h), k = byH ? size / big : big <= size ? Math.max(1, Math.floor(size / big)) : size / big;   // hình nhỏ: phóng nguyên lần; hình to: thu cho vừa

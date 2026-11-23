@@ -100,7 +100,7 @@
  },
  "gems": {
   "_note": "Ngọc khảm: 20 cấp (chủ dự án mở 31/10/2026, ghép 3 → 1 như cũ; cấp 11–20 mỗi cấp ×1,25, Hoàng Ngọc +1); ghép 3 viên cùng loại cùng cấp thành 1 viên cấp trên, tốn thêm Linh Thạch merge_fee: base × r^(cấp − 1). Viên cấp 10 bằng 19.683 viên cấp 1 mà chỉ số chỉ gấp khoảng 90 lần: chi cấp số nhân, mạnh cấp số cộng (chủ dự án chốt 28/10/2026). Chí mạng tăng chậm sau cấp 5 vì quá 100% là thừa. Tự hành tự ghép nhưng luôn chừa config.pilot.garden_keep Linh Thạch.",
-  "max_level": 20,
+  "khung": [1, 3, 5, 7, 9, 12, 15], "_khung": "Khung ô ngọc trong Kho theo cấp (chủ dự án 23/11/2026 12:43: khung kho đồng bộ với ô trang bị): cấp từ mốc thứ i trở lên dùng khung phẩm thứ i của line_tiers (Phàm lục, Linh lam, Huyền tím, Địa cam, Thiên vàng, Tiên đỏ, Thượng Cổ đen).", "max_level": 20,
   "server": {"_note": "Máy chủ giữ túi ngọc (migration 20261105020000_p2d_ky_ngoc.sql, p2d_kiem_ngoc): mỗi lần lưu, số ngọc (trong túi + đang khảm) chỉ được tăng thêm từ thùng xo tính bằng viên cấp 1 (viên cấp n tốn merge^(n−1)), chỉ cho cấp 1..max_lv; thùng đầy tran viên, hồi toc_phut viên mỗi phút còn liên lạc. Ngọc cao hơn chỉ ra từ ghép trên máy chủ, Hòm thư, quà cốt truyện (data/story.json), quà Zalo. Phần lố bị cắt, ghi ngoc_lo.", "max_lv": 4, "toc_phut": 20, "tran": 600, "_doi": "05/11/2026: 6 / 150 quá chặt, người cày nặng (LỵHoaTúBà, Đạo hữu D258) rơi ngọc nhanh hơn 6 viên cấp 1 mỗi phút nên bị cắt và ghi ngoc_lo liên tục; số đo sao lưu đêm: lãi ròng tới ~3.500 viên cấp 1 / ngày."},
   "merge": 3,
   "merge_fee": {"base": 30, "r": 2.5},
@@ -179,6 +179,7 @@
   "linh-thao": {"name": "linh thảo", "color": "#9af0a8", "base": "#2f7a44"},
   "hoa-tinh-thach": {"name": "hỏa tinh thạch", "color": "#ffb03a", "base": "#8a2a1a"}, "bang-tam": {"name": "băng tâm", "color": "#e8f8ff", "base": "#3a7ab8"}, "ngoc-cau-cuu": {"name": "ngọc bài cầu cứu", "color": "#ffe27a", "base": "#6a4a2a"},
   "linh-quang": {"name": "đốm linh quang", "color": "#d8ffb0", "base": "#3a7a2a"},
+  "nam-sang": {"name": "nấm phát sáng", "color": "#8ae8ff", "base": "#2a5a6a", "hinh": "nam"},
   "suong-mai": {"name": "giọt sương mai", "color": "#bff4ff", "base": "#3a6a8a"},
   "manh-kiem": {"name": "mảnh kiếm gãy", "color": "#e8f0ff", "base": "#6a6a7a"},
   "kim-sa-tinh": {"name": "kim sa tinh", "color": "#ffd24a", "base": "#8a6a2a"},

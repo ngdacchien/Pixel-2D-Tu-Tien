@@ -12,7 +12,11 @@ import { createRequire } from 'node:module';
 import { taoPhongGia } from './cloud/phong-gia.mjs';
 
 const PORT = +(process.env.PORT || 8795), GOC = resolve(import.meta.dirname, '..');
-const CFG = JSON.parse(readFileSync(join(GOC, 'data/config.json'), 'utf8')), MAP = process.env.MAP || CFG.quai_chung.maps[0];
+const CFG = JSON.parse(readFileSync(join(GOC, 'data/config.json'), 'utf8'));
+// MAP=kh: một tinh cầu tông môn giả (cấp 3, có công trình che bớt bãi); phòng giả đọc nó qua p2d_kh_ds giả (cloud/src/quai-kh.js)
+const KH = process.env.MAP === 'kh' ? { id: '00000000-0000-4000-8000-00000000c0de', ten: 'Tinh Cầu Thử', mat_dat: 'co', hat: 4242, cap: 3, vong: 1, goc: 0, trong: false, bang: 'Thử',
+  bay: [[Object.keys(JSON.parse(readFileSync(join(GOC, 'data/khai-hoang.json'), 'utf8')).ct)[0], 24, 20, 0]], rieng: {} } : null;
+const MAP = KH ? KH.id : process.env.MAP || CFG.quai_chung.maps[0];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
 const server = createServer(async (req, res) => {
   const file = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '') || 'index.html';
@@ -21,7 +25,7 @@ const server = createServer(async (req, res) => {
 }).listen(PORT);
 
 const { chromium } = await import('playwright').catch(() => createRequire(join(GOC, 'tools/x.mjs'))('playwright'));
-const phong = await taoPhongGia(), trinh = await chromium.launch();
+const phong = await taoPhongGia({ khDs: KH ? [KH] : null }), trinh = await chromium.launch();
 const kq = [], loi = [];
 const ok = (ten, dat, them = '') => { kq.push(dat); console.log(`${dat ? '✅' : '❌'} ${ten}${them ? ' — ' + them : ''}`); };
 const cho = async (f, ms = 8000, nhip = 100) => { const het = Date.now() + ms; let v; while (Date.now() < het) { v = await f(); if (v) return v; await new Promise(r => setTimeout(r, nhip)); } return v; };
@@ -32,7 +36,8 @@ async function moMay(id, bat = true) {
   await ctx.route(/supabase-js/, r => r.abort());
   await ctx.route(/posthog/, r => r.abort());
   // mã nguồn rời nạp data/config.json; bản đã gói (tools/goi.mjs) nạp mọi dữ liệu trong data/_all.json
-  if (bat) await ctx.route(/data\/(config|_all)\.json/, async r => { const j = await (await r.fetch()).json(); (j.config || j).quai_chung.on = true; await r.fulfill({ contentType: 'application/json', body: JSON.stringify(j) }); });
+  // công tắc của máy này đặt thẳng (bật / tắt), không dựa vào số trong data/config.json (21/11/2026 công tắc thật đã bật)
+  await ctx.route(/data\/(config|_all)\.json/, async r => { const j = await (await r.fetch()).json(); (j.config || j).quai_chung.on = bat; await r.fulfill({ contentType: 'application/json', body: JSON.stringify(j) }); });
   const X = { id, ctx, ws: null, dong: () => ctx.close() };
   await ctx.routeWebSocket(u => u.pathname.endsWith('/ws'), ws => { X.ws = ws; phong.noi(ws, id, 'Thử ' + id); });
   const p = X.p = await ctx.newPage();
@@ -42,15 +47,29 @@ async function moMay(id, bat = true) {
   await p.waitForTimeout(600);
   await p.tap('#btn-guest');
   await p.waitForFunction(() => window.__game?.save && window.__game.player, null, { timeout: 30000 });
-  await p.evaluate(async map => {
+  await p.evaluate(async ([map, kh]) => {
     const g = window.__game, d = g.dialog;
     for (const k of Object.keys(d)) if (typeof d[k] === 'function' && k !== 'close') d[k] = async () => null;
     d.open = false; const box = document.getElementById('dialog'); if (box) box.hidden = true;
     g.closeAll?.(); g.auto = false; g.khoaBo = true; g.noDeath = true;
     window.__ha = [];   // mỗi lần hạ quái: ô, phần công máy này nhận
     const goc = g.onKill; g.onKill = m => { window.__ha.push({ o: m.qc ?? null, cong: m.cong ? { ...m.cong } : null }); return goc(m); };
+    if (kh) { window.__thu.khState(g).list.push(kh); window.__thu.khRebuild(g, kh.id, kh.bay); }   // tinh cầu tông môn giả: dựng như khai-hoang.js khLoad
     await g.travel(map, 'vao', false, { force: true });
-  }, MAP);
+    // Khách chơi thử là người mới Luyện Khí: ở tinh cầu cao đánh không nổi (Thủ của quái, áp chế lực chiến), con 484 máu đánh 40 đòn
+    // còn chưa chết. Bài này thử đồng bộ chứ không thử cân bằng, nên cho máy thử mạnh vừa tầm tinh cầu: tắt áp chế lực chiến, mỗi đòn
+    // thường của Tự đánh cỡ 1/6 máu quái ở đây (đủ để hai máy cùng có phần), giữ lại mỗi 250 ms vì bảng chỉ số hay tính lại.
+    g.data.config.cp_press.on = false;
+    // Linh khí đo bằng số trước / sau: quái tinh cầu cao cho nhiều linh khí, người mới lên tầng giữa chừng là linh khí tụt về phần dư
+    // (21/11/2026 Thiên Kim Tinh: A "+-27"). Cho linh khí cần mỗi tầng thật lớn để không lên tầng trong bài thử.
+    const R = g.data.realms; R.need_mul = Array(R.names.length).fill(1e9);
+    setInterval(() => {
+      const m = g.mobs.find(x => x.qc != null) || g.mobs[0];
+      if (!m) return;
+      const T = m.maxHp / 6, D = Math.max(0, m.def?.hc?.def || 0), A = (T + Math.sqrt(T * T + 4 * T * D)) / 2;   // A × A / (A + D) = T
+      g.player.atk = A; g.player.st.atk = A;
+    }, 250);
+  }, [MAP, KH]);
   return X;
 }
 // Trạng thái quái chung trên một máy: ô → [x gốc, y gốc, máu, máu tối đa, dị chủng, do máy khác giữ, x, y]
@@ -58,17 +77,19 @@ const soQuai = X => X.p.evaluate(() => {
   const g = window.__game, q = g.qc;
   if (!q) return null;
   return { me: q.me, song: Object.fromEntries([...q.o].map(([s, m]) => [s, [Math.round(m.hx), Math.round(m.hy), m.hp, m.maxHp, m.rare ? 1 : 0, m.remote ? 1 : 0, Math.round(m.x), Math.round(m.y), m.cho]])),
-    cho: [...q.cho.keys()], rieng: g.spawners.filter(s => s.qc).reduce((a, s) => a + s.alive.length, 0), baiChung: g.spawners.filter(s => s.qc).length, ke: g.save.stats.kills, qi: g.save.qi };
+    cho: [...q.cho.keys()], rieng: g.spawners.filter(s => s.qc).reduce((a, s) => a + s.alive.length, 0), baiChung: g.spawners.filter(s => s.qc).length, ke: g.save.stats.kills, qi: g.save.qi, tang: g.save.realm * 100 + g.save.layer };
 });
 // Đứng cạnh con quái ở ô `o` rồi đánh một đòn; trả về sát thương thật của đòn đó (hitMob còn nhân Công đọ Thủ, ngẫu nhiên ±10%)
+// Số đòn ghi trong bài là cho quái 60 máu (Xích Diễm Tinh); tinh cầu máu quái cao hơn thì nhân theo U, và bỏ qua Thủ của quái (reflect)
+let U = 1;
 const danh = (X, o, dmg, dung = true) => X.p.evaluate(([o, dmg, dung]) => {
   const g = window.__game, m = g.qc?.o.get(o);
   if (!m) return null;
   if (dung) { g.player.x = m.x + 14; g.player.y = m.y; }
   const t = m.cho;
-  window.__thu.hitMob(g, m, dmg, { canCrit: false, soft: true });
+  window.__thu.hitMob(g, m, dmg, { canCrit: false, soft: true, reflect: true });
   return m.cho - t;
-}, [o, dmg, dung]);
+}, [o, dmg * U, dung]);
 const dat = (X, x, y) => X.p.evaluate(([x, y]) => { const p = window.__game.player; p.x = x; p.y = y; }, [x, y]);
 
 // 0. Công tắc tắt (mặc định): máy thứ ba vào cùng tinh cầu vẫn là quái riêng như cũ
@@ -80,7 +101,8 @@ const Z = await moMay('may-z', false);
 }
 
 const A = await moMay('may-a'), B = await moMay('may-b');
-const B0 = JSON.parse(readFileSync(join(GOC, 'cloud/src/quai-cfg.js'), 'utf8').match(/export const QUAI = (.*);/)[1]).maps[MAP];
+const QCFG = JSON.parse(readFileSync(join(GOC, 'cloud/src/quai-cfg.js'), 'utf8').match(/export const QUAI = (.*);/)[1]);
+const B0 = KH ? (await import('../src/game/kh-bai.js')).khBangQuai(QCFG.kh, KH) : QCFG.maps[MAP];   // bảng như máy chủ phòng dựng
 const tong = B0.s.reduce((a, r) => a + r[1], 0);
 
 // 1. Hai máy đều chuyển sang quái chung, đủ số con, không còn quái riêng ở các bãi chung
@@ -99,6 +121,7 @@ ok('Không còn quái riêng ở bãi chung', a.rieng === 0 && b.rieng === 0);
 
 // 3. A đánh: máu tụt ngay trên máy A, máy chủ phòng trừ máu chung, máy B thấy đúng máu đó
 const bai1 = B0.s.find(r => r[1] >= 4), O1 = bai1[0] * 64, MAX = bai1[3];   // bãi đủ 4 con: mỗi mục dưới đây một con riêng
+U = Math.max(1, Math.round(MAX / 60));
 const dA = await danh(A, O1, 10);
 {
   const ngay = (await soQuai(A)).song[O1];
@@ -127,10 +150,15 @@ const dB = await danh(B, O1, 6);
   const ka = ha?.cong?.k || 0, kb = hb?.cong?.k || 0, phanB = dB / MAX;
   ok('Công chia theo sát thương: phần của A + phần của B = 1, phần B đúng bằng sát thương B góp', Math.abs(ka + kb - 1) < 0.002 && Math.abs(kb - phanB) < 0.002, `A ${ka}, B ${kb} (B góp ${dB} / ${MAX})`);
   ok('Đồ rơi về người góp nhiều nhất (A), B không được đồ', ha?.cong?.top === true && hb?.cong?.top === false);
-  const sau = [await soQuai(A), await soQuai(B)], duB = phanB >= CFG.quai_chung.min_cong;
-  ok(`Đếm hạ quái: A được tính; B góp ${Math.round(phanB * 100)}% thì ${duB ? 'cũng được tính' : 'không được tính (dưới min_cong)'}`, sau[0].ke === truoc[0].ke + 1 && sau[1].ke === truoc[1].ke + (duB ? 1 : 0), `A ${truoc[0].ke}→${sau[0].ke}, B ${truoc[1].ke}→${sau[1].ke}`);
-  // 6. Tới giờ thì mọc lại trên cả hai máy, cùng chỗ, cùng là dị chủng hay không
-  const moc = await cho(async () => { const [x, y] = [await soQuai(A), await soQuai(B)]; return x.song[O1] && y.song[O1] ? [x.song[O1], y.song[O1]] : null; }, bai1[2] + 5000);
+  // Được tính hay không theo phần công phòng gửi (làm tròn 3 số trên tổng sát thương, như máy khách xét m.cong.bo), không theo dB / MAX tự tính:
+  // sát ngưỡng min_cong hai số lệch nhau (CI 23/11/2026 01:3x, bản kh: tự tính B dưới 10% (hiện tròn 10%) mà phòng tính đủ ngưỡng, B được tính).
+  const sau = [await soQuai(A), await soQuai(B)], duB = kb >= CFG.quai_chung.min_cong;
+  ok(`Đếm hạ quái: A được tính; B góp ${Math.round(kb * 1000) / 10}% (phòng tính) thì ${duB ? 'cũng được tính' : 'không được tính (dưới min_cong)'}`, sau[0].ke === truoc[0].ke + 1 && sau[1].ke === truoc[1].ke + (duB ? 1 : 0), `A ${truoc[0].ke}→${sau[0].ke}, B ${truoc[1].ke}→${sau[1].ke}`);
+  // 6. Tới giờ thì mọc lại trên cả hai máy, cùng chỗ, cùng là dị chủng hay không. Nhịp hồi cả bãi như quái riêng (cloud/src/quai.js, #759):
+  // respawn × số con, chia số người góp đòn vào bãi trong 20 giây; chờ trường hợp chậm nhất (còn một người) cộng 5 giây, kẻo trượt sát nút
+  // (23/11/2026 01:11: chờ respawn + 5 giây đúng bằng lúc hai người cùng đánh, trượt chừng hai phần ba số lần).
+  const hoiMax = Math.max(500, Math.round(bai1[2] * bai1[1]));
+  const moc = await cho(async () => { const [x, y] = [await soQuai(A), await soQuai(B)]; return x.song[O1] && y.song[O1] ? [x.song[O1], y.song[O1]] : null; }, hoiMax + 5000);
   ok('Tới giờ hồi: mọc lại trên cả hai máy, cùng chỗ, cùng loại (thường / dị chủng), đầy máu', !!moc && moc[0][0] === moc[1][0] && moc[0][1] === moc[1][1] && moc[0][4] === moc[1][4] && moc[0][2] === moc[0][3], moc ? `(${moc[0][0]}, ${moc[0][1]})${moc[0][4] ? ' dị chủng' : ''}` : 'chưa mọc');
 }
 
@@ -206,6 +234,19 @@ const dB = await danh(B, O1, 6);
   ok('Dừng tay: máu mọi con quái trên hai máy khớp nhau', khop > 0, `${khop} con`);
   const cuoi = [await soQuai(A), await soQuai(B)];
   ok('Suốt buổi không có quái riêng mọc chen vào bãi chung', cuoi.every(x => x.rieng === 0 && Object.keys(x.song).length + x.cho.length === tong), cuoi.map(x => `${Object.keys(x.song).length} sống + ${x.cho.length} chờ, riêng ${x.rieng}`).join(' | '));
+}
+
+// 8b. Nạp lại bản đồ tại chỗ (bay tới đúng tinh cầu đang đứng; tông chủ bày lại công trình): vẫn ở phòng cũ, không có tin chào mới;
+// máy A phải xin phòng gửi lại trạng thái rồi về quái chung, không mọc quái riêng chen vào bãi chung
+{
+  await A.p.evaluate(async map => { const g = window.__game; if (g.map.def.kh) { const p = window.__thu.khState(g).list.find(x => x.id === map); window.__thu.khRebuild(g, map, p.bay); } else await g.travel(map, 'vao', false, { force: true }); }, MAP);
+  const lai = await cho(async () => { const s = await soQuai(A); return s && Object.keys(s.song).length + s.cho.length === tong && s.rieng === 0 ? s : null; }, 10000);
+  // so với sổ của phòng (sự thật): máy B có thể còn giữ số cũ của lúc phòng ngủ dậy quên máu (mục 7) tới khi có người đánh con đó
+  const soPhong = () => [...phong.phong.entries()].find(([ten, v]) => ten.startsWith(`dao:${MAP}`) && v.room.q)?.[1].room.q;
+  const lechPhong = x => Object.keys(x.song).filter(o => { const s = soPhong()?.o.get(+o), mau = s && !s.het ? Math.round(s.hp * 10) / 10 : x.song[o][3]; return x.song[o][8] === 0 && Math.abs(x.song[o][2] - mau) > 0.5; });
+  const khop = lai && await cho(async () => lechPhong(await soQuai(A)).length === 0, 6000);
+  const lech = khop ? '' : (await (async () => { const x = await soQuai(A); return lechPhong(x).slice(0, 4).map(o => `${o}: A ${x.song[o][2]} phòng ${soPhong()?.o.get(+o)?.hp}`).join('; '); })());
+  ok('A nạp lại bản đồ tại chỗ: xin phòng gửi lại, về quái chung đủ số con, máu theo phòng', !!lai && khop, lai ? `${Object.keys(lai.song).length} sống + ${lai.cho.length} chờ ${lech}` : JSON.stringify(await A.p.evaluate(() => ({ qc: !!window.__game.qc, rieng: window.__game.spawners.reduce((a, s) => a + s.alive.length, 0) }))));
 }
 
 // 9. Rớt mạng: quái chung thành quái riêng, chơi tiếp một mình; nối lại thì về quái chung theo trạng thái của phòng

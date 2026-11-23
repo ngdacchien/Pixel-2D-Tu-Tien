@@ -100,6 +100,12 @@ CFG = {
                                'F': LTLHOA, 'n': [('tk.nam-nau-sc', 1, 0.9, 1.1)], '^': TKNUI},
                        'thua': LTLHOA, 'rai': (LTLHOA + NHO('ltl') + TKHOA, 0.09)},
 }
+# Pháp trận truyền tống (23/11/2026, src/game/truyen-tong.js, data/config.json → truyen_tong): ô tâm trận, cỡ hình (s, mặc định 0,5).
+# Chọn theo ảnh chụp từng tinh cầu: trên đất trống sát điểm vào, không đè nhà, NPC, cây. cam() để trống đĩa trận; đèn lồng (ô Q chắn) dưới đĩa bỏ.
+PHAP_TRAN = {'thanh-khe': {'at': [18, 23]}, 'dao-xich-dien': {'at': [33, 46]}, 'dao-han-bang': {'at': [27, 46]}, 'hac-phong-dao': {'at': [10, 25]},
+             'dao-moc': {'at': [7, 24]}, 'dao-thien-kim': {'at': [10, 28]}, 'dao-hau-tho': {'at': [11, 29]}, 'vet-nut-ngoai': {'at': [13, 29]},
+             'lang-tinh-linh': {'at': [16, 23], 's': 0.45}}
+TRAN_R = 3.4   # bán kính đĩa trận cỡ 0,5 (ô)
 TO = {'tk.co-thu-lon-sc', 'tc.cay-ho-duong-sc', 'tc.tu-dang-sc', 'tc.cay-moc-lan-sc', 'tc.dao-hoa-sc', 'tc.cay-que-hoa-sc'}   # tán rộng
 
 
@@ -127,6 +133,11 @@ def cam(m):
     pts = [n['at'] for n in m.get('npcs', [])] + [p['at'] for p in m.get('portals', [])] + list(m.get('spawns', {}).values())
     for (x, y) in pts:
         bad |= {(x + dx, y + dy) for dx in range(-2, 3) for dy in range(-2, 3)}
+    pt = m.get('phap_tran')
+    if pt:
+        r = TRAN_R * pt.get('s', 0.5) / 0.5
+        x0, y0 = pt['at']
+        bad |= {(x, y) for x in range(int(x0 - r) - 1, int(x0 + r) + 2) for y in range(int(y0 - r) - 1, int(y0 + r) + 2) if math.hypot(x - x0, (y - y0) * 1.1) <= r + 0.5}
     for s in m.get('spawners', []):
         r = s.get('spread', 3) + 1
         x, y = s['at']
@@ -139,6 +150,10 @@ def cam(m):
 
 def dung(m, c):
     rng = random.Random(m['id'])
+    if m['id'] in PHAP_TRAN:   # pháp trận truyền tống: khai vị trí, bỏ đèn lồng chắn dưới đĩa
+        pt = m['phap_tran'] = PHAP_TRAN[m['id']]
+        r, (x0, y0) = TRAN_R * pt.get('s', 0.5) / 0.5, pt['at']
+        m['grid'] = [''.join('.' if ch == 'Q' and math.hypot(x - x0, (y - y0) * 1.1) <= r else ch for x, ch in enumerate(row)) for y, row in enumerate(m['grid'])]
     g = m['grid']
     H, W = len(g), len(g[0])
     at = lambda x, y: g[y][x] if 0 <= y < H and 0 <= x < W else '~'

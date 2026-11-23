@@ -286,6 +286,63 @@ console.log('phong.test: ok');
     assert.deepEqual(await mang.tongKet(), { ok: true, n: 0 });   // bảng trống: không gửi
     globalThis.fetch = F0;
   }
+  { // hóa ma (cloud/src/ma.js, 22/11/2026): lõi Mang ký sự kiện gửi p2d_ma_ghi, giữ điểm ma mới theo tài khoản, lưu và đọc lại được; Supabase lỗi thì null
+    const F0 = globalThis.fetch, sent = [], { createHmac } = await import('node:crypto');
+    let tra = { ma: 1 };
+    globalThis.fetch = async (url, init) => { sent.push({ url, body: JSON.parse(init.body) }); return tra ? { ok: true, status: 200, json: async () => tra, text: async () => JSON.stringify(tra) } : { ok: false, status: 500, text: async () => 'loi' }; };
+    mang.env = { ...(mang.env || {}), SUPABASE_URL: 'https://x', SUPABASE_KEY: 'k' };
+    const khoa = kv.get('khoa');
+    assert.deepEqual(await mang.ma('hoa', 'ma-u'), { ma: 1 });
+    const h = sent.find(c => c.url.endsWith('/p2d_ma_ghi'));
+    assert.deepEqual(JSON.parse(h.body.p_ds), { e: 'hoa', u: 'ma-u' });
+    assert.equal(h.body.p_ky, createHmac('sha256', khoa).update(`${h.body.p_ts}.${h.body.p_ds}`).digest('hex'));
+    assert.deepEqual([mang.pkGet('ma-u').off, mang.pkGet('ma-u').ma], [true, 1]);
+    tra = { ma: 4, no: true };
+    assert.deepEqual(await mang.ma('giet', 'ma-u', 'nguoi', 'thuong'), { ma: 4, no: true });
+    assert.deepEqual(JSON.parse(sent.at(-1).body.p_ds), { e: 'giet', k: 'ma-u', v: 'nguoi', n: 'thuong' });
+    assert.equal(mang.pkGet('ma-u').ma, 4);
+    await mang.pkSet('ma-u', true, 0, 0);   // phòng đặt khiên không kèm điểm: giữ điểm ma cũ
+    assert.equal(mang.pkGet('ma-u').ma, 4);
+    mang.save();
+    const m3 = new Mang({ storage: { sql: { exec: q => (q.includes("FROM anh") ? [{ j: rows.at(-1)[0] }] : []) }, getAlarm: async () => 1, setAlarm: async () => {}, get: async () => undefined }, blockConcurrencyWhile: f => f() }, {});
+    assert.equal(m3.pkGet('ma-u').ma, 4, 'khởi động lại mất điểm ma');
+    tra = { ma: 0, cd: 1, no: true };
+    await mang.ma('diet', 'nguoi', 'ma-u');
+    assert.deepEqual([mang.pkGet('ma-u').off, mang.pkGet('ma-u').ma], [false, 0], 'ma tan hết mà khiên vẫn tắt');
+    // 22/11/2026 16:14: 'diet' kèm chỗ ma gục (làm tròn), 'tp' (thiên phạt) không có người diệt; túi Linh Thạch rơi ở chỗ đó
+    tra = { ma: 3, cd: 2, no: true };
+    await mang.ma('diet', 'nguoi', 'ma-u', 'thuong', 'thien-kiem-phong', [1000.4, 1199.6]);
+    assert.deepEqual(JSON.parse(sent.at(-1).body.p_ds), { e: 'diet', k: 'nguoi', v: 'ma-u', n: 'thuong', m: 'thien-kiem-phong', x: 1000, y: 1200 });
+    await mang.pkSet('ma-w', true, 0, 0, 3);
+    tra = { ma: 2, no: true };
+    assert.deepEqual(await mang.ma('tp', 'ma-w', null, 'thuong', 'thien-kiem-phong', [5, 6]), { ma: 2, no: true });
+    const tp = sent.at(-1);
+    assert.ok(tp.url.endsWith('/p2d_ma_ghi'));
+    assert.deepEqual(JSON.parse(tp.body.p_ds), { e: 'tp', u: 'ma-w', n: 'thuong', m: 'thien-kiem-phong', x: 5, y: 6 });
+    assert.equal(tp.body.p_ky, createHmac('sha256', khoa).update(`${tp.body.p_ts}.${tp.body.p_ds}`).digest('hex'));
+    assert.deepEqual([mang.pkGet('ma-w').off, mang.pkGet('ma-w').ma], [true, 2], 'thiên phạt: còn điểm ma thì vẫn là ma');
+    tra = { ma: 0, no: true };
+    await mang.ma('tp', 'ma-w', null, 'thuong', 'thien-kiem-phong', ['x', 6]);   // chỗ gục hỏng: gửi không kèm chỗ
+    assert.deepEqual(JSON.parse(sent.at(-1).body.p_ds), { e: 'tp', u: 'ma-w', n: 'thuong' });
+    assert.deepEqual([mang.pkGet('ma-w').off, mang.pkGet('ma-w').ma], [false, 0], 'thiên phạt hết điểm ma mà khiên vẫn tắt');
+    // nhặt túi: ký, gửi p2d_lt_nhat chỗ người nhặt (làm tròn); tham số hỏng thì không gửi
+    tra = { so: 1000, id: 7 };
+    assert.deepEqual(await mang.ltNhat('nhat-u', 7, 'thien-kiem-phong', 1000.2, 1200.7), { so: 1000, id: 7 });
+    const ln = sent.at(-1);
+    assert.ok(ln.url.endsWith('/p2d_lt_nhat'));
+    assert.deepEqual(JSON.parse(ln.body.p_ds), { u: 'nhat-u', id: 7, m: 'thien-kiem-phong', x: 1000, y: 1201 });
+    assert.equal(ln.body.p_ky, createHmac('sha256', khoa).update(`${ln.body.p_ts}.${ln.body.p_ds}`).digest('hex'));
+    const nGui = sent.length;
+    assert.equal(await mang.ltNhat('nhat-u', 'abc', 'thien-kiem-phong', 1, 2), null);
+    assert.equal(await mang.ltNhat('nhat-u', 7, null, 1, 2), null);
+    assert.equal(await mang.ltNhat('nhat-u', 7, 'thien-kiem-phong', NaN, 2), null);
+    assert.equal(sent.length, nGui, 'tham số hỏng mà vẫn gửi Supabase');
+    tra = null;
+    assert.equal(await mang.ltNhat('nhat-u', 7, 'thien-kiem-phong', 1, 2), null);
+    assert.equal(await mang.ma('hoa', 'ma-v'), null);
+    assert.equal(await mang.ma('la', 'ma-v'), null);
+    globalThis.fetch = F0;
+  }
   console.log('mang.test: ok');
 }
 

@@ -7,3 +7,17 @@ export async function settlePvp() {
   if (error) throw error;
   return data;
 }
+
+// Túi Linh Thạch trên đất của một tinh cầu (supabase/migrations/20261122170000_p2d_tui_linh_thach.sql p2d_lt_xem; src/game/tui-lt.js): [{ id, x, y, so }]
+export async function ltXem(map) {
+  const { data, error } = await supabase.rpc('p2d_lt_xem', { p_map: map });
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+}
+
+// Linh khí Cổ Thụ Ngàn Năm đang tích (supabase/migrations/20261123070000_p2d_co_thu.sql p2d_co_thu_xem; src/game/co-thu.js): số
+export async function coThuXem() {
+  const { data, error } = await supabase.rpc('p2d_co_thu_xem');
+  if (error) throw error;
+  return Math.max(0, Number(data?.lk) || 0);
+}

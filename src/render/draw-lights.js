@@ -6,6 +6,7 @@ import { skyPhase } from '../game/daynight.js';
 import { decorLights } from './draw-den.js';
 import { pbLights } from '../game/pb-px.js';
 import { teleLights } from './draw-tele.js';
+import { ttLights } from './draw-truyen-tong.js';
 
 const rgbOf = hex => {
   if (!hex || hex[0] !== '#') return null;
@@ -23,6 +24,7 @@ export function gatherLights(game, t) {
     out.push({ x: b.x, y: b.y, r: G.bullet.r + (b.r || 3) * G.bullet.per_size, c, a: b.from === 'mob' ? 0.6 : 1 });
   }
   for (const f of game.fx) {
+    if (f.dau) { if (f.sang) out.push({ x: f.x, y: f.y - 4, r: 30, c: rgbOf(f.color) || '255,190,110', a: (0.8 + 0.15 * Math.sin(t * 6 + (f.seed || 0))) * f.sang, soft: true }); continue; }   // dấu truyện (src/game/dau-truyen.js): ngọn nến người chơi để lại
     const k = f.t / f.life, fade = 1 - k * k;
     if (f.type === 'sprite') {
       const c = G.sprite[f.id];
@@ -48,7 +50,7 @@ export function gatherLights(game, t) {
     if (c) out.push({ x: f.x, y: f.y - 4, r: f.lr, c, a: 1 - (f.t / f.dur) ** 2 });
   }
   pbLights(game, out, rgbOf);   // đòn pháp bảo điểm ảnh (src/game/pb-px.js)
-  teleLights(game, out);   // khung đỏ báo đòn của boss, vòng lửa rơi: không bị tối che (draw-tele.js)
+  teleLights(game, out); ttLights(game, out);   // khung đỏ báo đòn của boss, vòng lửa rơi: không bị tối che (draw-tele.js); pháp trận truyền tống đang chạy
   for (const z of game.zones) {
     const c = rgbOf(z.color);
     if (c) out.push({ x: z.x, y: z.y, r: z.radius * 1.3, c, a: G.zone.a * Math.min(1, (z.dur - z.t) * 2) });
@@ -64,7 +66,7 @@ export function gatherLights(game, t) {
     out.push({ x: fw.x, y: fw.y, r: fw.act ? G.fly.strike : G.fly.r, c, a: fw.act ? 1 : 0.5 });
     for (const s of fw.trail || []) out.push({ x: s.x, y: s.y, r: G.fly.r, c, a: 0.35 });
   }
-  const max = game.data.config.perf?.max_lights || 40;   // đánh đông quái nhiều chiêu: giữ số quầng vừa phải
+  const max = game.perf?.lights?.() ?? (game.data.config.perf?.max_lights || 40);   // Tiết kiệm pin: ít quầng hơn (src/core/perf.js)   // đánh đông quái nhiều chiêu: giữ số quầng vừa phải
   return out.length > max ? out.slice(0, max) : out;
 }
 

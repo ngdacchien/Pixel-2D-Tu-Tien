@@ -120,3 +120,8 @@ body.perf-calm .sv .ld-lo.ld-chay .ld-lo-img { animation: ld-rung .12s linear in
 .ldl-v { position: absolute; right: 2px; top: 0; color: #9ff0b0; font: 900 11px var(--f-body, sans-serif); text-shadow: 1px 1px 0 #000; }
 .ld-lo.trong .ld-lo-img { border: 1.5px dashed rgba(255, 230, 170, .35); border-radius: 8px; filter: none; }
 .ld-lo-chua { padding: 2px 4px; text-align: center; color: #d8cfb8; line-height: 1.35; }
+/* Dải Đan đã biết (lo-dan-biet.js, 23/11/2026): ô đang chọn viền vàng, có đan phương thì chấm vàng góc */
+.ld-biet .ld-mat.chon { outline: 2px solid #ffd86b; outline-offset: -2px; }
+.ld-biet .ld-mat.phuong { position: relative; }
+.ld-biet .ld-mat.phuong::after { content: ''; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: #ffd86b; box-shadow: 0 0 4px #ffb84a; }
+

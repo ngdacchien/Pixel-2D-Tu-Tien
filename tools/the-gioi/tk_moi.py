@@ -186,16 +186,24 @@ def data(S):
     """Điểm tới, cổng, NPC, bãi quái. Mọi lối sang tinh cầu khác tụ quanh pháp trận (luật: một pháp trận mỗi tinh cầu)."""
     gx, gy = GATES['bi-canh']
     dx, dy = GATES['dong-phu']
-    spawns = {'vao': [64, 84], 'tu-bi-canh': [gx, gy + 2], 'tu-bi-canh-tn': [gx - 1, gy + 2], 'tu-dong-phu': [dx + 2, dy], 'tu-thap': [60, 85], 'tu-luan-vo': [67, 85]}
+    # Điểm vào game, hồi sinh (game.js respawn dùng spawns.vao), bay Tinh đồ tới, và điểm tới từ tinh cầu khác / tháp / đài đều nằm TRONG vòng pháp trận
+    # an toàn (data/pvp.json → server.safe, tâm = TRAN, bán kính 100): chủ dự án 22/11/2026 11:29 "hồi sinh và đăng nhập vào game chưa đúng vị trí trong
+    # pháp trận truyền tống mà ở dưới đó… cứ hồi sinh là lại bị đánh hoặc treo máy ở đó là bị đánh hết Linh Thạch" (trước: vao [64, 84] cách tâm 128,
+    # điểm tới nằm ngay ô cổng trên vành 8 ô, đều ngoài vòng). Cổng bay vẫn đứng trên vành (đi ra cổng mới rời vòng an toàn).
+    spawns = {'vao': list(TRAN), 'tu-bi-canh': [gx, gy + 2], 'tu-bi-canh-tn': [gx - 1, gy + 2], 'tu-dong-phu': [dx + 2, dy], 'tu-thap': [62, 79], 'tu-luan-vo': [66, 79]}
     portals = [{'at': [gx, gy], 'to': 'bi-canh', 'spawn': 'vao', 'need': 'mo-bi-canh', 'label': 'Bí cảnh Huyết Nha'},
                {'at': [dx, dy], 'to': 'dong-phu', 'spawn': 'vao', 'need': 'dong-phu', 'kind': 'portal', 'label': 'Vào động phủ'}]
     for i, (to, need, name, sp) in enumerate(FLY):   # bảy điểm bay quanh vành pháp trận (đài đá 12 × 11 ô), chừa phía nam cho điểm vào game
         a = -math.pi / 2 + (i - 3) * 2 * math.pi / 8.4
         at = [math.floor(TRAN[0] + 8.6 * math.cos(a)), math.floor(TRAN[1] + 7.2 * math.sin(a))]
-        spawns[sp] = at
+        spawns[sp] = [round(TRAN[0] + 3.6 * math.cos(a)), round(TRAN[1] + 3.2 * math.sin(a))]   # tới thì đứng trên đài, phía cổng của tinh cầu vừa rời
         portals.append({'at': at, 'to': to, 'spawn': 'vao', 'need': need, 'label': f'Truyền tống tới {name}', 'fly': True})
     cells = [tuple(v) for v in spawns.values()]
     assert len(set(cells)) == len(cells) and all(S.passable(*c) for c in cells), 'điểm tới trùng nhau hoặc nằm trong vật cản'
+    z = json.loads((ROOT / 'data/pvp.json').read_text(encoding='utf-8'))['server']['safe']
+    for k in ['vao', 'tu-thap', 'tu-luan-vo'] + [f[3] for f in FLY]:   # điểm vào game / hồi sinh / tới quảng trường: trong vòng an toàn, chừa 12 cho người đứng lệch tâm ô
+        x, y = spawns[k]
+        assert math.hypot((x + 0.5) * 16 - z['x'], (y + 0.5) * 16 - z['y']) <= z['r'] - 12, f'điểm {k} {spawns[k]} nằm ngoài vòng pháp trận an toàn'
     sap = [(i[1], i[2]) for i in S.items if '.sap-' in i[0]]   # người bán đứng sạp: game tự kéo về góc phải sạp trong 3 ô; còn lại phải đứng chỗ trống
     for _, x, y in BAN:
         assert any(math.hypot(x - sx, y - sy) < 3 for sx, sy in sap) or S.passable(int(x), int(y)), f'người bán hội đứng trong vật cản: {x}, {y}'
@@ -248,7 +256,7 @@ def main():
                   'game bỏ qua. planet.luat: câu cá chỉ ở nước thật; các cờ terrain, settle, open, grown giữ để công cụ một lần cũ (tools/terrain.py…) không đụng vào.',
          'sky': '#b8d8f8', 'dark': 0, 'island': {'top': '#9cd08a', 'under': '#8a7a6a', 'hall': True}, 'world': True,
          'planet': {'d': D, 'luat': 1, 'terrain': 1, 'settle': 1, 'open': 1, 'grown': 1}, 'nen': NEN, 'prop_hide': '^P',
-         'grid': S.G.rows(), 'spawns': spawns, 'portals': portals, 'npcs': npcs, 'spawners': spawners, 'rooms': [],
+         'grid': S.G.rows(), 'spawns': spawns, 'phap_tran': {'at': list(TRAN), 've': False}, 'portals': portals, 'npcs': npcs, 'spawners': spawners, 'rooms': [],
          'hoi': {'le': 'cuu-tong-tranh-phong', 'bay_tu': BAY_TU, 'do': S.items},
          'moc': {'da-toa': list(DA_TOA[0]), 'bi-canh': list(GATES['bi-canh']), 'dong-phu': list(GATES['dong-phu']), 'phap-tran': list(TRAN), 'ben-cau': [36, 96]}}
     if nhap:

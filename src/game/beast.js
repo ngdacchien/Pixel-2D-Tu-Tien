@@ -105,10 +105,15 @@ export function outfitLine(game, key, f) {
 
 // Dòng của bộ thời trang đang mặc (null nếu chưa có); luật chiến đấu mới tính nó như một dòng tẩy luyện cùng màu (stats.js)
 export function outfitLineOf(save, data) {
+  const k = outfitKeyOf(save, data);
+  return (k && save.outfitLine?.[k]) || null;
+}
+// Khoá bản thời trang đang mặc (null nếu chưa mặc bộ nào); Hồ sơ người khác dùng để giữ đúng dòng của bộ đang mặc (src/game/profile.js)
+export function outfitKeyOf(save, data) {
   const look = data.heroes.list[save.look] ? save.look : data.heroes.default;
   const r = data.fashion.renamed?.[save.outfit], oid = r ? (typeof r === 'string' ? r : r[look]) : save.outfit;   // bộ cũ đã đổi tên
-  const k = save.outfitKey && save.outfits?.[save.outfitKey] && save.outfitKey.split(':')[0] === oid ? save.outfitKey : `${oid}:${look}`;   // bản đang mặc (src/game/inst.js)
-  return (oid && save.outfitLine?.[k]) || null;
+  if (!oid) return null;
+  return save.outfitKey && save.outfits?.[save.outfitKey] && save.outfitKey.split(':')[0] === oid ? save.outfitKey : `${oid}:${look}`;   // bản đang mặc (src/game/inst.js)
 }
 
 // Cộng vào chỉ số nhân vật (src/game/stats.js): dòng thú cưỡi đang chọn + dòng bộ thời trang đang mặc

@@ -3,11 +3,13 @@
 // kèm lực chiến tăng giảm và so sánh với món đang mặc, không phải cuộn xuống cuối túi như trước.
 import { ensureInv, rarityOf, itemName, statText, gearStats } from '../game/items.js';
 import { kySocket } from '../game/ky-ngoc.js';   // đã đăng nhập: máy chủ khảm ngọc
+import { mungSocket } from './mung-them.js';   // màn mừng khảm ngọc (docs/10-CAI-HON.md việc 4b)
+import { power } from '../game/achieve.js';
 import { matInfo } from '../game/cave.js';
 import { coins } from '../game/shop.js';
 import { renderQuick } from './bag-quick.js';
 import { el, icon, renderDetail, powerGain } from './bag-detail.js';
-import { renderGemGrid, renderMatGrid, renderPillGrid, renderStockSheet } from './bag-stock.js';
+import { renderGemGrid, renderMatGrid, renderPillGrid, renderStockSheet, matEmpty } from './bag-stock.js';
 import { bestGems } from '../game/autogem.js';
 import { grade, itemTier } from '../game/tiers.js';
 import { startCoinLog } from '../game/coin-log.js';
@@ -99,7 +101,7 @@ export function createBag(game) {
       return;
     }
     const pickStock = v => { st.stock = st.stock?.id === v.id ? null : v; st.sel = null; st.coinLog = false; render(); };
-    if (st.tab === 'nl' || st.tab === 'ca') { renderMatGrid(game, box, st, pickStock, st.tab === 'ca'); return; }   // Cá: mục riêng (chủ dự án 04/11/2026 11:50)
+    if (st.tab === 'nl' || st.tab === 'ca') { if (!renderMatGrid(game, box, st, pickStock, st.tab === 'ca')) box.append(el('p', 'muted', matEmpty(st.tab === 'ca'))); return; }   // Cá: mục riêng (chủ dự án 04/11/2026 11:50)
     if (st.tab === 'dan') { renderPillGrid(game, box, st, pickStock); return; }   // đan dược dùng ngay trong túi (góp ý #53)
     if (!Object.keys(save().gems).length) { box.append(el('p', 'muted', 'Chưa có ngọc. Quái và boss có thể rơi ngọc.')); return; }
     if (!st.pickSocket) {   // đề xuất #33: khảm hết bằng một lần bấm
@@ -115,7 +117,8 @@ export function createBag(game) {
     }
     renderGemGrid(game, box, st, pickStock, async k => {
       const p = st.pickSocket; if (!p) return;
-      await kySocket(game, p.uid, p.idx, k);
+      const p0 = power(game);
+      if (await kySocket(game, p.uid, p.idx, k)) game.mung?.(mungSocket(game, k, p0));
       st.sel = p.uid; st.pickSocket = null; st.tab = 'do'; changed();
     });
   }

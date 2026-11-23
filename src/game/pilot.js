@@ -4,6 +4,7 @@
 // vuốt ve linh thú, câu cá lúc rảnh, nấu canh, luyện đan dư, khuya về động phủ, treo máy, khai luống, nâng động phủ). Việc tại chỗ vẫn làm:
 // tự mặc đồ tốt hơn, cường hoá an toàn, khảm ngọc, uống đan, túi đầy phân giải, nhận thưởng thành tựu (Menu → Tự động bật tắt).
 import { mapGate } from './map-gate.js';
+import { bodyOfMap, whyNot } from './starmap.js';
 import { lootStep } from './loot.js';
 import { dist } from './combat.js';
 import { fightStep, toward, reachOf, clearShot } from './auto.js';
@@ -21,6 +22,7 @@ import { unstuck } from './unstuck.js';
 import { t } from '../core/i18n.js';   // chữ ghép: dịch theo khuôn
 
 const C = game => game.data.config.pilot;
+const TAY_S = 0.9;   // giây Tự hành đứng lại trước khi tự làm một việc tay của nhiệm vụ chính
 
 // Đang ở chặng leo bậc đầu game (src/game/story.js rung, docs/10-CAI-HON.md việc 5): báo một dòng rồi trả true, nơi gọi thôi không bật Tự hành / Tự đánh
 export function leoBac(game, kind = 'hanh') {   // kind: 'hanh' Tự hành, 'danh' Tự đánh (mỗi thứ mở ở một bậc: story.js khoa)
@@ -51,8 +53,11 @@ export function stopPilot(game, text) {
   if (text) game.toast(text, 2.6);
 }
 
-// Đang chờ tu luyện (truyện cần lên tầng, cảnh giới): tự hành làm việc vặt
-const waiting = game => { const u = game.story.current()?.until; return !u || u.never || u.realm || u.total || u.layer; };
+// Đang chờ tu luyện (truyện cần lên tầng, cảnh giới): tự hành làm việc vặt. Màn tối (nút Tắt màn: treo máy, src/ui/man-toi.js) thì cũng coi như đang chờ:
+// không đi việc của nhiệm vụ chính sau phần mở đầu, cảnh truyện không diễn lúc không ai xem (bật màn lại thì đi tiếp).
+// Tắt màn treo máy thì truyện chờ người xem (không đi gặp người, không diễn cảnh); riêng nhiệm vụ farm (đánh quái theo phút, hạ từ 20 con) thì vẫn farm tiếp
+const farm = u => !!(u.phut || (u.kill && u.n >= 20));
+const waiting = game => { const u = game.story.current()?.until; return !u || u.never || u.realm || u.total || u.layer || !!(game.manToi && game.story.sauMoDau && !farm(u)); };
 
 // Gục khi đang tự hành (game.js gọi lúc hồi sinh): đang làm việc vặt ở đảo ngoài trời thì tạm tránh loài vừa hạ mình rồi làm tiếp;
 // gục trong truyện (boss truyện), bí cảnh, thiên kiếp, hoặc gục nhiều lần liền thì dừng (data/config.json → pilot.death)
@@ -74,6 +79,7 @@ export function pilotDied(game) {
 export function pilotLabel(game) {
   if (game.pilot && game.trib.canStart()) return t('Tự hành: {x}', { x: C(game).peak.label });
   const j = game.pilot?.job, L = C(game).labels;
+  if (j?.tay) return t('Tự hành: {x}', { x: j.tay });
   const k = j && Object.keys(L).find(k => j[k]);
   if (!k) return '';
   const o = j[k], name = o?.def?.name || '', to = j.to && game.data.maps[j.to]?.name;
@@ -146,6 +152,16 @@ function sit(game, safe = false) {
   return pt ? { go: tileOf(game, pt.at), to: home } : { sit: [Math.floor(game.player.x / T), Math.floor(game.player.y / T)] };
 }
 
+// Đích không có cổng nào nối tới (Mảnh Vỡ Thanh Khê chỉ tới bằng Tinh đồ; nhiệm vụ 50 đưa Tiểu Hỏa về, 22/11/2026): bay như người chơi chạm tinh cầu
+// ấy trên Tinh đồ (src/ui/world-map.js), cùng luật chặn của Tinh đồ (whyNot); đang ở bí cảnh, tháp thì ra cổng trước như Tinh đồ bắt người chơi làm
+function bayToi(game, dest) {
+  const d = game.map.def;
+  if (dest === game.map.id) return null;
+  if (d.rooms?.length || d.tower || d.res) { const ra = d.portals?.find(pt => pt.to); return ra ? { go: tileOf(game, ra.at), to: ra.to } : null; }
+  const b = bodyOfMap(game.data.starmap, dest);
+  return b && !b.parent && !whyNot(game, b) ? { bay: dest } : null;
+}
+
 // Hết nhiệm vụ: đánh quái quanh đó (quái có linh khí, không phải loài đang tạm tránh), không có thì đả tọa tại chỗ
 function idle(game) {
   const p = game.player, m = nearest(game, alive(game).filter(m => m.def.qi && m.def.ai !== 'boss' && !avoided(game, m.id) && !skipped(m) && clearShot(game, p, m)));
@@ -162,6 +178,7 @@ function plan(game) {
   const errand = !waiting(game) && p.hp > p.maxHp * 0.5;
   const foe = nearest(game, alive(game).filter(m => !skipped(m) && m.aggro && !(errand && m.farm) && dist(m, p) < C(game).guard && clearShot(game, p, m)));
   if (foe) return { fight: foe };
+  if (game.story.busy || (game.story.xong && !game.manToi)) return null;   // nhiệm vụ đang diễn cảnh (dàn cảnh, hàng chữ lớn giữa các câu thoại), hoặc vừa xong việc và đang chờ màn lặng: đứng yên, không tranh thủ đi đả tọa hay làm việc ngày
   if (game.pilot.daily) {   // chạm dòng nhiệm vụ ngày (src/ui/quest-dock.js): chỉ làm việc ngày chưa xong (src/game/dailyjob.js)
     const j = dailyJob(game, routeTo);
     if (j?.meditate) return sit(game);
@@ -186,13 +203,14 @@ function plan(game) {
   const dest = u.map || u.in || s.target_map || s.map || game.map.id;   // u.in: việc chỉ tính quái hạ trong bản đồ đó (bậc "Dọn hai phòng quái" của bí cảnh): lỡ ra ngoài thì quay vào, không đứng ngoài đánh quái bãi mãi (19/11/2026)
   if (game.map.id !== dest) {
     const pt = routeTo(game, dest);
-    return pt ? { go: tileOf(game, pt.at), to: dest } : sit(game);
+    return pt ? { go: tileOf(game, pt.at), to: dest } : bayToi(game, dest) || sit(game);
   }
-  if (u.map) { const pt = routeTo(game, u.map); return pt ? { go: tileOf(game, pt.at), to: u.map } : null; }
+  if (u.map) { const pt = routeTo(game, u.map); return pt ? { go: tileOf(game, pt.at), to: u.map } : null; }   // đã tới nơi: đứng chờ truyện sang bước (đừng bay lại)
+  if (u.phut) { const m = nearest(game, alive(game).filter(m => !skipped(m) && m.def.qi && m.def.ai !== 'boss')); return m ? { fight: m } : idle(game); }   // đánh quái đủ phút: con gần nhất trên bản đồ
   if (u.talk) { const n = game.npcs.find(n => n.id === u.talk); return n ? { talk: n } : s.target ? { go: tileOf(game, s.target) } : null; }
-  if (u.reach) return { go: tileOf(game, u.reach) };
+  if (u.reach) { const v = u.nut && game.story.viec(); return v ? { tay: v } : { go: tileOf(game, u.reach) }; }   // nut: tới nơi thì đứng lại một nhịp (nút hành động hiện tên việc: Gióng chuông, Đặt thẻ) rồi tự tay làm như người chơi bấm (pilotMove)
   if (u.collect) { const k = nearest(game, game.pickups.filter(k => k.item === u.collect)); if (k) return { go: k }; }
-  if (u.kill) { const m = nearest(game, alive(game).filter(m => u.kill === '*' || m.id === u.kill)); if (m) return { fight: m }; }
+  if (u.kill) { const m = nearest(game, alive(game).filter(m => !skipped(m) && (u.kill === '*' || m.id === u.kill))); if (m) return { fight: m }; }
   if (u.boss_dead || u.kill_all || u.any || u.kill) {
     const m = nearest(game, alive(game).filter(m => m.story || m.room || m.aggro || m.id === u.kill));
     if (m) return { fight: m };
@@ -229,12 +247,15 @@ export function pilotStep(game, ax, dt) {
 function pilotMove(game, ax, dt) {
   const p = game.player, none = { ax, atk: false };
   if (Math.hypot(ax.x, ax.y) > 0.3) { stopPilot(game, 'Tắt tự hành'); return none; }   // tự tay kéo cần chạy là tắt tự hành (chủ dự án 02/11/2026: không còn nút tắt)
-  if ((game.pilot.aeT = (game.pilot.aeT || 0) - dt) <= 0) { game.pilot.aeT = 2; if (pilotOpt(game, 'mac')) autoEquip(game); if (pilotOpt(game, 'cuong')) autoEnhance(game); if (pilotOpt(game, 'ngoc')) autoGem(game); if (pilotOpt(game, 'dan')) autoPills(game); autoClaim(game); }
+  if ((game.pilot.aeT = (game.pilot.aeT || 0) - dt) <= 0) { game.pilot.aeT = 2; if (pilotOpt(game, 'mac')) autoEquip(game); if (pilotOpt(game, 'cuong')) autoEnhance(game); { const kham = pilotOpt(game, 'ngoc'), ghep = pilotOpt(game, 'ghep-ngoc'); if (kham || ghep) autoGem(game, kham, ghep); } if (pilotOpt(game, 'dan')) autoPills(game); autoClaim(game); }
   if (game.trib.active) { game.pilot.job = null; return none; }   // người chơi tự độ kiếp: tự hành đứng yên, nhường người chơi né
   const pick = lootStep(game);   // đồ rơi chạy qua mới nhặt (src/game/loot.js)
   if (pick) return { ax: pick, atk: false };
   const job = game.pilot.job = plan(game);
+  if (!game.pilot) return none;   // plan có thể tắt tự hành (stopPilot đặt game.pilot = null): 22/11/2026 lỗi "Cannot set properties of null (setting 'tayT')"
+  if (!job?.tay) game.pilot.tayT = 0;
   if (!job) return none;
+  if (job.tay) { p.meditating = false; if ((game.pilot.tayT += dt) > TAY_S) { game.pilot.tayT = 0; game.story.notify('lam'); } return none; }   // việc tay của nhiệm vụ chính: đứng TAY_S giây cho người xem kịp thấy nút đổi tên rồi mới làm
   if (job.fight) { p.meditating = false; const r = engage(game, job.fight, dt); stuckCheck(game, job.fight, r, dt); return r; }
   if (job.talk) {
     if (dist(job.talk, p) < game.data.config.interact_range * 0.8) { if ((game.pilot.talkT = (game.pilot.talkT || 0) - dt) <= 0) { game.pilot.talkT = 0.8; talkTo(game, job.talk); } return none; }   // nói thẳng với đúng người, không qua nút
@@ -251,6 +272,10 @@ function pilotMove(game, ax, dt) {
     if (Math.hypot(job.fish.x - p.x, job.fish.y - p.y) > 3) return { ax: walk(game, job.fish.x, job.fish.y, dt), atk: false };
     const dir = waterDir(game);
     p.meditating = false; if (dir) fishAct(game, dir);
+    return none;
+  }
+  if (job.bay) {   // bay bằng Tinh đồ (bayToi)
+    if (!game.traveling && !game.trip && !game.dialog?.open) game.travel(job.bay, 'vao', true, { text: game.data.starmap.texts.trip.replace('{name}', game.data.maps[job.bay].name), kind: 'flight' });
     return none;
   }
   if (!job.go) return none;   // việc ngày vừa làm từ xa (src/game/dailyjob.js): đứng chờ một nhịp

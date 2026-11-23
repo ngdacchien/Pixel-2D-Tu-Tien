@@ -18,14 +18,25 @@ export function hoiKind(L, id) {
 // Món hội của bản đồ: { id, spr, x, y (chân, đơn vị thế giới), w, h (cỡ hình theo đơn vị thế giới), kind, foot }
 export function hoiItems(def, data, T) {
   const L = data['le-hoi'], S = data.art?.sprites || {};
-  if (!def.hoi || !L) return [];
-  const out = [];
-  (def.hoi.do || []).forEach(([id, tx, ty, label, o], idx) => {   // o: {s: cỡ, f: lật} do chủ dự án bày (src/ui/bay-canh.js)
-    const spr = S[id];
+  if (!L || (!def.hoi && !def.phap_tran)) return [];
+  const out = [], doi = def.hoi?.doi || {};
+  // doi: mã hình bày → [mã hình vẽ, cỡ] (tinh cầu tông môn: công trình bày bằng mã cũ -m vẽ bằng hình SpriteCook, src/game/kh-nen.js);
+  // them: món sinh sẵn (cây, đá, hoa cỏ của tinh cầu tông môn), idx âm: bảng Bày cảnh không chọn, không lưu
+  const add = ([id, tx, ty, label, o], idx) => {   // o: {s: cỡ, f: lật} do chủ dự án bày (src/ui/bay-canh.js)
+    const [sid, ks] = doi[id] || [id, 1], spr = S[sid];
     if (!spr) return;
-    const k = (spr.scale || 1) * (o?.s || 1), kind = hoiKind(L, id);
+    const k = (spr.scale || 1) * (o?.s || 1) * ks, kind = hoiKind(L, sid);
     out.push({ id, spr, x: tx * T, y: ty * T, w: spr.w * k, h: spr.h * k, k, kind, foot: L.foot[kind] || {}, label: label || undefined, flip: !!o?.f, idx });   // label: tên vùng trên biển gỗ (draw-hoi.js); idx: chỗ trong def.hoi.do
-  });
+  };
+  (def.hoi?.do || []).forEach(add);
+  (def.hoi?.them || []).forEach((it, i) => add(it, -1 - i));
+  // Pháp trận truyền tống (src/game/truyen-tong.js): bản đồ khai phap_tran.at là ô tâm đĩa; chân hình tính lùi từ tâm đĩa trên hình (tam).
+  // Hình nằm phẳng dưới chân người (kiểu chân phang); idx âm riêng: bảng Bày cảnh không chọn, không lưu. ve: false: trận đã bày sẵn trong do.
+  const P = def.phap_tran, C = data.config?.truyen_tong, sp = C && S[C.spr];
+  if (P?.at && P.ve !== false && sp && C.on !== false) {
+    const s = P.s ?? C.s, k = (sp.scale || 1) * s;
+    add([C.spr, P.at[0] + 0.5 - (C.tam[0] - sp.anchor[0]) * k / T, P.at[1] + 0.5 + (sp.anchor[1] - C.tam[1]) * k / T, null, { s }], -1e6);
+  }
   return out.sort((a, b) => a.y - b.y);
 }
 

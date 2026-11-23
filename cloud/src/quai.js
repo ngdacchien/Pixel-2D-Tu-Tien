@@ -3,6 +3,7 @@
 // Phòng KHÔNG chạy AI quái: máy của người đang bị con quái đuổi chạy AI con đó và báo vị trí (tin 'q' → m), phòng chỉ ghi ai đang giữ
 // con nào rồi phát cho cả tuyến; quá own_ms không có tin thì con quái tự do, ai bị nó nhắm kế tiếp thì giữ.
 // Bảng bãi (số con, giờ hồi, máu, chỗ) là bản sao sinh tự động ./quai-cfg.js (tools/quai-chung.mjs); máy khách: src/game/quai-chung.js.
+// Tinh cầu tông môn: bảng dựng từ dòng tinh cầu trên Supabase (./quai-kh.js, cùng mã dựng bãi với máy khách ./kh-bai.js).
 //
 // Tin máy khách gửi lên: { t: 'q', n: số thứ tự, x, y, m: [[ô, x, y, đang ra đòn]], h: [[ô, sát thương]] }   (x, y: chỗ người gửi đứng)
 // Tin phòng phát xuống:
@@ -18,15 +19,17 @@
 // kẹp như cũ (hạn mức theo giờ online), phòng chỉ quyết AI được tính công.
 import { QUAI } from './quai-cfg.js';
 
-const O = 64, TIN_MAX = 24, CONG_MAX = 12, HOI_MIN = 500;
+const O = 64, TIN_MAX = 24, CONG_MAX = 12, HOI_MIN = 500, DG_MS = 20000;
 const so = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const gon = v => Math.round(v * 10) / 10;
 
-// Sổ quái chung của phòng (null: bản đồ này không có quái chung)
+// Sổ quái chung mới cho một bảng bãi (null: không có quái chung)
+export const soMoi = B => (B ? { B, bai: new Map(B.s.map(r => [r[0], r])), o: new Map(), bud: new Map(), mv: new Map(), hp: new Map(), dg: new Map() } : null);
+
+// Sổ quái chung của phòng (null: bản đồ này không có quái chung). Tinh cầu tông môn không có bảng sẵn: quai-kh.js đọc dòng tinh cầu
+// trên Supabase rồi đặt room.q trước khi gọi tới đây
 export function quaiOf(room, map) {
-  if (room.q !== undefined) return room.q;
-  const B = QUAI.maps[map];
-  room.q = B ? { B, bai: new Map(B.s.map(r => [r[0], r])), o: new Map(), bud: new Map(), mv: new Map(), hp: new Map() } : null;
+  if (room.q === undefined) room.q = soMoi(QUAI.maps[map]);
   return room.q;
 }
 
@@ -62,9 +65,16 @@ function chet(room, Q, slot, s, now) {
   const b = Q.bai.get(Math.floor(slot / O)), rnd = room.qRnd || Math.random;
   const tong = [...s.cong.values()].reduce((a, n) => a + n, 0) || 1;
   const c = [...s.cong].sort((a, z) => z[1] - a[1]).slice(0, CONG_MAX).map(([id, n]) => [id, +(n / tong).toFixed(3)]);
-  // tuyến càng đông quái hồi càng nhanh (dong: [ref, max]): kẻo 40 người tranh một bãi 5 con
-  const dong = Math.min(QUAI.dong[1], Math.max(1, room.ctx.getWebSockets().length / QUAI.dong[0]));
-  const r = Math.max(HOI_MIN, Math.round(b[2] / dong));
+  // Nhịp hồi cả bãi như bãi quái riêng (game.js updateSpawners: mỗi `respawn` giây một con): mỗi ô hồi sau respawn × số con.
+  // Lỗi 21–22/11/2026: mỗi ô hồi sau respawn, nhân thêm số người cả tuyến, nên một người farm một mình được tới 25 lần quái mỗi giây
+  // so với quái riêng, vượt hạn mức Linh Thạch / ngọc / linh thú theo giờ của Supabase, bị cắt đồ và cắm cờ nghi vấn oan.
+  // Bãi có nhiều người cùng đánh (dong: [ref, max]; đếm người góp đòn vào bãi này trong DG_MS) thì hồi nhanh hơn theo số người đó,
+  // để mỗi người vẫn được chừng như farm một mình, không hơn.
+  const dg = Q.dg.get(b[0]);
+  let nguoi = 0;
+  if (dg) for (const [id, t] of dg) { if (now - t > DG_MS) dg.delete(id); else nguoi++; }
+  const dong = Math.min(QUAI.dong[1], Math.max(1, nguoi / QUAI.dong[0]));
+  const r = Math.max(HOI_MIN, Math.round(b[2] * b[1] / dong));
   s.hp = 0; s.het = now + r; s.own = null; s.cong.clear();
   s.nra = b[6] && rnd() < QUAI.hiem[0] ? 1 : 0; s.nsd = 1 + Math.floor(rnd() * 999);
   Q.hp.delete(slot);
@@ -100,7 +110,13 @@ export function quaiTin(room, ws, a, msg, now) {
       if (s.own && now - s.at >= QUAI.own_ms) { const b = Q.bai.get(Math.floor(slot / O)); s.own = null; s.x = b[4]; s.y = b[5]; }   // hết người giữ: coi như về bãi
       let n = so(e?.[1]);
       n = n > 0 && Math.hypot(me[0] - s.x, me[1] - s.y) <= QUAI.tam ? Math.min(n, bu.b, s.hp) : 0;
-      if (n > 0) { bu.b -= n; s.hp -= n; s.cong.set(a.id, (s.cong.get(a.id) || 0) + n); }
+      if (n > 0) {
+        bu.b -= n; s.hp -= n; s.cong.set(a.id, (s.cong.get(a.id) || 0) + n);
+        const bi = Math.floor(slot / O);
+        let dg = Q.dg.get(bi);
+        if (!dg) Q.dg.set(bi, dg = new Map());
+        dg.set(a.id, now);
+      }
       if (s.hp <= 0) { chet(room, Q, slot, s, now); continue; }   // tin 'qk' tới cả phòng, kể cả người đánh
       tra.push([slot, gon(s.hp)]);
       if (n > 0) Q.hp.set(slot, gon(s.hp));

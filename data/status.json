@@ -18,7 +18,7 @@
   "tru-co": {"name": "Đạo Cơ Vững Chắc", "color": "#e8f4ff"},
   "kim-dan": {"name": "Kim Đan Chân Nhân", "color": "#ffd24a"},
   "nguyen-anh": {"name": "Nguyên Anh Lão Tổ", "color": "#b48aff"},
-  "dao-phu": {"name": "Đồ Tể Yêu Thú", "color": "#ff7a5a"},
+  "dao-phu": {"name": "Thợ Săn Yêu Thú", "color": "#ff7a5a"},
   "van-yeu": {"name": "Vạn Yêu Khiếp Sợ", "color": "#ff4a4a"},
   "san-vuong": {"name": "Kẻ Săn Vương", "color": "#ff9a3a"},
   "di-chung": {"name": "Mắt Tinh Dị Chủng", "color": "#7ae08a"},
@@ -54,5 +54,26 @@
   {"id": "tri-ky", "name": "Tri kỷ bên trà", "need": {"type": "tea", "n": 15}, "text": "Uống trà với đạo lữ 15 ngày", "give": {"stones": 3, "coins": 300}, "title": "tri-ky"},
   {"id": "dao-van", "name": "Đạo vận sơ thành", "need": {"type": "flag", "flag": "dao-van-xong"}, "text": "Đi hết Con Đường Đạo Vận", "give": {"stones": 5, "coins": 1000}, "title": "dao-van"},
   {"id": "bep-am", "name": "Bếp ấm nhà vui", "need": {"type": "cook", "n": 10}, "text": "Nấu ăn cùng đạo lữ 10 bữa", "give": {"stones": 3, "coins": 300}, "title": "bep-am"}
- ]
+ ],
+ "phong_hao": {"_note": "Phong hào (chủ dự án 23/11/2026 22:47–22:5x: \"danh hiệu sẽ đứng trước tên người chơi… dựa theo lực chiến trên bxh để phong hào; all ai hoá ma đều dùng phong hào của ma, còn chưa hoá ma thì dùng phong hào của chủng tộc huyết mạch\"; bảng chọn \"7 bậc, ai cũng có phong hào\"; \"cái cũ là danh hiệu, cái mới là phong hào, cái mới nằm ngay trước tên và có màu, đặc trưng thể hiện địa vị\"). Phong hào = tên ở ten[tộc huyết mạch][bậc] (tộc theo data/tiem-nang.json → toc; chưa thức tỉnh: mac_dinh; viết đủ từng tên chứ không ghép chữ lúc chạy, để dịch en / zh-Hant đúng nguyên tên và đổi riêng được tên nào nghe không hay) với bậc theo hạng bảng bxh (Sức mạnh, cả máy chủ); đang hóa ma thì tên ở ten.ma theo hạng bảng bxh_ma (Ma hóa, xếp theo điểm ma; chủ dự án 22:57 \"ma tộc sẽ k xét theo sức mạnh mà xét theo điểm ma khí\", bảng chọn \"Theo hạng BXH Ma hóa\"): bậc đầu tiên có den ≥ hạng (den null: mọi hạng còn lại, người chưa có trên bảng cũng vào bậc này). Người bị gắn cờ nghi vấn trên bảng (co) không có phong hào. Mỗi máy tự tải bảng (src/game/phong-hao.js, lam_moi giây một lần; bảng Sức mạnh trả cả danh sách tới 2 000 dòng nên để thưa: 10 phút, lúc vào game dùng chung lần tải của bảng xếp hạng; đông người thì nên có hàm máy chủ chỉ trả mã + hạng top 300) rồi tra hạng người cùng tinh cầu theo mã công khai (p2d_chat_key); tộc người khác đi qua hồ sơ phòng (data/dong-bo.json → toc), điểm ma do máy chủ phòng gửi. mau: màu chữ phong hào (bậc theo màu phẩm đồ: Hầu Phàm … Tổ Tiên); sang: phát sáng quanh chữ. Danh hiệu cũ (titles, thành tựu, top tuần) giữ nguyên, vẫn nằm TRÊN tên.",
+  "on": true, "bxh": "luc_chien", "bxh_ma": "ma", "lam_moi": 600, "mac_dinh": "nhan",
+  "ten": {
+   "nhan": ["Nhân Tổ", "Nhân Đế", "Nhân Tôn", "Nhân Hoàng", "Nhân Vương", "Nhân Hầu", "Nhân Sĩ"],
+   "linh": ["Linh Tổ", "Linh Đế", "Linh Tôn", "Linh Hoàng", "Linh Vương", "Linh Hầu", "Linh Sĩ"],
+   "yeu": ["Yêu Tổ", "Yêu Đế", "Yêu Tôn", "Yêu Hoàng", "Yêu Vương", "Yêu Hầu", "Yêu Sĩ"],
+   "co": ["Cổ Tổ", "Cổ Đế", "Cổ Tôn", "Cổ Hoàng", "Cổ Vương", "Cổ Hầu", "Cổ Sĩ"],
+   "hu": ["Hư Tổ", "Hư Đế", "Hư Tôn", "Hư Hoàng", "Hư Vương", "Hư Hầu", "Hư Sĩ"],
+   "than": ["Thần Tổ", "Thần Đế", "Thần Tôn", "Thần Hoàng", "Thần Vương", "Thần Hầu", "Thần Sĩ"],
+   "tien": ["Tiên Tổ", "Tiên Đế", "Tiên Tôn", "Tiên Hoàng", "Tiên Vương", "Tiên Hầu", "Tiên Sĩ"],
+   "ma": ["Ma Tổ", "Ma Đế", "Ma Tôn", "Ma Hoàng", "Ma Vương", "Ma Hầu", "Ma Sĩ"]
+  },
+  "bac": [
+   {"ten": "Tổ", "den": 1, "mau": "#ff4a4a", "sang": 1},
+   {"ten": "Đế", "den": 3, "mau": "#ffe45a", "sang": 1},
+   {"ten": "Tôn", "den": 10, "mau": "#ff9a3a", "sang": 1},
+   {"ten": "Hoàng", "den": 30, "mau": "#c48cff"},
+   {"ten": "Vương", "den": 100, "mau": "#5ab8f0"},
+   {"ten": "Hầu", "den": 300, "mau": "#5fd07a"},
+   {"ten": "Sĩ", "den": null, "mau": "#d8d2c0"}
+  ]}
 }

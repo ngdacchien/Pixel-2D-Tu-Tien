@@ -1,10 +1,17 @@
 // Đổi màu hình pfx.* lúc chạy (đòn pháp bảo khảm hệ: cùng một hình kiếm, châu, vụ nổ… mang màu Kim, Mộc, Thuỷ, Hoả, Thổ). Hình dựng bằng
 // một dải màu gốc (data/art.json → pal, tối → sáng). Mỗi điểm nằm trên dải gốc (đúng một màu của dải, hoặc màu pha giữa hai màu kề nhau:
 // khói, vệt mờ) đổi sang màu cùng vị trí trên dải đích (data/vfx.json → pb.ramps); màu ngoài dải (vàng chắn tay, gỗ, lụa…) giữ nguyên.
-// Lớp sáng: giữ độ rực, đổi sắc theo màu cùng bậc của dải đích. Mỗi cặp (hình, dải) làm một lần rồi nhớ (tối đa MAX cặp).
+// Lớp sáng: giữ độ rực, đổi sắc theo màu cùng bậc của dải đích. Mỗi cặp (hình, dải) làm một lần rồi nhớ, trong hạn mức bộ nhớ
+// (data/config.json → perf.pfx_mb; src/render/canvas-kho.js): trước giữ 48 cặp, có lúc gần 80 MB, bỏ mà không trả bộ nhớ nên Safari
+// iPhone đời cũ hết bộ nhớ canvas sau trận đông người (23/11/2026).
 import { spriteImage } from '../sprites.js';
+import { khoCanvas, traCanvas } from '../canvas-kho.js';
 
-const cache = new Map(), MAX = 48, NEAR = 22 * 22;
+const kho = khoCanvas(32), khong = new Set(), hong = new Map(), NEAR = 22 * 22;
+export const setPfxMb = mb => kho.han(mb);
+export const pfxKho = () => ({ mb: Math.round(kho.bytes / 1048576), so: kho.size });   // bài thử, đo
+const coBo = o => (o.c.width * o.c.height + (o.l ? o.l.width * o.l.height : 0)) * 4;
+const traBo = o => { traCanvas(o.c); traCanvas(o.l); };
 const rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 const pack = (r, g, b) => (r << 16) | (g << 8) | b;
 
@@ -41,6 +48,7 @@ function mapLight(r, g, b, SN, DN) {
 function recolor(im, fn) {
   const c = document.createElement('canvas'); c.width = im.naturalWidth || im.width; c.height = im.naturalHeight || im.height;
   const g = c.getContext('2d', { willReadFrequently: true });
+  if (!g) { traCanvas(c); throw new Error('het_bo_nho'); }   // máy hết bộ nhớ canvas: lần này dùng màu gốc
   g.drawImage(im, 0, 0);
   const id = g.getImageData(0, 0, c.width, c.height), d = id.data, memo = new Map();
   for (let i = 0; i < d.length; i += 4) {
@@ -57,18 +65,25 @@ function recolor(im, fn) {
 // Trả { c: tấm màu đã đổi, l: tấm sáng đã đổi | null }; null = dùng hình gốc (dải đích trùng dải gốc, hình không đổi màu được); undefined = hình chưa tải xong
 export function pfxTint(art, name, ramps, key) {
   const id = name + '|' + key;
-  let o = cache.get(id);
-  if (o !== undefined) return o;
+  if (khong.has(id)) return null;
+  let o = kho.get(id);
+  if (o) return o;
   const spr = art.sprites['pfx.' + name], dst = ramps[key];
-  if (!spr?.pal || !dst || spr.pal.join() === dst.join()) { cache.set(id, null); return null; }
+  if (!spr?.pal || !dst || spr.pal.join() === dst.join()) { khong.add(id); return null; }
+  if (performance.now() - (hong.get(id) ?? -1e9) < 3000) return null;   // vừa hỏng: tạm dùng màu gốc, đợi một lúc mới thử lại
   const L = spr.lit ? art.sprites['pfx.' + name + '.l'] : null, im = spriteImage(spr), lim = L && spriteImage(L);
   if (!im || (L && !lim)) return undefined;   // đang tải: khung này vẽ màu gốc (hoặc chưa vẽ gì), lần sau làm
   const S = spr.pal.map(rgb), D = dst.map(rgb), norm = P => P.map(c => { const M = Math.max(c[0], c[1], c[2], 1); return [c[0] / M, c[1] / M, c[2] / M]; });
   const SN = norm(S.slice(2)), DN = norm(D.slice(2));   // bỏ hai bậc tối nhất: sắc của chúng lệch, không dùng để soi sắc ánh sáng
+  let c = null;
   try {
-    o = { c: recolor(im, (r, g, b) => mapColor(r, g, b, S, D)), l: lim ? recolor(lim, (r, g, b) => mapLight(r, g, b, SN, DN)) : null };
-  } catch { o = null; }   // trình duyệt không cho đọc điểm ảnh: giữ màu gốc
-  if (cache.size >= MAX) cache.delete(cache.keys().next().value);
-  cache.set(id, o);
-  return o;
+    c = recolor(im, (r, g, b) => mapColor(r, g, b, S, D));
+    o = { c, l: lim ? recolor(lim, (r, g, b) => mapLight(r, g, b, SN, DN)) : null };
+  } catch (e) {
+    traCanvas(c);
+    if (e?.message === 'het_bo_nho') hong.set(id, performance.now()); else khong.add(id);   // không cho đọc điểm ảnh: giữ màu gốc luôn
+    return null;
+  }
+  hong.delete(id);
+  return kho.set(id, o, coBo(o), traBo);
 }
