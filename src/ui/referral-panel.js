@@ -3,6 +3,7 @@
 // báo, nút sự kiện trên bảng điều khiển, tab Sự kiện). Dữ liệu từ game/referral.js; chữ người chơi chỉ gán textContent.
 import { loadRef, enterRef, pickRefGem, pendingCode, clearCode, refOn } from '../game/referral.js';
 import { every } from '../core/ticker.js';   // trang ẩn thì bỏ lượt
+import { tmCard } from './su-kien-tm.js';
 
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 function el(tag, cls, text) {
@@ -91,6 +92,7 @@ export function createReferral(game) {
   function paint(info) {
     body.textContent = '';
     const d = s => s.split('-').reverse().join('/'), today = new Date().toISOString().slice(0, 10);
+    const tm = tmCard(game, close); if (tm) body.append(tm);   // sự kiện Nhập Tông Môn (24/11/2026), đứng đầu bảng
     for (const e of R.extra?.list || []) {   // sự kiện thêm (data/referral.json → extra), hết hạn tự ẩn
       if ((e.from && today < e.from) || (e.to && today > e.to)) continue;
       const n = el('div', 'ev-note top'); n.append(el('b', 'ev-note-title', e.title), ...e.lines.map(l => el('p', null, l)));

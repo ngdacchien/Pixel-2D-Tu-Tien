@@ -98,7 +98,7 @@ export function createPetsPanel(game) {
   }
 
   function renderMounts(s, list) {
-    $('pets-sub').textContent = `Chọn thú rồi bấm nút Cưỡi / Xuống. Cưỡi thì thú công kích, người đả tọa. Thú mới đổi bằng ${P.thu_lenh.per_mount} ${P.thu_lenh.name} ở Ngự Thú Sư (làm đủ việc ngày được 1 ${P.thu_lenh.name}).`;
+    $('pets-sub').textContent = `Chọn thú rồi bấm nút Cưỡi / Xuống. Cưỡi thì thú công kích, người đả tọa. Thú mới đổi bằng ${[...new Set(Object.values(P.mounts).map(m => m.lenh ?? P.thu_lenh.per_mount))].sort((x, y) => x - y).join('–')} ${P.thu_lenh.name} ở Ngự Thú Sư (làm đủ việc ngày được 1 ${P.thu_lenh.name}).`;
     // Mỗi bản một ô (chủ dự án 19/11/2026 12:58–13:02: cùng loại có nhiều con, phẩm khác nhau; src/game/inst.js). Chưa có thì không hiện.
     // Thú cưỡi không bán được, chỉ đổi bằng Thú Lệnh (13:50)
     const order = Object.keys(P.mounts), cur = mountKeyOf(s);

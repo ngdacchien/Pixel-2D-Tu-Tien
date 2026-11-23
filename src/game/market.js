@@ -93,7 +93,7 @@ export async function claimMail(game, N) {
   await game.cloud.run(() => { const from = s.nextUid; s.nextUid += ids.length; return takeMail(ids, from); }, r => {
     const ban = [];   // thư tiền bán hàng lượt này: báo gộp một lần (src/game/ban-thu.js)
     for (const m of r.thu || []) {
-      const d = m.noi_dung, gift = [], head = M(game).mail[m.ly_do] || game.data.referral?.mail?.[m.ly_do] || game.data.checkin?.mail?.[m.ly_do] || game.data['thien-mang']?.mail?.[m.ly_do] || game.data.pvp?.mail?.[m.ly_do] || (m.ly_do === 'dao_lu' ? `Quà đạo lữ${d.tu ? ' từ ' + d.tu : ''}` : '') || d.tieu_de || '', lines = [];
+      const d = m.noi_dung, gift = [], head = M(game).mail[m.ly_do] || game.data.referral?.mail?.[m.ly_do] || game.data.checkin?.mail?.[m.ly_do] || game.data['thien-mang']?.mail?.[m.ly_do] || game.data.pvp?.mail?.[m.ly_do] || (m.ly_do === 'sk_tong_mon' && game.data.events?.tong_mon?.mail) || (m.ly_do === 'dao_lu' ? `Quà đạo lữ${d.tu ? ' từ ' + d.tu : ''}` : '') || d.tieu_de || '', lines = [];
       // gift: món quà dạng có cấu trúc, gắn vào tin Hòm thư để bảng tổng kết "Đọc hết" gộp lại (src/ui/mail-sum.js, chủ dự án 18/11/2026 00:07)
       if (d.coins) { addCoins(game, d.coins, m.ly_do === 'ban' ? 'cho-ban' : 'thu'); lines.push(`+${d.coins} ${game.data.shop.name}`); gift.push({ kind: 'coins', n: d.coins }); }
       if (d.tn > 0) { lines.push(`+${d.tn} ${game.data.topup.name}`); gift.push({ kind: 'tn', n: d.tn }); }   // Tiên Ngọc: máy chủ cộng, số dư lấy theo r.tn bên dưới

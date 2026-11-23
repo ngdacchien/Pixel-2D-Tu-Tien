@@ -13801,6 +13801,32 @@
    "note": "trang phục mới #16 (SpriteCook 16/11/2026): đứng, chạy, đòn 1, đòn 2 mỗi thứ 8 khung, khung 32 ngồi xếp bằng, 33–40 đứng nhắm mắt (chớp mắt)",
    "chop": 33
   },
+  "hero.tp-18": {
+   "file": "assets/art/hero-tp-18.png",
+   "v": "5a0590e1",
+   "w": 62,
+   "h": 62,
+   "frames": 41,
+   "anchor": [
+    32,
+    61
+   ],
+   "note": "trang phục mới #18 (SpriteCook 16/11/2026): đứng, chạy, đòn 1, đòn 2 mỗi thứ 8 khung, khung 32 ngồi xếp bằng, 33–40 đứng nhắm mắt (chớp mắt)",
+   "chop": 33
+  },
+  "hero.tp-19": {
+   "file": "assets/art/hero-tp-19.png",
+   "v": "d8f17c29",
+   "w": 60,
+   "h": 60,
+   "frames": 41,
+   "anchor": [
+    32,
+    59
+   ],
+   "note": "trang phục mới #19 (SpriteCook 16/11/2026): đứng, chạy, đòn 1, đòn 2 mỗi thứ 8 khung, khung 32 ngồi xếp bằng, 33–40 đứng nhắm mắt (chớp mắt)",
+   "chop": 33
+  },
   "hero.tu-linh": {
    "file": "assets/art/hero-tu-linh.png",
    "v": "7b6cd42d",
@@ -18173,56 +18199,56 @@
    "hit": 21,
    "fps": 8,
    "seat": [
-    25.13,
-    24.07,
     23.53,
     22.47,
     21.93,
+    20.87,
+    20.33,
+    21.93,
+    22.47,
     23.53,
-    24.07,
-    25.13,
-    25.13,
-    25.13,
+    23.53,
+    23.53,
+    25.66,
     27.26,
-    28.86,
-    28.33,
     26.73,
     25.13,
-    25.13,
-    25.13,
-    24.6,
-    25.13,
-    25.13,
-    25.13,
-    24.6,
-    24.6,
-    25.13
+    23.53,
+    23.53,
+    23.53,
+    23.0,
+    23.53,
+    23.53,
+    23.53,
+    23.0,
+    23.0,
+    23.53
    ],
    "seat_x": [
-    2.67,
-    2.67,
-    2.67,
-    2.67,
-    2.67,
-    2.67,
-    2.67,
-    2.67,
-    2.67,
-    2.13,
-    2.13,
-    2.67,
-    2.67,
-    2.67,
-    2.67,
-    2.13,
-    2.67,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.53,
+    -0.53,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.53,
+    0.0,
+    -2.67,
+    -3.73,
+    -4.27,
+    -2.13,
+    0.0,
     0.53,
-    -1.07,
-    -1.6,
-    0.53,
-    2.67,
-    3.2,
-    2.67
+    0.0
    ],
    "note": "thú cưỡi mới #17 Hắc lang huyết nguyệt (SpriteCook 16/11/2026): đứng nghỉ, chạy, tấn công mỗi thứ 8 khung",
    "fly": 10
@@ -26250,6 +26276,51 @@
    "lo": true,
    "fps": 10,
    "note": "pháp tượng #16 (SpriteCook 16/11/2026): 16 khung lặp; anchor đặt vào mặt người (có lỗ) hoặc chân (không lỗ)"
+  },
+  "pt.17": {
+   "file": "assets/art/pt-17.png",
+   "v": "7806995d",
+   "w": 108,
+   "h": 108,
+   "frames": 16,
+   "anchor": [
+    58,
+    63
+   ],
+   "lo": true,
+   "fps": 10,
+   "note": "pháp tượng #17 (SpriteCook 23–24/11/2026): 16 khung lặp; anchor đặt vào mặt người (có lỗ) hoặc chân (không lỗ)",
+   "phong": 1.284
+  },
+  "pt.18": {
+   "file": "assets/art/pt-18.png",
+   "v": "48e4feb8",
+   "w": 112,
+   "h": 112,
+   "frames": 16,
+   "anchor": [
+    56,
+    58
+   ],
+   "lo": true,
+   "fps": 10,
+   "note": "pháp tượng #18 (SpriteCook 23–24/11/2026): 16 khung lặp; anchor đặt vào mặt người (có lỗ) hoặc chân (không lỗ)",
+   "phong": 1.253
+  },
+  "pt.19": {
+   "file": "assets/art/pt-19.png",
+   "v": "5bd0490d",
+   "w": 110,
+   "h": 110,
+   "frames": 16,
+   "anchor": [
+    54,
+    47
+   ],
+   "lo": true,
+   "fps": 10,
+   "note": "pháp tượng #19 (SpriteCook 23–24/11/2026): 16 khung lặp; anchor đặt vào mặt người (có lỗ) hoặc chân (không lỗ)",
+   "phong": 1.279
   },
   "pxi.bang-phach": {
    "file": "assets/art/pxi-bang-phach.png",
@@ -41620,6 +41691,18 @@
    ],
    "note": "pháp tượng pt-hoa-long (ảnh GPT goc/06.png, quầng sáng như icon-16.png)"
   },
+  "ui.vk-pt-huyet-diem": {
+   "file": "assets/art/ui-vk-pt-huyet-diem.png",
+   "v": "3bf925af",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "pháp tượng pt-huyet-diem (ảnh GPT goc/19.png, quầng sáng như icon-16.png)"
+  },
   "ui.vk-pt-kim-diem-quan": {
    "file": "assets/art/ui-vk-pt-kim-diem-quan.png",
    "v": "a3924be3",
@@ -41655,6 +41738,18 @@
     180
    ],
    "note": "pháp tượng pt-kim-kiem-tran (ảnh GPT goc/11.png, quầng sáng như icon-16.png)"
+  },
+  "ui.vk-pt-ngan-duc": {
+   "file": "assets/art/ui-vk-pt-ngan-duc.png",
+   "v": "05bcd1ec",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "pháp tượng pt-ngan-duc (ảnh GPT goc/17.png, quầng sáng như icon-16.png)"
   },
   "ui.vk-pt-phan-lien": {
    "file": "assets/art/ui-vk-pt-phan-lien.png",
@@ -41775,6 +41870,18 @@
     180
    ],
    "note": "pháp tượng pt-tu-tinh (ảnh GPT goc/12.png, quầng sáng như icon-16.png)"
+  },
+  "ui.vk-pt-u-hoa-toa": {
+   "file": "assets/art/ui-vk-pt-u-hoa-toa.png",
+   "v": "c37a8432",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "pháp tượng pt-u-hoa-toa (ảnh GPT goc/18.png, quầng sáng như icon-16.png)"
   },
   "ui.vk-tay-luyen-thach": {
    "file": "assets/art/ui-vk-tay-luyen-thach.png",

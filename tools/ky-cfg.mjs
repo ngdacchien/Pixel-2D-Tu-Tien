@@ -50,13 +50,15 @@ function thuCfg(read) {
     const pt = (f.from.shop && FB.price_tier?.find(([lim]) => f.from.shop < lim)) || (f.from.tn && FB.tn_tier?.find(([lim]) => f.from.tn < lim));
     return pt ? pt[1] : FB.tier[src] ?? 0;
   };
-  const bo = Object.fromEntries(Object.entries(F.list).map(([id, f]) => [id, [tierOf(f), f.line?.s || null, f.from.shop ?? npc[id] ?? null, !!f.from.tn, f.from.uid || null]]));   // [phẩm, chỉ số cố định, giá Linh Thạch, Tiên Ngọc, chủ riêng]
+  // [phẩm, chỉ số cố định, giá Linh Thạch, chỉ máy chủ ghi (Tiên Ngọc; quà sự kiện su_kien, chủ dự án 24/11/2026), chủ riêng]
+  const bo = Object.fromEntries(Object.entries(F.list).map(([id, f]) => [id, [tierOf(f), f.line?.s || null, f.from.shop ?? npc[id] ?? null, !!(f.from.tn || f.from.su_kien), f.from.uid || null]]));
   const roi = [...new Set([...Object.values(P.mount_drops || {}).map(x => x[0]), ...Object.values(P.pets).filter(p => p.mount).map(p => p.mount[0])])].sort();
   return {
     pet: { ids: Object.keys(P.pets), max: P.max_level, evo_max: E.max_level, evo_lv: E.level, evo_lt: E.coins, evo_mats: E.cost, exp: [P.exp_base, P.exp_pow], starter: P.starter_pet },
     comp: { ids: Object.keys(P.shop.puppets).filter(id => C.list[id]), max: C.max_level, exp: [C.exp_base, C.exp_pow], gia: P.shop.puppets },
     tech: { ids: Object.keys(T.list), max: T.max_level, exp: [T.exp_base, T.exp_pow], slots: T.slots, starter: T.starter },
-    cuoi: { ids: Object.keys(P.mounts), gia: P.shop.mounts, roi, starter: P.starter_mount, lenh: P.thu_lenh?.per_mount ?? null, lenh_ngay: P.thu_lenh?.daily_need ?? null },   // Thú Lệnh (migration 20261116230000_p2d_doi_moi_trang_bi.sql)
+    cuoi: { ids: Object.keys(P.mounts), gia: P.shop.mounts, roi, starter: P.starter_mount, lenh: P.thu_lenh?.per_mount ?? null, lenh_ngay: P.thu_lenh?.daily_need ?? null,   // Thú Lệnh (migration 20261116230000_p2d_doi_moi_trang_bi.sql)
+      lenh_rieng: Object.fromEntries(Object.entries(P.mounts).filter(([, m]) => m.lenh != null).map(([id, m]) => [id, m.lenh])) },   // giá riêng từng con (bộ mới #17–19: 15; migration 20261124010000_p2d_bo_moi_17_19.sql)
     dong: { pool: B.pool, phi: [B.reroll.coins, B.reroll.mul], mats: B.reroll.mats, mpool: B.mount.pool, mphi: B.mount.reroll.coins, mmats: B.mount.reroll.mats },
     thoi: { pool: FB.pool, bo, look: Object.keys(H.list), def: H.default, tn: Object.fromEntries(TP.shop.filter(x => x.outfit).map(x => [x.id, x.outfit])) },
     chieu: { ids: Object.keys(SK).filter(k => !k.startsWith('_')), max: K.max, mat: K.mat, book: [K.book_base, K.book_r], coins: [K.coins_base, K.coins_r] },

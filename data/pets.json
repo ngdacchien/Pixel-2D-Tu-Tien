@@ -351,6 +351,34 @@
    "accent": "#e8d8ff",
    "speed": 0.5,
    "desc": "Đổi bằng 7 Thú Lệnh ở Ngự Thú Sư. Nhanh hơn 50%; cưỡi thì thú công kích, người ngồi đả tọa."
+  },
+  "hac-lang": {
+   "_note": "Bộ mới #17–19 (chủ dự án 24/11/2026: \"thú cưỡi thì 15 lệnh thú mới đổi được\"): lenh = số Thú Lệnh riêng con này, không ghi thì thu_lenh.per_mount.",
+   "look": "deer",
+   "name": "Hắc lang huyết nguyệt",
+   "color": "#c8303a",
+   "accent": "#ffd27a",
+   "speed": 0.5,
+   "lenh": 15,
+   "desc": "Đổi bằng 15 Thú Lệnh ở Ngự Thú Sư. Nhanh hơn 50%; cưỡi thì thú công kích, người ngồi đả tọa."
+  },
+  "tuong-lau": {
+   "look": "deer",
+   "name": "Tượng lầu xích",
+   "color": "#e0503a",
+   "accent": "#ffd27a",
+   "speed": 0.5,
+   "lenh": 15,
+   "desc": "Đổi bằng 15 Thú Lệnh ở Ngự Thú Sư. Nhanh hơn 50%; cưỡi thì thú công kích, người ngồi đả tọa."
+  },
+  "kinh-may": {
+   "look": "deer",
+   "name": "Kình mây tím",
+   "color": "#a070e0",
+   "accent": "#ffe8a8",
+   "speed": 0.5,
+   "lenh": 15,
+   "desc": "Đổi bằng 15 Thú Lệnh ở Ngự Thú Sư. Nhanh hơn 50%; cưỡi thì thú công kích, người ngồi đả tọa."
   }
  },
  "mount_drops": {},
@@ -560,6 +588,7 @@
     "achv": 2,
     "fest": 2,
     "elite": 3,
+    "su_kien": 3,
     "tn": 4,
     "uid": 5
    },
@@ -660,7 +689,7 @@
  },
  "_starter_mount": "Chủ dự án 16/11/2026 21:57: thú cưỡi chỉ nhận bằng nhiệm vụ ngày (Thú Lệnh), Ngự Thú Sư không còn tặng thú cưỡi đầu.",
  "thu_lenh": {
-  "_note": "Thú Lệnh (chủ dự án 16/11/2026 21:57–22:0x: thú cưỡi nhận bằng nhiệm vụ ngày, chọn \"tích điểm đổi thú\"): mỗi ngày làm đủ daily_need việc ngày được 1 Thú Lệnh (máy chủ đếm, giữ ở p2d_ht_diem.thu_lenh, hàm p2d_ht_ngay); đủ per_mount Thú Lệnh đổi 1 thú cưỡi tự chọn ở Ngự Thú Sư (hàm p2d_doi_thu_cuoi).",
+  "_note": "Thú Lệnh (chủ dự án 16/11/2026 21:57–22:0x: thú cưỡi nhận bằng nhiệm vụ ngày, chọn \"tích điểm đổi thú\"): mỗi ngày làm đủ daily_need việc ngày được 1 Thú Lệnh (máy chủ đếm, giữ ở p2d_ht_diem.thu_lenh, hàm p2d_ht_ngay); đủ per_mount Thú Lệnh đổi 1 thú cưỡi tự chọn ở Ngự Thú Sư (hàm p2d_doi_thu_cuoi). Con có mounts.<mã>.lenh thì đổi bằng số đó (bộ mới #17–19: 15, chủ dự án 24/11/2026; máy chủ đọc p2d_ky_cfg → thu.cuoi.lenh_rieng, migration 20261124010000_p2d_bo_moi_17_19.sql).",
   "name": "Thú Lệnh",
   "per_mount": 7,
   "daily_need": 10
