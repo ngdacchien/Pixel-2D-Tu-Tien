@@ -54,7 +54,7 @@
   "mac-anh": {
    "realm": ["{realm}. Khí tức này, ma tướng gặp cũng phải lùi.", "Đột phá rồi. ...Ta không giỏi khen. Nhưng giỏi lắm.", "{realm} rồi. Bóng của ta suýt theo không kịp ngươi."],
    "boss": ["{boss} gục rồi. Ngươi không bị thương chứ?", "Đánh đẹp. Ở bên kia, kẻ hạ được {boss} sẽ được gọi là tướng.", "Lần sau để ta trói nó trước. Ngươi chỉ việc chém."],
-   "rare": ["{item}... Thứ này ma tộc tranh nhau đến chết. Giữ cho kỹ.", "Vận khí ngươi tốt thật. {item} hợp với ngươi."],
+   "rare": ["{item}... Thứ này ma tộc tranh nhau dữ lắm. Giữ cho kỹ.", "Vận khí ngươi tốt thật. {item} hợp với ngươi."],
    "arena": ["Hạng {rank}. Ta đứng dưới đài, không ai dám la ó ngươi."],
    "achv": ["{name}. Ta nhớ rồi."],
    "tower": ["Tầng {rank}. Lần sau ta leo cùng, canh lưng cho ngươi."],
@@ -106,7 +106,7 @@
    "decor": ["{item}! Nhà mình càng ngày càng giống tổ hồ ly ấm áp rồi!"],
    "multi": ["Oa, một phát mấy con!", "Ngầu quá trời ngầu!"],
    "elite": ["Con to thế mà cũng gục!", "Ngươi là nhất luôn!"],
-   "clutch": ["Hú hồn! Tim ta muốn rớt!", "Suýt chết rồi đó đồ ngốc!"],
+   "clutch": ["Hú hồn! Tim ta muốn rớt!", "Suýt gục rồi đó đồ ngốc!"],
    "streak": ["{n} con rồi! Ta đếm hộ nè!"],
    "hurt": ["Máu kìa! Lùi lại mau!", "Đừng có liều!"],
    "fight": ["Cố lên cố lên!", "Ta thổi tiên khí cho nè!", "Bên kia còn một con!"]
