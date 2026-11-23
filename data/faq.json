@@ -504,7 +504,7 @@
      "q": "Ngoại Vực Vết Nứt có gì đặc biệt?",
      "a": [
       "Vùng ma khí: mỗi lần vào, các bầy quái mọc chỗ ngẫu nhiên với bậc ma khí ngẫu nhiên, từ con Tàn yếu xìu tới con không ai đánh nổi.",
-      "Ở đây có Yêu Vương. PvP ở đây nặng hơn nơi khác: bị hạ thì rơi 1 món trong túi và 10% Linh Thạch, khiên chỉ bật lại khi chết và hồi sinh."
+      "Ở đây có Yêu Vương. PvP ở đây nặng hơn nơi khác: bị hạ thì rơi 1 món trong túi và 10% Linh Thạch, khiên chỉ bật lại khi gục rồi hồi sinh."
      ]
     }
    ]
@@ -559,7 +559,7 @@
      "q": "Tắt khiên thế nào? Bật lại được không?",
      "a": [
       "Chạm biểu tượng 🛡 sau tên mình, xác nhận Tắt khiên. Tắt ở đâu cũng được.",
-      "Ở Ngoại Vực Vết Nứt khiên chỉ bật lại khi bạn chết và hồi sinh. Ở nơi khác, 10 phút không giao chiến thì khiên tự bật lại. Đổi tuyến, ra vào bản đồ không bật lại được.",
+      "Ở Ngoại Vực Vết Nứt khiên chỉ bật lại khi bạn gục rồi hồi sinh. Ở nơi khác, 10 phút không giao chiến thì khiên tự bật lại. Đổi tuyến, ra vào bản đồ không bật lại được.",
       "Vừa hồi sinh phải chờ 10 giây mới tắt khiên lại được."
      ]
     },
@@ -575,7 +575,7 @@
      "q": "So tài là gì?",
      "a": [
       "Ở bảng xếp hạng, chạm tên ai đó để xem hồ sơ, bấm So tài để đấu với bản sao của họ trên Luận Võ Đài.",
-      "Gục trên đài không chết thật, hết giờ thì hoà. So tài để thử sức, không có thưởng."
+      "Gục trên đài không mất gì, hết giờ thì hoà. So tài để thử sức, không có thưởng."
      ]
     },
     {
@@ -623,7 +623,7 @@
     {
      "q": "Mộc Nhân dùng để làm gì?",
      "a": [
-      "Mộc Nhân trong động phủ không chết, không đánh trả. Đánh liền 60 giây để đo sát thương mỗi giây.",
+      "Mộc Nhân trong động phủ không gục, không đánh trả. Đánh liền 60 giây để đo sát thương mỗi giây.",
       "Kết quả cao nhất lên bảng xếp hạng Sát thương/giây."
      ]
     },
@@ -855,7 +855,7 @@
      "q": "Sao game tự thoát, báo đăng nhập ở máy khác?",
      "a": [
       "Mỗi tài khoản chỉ chơi một máy một lúc. Vào ở máy khác thì máy này tự thoát, tiến độ đã lưu ở máy kia.",
-      "Mất mạng thì game tạm dừng, không mất gì; nối lại thì chơi tiếp.",
+      "Mất kết nối thì game tạm dừng, không mất gì; nối lại thì chơi tiếp.",
       "Có bản game mới thì game tự lưu rồi tải lại sau vài giây."
      ]
     },

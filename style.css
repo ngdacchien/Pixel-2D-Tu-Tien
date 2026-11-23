@@ -531,6 +531,9 @@ body:has(#bag:not([hidden])) :is(#btn-atk, #btn-dash, #btn-act, #btn-s0, #btn-s1
 
 /* Hộp thoại luôn nằm trên nút đánh, chiêu (màn ngang: nút Lướt đè lên chữ hộp thoại, chơi thử 28/10) */
 #dialog { z-index: 30; }
+/* Bảng Nhân vật / Túi đồ (.sv.panel, z-index 60) đang mở mà có hộp thoại (truyện, NPC, câu hỏi nào đó) thì hộp thoại nằm trên bảng, không bị che
+   (chủ dự án 23/11/2026 14:34: hộp hỏi luyện đan hiện sau bảng; câu hỏi trong bảng nay dùng hộp nhỏ src/ui/hoi-nho.js, dòng này phòng các chỗ khác) */
+body:has(.sv.panel:not([hidden])) #dialog { z-index: 65; }
 /* Đang có hộp thoại thì ẩn nút đánh, chiêu, đan, lướt như lúc mở bảng: khung tròn chiêu (style-khung.css) vẫn lồi lên trên viền hộp thoại
    và lộ mờ sau nền hộp thoại (chơi thử 02/11: nút Hồi Xuân đè lên góc hộp thoại Tiểu Hỏa sau độ kiếp) */
 body:has(#dialog:not([hidden])) :is(#btn-atk, #btn-dash, #btn-act, #btn-s0, #btn-s1, #btn-s2, #btn-art, #btn-pill) { visibility: hidden; }

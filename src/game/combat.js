@@ -13,11 +13,13 @@ import { hit2On, hitFeel, numUp } from './hit-feel.js';   // cảm giác ra đò
 import { hurt2On, hurtFeel, hurtUp } from './hurt-feel.js';   // cảm giác bị đánh kiểu mới (việc 3)
 import { takeK, hitAtk, mobTake } from './he-chien.js';   // luật chiến đấu mới: Công đọ Thủ
 import { qcHit } from './quai-chung.js';   // quái chung: máu thật do máy chủ phòng giữ
+import { soMau, soOn } from './so-nay.js';   // số sát thương nảy, đổi màu theo nhát chuỗi Thân pháp
 export function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
 
 export function addFx(game, fx) { game.fx.push({ t: 0, life: 0.3, ...fx }); }
 
-export function addNumber(game, x, y, text, color = '#fff', big = false) {
+// o: { own: số đòn của mình (tính hạn mức, cỡ theo đòn thường), nhat: nhát thứ mấy của chuỗi Thân pháp, bung: nhát cuối chuỗi }
+export function addNumber(game, x, y, text, color = '#fff', big = false, o = {}) {
   // "+16 linh khí", "+3 Linh Thạch" liên tục mỗi lần hạ quái: gộp vào dòng cùng loại vừa hiện gần đó (đỡ rối mắt, chơi thử 28/10)
   const m = /^\+([\d.]+) (.+)$/.exec(String(text));
   if (m && game.feed) { game.feed(text, color); return; }   // linh khí, Linh Thạch: cột thông báo bên trái (src/ui/feed.js), không bay trên đầu
@@ -29,14 +31,15 @@ export function addNumber(game, x, y, text, color = '#fff', big = false) {
   }
   // Chiêu nhiều đòn trúng một con liên tục: cộng vào số vừa hiện trên con đó thay vì chồng hàng chục số (chơi thử 28/10)
   if (/^\d+$/.test(String(text))) {
-    const same = game.numbers.find(n => !n.gain && n.color === color && n.v != null && n.t < 0.18 && Math.abs(n.x - x) < 9 && Math.abs(n.y - y) < 9);
+    const same = game.numbers.find(n => !n.gain && n.color === color && n.nhat === o.nhat && n.v != null && n.t < 0.18 && Math.abs(n.x - x) < 9 && Math.abs(n.y - y) < 9);
     if (same) { same.v += +text; same.text = shortNum(same.v); same.big ||= big; return; }
     // đánh đông quái: số đòn của mình chỉ hiện trong hạn mức (data/juice.json → budget.num, num_crit), số đồng đội, hồi máu không giới hạn (09/11/2026)
-    if ((color === '#fff' || color === '#ffd84a') && !fxOk(game, big ? 'num_crit' : 'num')) return;
+    const own = o.own ?? (color === '#fff' || color === '#ffd84a');   // chưa báo thì đoán theo màu như trước (người gọi cũ)
+    if (own && !fxOk(game, big || o.bung ? 'num_crit' : 'num')) return;   // nhát cuối chuỗi Thân pháp đi chung hạn mức với bạo kích (4 số mỗi 0,5 giây)
     const N = game.data.juice?.budget?.num_max ?? 28;
     if (game.numbers.length >= N) game.numbers.splice(game.numbers.findIndex(n => !n.big) >>> 0, 1);   // bỏ số thường cũ nhất trước
-    const ref = color === '#fff' || color === '#ffd84a' ? game.player?.dmgRef || game.player?.atk || 0 : 0;   // cỡ số theo đòn đánh thường (draw-numbers.js)
-    game.numbers.push({ x: x + (Math.random() * 6 - 3), y, text: shortNum(+text), v: +text, color, big, t: 0, ref });   // số lớn rút gọn: 253Tr
+    const ref = own ? game.player?.dmgRef || game.player?.atk || 0 : 0;   // cỡ số theo đòn đánh thường (draw-numbers.js)
+    game.numbers.push({ x: x + (Math.random() * 6 - 3), y, text: shortNum(+text), v: +text, color, big, t: 0, ref, nhat: o.nhat, bung: !!o.bung, seed: Math.random() * 6.3 });   // số lớn rút gọn: 253Tr
     return;
   }
   if (game.numbers.length > 28) game.numbers.shift();   // giữ màn gọn khi đánh đông quái
@@ -68,7 +71,7 @@ export function hitMob(game, m, dmg, opt = {}) {
   m.kx = Math.cos(ang) * kb; m.ky = Math.sin(ang) * kb; m.cutAng = ang;   // cutAng: hướng đòn cuối, xác bị chém đôi theo hướng này
   if (opt.slow && !m.def.noCc) m.slowT = Math.max(m.slowT, opt.slow);   // noCc: bản sao so tài không bị khống chế (nó cũng không khống chế người chơi)
   if (opt.stun && m.def.ai !== 'boss' && !m.def.noCc) m.stunT = Math.max(m.stunT, opt.stun);
-  addNumber(game, m.x, m.y - m.r - (own ? numUp(game) : 6), dmg, crit ? '#ffd84a' : own ? '#fff' : '#b8d8ff', crit);
+  addNumber(game, m.x, m.y - m.r - (own ? numUp(game) : 6), dmg, soMau(game, own, crit, opt.nhat, opt.cuoi), crit, { own, nhat: opt.nhat, bung: own && opt.cuoi && soOn(game) });   // màu theo nhát chuỗi Thân pháp, nhát cuối bung vàng (so-nay.js)
   const ratio = own && p.dmgRef ? dmg / p.dmgRef : 0;   // đòn to gấp mấy lần đánh thường: rung màn, khựng (chủ dự án 12/11/2026 04:14)
   // Chủ dự án 16/11/2026 17:15 ("khựng lại khi tấn công trúng đau mắt lắm, giật lag"): không đứng hình nữa, chỉ đòn to gấp 5 lần đánh thường mới rung nhẹ
   if (ratio >= 5 && !m.dummy) { game.screen.shake(Math.min(4, 1 + ratio * 0.2), 0.14); if (ratio >= 10) game.sfx('impact', 0.7); }
@@ -152,7 +155,7 @@ export function updateBullets(game, dt) {
       for (const m of game.mobs) {
         if (m.dead || b.hit.has(m) || dist(b, m) > m.r + b.r) continue;
         b.hit.add(m);
-        hitMob(game, m, b.dmg, { slow: b.slow, stun: b.stun, color: b.color, fromX: b.x - b.vx, fromY: b.y - b.vy, normal: b.normal });
+        hitMob(game, m, b.dmg, { slow: b.slow, stun: b.stun, color: b.color, fromX: b.x - b.vx, fromY: b.y - b.vy, normal: b.normal, nhat: b.nhat, cuoi: b.cuoi });
         if (b.normal && !b.counted) { b.counted = true; comboSwing(game); }   // đạn đánh thường (đàn, cung): một phát trúng tính một Liên Kích
         if (!(b.sk && vfxHit(game, b, m.x, m.y, b.pierce ? 0 : b.explode || 0)) && b.fx) burstFx(game, b.fx, m.x, m.y, b.explode || 10, Math.atan2(b.vy, b.vx));
         if (b.sk && !b.pierce) b.vfxDone = true;

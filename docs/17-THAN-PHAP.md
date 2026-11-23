@@ -25,6 +25,7 @@ Mỗi thức gắn với một người dạy trong truyện, mở theo nhiệm 
 - Đang cưỡi thú (thú đánh), đang bay: không có chuỗi.
 - Mọi nhát, mọi thức vẽ bằng **chính hình vũ khí đang cầm** (món có ảnh thật thì ảnh đó, chưa mặc món nào thì hình theo loại vũ khí), cùng hệ màu linh căn.
 - Lần đầu ra thức khảm, Hệ Thống nhắc một lần chỗ đổi thức (cờ `tp-nhac`).
+- **Số sát thương theo nhát** (chủ dự án 23/11/2026 13:4x chọn "Cả 2"; `src/game/so-nay.js`, `data/juice.json → so`): số của mình vọt to rồi nảy, nhảy lên một chút; màu theo nhát của chuỗi (Chém trắng, Đâm lam, Xuyên tím, ô 1 hồng), **nhát cuối chuỗi bung vàng** (chữ vàng viền cam, to hơn, tia vàng toả); bạo kích vẫn vàng `#ffd84a`. Nhát nào là nhát mấy đi kèm đòn từ `tpNhat` (`i`, `cuoi`) qua `p.hitQ`, đạn, màn diễn thức (`I.nhat`) tới `hitMob`. Cùng đợt: bạo kích loé trắng ngắn ở chỗ trúng, rung máy quay nhẹ, vệt chém sáng hơn (`hit2.loe`, `crit_shake`, `slash`), không khựng hình.
 - Bảng Nhân vật → Công pháp → **Thân pháp** (giữa Kỹ năng và Công pháp): chuỗi năm nhát xếp dọc, chạm ô nhát 4 / 5 để chọn ô, chạm "Khảm vào nhát N" ở một thức.
 
 ## 3. Sáu thức

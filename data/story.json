@@ -1111,7 +1111,7 @@
      "say": [
       [
        "van-hac",
-       "Bàn tay ấy không giết ai. Nó giữ. Người bị giữ vẫn còn đó, chỉ là chưa về được."
+       "Bàn tay ấy không hại ai. Nó giữ. Người bị giữ vẫn còn đó, chỉ là chưa về được."
       ]
      ]
     },
@@ -1129,7 +1129,7 @@
      "say": [
       [
        "van-hac",
-       "Ngươi tới đúng lúc. Ma tộc không giết người chúng bắt. Chúng giữ. Người bị giữ vẫn còn đó, chỉ là chưa về được."
+       "Ngươi tới đúng lúc. Ma tộc không hại người chúng bắt. Chúng giữ. Người bị giữ vẫn còn đó, chỉ là chưa về được."
       ]
      ]
     },
@@ -1264,7 +1264,7 @@
        {
         "label": "Vì chính ta",
         "flag": "vi-ai-minh",
-        "reply": "Thật thà. Sợ chết cũng là một lý do. Rồi ngươi sẽ có lý do khác."
+        "reply": "Thật thà. Biết sợ cũng là một lý do. Rồi ngươi sẽ có lý do khác."
        }
       ],
       "im": "Chưa đáp được cũng không sao. Đi rồi sẽ biết."
@@ -1682,7 +1682,7 @@
      "say": [
       [
        "lao-thiet",
-       "Ma tộc không giết thợ săn làng ta. Chúng giữ lại, rồi dùng."
+       "Ma tộc không hại thợ săn làng ta. Chúng giữ lại, rồi dùng."
       ]
      ]
     },
@@ -1880,7 +1880,7 @@
      "say": [
       [
        "lao-ngu",
-       "Tinh hải đóng băng ba năm nay. Thuyền nằm trên băng như cá chết. Lão chỉ còn câu được ở một cái lỗ, sau làng."
+       "Tinh hải đóng băng ba năm nay. Thuyền nằm trên băng như cá mắc cạn. Lão chỉ còn câu được ở một cái lỗ, sau làng."
       ]
      ]
     },

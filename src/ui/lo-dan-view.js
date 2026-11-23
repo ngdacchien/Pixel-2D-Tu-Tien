@@ -9,6 +9,7 @@ import { loOf, loDung, loSpr, loTen, luyen, syncLo, toiDaBo } from '../game/lo-d
 import { renderLoList, askNang } from './lo-dan-lo.js';
 import { brewFx, resultFx } from './lo-dan-fx.js';
 import { renderBiet, chonDan, chonInfo } from './lo-dan-biet.js';
+import { hoiNho } from './hoi-nho.js';   // hộp hỏi nhỏ khung bạc, nổi trên bảng (23/11/2026 14:34)
 
 const vn = n => Math.floor(n || 0).toLocaleString('vi-VN');
 let cssOn = false;
@@ -88,7 +89,7 @@ export function renderLoDan(game, st, mid, bar, refresh) {
   const head = el('div', 'ld-h'), bang = el('button', 'ld-hoi', '!');   // chấm than: đan phương tham khảo ở Tàng Thư Hệ Thống
   bang.title = T.book;
   bang.onclick = async () => {
-    const pick = await game.dialog.choose(T.book_tip, [{ id: 'mo', label: T.book_open, desc: '' }, { id: 'thoi', label: 'Đóng', desc: '' }]);
+    const pick = await hoiNho(T.book_tip, [{ id: 'mo', label: T.book_open, gold: true }, { id: 'thoi', label: 'Đóng', nho: true }]);
     if (pick === 'mo') game.openTangThu?.('pill:' + Object.keys(D.cave.pills)[0]);
   };
   renderBiet(game, ld, colR, refresh, askQty, ico);   // dải Đan đã biết: chọn đan, luyện nhanh, mua đan phương

@@ -1,7 +1,8 @@
 // Công pháp thật sự cộng bao nhiêu (chủ dự án 23/11/2026 12:43: "xem công pháp có thực sự đang hoạt động đúng chỉ số không").
 // Luật chiến đấu mới (data/he-chien.json on; src/game/he-chien.js extraPct, quyết định 16/11/2026 16:20 "thưởng nhỏ có trần"): Công %, Sinh lực %,
 // bạo kích, sát thương bạo kích, giảm hồi chiêu, hút máu, phản đòn, giảm sát thương (luật mới tính thành Thủ %) của CẢ các cuốn đang mang cộng
-// lại rồi kẹp trần extra_cap.tech × line_f của chỉ số đó; tốc chạy, tốc tu, hồi máu %, linh lực đi thẳng như luật cũ (không trần).
+// lại rồi kẹp trần extra_cap.tech × line_f của chỉ số đó (23/11/2026 nới 10 → 40: một hai cuốn cùng chỉ số luôn nhận đủ); tốc chạy, tốc tu,
+// hồi máu %, linh lực đi thẳng như luật cũ (không trần).
 // File này tính lại đúng như vậy để bảng Công pháp hiện số người chơi thật sự nhận, không chỉ số thô per_level × tầng.
 // Công pháp chỉ có chỉ số % (data/techniques.json); số phẳng Công / Máu / Thủ (extraPct đổi theo tổng luật cũ) không xử lý ở đây.
 import { techStats } from './techniques.js';
