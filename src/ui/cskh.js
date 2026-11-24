@@ -27,6 +27,27 @@ export async function createCskhSom() {
   } catch { /* mạng lỗi: vào game xong main.js dựng nút */ }
 }
 
+// Luật 25/11/2026 (chủ dự án: "nút CSKH k đè lên nút tắt x"): nút CSKH đè lên nút đóng (✕) đang hiện của bảng nào thì dời xuống ngay
+// dưới nút đó; hết đè thì về chỗ cũ. Nút đóng: nút cuối dòng đầu bảng (.bag-head), nút id …-close / .close-x, nút chữ ✕ × X, aria-label Đóng.
+const NUT_X = '.bag-head > button:last-child, [id$="-close"], .close-x, button[aria-label="Đóng"], button[aria-label="Close"], button.mini';
+function laNutX(e) {
+  if (e.closest('#cskh, #btn-cskh')) return false;
+  if (e.matches('button.mini') && !/^[✕×xX✖]$/.test((e.textContent || '').trim()) && !e.matches('.bag-head > button:last-child')) return false;
+  const r = e.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden';
+}
+export function neX(btn) {
+  if (!btn?.isConnected) return;
+  btn.style.top = '';
+  const xs = [...document.querySelectorAll(NUT_X)].filter(laNutX);
+  for (let lan = 0; lan < 3; lan++) {
+    const b = btn.getBoundingClientRect(), dem = 4;
+    const de = xs.find(e => { const r = e.getBoundingClientRect(); return r.left < b.right + dem && r.right > b.left - dem && r.top < b.bottom + dem && r.bottom > b.top - dem; });
+    if (!de) return;
+    btn.style.top = Math.round(de.getBoundingClientRect().bottom + 6) + 'px';
+  }
+}
+
 export function createCskh(game) {
   if (window.__cskh) { window.__cskh(game); return; }
   const K = game.data.community?.cskh, F = game.data.community?.feedback;
@@ -45,6 +66,7 @@ export function createCskh(game) {
   root.append(head, tabs, body);
   document.body.append(btn, root);
   for (const e of [btn, root]) e.addEventListener('pointerdown', ev => ev.stopPropagation());
+  setInterval(() => neX(btn), 250);   // nút CSKH không được đè nút tắt ✕ của bảng nào (chủ dự án 25/11/2026)
   root.addEventListener('keydown', ev => ev.stopPropagation());   // gõ chữ không điều khiển nhân vật
 
   const st = { tab: 'moi', c: null, p: null, desc: '', tk: '', lh: '', img: null, shooting: false, busy: false, msg: '', sent: false, rows: null, login: null };

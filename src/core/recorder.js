@@ -1,5 +1,11 @@
 // Ghi clip từ khung vẽ game: chép khung vẽ sang một tấm nhỏ hơn (nhẹ cho máy, kèm chữ góc), ghép tiếng game, ghi bằng MediaRecorder.
 // Không sửa vòng vẽ của game: mỗi khung hình trình duyệt, tấm nhỏ chép lại hình mới nhất của khung vẽ chính.
+// cfg.ui.on (chủ dự án 25/11/2026): quay cả màn, dán đè lớp giao diện HTML (bảng, nút, chữ) chụp bằng src/core/lop-ui.js.
+import { lopUi } from './lop-ui.js';
+
+// Khung quay: có lớp giao diện thì quay cả màn (không cắt dải giữa như cfg.frame)
+export const khungQuay = cfg => (cfg.ui?.on ? { top: 0, bottom: 1 } : cfg.frame?.on ? cfg.frame : { top: 0, bottom: 1 });
+export const taoLop = (cfg, size) => (cfg.ui?.on ? lopUi(size.w, size.h, cfg.ui) : null);
 
 const TYPES = [
   ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'mp4'],
@@ -57,13 +63,14 @@ export function makeMark(w, h, mark) {
 export function startRecording(src, master, cfg) {
   const type = pickType();
   if (!type) throw new Error('unsupported');
-  const weak = isWeak(cfg), F = cfg.frame?.on ? cfg.frame : { top: 0, bottom: 1 };
+  const weak = isWeak(cfg), F = khungQuay(cfg);
   const crop = () => { const y = Math.round(src.height * F.top); return [0, y, src.width, Math.max(2, Math.round(src.height * F.bottom) - y)]; };
   const [, , cw0, ch0] = crop();
   const size = clipSize(cw0, ch0, weak ? cfg.long.weak : cfg.long.strong);
   const copy = document.createElement('canvas');
   copy.width = size.w; copy.height = size.h;
   const ctx = copy.getContext('2d');
+  const lop = taoLop(cfg, size);
   ctx.imageSmoothingEnabled = !size.up; ctx.imageSmoothingQuality = 'high';   // phóng số nguyên lần: giữ ô vuông điểm ảnh; thu nhỏ: làm mịn, tắt thì điểm ảnh lúc rụng lúc còn, clip lăn tăn như giật
 
   // Chép đúng cfg.fps lần mỗi giây (không chép mỗi khung 60–120 Hz): đỡ nặng máy nên game và clip đều mượt hơn
@@ -77,6 +84,7 @@ export function startRecording(src, master, cfg) {
     if (!src.width || !src.height) return;
     const [sx, sy, sw, sh] = crop();
     ctx.drawImage(src, sx, sy, sw, sh, 0, 0, copy.width, copy.height);
+    if (lop?.ok) ctx.drawImage(lop.canvas, 0, 0);
     ctx.drawImage(mk.img, 0, mk.y);
     if (push) vt.requestFrame();   // đẩy đúng khung vừa chép (đỡ giật hơn để trình duyệt tự lấy theo giờ)
   };
@@ -107,7 +115,7 @@ export function startRecording(src, master, cfg) {
   rec.start(1000);   // mỗi giây cắt một mảnh, lỡ trang đóng giữa chừng vẫn đỡ mất
 
   function cleanup() {
-    live = false; cancelAnimationFrame(raf);
+    live = false; cancelAnimationFrame(raf); lop?.stop();
     for (const t of stream.getTracks()) t.stop();
     if (tap) { try { master.disconnect(tap); } catch { /* đã ngắt */ } }
   }

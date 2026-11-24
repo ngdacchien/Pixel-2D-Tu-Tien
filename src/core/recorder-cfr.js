@@ -3,7 +3,7 @@
 // Ở đây tự mã hoá bằng WebCodecs: khung thứ i mang mốc đúng i/fps giây (đủ fps khung mỗi giây theo đồng hồ thật, game vẽ chậm thì
 // lặp khung mới nhất), tiếng AAC lấy mẫu liên tục từ nút âm lượng tổng, ghép thành MP4 có mục lục ở đầu như video quay bằng camera
 // (mp4-muxer, src/vendor/, MIT). Máy không có WebCodecs, H.264 (hoặc AAC khi cfg.cfr.need_audio) thì quay cách cũ (src/core/recorder.js).
-import { startRecording, clipSize, isWeak, makeMark } from './recorder.js';
+import { startRecording, clipSize, isWeak, makeMark, khungQuay, taoLop } from './recorder.js';
 
 const AVC = ['avc1.640028', 'avc1.4D4028', 'avc1.42E028', 'avc1.640033', 'avc1.42E01F'];   // High / Main / Baseline 4.0, 5.1, 3.1
 const TAP = `class T extends AudioWorkletProcessor { process(i) { const c = i[0]; if (c && c.length) this.port.postMessage(c.map(x => x.slice())); return true; } }
@@ -37,7 +37,7 @@ export async function startBest(src, master, cfg) {
 }
 
 async function startCfr(src, master, cfg) {
-  const weak = isWeak(cfg), F = cfg.frame?.on ? cfg.frame : { top: 0, bottom: 1 }, fps = weak ? cfg.fps_weak || cfg.fps : cfg.fps;
+  const weak = isWeak(cfg), F = khungQuay(cfg), fps = weak ? cfg.fps_weak || cfg.fps : cfg.fps;
   const crop = () => { const y = Math.round(src.height * F.top); return [0, y, src.width, Math.max(2, Math.round(src.height * F.bottom) - y)]; };
   const [, , cw0, ch0] = crop(), size = clipSize(cw0, ch0, weak ? cfg.long.weak : cfg.long.strong);
   const vcfg = await pickVideo(size.w, size.h, fps, (weak ? cfg.kbps.weak : cfg.kbps.strong) * 1000);
@@ -58,12 +58,13 @@ async function startCfr(src, master, cfg) {
 
   // Tấm chép: cắt khung giữa, phóng số nguyên lần (điểm ảnh vuông) hoặc thu nhỏ có làm mịn, dán chữ góc
   const copy = document.createElement('canvas'); copy.width = size.w; copy.height = size.h;
-  const ctx = copy.getContext('2d'), mk = makeMark(size.w, size.h, cfg.mark);
+  const ctx = copy.getContext('2d'), mk = makeMark(size.w, size.h, cfg.mark), lop = taoLop(cfg, size);
   ctx.imageSmoothingEnabled = !size.up; ctx.imageSmoothingQuality = 'high';
   const grab = () => {
     if (!src.width || !src.height) return;
     const [sx, sy, sw, sh] = crop();
     ctx.drawImage(src, sx, sy, sw, sh, 0, 0, size.w, size.h);
+    if (lop?.ok) ctx.drawImage(lop.canvas, 0, 0);
     ctx.drawImage(mk.img, 0, mk.y);
   };
 
@@ -107,7 +108,7 @@ async function startCfr(src, master, cfg) {
   grab(); raf = requestAnimationFrame(step);
 
   const cleanup = () => {
-    live = false; cancelAnimationFrame(raf);
+    live = false; cancelAnimationFrame(raf); lop?.stop();
     if (tap) { try { master.disconnect(tap); tap.disconnect(); sink.disconnect(); } catch { /* đã ngắt */ } tap.port.onmessage = null; }
   };
   return {

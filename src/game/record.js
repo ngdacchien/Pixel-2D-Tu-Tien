@@ -7,6 +7,7 @@ import { startBest } from '../core/recorder-cfr.js';   // nhịp đều (WebCode
 import { createRecordPanel } from '../ui/record-panel.js';
 import { giftReady, loggedIn } from './record-gift.js';
 import { every } from '../core/ticker.js';   // trang ẩn thì bỏ lượt
+import { soanSan } from '../core/lop-ui.js';   // chuẩn bị sẵn CSS cho lớp giao diện trong clip
 
 
 async function loadCfg() {
@@ -52,7 +53,7 @@ export async function createRecord(game, audio) {
     if (!pickType() && typeof VideoEncoder === 'undefined') { game.toast(T.unsupported, 3); return; }
     const canvas = document.getElementById('game');
     starting = true;
-    try { rec = await startBest(canvas, audio?.master || null, { ...cfg, frame: game.data.config.frame }); }   // chỉ quay khung giữa (src/ui/frame-dim.js)
+    try { rec = await startBest(canvas, audio?.master || null, { ...cfg, frame: game.data.config.frame }); }   // cfg.ui.on: cả màn + giao diện (src/core/lop-ui.js); tắt thì chỉ khung giữa (src/ui/frame-dim.js)
     catch { rec = null; game.toast(T.fail, 2.5); return; }
     finally { starting = false; }
     warned = false;
@@ -89,6 +90,7 @@ export async function createRecord(game, audio) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && rec) stop(T.hidden_stop); });
 
   paint();
+  if (cfg.ui?.on) setTimeout(() => (window.requestIdleCallback || setTimeout)(() => soanSan()), 8000);
   every(() => { if (!rec) paint(); }, 5000);   // đăng nhập xong, nhận quà xong thì đổi dấu trên nút
   return { start, stop, get recording() { return !!rec; } };
 }
