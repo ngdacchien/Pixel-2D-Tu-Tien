@@ -343,7 +343,7 @@ export function createGame(data, screen, input, ui, audio) {
     game.flashT -= dt;
     game.dark += (game.darkTarget - game.dark) * Math.min(1, dt * 2);
     if (game.trip) { updateTrip(game, dt); return; }
-    if (!game.save || (game.traveling && !game.tt)) return;   // pháp trận truyền tống (game.tt): traveling bật cho các hệ khác đứng chờ, thế giới vẫn chạy
+    if (!game.save || !game.player || (game.traveling && !game.tt)) return;   // pháp trận truyền tống (game.tt): traveling bật cho các hệ khác đứng chờ, thế giới vẫn chạy; chưa có nhân vật: đang chờ hỏi trận tông môn lúc vào game (vi-tri.js vaoTran, tới 3 giây), 24/11/2026 lỗi swingT của null ~180 người
     pilotDialog(game, dt);
     const keep = game.uiOpen && !game.dialog.open && (game.pilot || game.auto || game.tuCau);   // tự hành, tự đánh, tự câu chạy tiếp khi mở bảng (báo lỗi #6)
     const blocked = (game.dialog.open || game.uiOpen) && !keep;

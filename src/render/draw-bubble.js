@@ -16,7 +16,7 @@ export function drawBubbles(ctx, game) {
     const x = n.x - w / 2, y = top - h - 3.5 - (1 - Math.min(1, b.t * 5)) * 2;   // NPC chibi cao hơn
     ctx.globalAlpha = a * 0.92;
     ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.roundRect(x, y, w, h, 4); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, 4); else ctx.rect(x, y, w, h); ctx.fill(); ctx.stroke();   // Safari iOS dưới 16 không có roundRect: lỗi giữa save / restore làm lệch cả khung vẽ
     ctx.beginPath(); ctx.moveTo(n.x - 2.5, y + h - 0.5); ctx.lineTo(n.x, y + h + 3.5); ctx.lineTo(n.x + 2.5, y + h - 0.5); ctx.fill();
     ctx.beginPath(); ctx.moveTo(n.x - 2.5, y + h); ctx.lineTo(n.x, y + h + 3.5); ctx.lineTo(n.x + 2.5, y + h); ctx.stroke();
     ctx.fillStyle = INK; ctx.fillText(b.text, n.x, y + h / 2 + 0.5);
