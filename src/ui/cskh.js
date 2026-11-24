@@ -7,16 +7,32 @@
 // chủ dự án 24/11/2026 23:5x: "K dẫn sang zalo, cố gắng để đọc đc hết ý kiến của khách kể cả chưa đăng nhập"). Chữ ở data/community.json → cskh.
 // Chữ người chơi gõ chỉ gán textContent / value.
 import { shotScreen, fromFile, context } from './feedback-shot.js';
-import { goc } from '../core/build.js';
+import { goc, BUILD } from '../core/build.js';
+import { ready, translateData } from '../core/i18n.js';
 
 const net = () => import('../net/feedback.js');
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function nut(cls, text, fn) { const b = el('button', cls, text); b.type = 'button'; b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
 const gio = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }); };
 
+// Nút có từ màn tải (chủ dự án 25/11/2026 01:1x: "nút CSKH phải hiện trên mọi nút… kể cả đang load game mà load chưa xong vẫn hiện"):
+// src/ui/man-dau.js gọi createCskhSom() với một game tạm chỉ có data.community; vào game xong main.js gọi createCskh(game) thì chỉ
+// đổi sang game thật (bối cảnh gửi kèm, tiếng), không dựng nút thứ hai.
+export async function createCskhSom() {
+  try {
+    const r = await fetch(`data/community.json?v=${BUILD}`, { cache: 'no-cache' });
+    if (!r.ok) return;
+    const community = await r.json(); await ready;
+    if (!window.__cskh) createCskh({ data: translateData({ community }) });
+  } catch { /* mạng lỗi: vào game xong main.js dựng nút */ }
+}
+
 export function createCskh(game) {
+  if (window.__cskh) { window.__cskh(game); return; }
   const K = game.data.community?.cskh, F = game.data.community?.feedback;
   if (!K?.on || !F) return;
+  const H = { game };
+  window.__cskh = g => { H.game = g; g.openCskh = open; g.openGopY = () => open('moi'); };
   const T = K.text, G = K.groups;
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = goc('src/ui/cskh.css'); document.head.append(l);
 
@@ -110,14 +126,14 @@ export function createCskh(game) {
       if (mo.length < 10) { msg.textContent = st.msg = T.can_mo_ta; return; }
       if (!khach && !st.img) { msg.textContent = st.shooting ? T.chup : F.text.need_img; return; }
       st.busy = true; send.disabled = true; send.textContent = T.dang_gui; msg.textContent = '';
-      const tieu = `${g.label} · ${s.label}`.slice(0, 80), nc = { ...context(game), cskh: { c: g.id, p: s.id } };
+      const tieu = `${g.label} · ${s.label}`.slice(0, 80), nc = { ...context(H.game), cskh: { c: g.id, p: s.id } };
       const r = await net().then(m => khach
         ? m.sendKhach({ tai_khoan: (st.tk || '').trim(), lien_he: (st.lh || '').trim(), nhom: g.id, y: s.id, tieu_de: tieu, mo_ta: mo, ngu_canh: nc })
         : m.sendFeedback({ loai: g.de_xuat ? 'de_xuat' : 'loi', tieu_de: tieu, mo_ta: mo, anh: st.img.anh, anh_nho: st.img.anh_nho, ngu_canh: nc })).catch(() => ({ error: 'net' }));
       st.busy = false;
       if (r.error) { st.msg = F.text.errors[r.error] || T.loi[r.error] || F.text.errors.net; render(); return; }
       st.c = st.p = null; st.desc = ''; st.msg = ''; st.sent = true; st.rows = null; st.imgTay = false;
-      game.sfx?.('levelup');
+      H.game.sfx?.('levelup');
       render(); body.scrollTop = 0;
       root.style.visibility = 'hidden'; chup().finally(() => { root.style.visibility = ''; });   // ảnh cho lần gửi sau: chụp lại màn không có bảng
     });
@@ -144,14 +160,13 @@ export function createCskh(game) {
     }
   }
 
-  function close() { root.hidden = true; if (document.getElementById('menu')?.hidden !== false) game.uiOpen = false; }
+  function close() { root.hidden = true; if (document.getElementById('menu')?.hidden !== false) H.game.uiOpen = false; }
   async function open(tab) {
     if (tab) st.tab = tab;
     if (!st.imgTay && !st.busy) await Promise.race([chup(), new Promise(r => setTimeout(r, 1500))]);   // mỗi lần mở chụp lại màn đang thấy trước khi bảng che (ảnh tự chọn thì giữ; quá 1,5 giây thì mở luôn, ảnh tới sau)
-    root.hidden = false; game.uiOpen = true; st.login = null; render();
+    root.hidden = false; H.game.uiOpen = true; st.login = null; render();
   }
   x.onclick = e => { e.stopPropagation(); close(); };
   btn.onclick = e => { e.stopPropagation(); if (!root.hidden) close(); else open(); };
-  game.openCskh = open;
-  game.openGopY = () => open('moi');   // chỗ cũ (thông báo, thư trả lời góp ý) mở thẳng CSKH
+  window.__cskh(game);   // game.openCskh, game.openGopY (chỗ cũ: thông báo, thư trả lời góp ý) mở thẳng CSKH
 }

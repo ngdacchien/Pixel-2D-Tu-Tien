@@ -1,5 +1,5 @@
 // Ảnh và bối cảnh cho báo lỗi, đề xuất (src/ui/feedback-panel.js).
-// - shotScreen: chụp cả màn đang thấy trừ Hệ Thống và CSKH (src/ui/cskh.js); shotGame: chỉ khung game (dự phòng), thu nhỏ thành JPEG.
+// - shotScreen: chụp cả màn đang thấy trừ chính CSKH (src/ui/cskh.js); shotGame: chỉ khung game (dự phòng), thu nhỏ thành JPEG.
 // - fromFile: ảnh người chơi chọn trong máy, thu nhỏ cùng cách.
 // - context: bối cảnh máy tự gắn để dễ tìm lỗi (bản đồ, cảnh giới, vị trí, máy, lỗi JavaScript gần nhất). Không gửi bản lưu.
 import { recentErrors } from '../core/catch-errors.js';
@@ -28,7 +28,8 @@ export function shotGame(cfg) {
 // Chụp cả màn đang thấy (cảnh game và mọi bảng đang mở), trừ Hệ Thống (chủ dự án 11/11/2026 23:3x: "chụp cả màn đang thấy trừ bảng
 // hệ thống, vì lúc ấn vào góp ý thì mình vẫn đang ở trong bảng hệ thống"). Dựng lại trang thành ảnh bằng html2canvas (nạp lười từ
 // jsdelivr như thư viện máy chủ); khung viền vẽ bằng border-image có thể thiếu, chữ, hình, bảng vẫn đủ. Lỗi, quá 8 giây: chỉ chụp cảnh game.
-const SKIP = e => e.classList?.contains('ht-back') || e.classList?.contains('ht-tip') || e.id === 'ht-icon' || e.id === 'toast' || e.id === 'cskh' || e.id === 'btn-cskh';
+// 25/11/2026 chủ dự án: "chụp mọi thứ dưới nó": chỉ bỏ chính nút và bảng CSKH, giữ cả Hệ Thống, màn tải, thông báo.
+const SKIP = e => e.id === 'cskh' || e.id === 'btn-cskh';
 export async function shotScreen(cfg) {
   const W = innerWidth, H = innerHeight, k = Math.min(2, cfg.max / Math.max(W, H));
   const work = (async () => {

@@ -34,6 +34,7 @@ export function createCavePanel(game) {
     if (tab === 'vuon') { renderGarden(game, list, m => { last = m; game.sfx('pickup'); }, render); return; }
     // tab Lò đan (luyện đan ở Động phủ) bỏ 20/11/2026 14:5x: luyện ở Túi đồ → Luyện đan; đan đặc biệt ở Đan Dược Sư (src/game/npc-dan.js)
     for (const [id, name] of Object.entries(data.items.slots)) {
+      if (id === 'phap-bao') continue;   // pháp bảo hệ mới không rèn ở Lò rèn (CSKH #219 25/11/2026: ô này rèn ra pháp bảo kiểu cũ, không chỉ số, không hình)
       const b = el('button', id === slot ? 'on' : '', name);
       b.onclick = () => { slot = id; render(); };
       top.append(b);

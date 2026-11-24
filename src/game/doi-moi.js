@@ -16,6 +16,9 @@ export function doiMoi(game) {
   // Đồ hệ cũ hết chỗ dùng (chủ dự án 21/11/2026 01:3x: đổi ra Linh Thạch nửa giá): máy chủ đổi một lần và gửi Hòm thư (migration
   // 20261121013000_p2d_doi_do_cu.sql). Ở đây chỉ bỏ khỏi bản lưu trong máy, kẻo máy đang mở bản cũ lưu đè số cũ lên.
   for (const k of ['bi-kip-chieu', 'manh-phap-bao']) if (s.mats && k in s.mats) delete s.mats[k];
+  // Pháp bảo kiểu cũ rèn nhầm ở Lò rèn (CSKH #219, chủ dự án 25/11/2026: gỡ món, hoàn nguyên liệu Rèn tinh qua Hòm thư, máy chủ làm một lần).
+  // Ở đây chỉ bỏ khỏi túi trong máy, kẻo máy đang mở bản cũ lưu đè lại.
+  if (Array.isArray(s.bag)) s.bag = s.bag.filter(it => !(it && D.items.bases[it.base]?.slot === 'phap-bao' && !D.items.bases[it.base]?.dv));
   if (Array.isArray(s.denBu16) && s.denBu16.length) {
     const names = s.denBu16.map(id => D.pets.mounts[id]?.name).filter(Boolean).join(', ');
     setTimeout(() => game.toast(`Đền bù đồ cũ: nhận ${s.denBu16.length} thú cưỡi mới (${names}). Bấm nút Cưỡi để lên thú.`, 6), 2500);

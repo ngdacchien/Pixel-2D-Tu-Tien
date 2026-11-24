@@ -1,5 +1,6 @@
 /* CSKH (src/ui/cskh.js): nút cố định dưới dòng mùa (lúc chơi) / góc phải trên (màn đăng nhập), bảng dạng nhắn tin. */
-#btn-cskh { position: fixed; z-index: 60; right: calc(env(safe-area-inset-right) + 8px); top: calc(env(safe-area-inset-top) + 10px);
+#btn-cskh { position: fixed; z-index: 2147483600;   /* trên mọi thứ, kể cả màn tải, Tắt màn (2147483000): chủ dự án 25/11/2026 */
+  right: calc(env(safe-area-inset-right) + 8px); top: calc(env(safe-area-inset-top) + 10px);
   display: flex; align-items: center; gap: 5px; padding: 5px 10px 5px 7px; border-radius: 16px; cursor: pointer;
   background: linear-gradient(180deg, #ffd56a, #f09a2a); border: 2px solid #fff3c4; color: #4a1f04;
   font: 800 13px var(--f-body); letter-spacing: .03em; box-shadow: 0 2px 0 #8a4310, 0 0 10px rgba(255, 196, 80, .55); }
@@ -8,7 +9,7 @@
 /* lúc chơi: ngay dưới dòng mùa (#sky đặt ở hud-bang.css: top = --st + --tren-h + 6px) */
 html body.hud-bang:has(#menu[hidden]) #btn-cskh { top: calc(var(--st) + var(--tren-h) + 26px); right: calc(var(--sr) + 8px); }
 
-.panel.cskh { display: flex; flex-direction: column; z-index: 82;   /* trên biểu tượng, bong bóng Hệ Thống (79–80) */
+.panel.cskh { display: flex; flex-direction: column; z-index: 2147483640;   /* trên mọi bảng, màn tải (chủ dự án 25/11/2026) */
   height: min(78vh, 680px); max-height: none; }
 .panel.cskh[hidden] { display: none; }
 .cskh-tabs { display: flex; gap: 6px; padding: 4px 8px 6px; }
