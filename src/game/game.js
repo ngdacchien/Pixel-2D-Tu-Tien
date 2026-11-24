@@ -282,7 +282,7 @@ export function createGame(data, screen, input, ui, audio) {
     cleanOutfits(game); doiMoi(game);   // bộ thời trang đã gỡ (src/game/fashion.js); ngọc bội → pháp tượng, thú cưỡi cũ (src/game/doi-moi.js)
     applyWords(game);   // lời thoại theo nam / nữ
     if (game.save.element && !game.save.root) game.save.root = rollRoot(data); // bản lưu trước khi có phẩm linh căn
-    if (game.save.step > 0 && !Object.keys(game.save.techs).length) game.pendingTech = data.techniques.starter; // bản lưu trước khi có công pháp
+    if (game.save.step > 0 && !game.save.techs[data.techniques.starter]) game.pendingTech = data.techniques.starter; // thiếu công pháp khởi đầu (truyện Trấn Ma Kỷ 21/11 bỏ bước tặng; chủ dự án 25/11: tự nhận khi vào game)
     ensureDaily(game);
     if (!game.save.visited) { // bản lưu trước khi có bản đồ thế giới: đảo có cổng đã mở coi như đã tới
       const v = game.save.visited = { [cfg.start.map]: true };
