@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.pixel2dtutien.com/sitemap.xml
+Sitemap: https://auraloracultivation-dotcom.github.io/Pixel-2D-Tu-Tien/sitemap.xml
