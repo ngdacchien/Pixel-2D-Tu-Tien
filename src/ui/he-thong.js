@@ -1,7 +1,7 @@
 // Hệ Thống Tu Tiên (data/he-thong.json; chủ dự án 06/11/2026 16:15): bảng giữa màn hình kiểu bảng hệ thống của truyện xuyên không.
 // Lần đầu vào: chữ chào hiện dần từng dòng. Chạm ra ngoài bảng: bảng thu nhỏ, bay sang biểu tượng "Hệ" bên phải (cạnh nút pháp bảo);
 // chạm biểu tượng thì bảng phóng to lại từ đó. Mục: Nhiệm vụ / Triệu hồi / Tàng Thư (tra cứu mọi thứ trong data/, he-thong-tra.js) /
-// Hỏi đáp (data/faq.json, gộp cả Hỏi thêm: gõ là Hệ Thống tìm, không thấy thì gửi câu hỏi; he-thong-hoi.js) / Góp ý (báo lỗi, đề xuất: he-thong-gop.js).
+// Hỏi đáp (data/faq.json, gộp cả Hỏi thêm: gõ là Hệ Thống tìm, không thấy thì gửi câu hỏi; he-thong-hoi.js). Góp ý / báo lỗi chuyển sang nút CSKH từ 24/11/2026 (src/ui/cskh.js).
 // Tên chiêu, quái, đan… trong chữ thành nút bấm. Hệ Thống nổi trên mọi bảng (chủ dự án 11/11/2026 23:12, he-thong.css); đang mở mà
 // một bảng khác hiện lên (bấm Đi làm, mở Bí cảnh…) thì tự thu nhỏ cho bảng đó khỏi bị che.
 // Hệ thống tự lên tiếng (game/he-thong.js htTick): biểu tượng rung, hiện một dòng nhắc cạnh biểu tượng. Kiểu ở he-thong.css.
@@ -21,7 +21,6 @@ import { makeDraggable } from './he-thong-keo.js';
 import { addLock } from './he-thong-khoa.js';
 import { renderTra } from './he-thong-tra.js';
 import { renderHoi, hoiState } from './he-thong-hoi.js';
-import { renderGop, gopState, gopShot } from './he-thong-gop.js';
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
@@ -71,7 +70,6 @@ export function createHeThong(game) {
   const hoiSt = hoiState();   // Hỏi đáp: chữ đang gõ, nhóm đang mở, câu đã hỏi
   const traSt = { q: '', kind: '', cur: null, back: [] };   // Tàng Thư: chữ tìm, loại lọc, mục đang xem, đường quay lại
   const pick = id => { if (traSt.cur && traSt.cur !== id) traSt.back.push(traSt.cur); else if (!traSt.cur) traSt.back = []; traSt.cur = id; tab = 'tra'; render(); body.scrollTop = 0; };
-  const gopSt = gopState();   // Góp ý: loại, chữ đang gõ, ảnh, danh sách đã gửi
   let tab = 'task', open = false, typing = null, ht = { diem: 0, xong: [], ngay_xong: [] }, say = '';
   const H = C, fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
   async function loadHt() {
@@ -100,10 +98,9 @@ export function createHeThong(game) {
   function tabBar() {
     tabs.textContent = '';
     for (const [id, name] of Object.entries(C.tabs)) {
-      if ((id === 'gop' && !game.data.community?.feedback?.on)) continue;
       const b = el('button', `ht-tab${id === tab ? ' on' : ''}`, name); b.type = 'button';
       if (id === 'moc' && mocReady(game, ht)) b.classList.add('co');   // chấm đỏ: có mốc nhận được
-      b.onclick = () => { if (id === 'gop' && tab !== 'gop' && !gopSt.busy) gopShot(game, gopSt); tab = id; render(); body.scrollTop = 0; };
+      b.onclick = () => { tab = id; render(); body.scrollTop = 0; };
       tabs.append(b);
     }
   }
@@ -115,8 +112,6 @@ export function createHeThong(game) {
       renderGacha(game, body, ht, r => { ht = { ...ht, diem: r.diem }; });   // không vẽ lại: món vừa trúng nằm trên rương tới khi người chơi chạm
     } else if (tab === 'tra') {
       renderTra(game, body, traSt, () => { render(); body.scrollTop = 0; });
-    } else if (tab === 'gop') {
-      renderGop(game, body, gopSt, { render: () => { if (open && tab === 'gop') render(); }, minimize });
     } else {   // Hỏi đáp, gồm cả Hỏi thêm (he-thong-hoi.js)
       renderHoi(game, body, hoiSt, { pick });
     }
@@ -215,12 +210,6 @@ export function createHeThong(game) {
   makeDraggable(game, ic, tip, icFace, C.dao || {}, () => wander?.pos || userPos, p => { if (wander) wander.drop(); else userPos = p; });
   createGreeter(game);   // Hệ Thống ra đón ở màn đăng nhập (he-thong-chao.js)
   game.openHeThong = () => show();
-  game.openGopY = kind => {   // Báo lỗi / Đề xuất (hộp thư, thông báo, thư trả lời góp ý): mở thẳng mục Góp ý
-    if (kind && gopSt.kind !== kind) { gopSt.kind = kind; gopSt.msg = ''; }
-    if (!gopSt.busy) gopShot(game, gopSt);   // chụp khung game trước khi bảng che
-    tab = 'gop';
-    if (open) { render(); body.scrollTop = 0; } else show();
-  };
   // Bảng khác hiện lên khi Hệ Thống đang mở: thu nhỏ Hệ Thống (nó nổi trên cùng, không thu thì che mất bảng vừa mở)
   new MutationObserver(ms => {
     if (!open || typing) return;

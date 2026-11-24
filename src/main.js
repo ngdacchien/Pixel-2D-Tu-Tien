@@ -36,6 +36,7 @@ import { createRecord } from './game/record.js';
 import { createPortraits } from './ui/portrait.js';
 import { createZalo } from './ui/zalo.js';
 import { createFeedback } from './ui/feedback-panel.js';
+import { createCskh } from './ui/cskh.js';
 import { createInbox } from './ui/inbox-panel.js';
 import { createProfile } from './ui/profile-panel.js';
 import { createReferral } from './ui/referral-panel.js';
@@ -138,12 +139,13 @@ async function boot() {
   createRecord(game, audio).catch(() => {});   // nút quay clip cạnh nút tiếng (data/record.json); lỗi thì game vẫn chạy
   createPortraits(game).catch(() => {});   // chân dung NPC trên hộp thoại (data/portraits.json)
   createZalo(game);   // nút nhóm Zalo cạnh nút quay clip (data/community.json)
-  createFeedback(game);   // nút ẩn Báo lỗi, Đề xuất: mở Hệ Thống mục Góp ý (src/ui/he-thong-gop.js; data/community.json → feedback)
+  createFeedback(game);   // nút ẩn Báo lỗi, Đề xuất cho chỗ cũ bấm hộ: mở CSKH (src/ui/cskh.js)
   createProfile(game);   // chạm tên ở bảng xếp hạng: hồ sơ, nút So tài (data/duel.json)
   createReferral(game); startReferral(game);   // sự kiện giới thiệu nhận ngọc (data/referral.json)
   game.openFame = () => { game.closeAll?.(); game.rankKind?.('qtv'); game.openSocial?.('rank'); };   // bảng vinh danh góp ý cũ đã thay bằng Bảng quản trị viên (Xếp hạng)
   createDunResult(game);   // bảng kết quả bí cảnh: ô vuông đồ thu được, Tiếp tục / Càn quét / Thoát
   createHeThong(game);   // Hệ Thống Tu Tiên đi theo ký chủ (data/he-thong.json)
+  createCskh(game);   // nút CSKH (thay mục Góp ý của Hệ Thống, data/community.json → cskh); sau Hệ Thống để game.openGopY trỏ về CSKH
   createFaq(game);   // nút ! góc trên phải: bảng Câu hỏi thường gặp cho người mới (data/faq.json)
   createNotice(game); createNameNudge(game);   // nhắc người còn tên mặc định đặt tên; nút 📢 bảng thông báo, nút sự kiện trên bảng điều khiển (data/notice.json)
   startNetWatch(game); if (!game.data.daily?.off) startCheckinNudge(game); khWatch(game);   // khWatch: tinh cầu khai hoang (src/game/khai-hoang.js); game online: mất liên lạc máy chủ quá 10 giây thì đứng hình, quá 1 phút về màn đăng nhập (data/config.json → net_watch)
