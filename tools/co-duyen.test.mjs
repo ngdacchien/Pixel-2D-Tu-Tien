@@ -51,19 +51,22 @@ const g3 = mk(); g3.map = { ...map, hoi: [] }; g3.save.coDuyen = { ngay: 'x', n:
 let dat = 0; for (let s = 0; s < 300; s++) { const a = plan(g3, s, 'qua'); if (a) { dat++; assert.equal(a.cay, false); } }
 assert.ok(dat > 60, 'bản đồ không có cây: trái rụng dưới đất');
 
-// hái: lại gần thì vào túi, đủ trần ngày thì thôi, không hái lại món đã hái
+// hái: lại gần thì vào túi, đủ trần ngày thì thôi, không hái lại món đã hái; sang ngày mới (giờ Việt Nam) thì hái tiếp được.
+// Hạt cố định, đồng hồ giả bắt đầu 00:01 giờ Việt Nam: bài thử ra cùng một kết quả mọi lần chạy (bản đầu để hạt ngẫu nhiên và đồng hồ
+// giả bắt đầu 15:00, hạt xui thì vòng lặp chạy qua nửa đêm, sổ ngày đặt lại, đếm ra 7–12 trái: trượt ngẫu nhiên cỡ 1/20 lần, 25/11/2026).
 const h = mk(), slot = CD.slot_s * 1000, thuc = Date.now;
-let gio = 1.8e12; Date.now = () => gio;
-let hai = 0, du = 0;
-for (let i = 0; i < 400 && du < 2; i++) {
-  gio += slot;   // sang khung mới
-  for (let k = 0; k < 3; k++) { gio += slot * 0.2; cdTick(h, 1); for (const q of h.coDuyen) if (q.loai === 'qua') { h.player.x = q.x; h.player.y = q.y + 10; } cdTick(h, 1); }
-  if ((h.save.mats['chu-qua'] || 0) > hai) hai = h.save.mats['chu-qua'];
-  if (toasts.some(t => String(t).includes('cạn'))) du++;
-}
+h.save.coDuyen = { ngay: 'x', n: {}, keys: [], hat: 'dddd' };
+const NUA_DEM = Date.UTC(2027, 0, 14, 17, 0, 0);   // 00:00 ngày 15/01/2027 giờ Việt Nam
+let gio = NUA_DEM + 60000; Date.now = () => gio;
+const buoc = () => { gio += slot * 0.2; cdTick(h, 1); for (const q of h.coDuyen) if (q.loai === 'qua') { h.player.x = q.x; h.player.y = q.y + 10; } cdTick(h, 1); };
+let du = 0;
+while (gio < NUA_DEM + 23.5 * 3600e3) { buoc(); if (toasts.some(t => String(t).includes('cạn'))) du++; }   // trọn một ngày, 5 nhịp mỗi khung
+const hai = h.save.mats['chu-qua'] || 0;
 assert.equal(hai, CD.mon.qua.ngay, `một ngày hái tối đa ${CD.mon.qua.ngay} Chu Quả, đã hái ${hai}`);
 assert.ok(du > 0, 'đủ trần thì báo cơ duyên đã cạn');
 const keys = [...h.save.coDuyen.keys]; assert.equal(new Set(keys).size, keys.length, 'một món không ghi hai lần');
+while (gio < NUA_DEM + 47.5 * 3600e3) buoc();   // ngày hôm sau: sổ ngày đặt lại, hái thêm đúng một ngày nữa
+assert.equal(h.save.mats['chu-qua'], CD.mon.qua.ngay * 2, `sang ngày mới hái tiếp được ${CD.mon.qua.ngay} Chu Quả nữa, tổng đang là ${h.save.mats['chu-qua']}`);
 Date.now = thuc;
 
 // --- Tọa Vong Đan
