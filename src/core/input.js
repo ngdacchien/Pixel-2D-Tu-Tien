@@ -1,4 +1,5 @@
 // Điều khiển: cần gạt ảo (nửa trái), nút bấm (DOM, data-act), bàn phím, chạm để xem tên.
+import { chongPhong } from './chong-phong.js';
 const KEYMAP = {
   KeyJ: 'atk', Space: 'atk', KeyK: 's0', KeyL: 's1', KeyI: 's2', KeyE: 'act', Enter: 'act', ShiftLeft: 'dash', KeyU: 'dash', KeyO: 'art', KeyR: 'ride',
 };
@@ -11,6 +12,7 @@ const AIM_DEAD = 14; // px kéo tối thiểu để tính là tự ngắm
 
 export function createInput(canvas) {
   const inp = { joy: null, taps: [], keys: new Set(), held: new Set(), pressed: new Set() };
+  chongPhong(canvas);   // iPhone chạm đôi nút Đánh thì trình duyệt phóng trang (CSKH #233)
 
   // Cần gạt kẹt chạy một hướng (chủ dự án báo 28/10): khi điện thoại làm rơi sự kiện nhấc tay (bảng, hộp thoại hiện lên dưới ngón,
   // vuốt ra mép màn, đa chạm), cần gạt cũ còn treo và chặn luôn lần chạm mới. Nên: nhấc tay ở đâu cũng nhận (window), mất giữ con trỏ

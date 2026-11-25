@@ -40,6 +40,16 @@ export function donHet() {
   boNhap();
 }
 if (typeof window !== 'undefined') window.addEventListener('pagehide', donHet);
+// CSKH #235 (25/11/2026, Android Chrome, bật Tiết kiệm pin rồi treo máy: một vùng nền đen hẳn, bản đồ nhỏ đen hết): màn tắt / chuyển
+// ứng dụng thì Chrome trên điện thoại có thể bỏ bộ nhớ GPU của canvas vẽ sẵn (mảng nền, bản đồ nhỏ, bản đổi màu); quay lại thì các tấm
+// đó trống hoặc đen mà game vẫn dùng. Nên trang ẩn từ VE_LAI_S giây trở lên, lúc hiện lại dọn hết kho để mọi tấm vẽ lại từ đầu.
+const VE_LAI_S = 1.5;
+let anLuc = 0;
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { anLuc = performance.now(); return; }
+  if (anLuc && performance.now() - anLuc >= VE_LAI_S * 1000) donHet();
+  anLuc = 0;
+});
 
 // Một canvas nháp dùng lại (đọc điểm ảnh một hình), không tạo mới mỗi lần
 let nhap = null;

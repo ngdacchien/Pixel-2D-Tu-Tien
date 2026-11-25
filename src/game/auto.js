@@ -21,7 +21,7 @@ export function toggleAuto(game) {
   if (!game.auto && leoBac(game, 'danh')) return;   // chặng leo bậc đầu game: tự tay đánh
   if (!game.auto && !autoAllowed(game)) { game.toast('Không tự đánh được ở đây.', 1.4); return; }
   game.auto = !game.auto;
-  game.autoTgt = null; game.autoPath = null; game.unstuck = null;   // bật lại thì bỏ trạng thái cũ (bước ngang dở, đường cũ)
+  game.autoTgt = null; game.autoPath = null; game.autoHomePath = null; game.unstuck = null;   // bật lại thì bỏ trạng thái cũ (bước ngang dở, đường cũ)
   if (game.auto) { game.autoHome = { x: game.player.x, y: game.player.y }; game.autoBoss = nearBoss(game); }
   game.toast(game.auto ? (game.autoBoss ? 'Tự đánh: đánh boss trước, hết boss thì săn quái' : 'Tự đánh: săn quái quanh đây') : 'Tắt tự đánh', 1.2);
 }
@@ -70,11 +70,25 @@ export function autoStep(game, ax, dt = 0) {
   const cur = game.autoTgt;
   if ((!boss || danh) && ok(cur) && tgt !== cur && bd > dist(cur, p) * 0.5 && (!danh || cur.aggro)) tgt = cur;
   game.autoTgt = tgt;
-  const r = tgt ? pathStep(game, tgt, ax, dt) : { ax: !dun && Math.hypot(home.x - p.x, home.y - p.y) > 8 ? toward(p, home.x, home.y) : ax, atk: false };   // bí cảnh hết quái: đứng chờ
+  const r = tgt ? pathStep(game, tgt, ax, dt) : { ax: !dun && Math.hypot(home.x - p.x, home.y - p.y) > 8 ? homeStep(game, home, dt) : ax, atk: false };   // bí cảnh hết quái: đứng chờ
   // Chống kẹt (báo lỗi #102, #117): đuổi mãi sau nhà, cây, cột đá mà không nhích thì bỏ con này một lúc (skipUntil, tự hành cũng tránh),
   // khung sau chọn con khác hoặc đi về chỗ săn; trước đó bước ngang một chút cho thoát góc (unstuck.js)
   // boss thì không bỏ (đường vòng bossStep tự tìm lại), chỉ quái thường mới bỏ một lúc
-  return unstuck(game, r, dt, () => { if (tgt && tgt !== boss) { tgt.skipUntil = Date.now() + game.data.config.unstuck.skip * 1000; game.autoTgt = null; } else game.autoPath = null; });
+  // không có con nào để đánh mà về chỗ săn bị kẹt (CSKH #236): chỗ săn lấy luôn chỗ đang đứng, thôi đẩy vào cây
+  return unstuck(game, r, dt, () => { if (tgt && tgt !== boss) { tgt.skipUntil = Date.now() + game.data.config.unstuck.skip * 1000; game.autoTgt = null; } else if (!tgt) { game.autoHome = { x: p.x, y: p.y }; game.autoHomePath = null; } else game.autoPath = null; });
+}
+
+// Về chỗ săn (CSKH #236, 25/11/2026: tinh cầu tông môn, Tự đánh đứng im kẹt vào cây): hết quái trong tầm thì trước đây đi THẲNG về chỗ
+// săn, cây, đá chắn giữa đường là đẩy vào đó mãi. Nay đi theo đường tìm trên lưới ô như lúc đuổi quái, tìm lại mỗi giây; không có đường
+// thì lấy chỗ đang đứng làm chỗ săn.
+function homeStep(game, home, dt) {
+  const p = game.player, T = game.map.T;
+  const a = game.autoHomePath ??= { path: null, t: 0, key: '' }, key = `${game.map.id}:${Math.floor(home.x / T)},${Math.floor(home.y / T)}`;
+  if (a.key !== key || (a.t -= dt) <= 0) { a.key = key; a.t = 1; a.path = findPath(game, Math.floor(home.x / T), Math.floor(home.y / T)); }
+  const path = a.path;
+  if (!path) { game.autoHome = { x: p.x, y: p.y }; game.autoHomePath = null; return { x: 0, y: 0 }; }
+  while (path.length && Math.hypot(path[0].x - p.x, path[0].y - p.y) < 4) path.shift();
+  return path.length ? toward(p, path[0].x, path[0].y) : toward(p, home.x, home.y);
 }
 
 // Chưa tới tầm hoặc bị nhà, cây chắn thì đi theo đường tìm trên lưới ô (pilot.js findPath) tới ô sát mục tiêu, tìm lại mỗi giây;
