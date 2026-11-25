@@ -463,7 +463,7 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
 
 // Trang ẩn thì tắt tiếng (src/core/audio.js), treo máy không làm gì thì về màn đăng nhập (src/game/treo-may.js), bảng Công pháp hiện số thật
 // sau trần (src/game/cong-phap-that.js); chủ dự án 23/11/2026 12:43
-for (const t of ['am-thanh-an', 'treo-may', 'cong-phap-that', 'tran-chi-so', 'ho-so', 'luc-chien', 'truyen-tong', 'pvp-yeu', 'phong-hao', 'cau-ca']) {   // cau-ca: câu cá (24/11/2026)   // tran-chi-so: chữ "trần" của chỉ số % (23/11/2026 19:1x); truyen-tong: pháp trận truyền tống (23/11/2026 19:31); pvp-yeu: hạ người kém một đại cảnh giới không ai mất / được gì (23/11/2026 20:4x)   // phong-hao: phong hào trước tên theo hạng bảng Sức mạnh / Ma hóa (23/11/2026 22:47)
+for (const t of ['am-thanh-an', 'treo-may', 'cong-phap-that', 'tran-chi-so', 'ho-so', 'luc-chien', 'truyen-tong', 'pvp-yeu', 'phong-hao', 'cau-ca', 'kham-tot-nhat']) {   // cau-ca: câu cá (24/11/2026)   // tran-chi-so: chữ "trần" của chỉ số % (23/11/2026 19:1x); truyen-tong: pháp trận truyền tống (23/11/2026 19:31); pvp-yeu: hạ người kém một đại cảnh giới không ai mất / được gì (23/11/2026 20:4x)   // phong-hao: phong hào trước tên theo hạng bảng Sức mạnh / Ma hóa (23/11/2026 22:47)
   const r = spawnSync(process.execPath, [join('tools', `${t}.test.mjs`)], { encoding: 'utf8' });
   if (r.status !== 0) errors.push(`${t}: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }

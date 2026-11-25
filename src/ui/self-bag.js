@@ -142,7 +142,7 @@ export function renderStore(game, st, changed, refresh) {
     const b = btn('Khảm tốt nhất', 'sv-bbtn gold', async () => {   // nút có hình khảm (cuối hàm)
       b.disabled = true; b.textContent = data.items.ky_mon.busy;
       const r = await bestGems(game);
-      game.toast(r.n ? `Đã khảm ${r.n} lần: lực chiến +${r.gain.toLocaleString('vi-VN')}` : 'Ngọc đang khảm đã là tốt nhất.', 2.2);
+      game.toast(!r.n ? 'Ngọc đang khảm đã là tốt nhất.' : r.gain > 0 ? `Đã khảm ${r.n} lần: lực chiến +${r.gain.toLocaleString('vi-VN')}` : `Đã thay ${r.n} viên bằng ngọc cấp cao hơn (ngọc đã chạm trần chỉ số nên lực chiến không đổi).`, 2.2);
       if (r.n) game.sfx('levelup');
       changed();
     }, uiIco(data, 'ui.nv-kham', 'sv-bico'));
