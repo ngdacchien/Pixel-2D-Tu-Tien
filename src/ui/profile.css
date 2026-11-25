@@ -42,6 +42,7 @@ body .pf-panel.sv { z-index: 62; }
 .pf-msg { margin: 8px 4px; font-size: 10px; color: var(--ink-2); }
 .pf-info { display: flex; flex-direction: column; gap: 4px; padding: 1px 2px; }
 .pf-info .pf-line { font-size: 9px; font-weight: 700; color: var(--ink); }
+.pf-info .pf-line.pf-chua { font-weight: 600; color: var(--ink-2); }   /* huyết mạch / thể chất chưa thức tỉnh */
 .pf-flag { font-size: 8.5px; font-weight: 700; color: #ff8a8a; }
 .pf-hint { font-size: 7.5px; color: var(--ink-2); }
 .pf-info .pf-label { font: 700 8.5px var(--f-body); color: var(--gold); border-bottom: 1px solid rgba(160, 150, 210, .25); padding-bottom: 1px; margin-top: 2px; }

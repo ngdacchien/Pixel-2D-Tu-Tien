@@ -5851,5 +5851,9 @@
 "Thể chất trời sinh, một đời chỉ thức tỉnh một lần.": "A physique is heaven-born; it awakens only once in a lifetime.",
 "Đinh! Rễ của ký chủ đã cắm đủ sâu. Cây Thế Giới đang gọi tên huyết mạch của ký chủ. Đứng yên nào, bổn hệ thống chép lại.": "Ding! The Host's roots have gone deep enough. The World Tree is calling the name of the Host's bloodline. Stand still, this System is writing it down.",
 "Cây Thế Giới chưa gọi tên huyết mạch của bạn. Đột phá Trúc Cơ, Cây sẽ gọi tên.": "The World Tree has not called your bloodline yet. Break through to Foundation Establishment and the Tree will call it.",
-"Mỗi thể chất cộng vài chỉ số riêng, xem trong bảng. Phẩm càng cao cộng càng nhiều: Phàm phẩm thêm khoảng 3% lực chiến, Tiên phẩm khoảng 20%, hơn kém một chút tuỳ đồ đang mặc. Một đời chỉ thức tỉnh một lần, không quay lại được.": "Each physique adds a few stats of its own; see them in the panel. The higher the grade, the more it adds: Common Grade gives about 3% Power, Immortal Grade about 20%, a little more or less depending on your gear. It awakens only once in a lifetime and cannot be rerolled."
+"Mỗi thể chất cộng vài chỉ số riêng, xem trong bảng. Phẩm càng cao cộng càng nhiều: Phàm phẩm thêm khoảng 3% lực chiến, Tiên phẩm khoảng 20%, hơn kém một chút tuỳ đồ đang mặc. Một đời chỉ thức tỉnh một lần, không quay lại được.": "Each physique adds a few stats of its own; see them in the panel. The higher the grade, the more it adds: Common Grade gives about 3% Power, Immortal Grade about 20%, a little more or less depending on your gear. It awakens only once in a lifetime and cannot be rerolled.",
+"Huyết mạch: {name}": "Bloodline: {name}",
+"Huyết mạch: chưa thức tỉnh": "Bloodline: not awakened",
+"Thể chất: {name} · {pham}": "Physique: {name} · {pham}",
+"Thể chất: chưa thức tỉnh": "Physique: not awakened"
 }

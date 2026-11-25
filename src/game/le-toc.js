@@ -2,10 +2,12 @@
 // Từ 25/11/2026 (chủ dự án: "huyết mạch thì trúc cơ là thức tỉnh"): chỉ mở khi đã đạt Trúc Cơ (tocMo). Ai tới Trúc Cơ mà chưa có huyết mạch: lúc màn hình
 // đang yên (không thoại, không bảng, không đang đánh) Hệ Thống báo và lễ tự mở, đúng một lần. Lệnh truyện { le_toc: 'truong-thon' } sau lễ linh căn ở
 // Thanh Khê (data/story.json) còn đó nhưng người mới đang Luyện Khí đi qua không làm lễ. Ai đã có huyết mạch từ trước thì giữ nguyên.
+// Lễ tự mở (createLeToc) chỉ khi người chơi vừa chạm màn trong le.co_mat_s giây (src/game/co-mat.js): đang treo máy thì chờ họ quay lại.
 // Kết quả quay ghi vào save.tiem rồi mới mở màn lễ (src/ui/le-toc.js): thoát game giữa lễ cũng không quay lại được lượt khác.
 // Có tài khoản: máy chủ quay và giữ kết quả (src/net/tiem-nang.js, migration 20261122030000_p2d_tiem_ky_nang.sql). Chơi thử không tài khoản, hoặc máy chủ chưa trả
 // lời: quay tại máy; lúc lưu máy chủ quyết lại theo bảng của nó (cloud-guard.js nhận phần sửa).
 import { TN, tnOn, quay } from './tiem-nang.js';
+import { startCoMat, coMat } from './co-mat.js';
 
 // Đã tới cảnh giới Cây gọi tên huyết mạch chưa (data/tiem-nang.json → le.mo, 1 = Trúc Cơ; chủ dự án 25/11/2026 12:55 "huyết mạch thì trúc cơ là thức tỉnh")
 export const tocMo = game => Math.max(game.save?.realm | 0, game.save?.tiem?.max | 0) >= (TN(game.data).le.mo ?? 0);
@@ -35,11 +37,12 @@ export async function leToc(game, ai = 'he-thong') {
 
 export function createLeToc(game) {
   let yen = 0;
+  startCoMat(game);
   game.quayTocMayChu ??= async () => (game.cloud ? (await import('../net/tiem-nang.js')).quayToc() : null);
   setInterval(() => {
     const s = game.save;
     if (!tnOn(game.data) || !s?.element || s.tiem?.toc || game.leDang || !tocMo(game)) { yen = 0; return; }
-    const ban = !(game.manLang?.() ?? true) || game.story?.busy || game.trib?.active || game.duel || game.ghost || game.uiOpen || game.mobs?.some(m => m.aggro && m.hp > 0);
+    const ban = !coMat(game, T(game).le.co_mat_s) || !(game.manLang?.() ?? true) || game.story?.busy || game.trib?.active || game.duel || game.ghost || game.uiOpen || game.mobs?.some(m => m.aggro && m.hp > 0);
     if (ban) { yen = 0; return; }
     if (++yen >= (T(game).le.yen_s ?? 4)) { yen = 0; leToc(game, 'he-thong'); }   // yên đủ lâu mới mở: không chen vào trận đánh hay cảnh truyện
   }, 1000);

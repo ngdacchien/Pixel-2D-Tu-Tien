@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { TC, tcOn, theCua, theMo, quayThe, thePct, phamThe } from '../src/game/the-chat.js';
 import { tocMo } from '../src/game/le-toc.js';
-import { leThe } from '../src/game/le-the.js';
+import { leThe, createLeThe } from '../src/game/le-the.js';
+import { coMat } from '../src/game/co-mat.js';
 import { powerOf, sumStats, stdList } from '../src/game/he-chien.js';
 import { can, lucThem } from './the-chat-can.mjs';
 
@@ -105,5 +106,36 @@ assert.deepEqual(thePct({ theChat: 'thai-so' }, { ...data, 'the-chat': { ...C, o
   assert.equal(await leThe(g), true); assert.equal(g.save.theChat, 'pham-thai', 'có tài khoản: theEp không có tác dụng, máy chủ quyết');
   g = dung(); g.save.realm = 1; assert.equal(await leThe(g), false, 'Trúc Cơ chưa được làm lễ thể chất'); assert.equal(g.save.theChat, undefined);
   g = dung(); delete g.save.element; assert.equal(await leThe(g), false, 'chưa có linh căn thì chưa làm lễ');
+
+  // Lễ tự mở (createLeThe) chỉ khi người chơi vừa chạm màn trong le.co_mat_s giây (src/game/co-mat.js). 25/11/2026 16:44 bản đầu không có luật
+  // này: người đang treo Tự đánh được trang tự tải lại, lễ mở lúc không ai ngồi đó, câu thoại đứng mãi làm Tự đánh đứng theo.
+  assert.ok(C.le.co_mat_s >= C.le.yen_s + 5 && C.le.co_mat_s <= 60, 'co_mat_s: đủ cho một cú chạm rồi yên yen_s giây, nhưng không dài tới mức người vừa bỏ đi vẫn tính là có mặt');
+  assert.ok(read('tiem-nang').le.co_mat_s > 0, 'lễ huyết mạch cũng chờ người chơi có mặt');
+  assert.equal(coMat({}, 15), false, 'chưa chạm lần nào: không có mặt'); assert.equal(coMat({ chamLuc: Date.now() - 14000 }, 15), true); assert.equal(coMat({ chamLuc: Date.now() - 16000 }, 15), false);
+  assert.equal(coMat({}, 0), true, 'co_mat_s = 0: không xét'); assert.equal(coMat({}, undefined), true);
+  const nhip = g2 => { const goc = globalThis.setInterval; let f; globalThis.setInterval = fn => { f = fn; return 0; }; try { createLeThe(g2); } finally { globalThis.setInterval = goc; } return f; };
+  const lang = () => new Promise(r => setTimeout(r, 5));
+  g = dung({ theEp: 'kiem-cot' }); g.save.tiem = { toc: 'nhan' };
+  let tick = nhip(g);
+  for (let i = 0; i < C.le.yen_s + 6; i++) tick();
+  await lang(); assert.deepEqual(g.nk, [], 'treo máy (chưa chạm lần nào): màn yên bao lâu lễ cũng không mở'); assert.equal(g.save.theChat, undefined);
+  g.chamLuc = Date.now() - (C.le.co_mat_s + 2) * 1000;
+  for (let i = 0; i < C.le.yen_s + 6; i++) tick();
+  await lang(); assert.deepEqual(g.nk, [], 'chạm lần cuối đã quá co_mat_s giây: vẫn chờ'); assert.equal(g.save.theChat, undefined);
+  g.chamLuc = Date.now();
+  for (let i = 0; i < C.le.yen_s - 1; i++) tick();
+  await lang(); assert.equal(g.save.theChat, undefined, 'vừa chạm nhưng màn chưa yên đủ yen_s giây: chưa mở');
+  tick(); await lang(); assert.equal(g.save.theChat, 'kiem-cot', 'vừa chạm, màn yên đủ yen_s giây: lễ mở');
+  g = dung({ theEp: 'kiem-cot', chamLuc: Date.now(), mobs: [{ aggro: true, hp: 5 }] }); g.save.tiem = { toc: 'nhan' }; tick = nhip(g);
+  for (let i = 0; i < C.le.yen_s + 6; i++) tick();
+  await lang(); assert.equal(g.save.theChat, undefined, 'có mặt nhưng quái đang đuổi: không chen vào trận đánh');
+}
+// Hồ sơ đạo hữu (src/ui/profile-side.js; chủ dự án 25/11/2026 23:50 "hiển thị cả linh căn thể phách và huyết mạch"): đủ chữ cho dòng Huyết mạch, Thể chất
+// (đã / chưa thức tỉnh), có bản dịch. Mã thể chất, tộc của người được xem do game/profile.js lọc (tools/ho-so.test.mjs).
+{
+  const P = read('duel').profile, src = readFileSync(new URL('../src/ui/profile-side.js', import.meta.url), 'utf8');
+  assert.ok(P.toc.includes('{name}') && P.the.includes('{name}') && P.the.includes('{pham}') && P.toc_none && P.the_none, 'data/duel.json → profile: toc, toc_none, the, the_none');
+  for (const k of ['T.toc,', 'T.toc_none', 'T.the,', 'T.the_none', 'theCua(s, data)', 'phamThe(data, t)']) assert.ok(src.includes(k), `profile-side.js dùng ${k}`);
+  for (const ng of ['en', 'zh-Hant']) { const d = JSON.parse(readFileSync(new URL(`../data/i18n/${ng}.json`, import.meta.url), 'utf8')); for (const k of [P.toc, P.toc_none, P.the, P.the_none]) assert.ok(d[k], `thiếu bản dịch ${ng}: ${k}`); }
 }
 console.log(`✅ Thể chất: 24 thể chất, 6 phẩm; mạnh nhất hơn yếu nhất ${(lechMax * 100).toFixed(1)}%, hơn người chưa có ${(lechKhong * 100).toFixed(1)}% lực chiến`);

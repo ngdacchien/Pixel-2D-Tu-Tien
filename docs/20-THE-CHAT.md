@@ -12,7 +12,7 @@ Phần này nói thiết kế, số đang dùng, chỗ code, cách thử, việc
   làm từ từ." (Nguyên Anh trở lên: CHƯA có gì, chờ chủ dự án.)
 - Bảng chọn 12:5x: người Luyện Khí đã có huyết mạch **"Giữ nguyên"**; người đã ở Kim Đan trở lên **"Vào game là làm lễ"**; cách quay **"Một đời một lượt"** với tỉ lệ
   Phàm 40%, Linh 28%, Huyền 17%, Địa 9%, Thiên 4,5%, Tiên 1,5% và lực chiến thêm từ +3% (Phàm) tới +20% (Tiên).
-- Bảng chọn 14:3x (sau khi xem clip): đưa lên **"Áp, đẩy, gộp, đưa lên"**; cách cộng chỉ số **"Bảng % cố định"** (mỗi thể chất một bảng % cứng). Em đã thử cách
+- Bảng chọn khoảng 16:1x (sau khi xem clip; bản ghi đầu ghi nhầm 14:3x): đưa lên **"Áp, đẩy, gộp, đưa lên"**; cách cộng chỉ số **"Bảng % cố định"** (mỗi thể chất một bảng % cứng). Em đã thử cách
   khác (phẩm cho đúng mức lực chiến, % từng chỉ số dò theo đồ đang mặc để Tiên phẩm luôn đúng +20%) và hỏi; chủ dự án chọn bảng cố định, biết rằng người chơi thật
   sẽ lệch quanh mức của phẩm tuỳ đồ (mục 2). Không làm lại cách dò khi chưa hỏi.
 
@@ -21,6 +21,11 @@ Phần này nói thiết kế, số đang dùng, chỗ code, cách thử, việc
 - **Thức tỉnh ở Kim Đan** (`data/the-chat.json → mo` = 2, tính theo cảnh giới cao nhất từng đạt: ma bị diệt tụt cảnh giới vẫn giữ). Kết Đan xong, lúc màn hình yên đủ
   `le.yen_s` 4 giây (không thoại, không bảng, không độ kiếp, không quái đang đuổi) thì Hệ Thống báo và lễ tự mở. Người đã ở Kim Đan trở lên từ trước: vào game là
   làm lễ, y như vậy. Huyết mạch chưa thức tỉnh thì lễ huyết mạch đi trước.
+- **Lễ chờ người chơi có mặt** (sửa 25/11/2026 17:0x, `src/game/co-mat.js`): lễ chỉ tự mở khi vừa có một cú chạm / phím thật trong `le.co_mat_s` 15 giây.
+  Lễ mở bằng một câu thoại, mà hộp thoại mở thì cả game đứng chờ; bản đầu (16:44) mở lễ cả lúc không ai ngồi đó: người đang treo Tự đánh / đả toạ được
+  trang tự tải lại (bản mới) rồi tự vào game là đứng hình ở câu thoại tới khi quay lại (6 / 22 người đầu tiên). Tự vào lại game và các nút game tự bấm
+  hộ không tính là chạm (`isTrusted`). Lễ huyết mạch (`data/tiem-nang.json → le.co_mat_s`) theo cùng luật. Kết quả đã quay ở máy chủ thì giữ nguyên:
+  người chơi chạm màn là lễ chạy, ra đúng thể chất đó.
 - **Một đời một lượt.** Quay phẩm theo tỉ lệ, rồi một trong 4 thể chất của phẩm đó (đều nhau). Không có quay lại, không có vật phẩm đổi thể chất.
 - **Bản lưu chỉ giữ MÃ** (`save.theChat`). Chỉ số của thể chất lấy từ `data/the-chat.json → the.<mã>.chi_so`, cộng thẳng % vào chỉ số của luật chiến đấu, ngoài trần
   dòng, như Tiềm năng (`src/game/he-chien.js` playerStatsHC, `ext.the`). Sửa bản lưu không lấy được số nào.
@@ -104,6 +109,7 @@ Phần này nói thiết kế, số đang dùng, chỗ code, cách thử, việc
   chủ quay luôn (bản lưu chơi khách đem lên), chưa đủ thì gỡ. Khác thì đè lại và trả về máy khách (`p2d.sua` → `the`, `src/game/cloud-guard.js` nhận). Gửi mã khác mã
   máy chủ đang giữ, hoặc gửi mã khi chưa đủ cảnh giới: ghi nghi vấn `the_chat` (tối đa một dòng mỗi 10 phút).
 - `p2d_xem_nguoi` (Hồ sơ người chơi) trả thêm `theChat` để chỉ số trong Hồ sơ đúng như của họ.
+  Từ 25/11/2026 23:50 Hồ sơ đạo hữu còn hiện dòng "Huyết mạch: <tộc>" và "Thể chất: <tên> · <phẩm>" (`src/ui/profile-side.js`, chữ ở `data/duel.json → profile`).
 - Có tài khoản thì CHỈ máy chủ quay: máy khách gửi bản lưu lên trước (để máy chủ thấy cảnh giới mới) rồi gọi hàm; máy chủ chưa trả lời thì hoãn lễ `le.thu_lai_s` 60 giây
   rồi thử lại, không quay tạm tại máy (quay tạm rồi máy chủ đổi kết quả thì người chơi thấy lễ ra một thể chất mà nhận một thể chất khác). Chơi khách: quay tại máy.
 - **Lực chiến do máy chủ tính** (`supabase/functions/luc-chien`): thêm `the-chat` vào danh sách data, gói lại `game.js` (mã băm `79ca62417bc752a9`). Sau khi game lên phải đưa hàm lên lại Supabase;

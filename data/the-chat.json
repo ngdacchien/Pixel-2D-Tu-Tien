@@ -470,9 +470,10 @@
   }
  },
  "le": {
-  "_note": "Màn lễ thức tỉnh thể phách (src/ui/le-the.js): sáu bậc phẩm xếp thành tháp từ Phàm lên Tiên, đan hoả từ Kim Đan xông lên từng bậc (bac_s giây một bậc, bậc sau lâu hơn bậc trước grow lần), tới bậc của mình thì xung thêm xung lần rồi dừng; ấn thể chất nở ra, hiện tên, phẩm, lai lịch, từng dòng chỉ số (dong_s giây một dòng). Chạm lúc đang xông: chạy nhanh tới kết quả. tu_dong_s: đang Tự hành / Tự đánh thì tự nhận. yen_s: màn yên bấy nhiêu giây mới mở lễ. thu_lai_s: có tài khoản mà máy chủ chưa quay được thì hoãn lễ bấy nhiêu giây rồi thử lại (không quay tạm tại máy).",
+  "_note": "Màn lễ thức tỉnh thể phách (src/ui/le-the.js): sáu bậc phẩm xếp thành tháp từ Phàm lên Tiên, đan hoả từ Kim Đan xông lên từng bậc (bac_s giây một bậc, bậc sau lâu hơn bậc trước grow lần), tới bậc của mình thì xung thêm xung lần rồi dừng; ấn thể chất nở ra, hiện tên, phẩm, lai lịch, từng dòng chỉ số (dong_s giây một dòng). Chạm lúc đang xông: chạy nhanh tới kết quả. tu_dong_s: đang Tự hành / Tự đánh thì tự nhận. yen_s: màn yên bấy nhiêu giây mới mở lễ. thu_lai_s: có tài khoản mà máy chủ chưa quay được thì hoãn lễ bấy nhiêu giây rồi thử lại (không quay tạm tại máy). co_mat_s: lễ chỉ tự mở khi người chơi vừa chạm màn / bấm phím thật trong bấy nhiêu giây (src/game/co-mat.js): đang treo máy không ai ngồi đó thì chờ.",
   "yen_s": 4,
   "thu_lai_s": 60,
+  "co_mat_s": 15,
   "bac_s": 0.55,
   "grow": 1.22,
   "xung": 2,

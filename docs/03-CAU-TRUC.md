@@ -416,6 +416,11 @@ Luật công bằng: hai bên vào trận đầy máu, chiêu đã hồi; mọi 
 
 **Còn lại dưới bề mặt, CHƯA gỡ (đổi là đổi chỉ số người chơi, làm ở đợt xoá hẳn sau khi đo):** (1) `player.js basicMul`: đánh thường nhân 1 − 0,4 × min(1, số chiêu tấn công trong ô chiêu ẩn / 2); (2) `daovan.js matchInfo`: bộ Đạo Vận cộng tối đa 2 món theo chiêu hệ trong ô chiêu ẩn; (3) ô trang bị `phap-bao` cũ (pháp bảo kiểu cũ `kim-luan`, `tran-yeu-thap`, `hoa-hon-linh`, `dao-van-an`): ẩn khỏi lưới, đo 21/11 còn đúng 1 người đang mặc 1 món; (4) Mảnh Pháp Bảo (nguyên liệu luyện pháp bảo kiểu cũ, `data/gear.json → refine`) không còn chỗ dùng nhưng Luyện Khí Sư còn bán và còn rơi; (5) máy chủ: trigger `p2d_kiem_cap_chieu`, hàm `p2d_sach_cap`; (6) dữ liệu và code chiêu (`data/skills.json`, `src/game/skills.js`, `skill-level.js`, `duel-cast.js`, `src/ui/skills-panel.js` phần chiêu, `data/vfx.json → px`, tiếng `sk.*`).
 
+**Huyết mạch, thể chất trong Hồ sơ** (chủ dự án 25/11/2026 23:50: "hiển thị cả linh căn thể phách và huyết mạch"): khung phải (`src/ui/profile-side.js` infoSheet)
+dưới dòng "Linh căn · Binh khí" có thêm dòng "Huyết mạch: <tộc>" (màu tộc) và "Thể chất: <tên> · <phẩm>" (màu phẩm); chưa thức tỉnh thì chữ mờ "chưa thức
+tỉnh". Chữ ở `data/duel.json → profile` (`toc`, `toc_none`, `the`, `the_none`). Mã tộc, mã thể chất đi theo `p2d_xem_nguoi`, lọc ở `src/game/profile.js`
+cleanSave (mã lạ bị bỏ; `tools/ho-so.test.mjs`). Không đổi máy chủ.
+
 ## Điểm danh ngày, tuần, tháng, quý (`data/checkin.json`)
 
 Chủ dự án chốt 30/10/2026. Mỗi tài khoản đã có bản lưu điểm danh 1 lần mỗi ngày, theo giờ Việt Nam. Thẻ "Điểm danh" ở đầu tab Hằng ngày của bảng Việc (`src/ui/checkin-card.js`, lớp game `src/game/checkin.js`, gọi máy chủ `src/net/checkin.js`).
@@ -748,6 +753,9 @@ Thiết kế, số, chỗ code, bài thử ở `docs/19-SU-DO-CO-DUYEN.md`. Lu�
 
 Thiết kế, số, chỗ code, bài thử ở `docs/20-THE-CHAT.md`. Luật phải giữ khi sửa:
 
+- Lễ tự mở (thể chất `src/game/le-the.js`, huyết mạch `src/game/le-toc.js`) chỉ khi người chơi vừa chạm màn trong `le.co_mat_s` giây (`src/game/co-mat.js`,
+  sửa 25/11/2026 17:0x). Hộp thoại mở là cả vòng game đứng chờ, nên thứ gì TỰ mở bằng hộp thoại / bảng đều phải qua `coMat`: người đang treo Tự đánh,
+  đả toạ, hoặc vừa được trang tự tải lại rồi tự vào game thì không có ai chạm để đóng. Bỏ luật này là `tools/kiem/the-chat.thu.mjs` mục 3, 4 báo đỏ.
 - Bản lưu chỉ giữ MÃ thể chất (`save.theChat`); chỉ số lấy từ `data/the-chat.json → the.<mã>.chi_so`. Không thêm số nào của thể chất vào bản lưu.
 - `chi_so` do `node tools/the-chat-can.mjs --ghi` cân ra, không gõ tay. Đổi `huong`, `tran`, `pham.*.luc`, `do`, hay luật chiến đấu (`data/he-chien.json`, `stdList`,
   `powerOf`) thì chạy lại; `tools/the-chat.test.mjs` báo đỏ nếu data khác bản cân, nếu Tiên phẩm thêm quá 20% lực chiến trên tu sĩ chuẩn ở bất cứ cảnh giới nào, hoặc

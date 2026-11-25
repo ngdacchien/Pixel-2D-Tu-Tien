@@ -63,4 +63,13 @@ const la = cleanSave(data, { ...tra(save, true), tiem: { toc: 'khong-co', goc: {
 assert.equal(la.tiem, undefined, 'tộc lạ bị bỏ');
 const tran = cleanSave(data, { ...tra(save, true), tiem: { toc, goc: { [huong[0]]: -5 }, cong: { atk_pct: 999 } } });
 assert.ok(!tran.tiem.goc[huong[0]] && tran.tiem.cong.atk_pct <= data['tiem-nang'].diem.tran, 'điểm âm / quá trần bị kẹp');
+// Thể chất (25/11/2026): Hồ sơ giữ MÃ thể chất của người được xem (dòng "Thể chất" ở src/ui/profile-side.js và chỉ số đều lấy từ mã), mã lạ bị bỏ
+if (data['the-chat']?.on) {
+  const ma = Object.keys(data['the-chat'].the).at(-1);
+  const co = cleanSave(data, { ...tra(save, true), realm: 2, theChat: ma });
+  assert.equal(co.theChat, ma, 'mã thể chất có trong data thì giữ');
+  assert.ok(power(g, playerStats(co, data)) > power(g, playerStats(cleanSave(data, { ...tra(save, true), realm: 2 }), data)), 'có thể chất thì Hồ sơ mạnh hơn');
+  assert.equal(cleanSave(data, { ...tra(save, true), theChat: 'the-bia' }).theChat, undefined, 'mã thể chất lạ bị bỏ');
+  assert.equal(cleanSave(data, { ...tra(save, true), theChat: 7 }).theChat, undefined, 'mã không phải chữ bị bỏ');
+}
 console.log('ho-so: ok');

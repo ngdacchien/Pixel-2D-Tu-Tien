@@ -1,5 +1,6 @@
 // Khung phải của Hồ sơ đạo hữu (src/ui/profile-panel.js; chủ dự án 11/11/2026 21:04: bảng xếp hạng chưa dùng bảng trang bị mới).
-// Mặc định: linh căn, binh khí, nút So tài / Truyền âm / Kết bạn, công pháp. Chạm ô đồ hay ô thú trên thẻ nhân vật: tấm chi tiết
+// Mặc định: linh căn, binh khí, huyết mạch, thể chất (chủ dự án 25/11/2026 23:50: "hiển thị cả linh căn thể phách và huyết mạch"), nút So tài /
+// Truyền âm / Kết bạn, công pháp. Chạm ô đồ hay ô thú trên thẻ nhân vật: tấm chi tiết
 // chỉ xem (không nút rèn, mặc, gỡ ngọc), ✕ về mặc định. Chữ ở data/duel.json → profile. Dữ liệu người khác chỉ gán textContent.
 import { el, icon, mainStats, tierLine } from './bag-detail.js';
 import { spriteIcon } from './sprite-icon.js';
@@ -10,6 +11,8 @@ import { itemTier } from '../game/tiers.js';
 import { weaponId } from '../game/stats.js';
 import { petDef } from '../game/evolve.js';
 import { beastStats } from '../game/beast.js';
+import { TN, tnOn } from '../game/tiem-nang.js';
+import { tcOn, theCua, phamThe } from '../game/the-chat.js';
 
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 
@@ -84,6 +87,10 @@ export function infoSheet(game, prof, T, acts) {
   const line = el('div', 'pf-line', `${elm ? fill(T.element, { name: elm.name }) : T.element_none} · ${fill(T.weapon, { name: data.weapons[weaponId(s, data)].name })}`);
   if (elm) line.style.color = elm.color;
   box.append(line);
+  // Huyết mạch (tộc), thể chất (tên + phẩm): tên mang màu tộc / màu phẩm; chưa thức tỉnh thì chữ mờ. Mã đã lọc theo data ở game/profile.js cleanSave.
+  const dong = (chu, mau) => { const d = el('div', mau ? 'pf-line' : 'pf-line pf-chua', chu); if (mau) d.style.color = mau; return d; };
+  if (tnOn(data)) { const toc = TN(data).toc[s.tiem?.toc]; box.append(dong(toc ? fill(T.toc, { name: toc.ten }) : T.toc_none, toc?.mau)); }
+  if (tcOn(data)) { const t = theCua(s, data), p = t && phamThe(data, t); box.append(dong(t ? fill(T.the, { name: t.ten, pham: p.ten }) : T.the_none, t && p.mau)); }
   if (prof.co) box.append(el('div', 'pf-flag', '⚑ ' + T.flag));
   box.append(acts, el('div', 'pf-hint', T.tap));
   const tech = s.techSlots.map(id => [`${data.techniques.list[id].name} · ${fill(T.skill_lv, { lv: s.techs[id]?.lv || 0 })}`, data.techniques.list[id].color]);

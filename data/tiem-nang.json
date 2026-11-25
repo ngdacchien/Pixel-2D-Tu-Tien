@@ -177,10 +177,11 @@
   }
  },
  "le": {
-  "_note": "Màn lễ (src/ui/le-toc.js): quay_s giây các ấn tộc chạy vòng rồi chậm dần, dừng ở tộc quay được; dong_s giây giữa hai dòng chỉ số; tu_dong_s: đang Tự hành / Tự đánh thì tự nhận sau ngần này giây. Tiếng: sfx.*. mo: cảnh giới thấp nhất để Cây gọi tên huyết mạch (1 = Trúc Cơ, 25/11/2026).",
+  "_note": "Màn lễ (src/ui/le-toc.js): quay_s giây các ấn tộc chạy vòng rồi chậm dần, dừng ở tộc quay được; dong_s giây giữa hai dòng chỉ số; tu_dong_s: đang Tự hành / Tự đánh thì tự nhận sau ngần này giây. Tiếng: sfx.*. mo: cảnh giới thấp nhất để Cây gọi tên huyết mạch (1 = Trúc Cơ, 25/11/2026). co_mat_s: lễ chỉ tự mở khi người chơi vừa chạm màn / bấm phím thật trong bấy nhiêu giây (src/game/co-mat.js): đang treo máy thì chờ.",
   "quay_s": 3.2,
   "dong_s": 0.45,
   "tu_dong_s": 2.2,
+  "co_mat_s": 15,
   "mo": 1,
   "sfx": {
    "mo": "chuong",
