@@ -50,6 +50,8 @@ import { createHudAva } from './ui/hud-ava.js';
 import { createSideNav } from './ui/side-nav.js';
 import { createChatDock } from './ui/chat-dock.js';
 import { startDaoLu } from './game/daolu.js';
+import { startSuDo } from './game/su-do.js';
+import { createSuDoPanel } from './ui/su-do-panel.js';
 import { createQuestDock } from './ui/quest-dock.js';
 import { createSelfPanel } from './ui/self-panel.js';
 import { createRetreatPanel } from './ui/retreat-panel.js';
@@ -153,6 +155,7 @@ async function boot() {
   createInbox(game); startInbox(game);   // nút Hòm thư cạnh Menu, gom tin chợ, truyền âm, tông môn, thế giới (data/inbox.json)
   createSelfPanel(game); createRetreatPanel(game); createFriendsPanel(game); hookVisit(game);   // bạn bè, thăm nhà bạn   // bảng thưởng bế quan tích luỹ (Nhiệm vụ)   // chạm tên / cảnh giới: bảng nhân vật (nhóm D)
   startDaoLu(game);   // đạo lữ giữa hai người chơi: đọc trạng thái định kỳ, thưởng +5%
+  startSuDo(game); createSuDoPanel(game);   // sư đồ: chỉ điểm, hành lễ (src/game/su-do.js)
   createMangLeave(game);   // nút Rời đi vùng Thôn Thiên Mãng
   createDuelBtn(game);   // nút Rời đài lúc so tài
   createOtherMenu(game);   // chạm người chơi khác: Trò chuyện / Xem thông tin / Kết bạn

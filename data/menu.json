@@ -175,6 +175,11 @@
      "open": "friends"
     },
     {
+     "id": "su-do",
+     "label": "Sư đồ",
+     "open": "suDo"
+    },
+    {
      "id": "guild",
      "label": "Tông môn",
      "btn": "btn-guild"

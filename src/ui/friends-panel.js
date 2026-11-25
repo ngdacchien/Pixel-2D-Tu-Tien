@@ -5,6 +5,8 @@ import { friendList, addFriend, removeFriend, visitFriend } from '../game/friend
 import { realmLabel } from '../game/stats.js';
 import { loadDaoLu } from '../game/daolu.js';
 import { renderDaoLu, inviteBtn } from './daolu-section.js';
+import { loadSuDo } from '../game/su-do.js';
+import { suDoBtn } from './su-do-panel.js';
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -32,6 +34,7 @@ export function createFriendsPanel(game) {
     try { list = await friendList(); } catch (e) { body.replaceChildren(el('p', null, friendErr(e))); return; }
     let dl = null;
     try { dl = await loadDaoLu(game); } catch { dl = null; }   // máy chủ chưa có phần đạo lữ: ẩn phần này
+    await loadSuDo(game).catch(() => {});   // sư đồ: nút Bái sư / Thu đồ trên từng người bạn (src/ui/su-do-panel.js)
     body.replaceChildren(el('p', null, 'Kết bạn: chạm tên người chơi ở bảng xếp hạng hoặc kênh chat → Kết bạn. Chọn nhà bạn để vào thăm.'));
     renderDaoLu(game, body, dl, { say, rerender: render });   // đạo lữ (src/ui/daolu-section.js)
     if (note) say(note);
@@ -46,6 +49,7 @@ export function createFriendsPanel(game) {
         const btn = (t, fn, cls = 'act-btn') => { const b = el('button', cls, t); b.onclick = async () => { b.disabled = true; try { await fn(); } catch (e) { say(friendErr(e)); b.disabled = false; } }; acts.append(b); };
         if (tt === 'ban') btn('Thăm nhà', async () => { close(); await visitFriend(game, r.k, r.ten); }, 'act-btn primary');
         if (tt === 'ban') inviteBtn(game, dl, r, btn, render);
+        if (tt === 'ban') suDoBtn(game, r, btn, render);
         if (tt === 'moi_toi') btn('Đồng ý', async () => { await addFriend(r.k); render(`Đã kết bạn với ${r.ten}.`); }, 'act-btn primary');
         if (!(tt === 'ban' && dl?.dao_lu?.k === r.k)) btn(tt === 'ban' ? 'Huỷ bạn' : tt === 'moi_toi' ? 'Từ chối' : 'Rút lời mời', async () => { await removeFriend(r.k); render(); });
         if (game.openProfile) btn('Hồ sơ', async () => { close(); game.openProfile(r.k, r.ten); });

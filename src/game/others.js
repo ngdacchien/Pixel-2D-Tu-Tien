@@ -66,7 +66,7 @@ export function createOthers(game) {
         const o = list.get(e.id) || soi({ id: e.id, x: null, y: null, tx: 0, ty: 0, spd: 0, face: { x: 0, y: 1 }, walkT: 0, moving: false, r: 5, atkN: 0 });
         o.def = { name: cleanText(game, e.name) };
         apHoSo(game, o, e);   // mọi trường trong bảng (hệ, hình dáng, thời trang, thú cưỡi, pháp tượng, vũ khí, kẻ đi theo, trạng thái…)
-        o.riding = !!(o.mount && game.data.pets.mounts[o.mount]); o.flying = o.st === 'bay'; o.meditating = o.st === 'toa'; o.fishing = o.st === 'cau';   // trạng thái theo hồ sơ họ báo (vẽ: render/draw-nguoi.js)
+        o.riding = !!(o.mount && game.data.pets.mounts[o.mount]); o.flying = o.st === 'bay'; o.meditating = o.st === 'toa' || o.st === 'tv'; o.toaVong = o.st === 'tv'; o.fishing = o.st === 'cau';   // trạng thái theo hồ sơ họ báo (vẽ: render/draw-nguoi.js)
         list.set(e.id, o);
       }
       for (const id of [...list.keys()]) if (!seen.has(id)) list.delete(id);

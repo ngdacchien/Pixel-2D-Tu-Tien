@@ -5,6 +5,7 @@ import { dailyEvent } from './daily.js';
 import { ARMORY_NPC, talkArmory } from './armory.js';
 import { harvestAll, gotText } from './garden.js';
 import { medBlocked, medPct } from './da-toa.js';
+import { toaVongCon, toaVongChu } from './toa-vong.js';
 import { pickMode } from './dun-mode.js';
 import { waterDir, fishAct, fishLabel } from './fishing.js';
 import { talkLaoNgu } from './cau-npc.js';
@@ -125,7 +126,7 @@ export function updateInteract(game) {
     patPet(game);
   } else if (med) {
     p.meditating = !p.meditating;
-    if (p.meditating) game.toast(cfg.meditate.texts.sit.replace('{pct}', medPct(game)), 1.8);
+    if (p.meditating) game.toast(toaVongCon(game) > 0 ? toaVongChu(game) : cfg.meditate.texts.sit.replace('{pct}', medPct(game)), toaVongCon(game) > 0 ? 3 : 1.8);
   }
 }
 

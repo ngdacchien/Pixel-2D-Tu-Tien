@@ -34,6 +34,7 @@ import { drawUltFx } from './draw-ult.js';
 import { drawMobSprite, drawRivalSprite, drawCorpse, corpseLife } from './draw-mob-sprite.js';
 import { drawMobBar, rankOf } from './draw-mob-bar.js';
 import { drawLoot, drawQuestPickups } from './draw-loot.js';
+import { drawCoDuyen, drawToaVong } from './draw-co-duyen.js';
 import { drawCoThu, drawCoThuTren } from './draw-co-thu.js';
 import { ring, disc } from './pixel-shapes.js';
 import { drawFlyWeapon } from './draw-flyweapon.js'; import { theoEnts } from '../game/others-theo.js';
@@ -252,6 +253,7 @@ export function drawWorld(game, screen, t) {
   drawStoryFx(ctx, game);   // dàn cảnh truyện: bàn tay ma khí (draw-story-fx.js)
   drawDowns(ctx, game);   // lượt gục: khung ngã nhạt dần, hồn bay lên (draw-act-fx.js)
   drawLoot(ctx, game, t);   // đồ rơi: viên ngọc thoi pixel theo màu độ hiếm
+  drawCoDuyen(ctx, game, t); drawToaVong(ctx, game, t);   // cơ duyên trên cây / mặt đất, linh khí xoáy vào người tọa vong (draw-co-duyen.js)
   drawCoThuTren(ctx, game, t);   // ma khí bốc lên, nổ bung khi tan một điểm ma dưới Cổ Thụ (draw-co-thu.js)
   drawBullets(ctx, game, t);
   drawStrikeFalls(ctx, game);

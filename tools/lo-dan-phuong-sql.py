@@ -16,6 +16,12 @@ cfg['dan'] = {k: {'r': p['recipe'], 'm': p.get('make', 1), 'p': p.get('pham', 0)
 cfg['phuong'] = {k: L['phuong'][k] for k in ('gia', 'them', 'per_set')}
 CFG = json.dumps(cfg, ensure_ascii=False, separators=(',', ':'))
 
+# python3 tools/lo-dan-phuong-sql.py cfg: chỉ in hàm p2d_lo_cfg (đổi tỉ lệ, thêm đan: migration mới chỉ cần thay hàm này)
+import sys
+if len(sys.argv) > 1 and sys.argv[1] == 'cfg':
+    print("create or replace function public.p2d_lo_cfg() returns jsonb language sql immutable set search_path = '' as $$\n  select '" + CFG.replace("'", "''") + "'::jsonb;\n$$;\nrevoke all on function public.p2d_lo_cfg() from public, anon, authenticated;")
+    sys.exit()
+
 print(f"""-- Đan phương và chọn đan (chủ dự án 23/11/2026). SINH BẰNG tools/lo-dan-phuong-sql.py từ data/cave.json, không sửa tay.
 -- Cột lo_biet: đan từng luyện thành (máy chủ ghi khi thành); lo_phuong: đan phương đã mua. Đan đã biết = lo_biet ∪ lo_phuong ∪ các đan có
 -- khoá trong data.pills (đang / từng có trong túi), chỉ tính đan có đan phương trong cấu hình. Bản lưu có data.lo.biet, data.lo.phuong chỉ để

@@ -51804,6 +51804,42 @@
    ],
    "note": "Bách Luyện Tinh 24/11/2026: bảy lát quạt từ hình bảy tinh cầu farm (tools/art/tv_bach_luyen.py), 8 khung/giây"
   },
+  "ui.vk-chu-qua": {
+   "file": "assets/art/ui-vk-chu-qua.png",
+   "v": "bfd7c2f1",
+   "w": 331,
+   "h": 301,
+   "frames": 1,
+   "anchor": [
+    165,
+    150
+   ],
+   "note": "nguyên liệu cơ duyên Chu Quả (đổi sắc từ ui.vk-hong-qua), tools/art/co_duyen_icon.py"
+  },
+  "ui.vk-that-diep-linh-chi": {
+   "file": "assets/art/ui-vk-that-diep-linh-chi.png",
+   "v": "511d3e0d",
+   "w": 352,
+   "h": 352,
+   "frames": 1,
+   "anchor": [
+    176,
+    176
+   ],
+   "note": "nguyên liệu cơ duyên Thất Diệp Linh Chi (đổi sắc từ ui.vk-hoa-linh-chi), tools/art/co_duyen_icon.py"
+  },
+  "ui.vk-toa-vong-dan": {
+   "file": "assets/art/ui-vk-toa-vong-dan.png",
+   "v": "0a0f413c",
+   "w": 343,
+   "h": 343,
+   "frames": 1,
+   "anchor": [
+    171,
+    171
+   ],
+   "note": "Tọa Vong Đan (đổi sắc từ ui.vk-tu-van-dan), tools/art/co_duyen_icon.py"
+  },
   "ui.vk-thiet-gioi": {
    "file": "assets/art/ui-vk-thiet-gioi.png",
    "v": "a7cc1277",

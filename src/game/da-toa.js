@@ -8,7 +8,8 @@ import { nightMul } from './daynight.js';
 import { rainMul } from './weather.js';
 import { songTuMul } from './affinity.js';
 import { homeMul, teaMul } from './home.js';
-import { coChanQi } from './co-thu.js';   // ma sám hối dưới Cổ Thụ: linh khí chảy lên cây, không tự sinh (23/11/2026)
+import { coChanQi } from './co-thu.js';
+import { toaVongCon, toaVongRate } from './toa-vong.js';   // Tọa Vong Đan: còn dược lực thì đả tọa nhanh bằng k lần chém quái (25/11/2026)   // ma sám hối dưới Cổ Thụ: linh khí chảy lên cây, không tự sinh (23/11/2026)
 
 const C = game => game.data.config.meditate;
 
@@ -43,6 +44,7 @@ export function medCap(game) {
 // Linh khí đả tọa mỗi giây ở chỗ đang ngồi: trần × hệ số vòng × các thứ cộng thêm, không vượt trần
 export function medPerSec(game) {
   if (coChanQi(game)) return 0;
+  if (toaVongCon(game) > 0) return toaVongRate(game);
   const cap = medCap(game);
   const bonus = nightMul(game) * rainMul(game) * songTuMul(game) * homeMul(game) * teaMul(game);
   return Math.min(cap, cap * medRingMul(game) * bonus);

@@ -5,6 +5,7 @@
 // Thêm một thứ mới: docs/03-CAU-TRUC.md mục "Thêm một thứ người khác phải thấy".
 import { realmLabel, weaponId } from './stats.js';
 import { titleOf } from './achieve.js';
+import { toaVongCon } from './toa-vong.js';
 
 const mon = (game, o) => { const u = game.save.equip?.[o]; return (u != null && game.save.bag?.find(i => i.uid === u)) || null; };   // món đang mặc ở ô o
 
@@ -16,7 +17,7 @@ export const LAY = {
   pt: game => game.data.items.bases[mon(game, 'ngoc-boi')?.base]?.pt,   // pháp tượng đang đeo (ô ngoc-boi, data/items.json → bases.*.pt)
   vk: game => mon(game, 'vu-khi')?.base,
   vkl: game => weaponId(game.save, game.data),
-  st: game => (game.ghost ? 'guc' : game.player?.flying ? 'bay' : game.player?.meditating ? 'toa' : game.fish || game.tuCau ? 'cau' : null),   // cau: đang câu cá (render/draw-fish.js vẽ cần, dây, phao)
+  st: game => (game.ghost ? 'guc' : game.player?.flying ? 'bay' : game.player?.meditating ? (toaVongCon(game) > 0 ? 'tv' : 'toa') : game.fish || game.tuCau ? 'cau' : null),   // cau: đang câu cá (render/draw-fish.js vẽ cần, dây, phao)
   ri: game => game.save.realm ?? 0,
   title: game => (titleOf(game) ? game.save.title : null),   // danh hiệu tuần hết hạn thì thôi
 };

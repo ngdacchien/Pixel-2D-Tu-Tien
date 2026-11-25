@@ -98,7 +98,9 @@ async function moTab(p, id) {
     const g = window.__game, pl = g.player, ti = g.data.status.titles['dao-van'].name;
     const cua = t => window.__chu.filter(c => c.t === t && Math.abs(c.x - pl.x) < 0.5).map(c => c.y);
     const tong = window.__chu.filter(c => c.t.startsWith('« ') && Math.abs(c.x - pl.x) < 0.5);
-    res({ tong: tong.map(c => c.t), tongY: tong[0]?.y ?? null, tiY: cua(ti)[0] ?? null, dinh: pl.y - (pl.top || 24), gap: g.data.heroes.title_gap });
+    // Lấy lần vẽ CUỐI trong khoảng đo: mấy khung đầu sau khi vào game hình nhân vật chưa nạp xong (pl.top chưa có, vẽ theo mức 24), còn
+    // « đỉnh đầu » đo ở cuối khoảng đã theo pl.top thật; lấy lần vẽ đầu thì lệch 15 điểm, bài trượt ngẫu nhiên (gặp 25/11/2026 cả trên main).
+    res({ tong: tong.map(c => c.t), tongY: tong.at(-1)?.y ?? null, tiY: cua(ti).at(-1) ?? null, dinh: pl.y - (pl.top || 24), gap: g.data.heroes.title_gap });
   }, 600); }));
   await p.evaluate(() => { window.__toi = { bang: { id: 'b1', ten: 'Thiên Kiếm Các' }, chuc: 'chu', xin: [], tv: [] }; window.__game.guild = { mine: window.__toi, list: [] }; });
   let c = await doChu();

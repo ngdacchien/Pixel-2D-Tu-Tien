@@ -729,3 +729,17 @@ Thiết kế, số, chỗ code, việc còn chờ ở `docs/18-CAU-CA.md`. Luậ
 - Món ăn là đan (`cave.pills`, `mon: true`): đi qua `usePill`, chung đan độc. Linh khí món phải nằm trong thùng linh khí máy chủ (hiện tối đa 20 000 một món).
 - Thứ tự loài trong `data/fishing.json → fish` là mã hiệu ứng `hu-ca` người khác thấy (`(thứ tự + 1) / 100`): thêm loài mới thì thêm vào CUỐI, không chèn giữa.
 - Ép loài kế tiếp cho bài thử: `game.cauEp` (không dùng trong game thật).
+
+## Sư đồ, cơ duyên, Tọa Vong Đan (`data/social.json → su_do`, `data/co-duyen.json`, chủ dự án 25/11/2026 10:08)
+
+Thiết kế, số, chỗ code, bài thử ở `docs/19-SU-DO-CO-DUYEN.md`. Luật phải giữ khi sửa:
+
+- Quan hệ sư đồ và ngày Chỉ điểm / Hành lễ chỉ qua máy chủ (`p2d_su_do_*`); máy khách chỉ nhân hệ số (`game.suDoQiMul`, `game.suDoLtMul`) theo trạng thái máy chủ
+  trả về. Đổi số trong `data/social.json → su_do` (cách cảnh giới, số đồ đệ) thì chạy lại `python3 tools/su-do-sql.py` thành migration MỚI, thử bằng
+  `node tools/kiem/thu-su-do.mjs` trong giao dịch huỷ ngược, rồi mới áp.
+- Chu Quả, Thất Diệp Linh Chi không bán, không rơi; đổi trần ngày ở `data/co-duyen.json` phải đổi cả `server.tran_ngay` (máy chủ `p2d_tran_ngay`) và giữ trần máy chủ
+  không thấp hơn trần máy khách (thấp hơn là máy chủ cắt số, lưu dày lên).
+- Đan phương Tọa Vong Đan không được chung nguyên liệu với đan khác (`tools/co-duyen.test.mjs` chặn): lò chưa biết đan ghép mọi đan phương khớp theo thứ tự ngẫu nhiên.
+- Đổi đan phương, tỉ lệ lò (`data/cave.json → lo`, `pills.*.recipe / pham`) thì máy chủ phải có `p2d_lo_cfg()` khớp (`python3 tools/lo-dan-phuong-sql.py cfg` in riêng hàm này).
+- Trạng thái đả tọa có tọa vong đi hồ sơ phòng là `st: 'tv'` (`data/dong-bo.json`); thêm giá trị `st` mới thì chạy `node tools/dong-bo.mjs --ghi`.
+- Bài thử máy chủ không dùng tài khoản claude_kiem khi đang đóng vai người chơi (tài khoản bị khoá, trigger `p2d_chan_bi_cam` chặn ghi dòng nhân vật của nó).

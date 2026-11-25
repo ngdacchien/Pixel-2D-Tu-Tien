@@ -28,6 +28,7 @@ import { diToiStep } from './di-toi.js';   // chạm bản đồ tinh cầu: t�
 import { noteQi } from './eta.js';
 import { pilotOpt } from './pilotopt.js';
 import { medPerSec } from './da-toa.js';
+import { toaVongTick } from './toa-vong.js';
 import { bump } from './achieve.js';
 import { startStrike, updateFlyWeapon, weaponPoint } from './flyweapon.js';
 import { mobTake } from './he-chien.js';
@@ -274,6 +275,6 @@ export function updatePlayer(game, dt) {
 
   if (p.meditating) {
     p.medT = (p.medT || 0) + dt;
-    if (p.medT >= 0.5) { p.medT -= 0.5; const q = medPerSec(game) * 0.5 * game.eventMul('qi'); noteQi(game, game.gainQi(q, p.x, p.y, true, false, true)); dailyEvent(game, 'meditate', null, 0.5); bump(game, 'sit', 0.5 / 60); }   // đả tọa mọi nơi theo vòng tinh hệ, trần 1/2 chém quái (src/game/da-toa.js)
+    if (p.medT >= 0.5) { p.medT -= 0.5; const q = medPerSec(game) * 0.5 * game.eventMul('qi'); noteQi(game, game.gainQi(q, p.x, p.y, true, false, true)); toaVongTick(game, 0.5); dailyEvent(game, 'meditate', null, 0.5); bump(game, 'sit', 0.5 / 60); }   // đả tọa mọi nơi theo vòng tinh hệ, trần 1/2 chém quái (src/game/da-toa.js)
   }
 }

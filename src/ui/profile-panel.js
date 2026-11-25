@@ -8,6 +8,7 @@ import { loadPlayer } from '../game/profile.js';
 import { startDuel } from '../game/duel.js';
 import { playerStats } from '../game/stats.js';
 import { addFriend } from '../game/friends.js';
+import { suDoBtn } from './su-do-panel.js';
 import { friendErr } from './friends-panel.js';
 import { leftCard, statsSheet } from './self-left.js';
 import { uiIco } from './self-gear.js';
@@ -67,6 +68,7 @@ export function createProfile(game) {
         catch (e) { game.toast(friendErr(e), 2.4); f.disabled = false; }
       });
     }
+    if (!prof.la_toi && prof.k) suDoBtn(game, { k: prof.k, ten: prof.ten, canh_gioi: prof.save?.realm }, (name, fn) => btn('ui.ic-dao-lu', name, fn), t => game.toast(t, 3));   // Bái sư / Thu đồ (src/ui/su-do-panel.js)
     return row;
   }
 

@@ -649,6 +649,23 @@
    "tip": "Bật Tự đánh ở bãi quái, uống Tụ Khí Đan, làm nhiệm vụ ngày để có điểm triệu hồi."
   },
   {
+   "id": "su-do",
+   "goal": "Bái một vị sư phụ hoặc thu một đồ đệ (Menu → Sư đồ)",
+   "dk": {
+    "su_do": 1
+   },
+   "qua": [
+    {
+     "coins": 20000
+    },
+    {
+     "pill": "tu-khi-dan",
+     "n": 5
+    }
+   ],
+   "xong": "Đinh! Có thầy có trò, đường tu bớt cô quạnh. Nhớ mỗi ngày Hành lễ và Chỉ điểm: trò thêm linh khí, thầy thêm Linh Thạch."
+  },
+  {
    "id": "pb-cap-5",
    "goal": "Nâng một pháp bảo lên cấp 5",
    "dk": {

@@ -55,8 +55,9 @@ export function htTick(game, dt) {
 }
 
 // Điều kiện nhiệm vụ trên bản lưu trong máy (cùng cách tính với máy chủ p2d_ht_dk)
-export function missionDone(save, dk) {
+export function missionDone(save, dk, game) {
   if (!save || !dk) return false;
+  if (dk.su_do != null && !game?.suDoCo?.()) return false;   // có sư phụ hoặc đồ đệ (máy chủ đếm lại ở p2d_ht_xong, src/game/su-do.js)
   const n = o => (o && typeof o === 'object' ? Object.keys(o).length : 0);
   const eqUids = new Set(Object.values(save.equip || {})), worn = (save.bag || []).filter(it => eqUids.has(it.uid));
   if (dk.step != null && (save.step || 0) < dk.step) return false;
@@ -81,7 +82,7 @@ export function missionDone(save, dk) {
 // show_n (theo thứ tự). Kẹt một nhiệm vụ (chưa có linh thú...) vẫn thấy và nhận được các nhiệm vụ sau đã xong.
 export function missionList(game, xong = []) {
   const H = game.data['he-thong'], done = new Set(xong), n = H.show_n || 3;
-  const all = (H.missions || []).filter(m => !done.has(m.id)).map(m => ({ ...m, ok: missionDone(game.save, m.dk) }));
+  const all = (H.missions || []).filter(m => !done.has(m.id)).map(m => ({ ...m, ok: missionDone(game.save, m.dk, game) }));
   const ok = all.filter(m => m.ok), todo = all.filter(m => !m.ok).slice(0, Math.max(0, n - ok.length) || 1);
   return [...ok, ...todo];
 }

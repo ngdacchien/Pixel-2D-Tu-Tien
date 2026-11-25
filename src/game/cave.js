@@ -4,6 +4,7 @@ import { totalLayer, weaponId } from './stats.js';
 import { dailyEvent } from './daily.js';
 import { caveLevel } from './evolve.js';
 import { manaMax } from './mana.js';
+import { uongToaVong } from './toa-vong.js';
 
 export function ensureCave(save, data) {
   save.mats ??= {}; save.pills ??= {}; save.garden ??= {}; save.flags ??= {};
@@ -87,6 +88,7 @@ export function usePill(game, id) {
   if (!u || !(save.pills[id] > 0)) return null;
   let msg;
   if (u.x2) return drinkX2Pill(game, id, u);
+  if (u.toa_vong) return uongToaVong(game, id, u);   // Tọa Vong Đan (toa-vong.js)
   if (u.heal) {
     if (p.hp >= p.maxHp) return null;
     p.hp = Math.min(p.maxHp, p.hp + p.maxHp * u.heal);

@@ -40,6 +40,9 @@ await vao(); await dongThoai();
 // (1) Sắp xếp giao diện
 await p.evaluate(() => { window.__game.closeAll?.(); window.__game.openSapXep(); });
 await p.waitForSelector('.sap-root:not([hidden]) .sap-box', { timeout: 5000 });
+// Khung chỉ có chỗ, có cỡ sau khung hình đầu (openSapXep: build() rồi requestAnimationFrame(paint)): chờ nó vẽ xong mới đo, kẻo máy chậm
+// (CI) bấm vào khung chưa có cỡ, không kéo được gì (PR #807 trượt đúng chỗ này, tái hiện bằng cách làm chậm khung hình đầu 0,6 giây).
+await p.waitForFunction(() => { const r = document.querySelector('.sap-box')?.getBoundingClientRect(); return r && r.width > 40 && r.height > 20; }, null, { timeout: 10000 });
 const keo = await p.evaluate(() => {   // dời khung đầu tiên cho tâm nó trùng tâm thanh nút
   const box = document.querySelector('.sap-box'), bar = document.querySelector('.sap-bar');
   const a = box.getBoundingClientRect(), c = bar.getBoundingClientRect();

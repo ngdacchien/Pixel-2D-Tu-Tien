@@ -11,6 +11,7 @@ import { rewardItem, rewardTick, rewardOn } from './reward.js';
 import { grade } from './tiers.js';
 import { lootSpot } from './loot-spot.js';
 import { nlTick, nlOk, nlTaken, nlCapped } from './nl-roi.js';
+import { cdTick } from './co-duyen.js';
 
 export function dropLoot(game, m) {
   const d = game.data.items.drops[m.id];
@@ -63,6 +64,7 @@ export function updateLoot(game, dt) {
   }
   game.loot = game.loot.filter(l => !l.taken);
   nlTick(game, dt);   // nguyên liệu rơi ngẫu nhiên trên bản đồ (nl-roi.js)
+  cdTick(game, dt);   // cơ duyên: trái lạ trên cây, linh thảo lạ (co-duyen.js)
   rewardTick(game);   // món quý nhặt giữa trận: hết quái quanh mình mới diễn nghi lễ (reward.js)
 }
 

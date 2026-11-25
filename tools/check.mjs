@@ -444,6 +444,13 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   const r = spawnSync(process.execPath, [join('tools', 'tui-lt.test.mjs')], { encoding: 'utf8' });
   if (r.status !== 0) errors.push(`tui-lt: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
+// Cơ duyên, Tọa Vong Đan, tỉ lệ luyện đan, chữ luật sư đồ (25/11/2026); migration sinh bằng tools/su-do-sql.py phải khớp data/
+{
+  const r = spawnSync(process.execPath, [join('tools', 'co-duyen.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`co-duyen: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+  const f = join('supabase', 'migrations', '20261125030000_p2d_su_do_dan.sql'), g = spawnSync('python3', [join('tools', 'su-do-sql.py')], { encoding: 'utf8' });
+  if (g.status !== 0 || !existsSync(f) || readFileSync(f, 'utf8') !== g.stdout) errors.push('su-do: migration 20261125030000_p2d_su_do_dan.sql khác bản sinh từ data/ (đổi số thì thêm migration mới bằng tools/su-do-sql.py)');
+}
 // Thu chiến lợi phẩm sau khi hạ người (src/game/pvp-thu.js, 22/11/2026): báo lúc hạ, nhận thư người gục trả, báo của ai, hết lượt, không có thư
 {
   const r = spawnSync(process.execPath, [join('tools', 'pvp-thu.test.mjs')], { encoding: 'utf8' });

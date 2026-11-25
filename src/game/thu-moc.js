@@ -3,6 +3,7 @@
 // Chỉ treo khi địa chỉ có ?thu=1 (chế độ chơi thử, src/ui/login.js); không thêm quyền gì: window.__game vốn đã mở cho bài thử đọc.
 // Bài thử cần thêm hàm nào thì thêm vào đây, không gọi thẳng tệp code.
 import { togglePilot } from './pilot.js';
+import { usePill } from './cave.js';
 import { dropLoot, updateLoot } from './loot.js';
 import { kiepWave } from './kiep-see.js';
 import { phat } from './phat.js';
@@ -25,7 +26,7 @@ import { renderDetail } from '../ui/bag-detail.js';   // bài thử hỏi lại 
 export function mocThu() {
   const q = new URLSearchParams(location.search);
   if (!q.has('thu')) return;
-  window.__thu = { togglePilot, dropLoot, updateLoot, phat, kiepWave, dien, cacHieuUng, demXem, hoSoCuaToi, epHoSo, togglePvp, hoaMa, hitMob, khState, khRebuild, tpDien, tranCua, trongTran, batDauTruyen, guideTarget, renderDetail,
+  window.__thu = { usePill, togglePilot, dropLoot, updateLoot, phat, kiepWave, dien, cacHieuUng, demXem, hoSoCuaToi, epHoSo, togglePvp, hoaMa, hitMob, khState, khRebuild, tpDien, tranCua, trongTran, batDauTruyen, guideTarget, renderDetail,
     phongHaoThu: (luc, ma) => { window.__game.phongHao = { luc: docBang(luc), ma: docBang(ma) }; }, phongHaoNguoi, phongHaoToi,
     veNhan: (ctx, game, o) => drawNameShield(ctx, game, o, 20, 1, '#000', '#fff'),
     // Thân mình vẽ vào khung riêng 96 × 96 (không nền, không đèn): k = null thân thường, k = 0..1 thân bị hạ; trả độ sáng trung bình các điểm có màu
