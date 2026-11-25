@@ -85,3 +85,5 @@ Row 2:
 ```
 
 Thứ tự mã: `pb-phi-kiem pb-linh-chau pb-bao-phien pb-dai-an / pb-ho-thuan pb-dong-chung pb-tran-ky pb-ho-lo`.
+
+**Đã lắp 25/11/2026** (ảnh `nguon/ai/ui/icon-c.png`, `ui.vk-pb-<loại>`, `data/phap-bao.json → types.*.icon`; hình pháp bảo bay ra lúc đánh không đổi).

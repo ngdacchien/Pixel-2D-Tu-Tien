@@ -43,6 +43,7 @@ LUOI = {
     # icon còn thiếu (ảnh GPT 25/11/2026, lệnh ở nguon/ai/icon-thieu/lenh-gpt.md): mã có dấu chấm là khoá đầy đủ, không thêm ui.vk-
     'icon-a.png': (4, 'thiet-gioi linh-ngoc-gioi xich-diem-gioi han-bang-gioi hac-phong-gioi thanh-moc-gioi kim-cang-gioi hau-tho-gioi dao-van-gioi thai-hu-gioi manh-vo-tinh-cau ui.ic-thu-lenh ui.ic-qtv keo-gay bao-li-xi keo-bi'),
     'icon-b.png': (4, 'pha-van-thuc viem-nhan han-nhan dang-nhan kim-nhan thach-nhan liep-phong-bo mau-thu-tan'),   # kỹ năng: 4 cột × 2 hàng
+    'icon-c.png': (4, 'pb-phi-kiem pb-linh-chau pb-bao-phien pb-dai-an pb-ho-thuan pb-dong-chung pb-tran-ky pb-ho-lo'),   # 8 pháp bảo (icon ô, ảnh GPT 25/11/2026), 4 cột × 2 hàng
 }
 
 

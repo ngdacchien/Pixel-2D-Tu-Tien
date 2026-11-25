@@ -52091,6 +52091,102 @@
     180
    ],
    "note": "icon mau-thu-tan (ảnh GPT icon-b.png)"
+  },
+  "ui.vk-pb-phi-kiem": {
+   "file": "assets/art/ui-vk-pb-phi-kiem.png",
+   "v": "c4411069",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon pb-phi-kiem (ảnh GPT icon-c.png)"
+  },
+  "ui.vk-pb-linh-chau": {
+   "file": "assets/art/ui-vk-pb-linh-chau.png",
+   "v": "98faee0f",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon pb-linh-chau (ảnh GPT icon-c.png)"
+  },
+  "ui.vk-pb-bao-phien": {
+   "file": "assets/art/ui-vk-pb-bao-phien.png",
+   "v": "d6613099",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon pb-bao-phien (ảnh GPT icon-c.png)"
+  },
+  "ui.vk-pb-dai-an": {
+   "file": "assets/art/ui-vk-pb-dai-an.png",
+   "v": "a68f662b",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon pb-dai-an (ảnh GPT icon-c.png)"
+  },
+  "ui.vk-pb-ho-thuan": {
+   "file": "assets/art/ui-vk-pb-ho-thuan.png",
+   "v": "d6270b84",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon pb-ho-thuan (ảnh GPT icon-c.png)"
+  },
+  "ui.vk-pb-dong-chung": {
+   "file": "assets/art/ui-vk-pb-dong-chung.png",
+   "v": "d338939a",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon pb-dong-chung (ảnh GPT icon-c.png)"
+  },
+  "ui.vk-pb-tran-ky": {
+   "file": "assets/art/ui-vk-pb-tran-ky.png",
+   "v": "1fce7a7c",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon pb-tran-ky (ảnh GPT icon-c.png)"
+  },
+  "ui.vk-pb-ho-lo": {
+   "file": "assets/art/ui-vk-pb-ho-lo.png",
+   "v": "ef7540ec",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon pb-ho-lo (ảnh GPT icon-c.png)"
   }
  }
 }
