@@ -27,15 +27,17 @@ export function mauLuu(goc, n = 200) {
       companion: comps[0], companion2: comps[1], comps: { [comps[0]]: { lv: 30, lines: L([['atk_pct', 5, 27]]) }, [comps[1]]: { lv: 30, lines: L([['crit_dmg', 2, 31]]) } },
       mount, mounts: { [mount]: true }, mountLine: { [mount]: { s: 'crit', t: 2, v: 6 } }, outfitLine: { [`${outfit}:${look}`]: { s: 'crit_dmg', t: 4, v: 41 } },
       tiem: { toc, goc: { atk_pct: 2.5 }, cong: { atk_pct: 6, crit: 2 }, max: 2 },
+      theChat: dau(goc['the-chat'].the),
       phapBao: { items: pbt.map((type, i) => ({ uid: 10 + i, type, grade: pbg[i % pbg.length], lv: 15, slots: 3, mods: [] })), wear: [10, 11, 12, null] },
     } },
-    { ten: 'trường lạ, thiếu', s: { realm: 9, layer: 99, bag: [{ uid: 1, base: 'khong-co' }], equip: { giay: 1, mu: 5 }, pets: null, tiem: { toc: 'khong-co' } } },
+    { ten: 'trường lạ, thiếu', s: { realm: 9, layer: 99, bag: [{ uid: 1, base: 'khong-co' }], equip: { giay: 1, mu: 5 }, pets: null, tiem: { toc: 'khong-co' }, theChat: 'khong-co' } },
   ];
   // Sinh ngẫu nhiên (hạt cố định: CI, máy nào cũng ra cùng bộ mẫu)
   const r = hat(20261123), pick = a => a[Math.floor(r() * a.length)], so = (a, b) => Math.floor(a + r() * (b - a + 1));
   const bases = ds(goc.items.bases), rar = goc.items.rarities.map(x => x.id), stats = ds(goc.items.stats), gems = ds(goc.items.gems?.types);
   const els = ds(goc.elements).filter(k => goc.elements[k]?.color), pets = ds(goc.pets.pets), mounts = ds(goc.pets.mounts), cps = ds(goc.companions.list);
   const wps = ds(goc.weapons), outs = ds(goc.fashion.list), tocs = ds(goc['tiem-nang'].toc), techs = ds(goc.techniques.list), pts = ds(goc['phap-bao'].types);
+  const thes = ds(goc['the-chat']?.the);
   const dong = () => L(Array.from({ length: so(0, 5) }, () => [pick(stats), so(0, 6), so(1, 60)]));
   const sinh = [];
   for (let i = 0; i < n; i++) {
@@ -59,6 +61,7 @@ export function mauLuu(goc, n = 200) {
     if (r() < 0.5) { const t = techs.slice(0, so(0, 3)); s.techSlots = t; s.techs = Object.fromEntries(t.map(id => [id, { lv: so(0, 20) }])); }
     if (r() < 0.5) { const items = Array.from({ length: so(1, 4) }, (_, j) => ({ uid: 500 + j, type: pick(pts), grade: pick(pbg), lv: so(0, 30), slots: 3, mods: [] })); s.phapBao = { items, wear: items.map(x => x.uid) }; }
     if (r() < 0.3) s.flags = { boiNguyen: so(0, 20) };
+    if (r() < 0.5) s.theChat = pick(thes);   // Thể chất (25/11/2026): bản lưu chỉ giữ mã
     sinh.push({ ten: `ngẫu nhiên #${i}`, s });
   }
   return [...tay, ...sinh];

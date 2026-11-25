@@ -8,6 +8,7 @@ import { wornExtra, outfitLineOf } from './beast.js';
 import { pbStats } from './phap-bao.js';
 import { playerStatsHC } from './he-chien.js';
 import { tiemThem, tiemPct } from './tiem-nang.js';
+import { thePct } from './the-chat.js';
 // Linh khí hạ quái nhân theo cảnh giới (data/realms.json → kill_qi): cảnh giới cao hấp thụ linh khí phàm thú chậm hơn
 export const killQiMul = (save, realms) => realms.kill_qi?.[save.realm] ?? 1;
 // Linh khí thật một con quái (data/mobs.json → lk, chủ dự án 09/11/2026: số ghi là số nhận, không nhân ẩn): quái bị nhân mạnh
@@ -97,7 +98,7 @@ export function playerStats(save, data) {
   // Luật chiến đấu mới (data/he-chien.json on, chủ dự án 16/11/2026 16:20 bật cho mọi người): 14 món + ngọc theo luật mới; công pháp,
   // bộ đồ, Đạo Vận, đan Bồi Nguyên thành thưởng nhỏ có trần; dòng thời trang tính như dòng tẩy luyện cùng màu. Giữ tốc chạy, tốc tu, linh lực của luật cũ.
   if (!data['he-chien']?.on) return st;
-  return playerStatsHC(save, data, st, { outfit: outfitLineOf(save, data), tech: tg, set: setStats(data, save).stats, dao: daoVanStats(save, data), pill: pillHp(save, data), tiem: tiemPct(save, data) });
+  return playerStatsHC(save, data, st, { outfit: outfitLineOf(save, data), tech: tg, set: setStats(data, save).stats, dao: daoVanStats(save, data), pill: pillHp(save, data), tiem: tiemPct(save, data), the: thePct(save, data) });
 }
 
 // Cộng linh khí; trả về số tầng vừa đột phá (0 nếu chưa), hoặc -1 nếu kẹt ở đỉnh cảnh giới (cần thiên kiếp)

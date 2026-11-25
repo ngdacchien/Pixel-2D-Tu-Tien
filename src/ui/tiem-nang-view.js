@@ -1,8 +1,11 @@
 // Mục Tiềm năng trong bảng Nhân vật, ngay dưới Trang bị (chủ dự án 21/11/2026 17:23; src/ui/self-panel.js gọi renderTiem).
 // Trên: ấn tộc, tên, độ hiếm, một dòng lai lịch, các chỉ số trời cho lúc thức tỉnh, thiên phú (tộc hiếm). Dưới: điểm tiềm năng, mỗi chỉ số một
 // dòng có nút cộng; thanh dưới cùng là nút tẩy điểm (chạm hai lần). Tính toán ở src/game/tiem-nang.js, số và chữ ở data/tiem-nang.json. Kiểu: tiem-nang.css.
+// Thể chất (chủ dự án 25/11/2026: "thêm 1 mục thể chất ngay bên cạnh ô huyết mạch trong mục huyết mạch"): trên cùng là hai ô cạnh nhau, Huyết mạch và
+// Thể chất (ấn, tên, độ hiếm / phẩm; chưa thức tỉnh thì ô mờ ghi mốc thức tỉnh). Chạm ô nào thì phần dưới hiện chi tiết ô đó (st.tnO).
 import { goc } from '../core/build.js';
 import { TN, tocCua, gocCua, congCua, diemCo, diemCon, tranCua, motDiem, gocPct, congDiem, giaTay, tayDiem } from '../game/tiem-nang.js';
+import { TC, tcOn, theCua, phamThe, thePct } from '../game/the-chat.js';
 import { addCoins, coins } from '../game/shop.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -13,15 +16,42 @@ function css() { if (cssOn) return; cssOn = true; const l = el('link'); l.rel = 
 
 export function renderTiem(game, st, mid, bar, changed) {
   css();
-  const D = game.data, T = TN(D), X = T.text, s = game.save, t = tocCua(s, D), H = D['he-chien'], wrap = el('div', 'tn');
+  const D = game.data, T = TN(D), X = T.text, s = game.save, t = tocCua(s, D), H = D['he-chien'], wrap = el('div', 'tn'), ten = k => X.ngan?.[k] || H.ten?.[k] || k;
+  const C = TC(D), CX = C?.text || {}, tc = theCua(s, D), tab = tcOn(D) && st.tnO === 'the' ? 'the' : 'toc';
   mid.classList.remove('sheet');
+  if (tcOn(D)) {   // hai ô cạnh nhau: Huyết mạch | Thể chất
+    const hai = el('div', 'tn-hai'), XAM = '#8d8599';
+    const o = (id, nhan, an, tenO, phu, mau, khoa) => {
+      const b = el('button', 'tn-o' + (tab === id ? ' on' : '') + (khoa ? ' khoa' : '')), c = el('span', 'tn-oc');
+      b.type = 'button'; b.style.setProperty('--m', mau); c.append(el('small', '', nhan), el('b', '', tenO), el('i', '', phu)); b.append(el('em', 'tn-oa', an), c);
+      b.onclick = () => { if (tab !== id) { st.tnO = id; st.tnHoi = false; game.sfx?.('click'); changed(false); } };
+      return b;
+    };
+    const pt = tc && phamThe(D, tc);
+    hai.append(o('toc', X.title, t ? t.han : '?', t ? t.ten : '···', t ? T.hiem[t.hiem].ten : CX.toc_chua_ngan, t ? t.mau : XAM, !t),
+      o('the', CX.title, tc ? tc.han : '?', tc ? tc.ten : '···', tc ? pt.ten : CX.chua_ngan, tc ? pt.mau : XAM, !tc));
+    wrap.append(hai);
+  }
+  if (tab === 'the') {   // chi tiết Thể chất
+    if (!tc) wrap.append(el('div', 'tn-chua', CX.chua));
+    else {
+      const pt = phamThe(D, tc), goc0 = el('div', 'tn-goc');
+      wrap.style.setProperty('--mau', pt.mau);
+      for (const [k, v] of Object.entries(thePct(s, D)).sort((a, b) => b[1] - a[1])) { const c = el('div', 'tn-chip'); c.append(el('span', '', ten(k)), el('b', '', `+${so(v)}%`)); goc0.append(c); }
+      wrap.append(el('div', 'tn-dd', tc.dac_diem), el('div', 'tn-loi', tc.loi), el('div', 'tn-nhan', CX.cho), goc0, el('div', 'tn-ghi', CX.khoa));
+    }
+    const keep = mid.scrollTop; mid.replaceChildren(wrap); mid.scrollTop = keep; bar.replaceChildren(); bar.hidden = true;
+    return;
+  }
   if (!t) { wrap.append(el('div', 'tn-chua', X.chua)); mid.replaceChildren(wrap); bar.replaceChildren(); bar.hidden = true; return; }
   wrap.style.setProperty('--mau', t.mau);
-  const hiem = T.hiem[t.hiem], dau = el('div', 'tn-dau'), chu = el('div', 'tn-chu'), the = el('small', 'tn-hiem', hiem.ten), ten = k => X.ngan?.[k] || H.ten?.[k] || k;
-  the.style.setProperty('--h', hiem.mau); chu.append(el('div', 'tn-ten', t.ten), the); dau.append(el('b', 'tn-an', t.han), chu);
+  if (!tcOn(D)) {   // chưa có Thể chất: đầu mục ấn tộc + tên như cũ
+    const hiem = T.hiem[t.hiem], dau = el('div', 'tn-dau'), chu = el('div', 'tn-chu'), the = el('small', 'tn-hiem', hiem.ten);
+    the.style.setProperty('--h', hiem.mau); chu.append(el('div', 'tn-ten', t.ten), the); dau.append(el('b', 'tn-an', t.han), chu); wrap.append(dau);
+  }
   const goc0 = el('div', 'tn-goc');
   for (const [k, v] of Object.entries(gocCua(s, D)).sort((a, b) => b[1] - a[1])) { const c = el('div', 'tn-chip'); c.append(el('span', '', ten(k)), el('b', '', `+${so(gocPct(D, k, v))}%`)); goc0.append(c); }
-  wrap.append(dau, el('div', 'tn-loi', t.loi), el('div', 'tn-nhan', X.goc), goc0);
+  wrap.append(el('div', 'tn-loi', t.loi), el('div', 'tn-nhan', X.goc), goc0);
   if (t.thien_phu) { const p = el('div', 'tn-tp'); p.append(el('b', '', `${X.thien_phu}: ${t.thien_phu.ten}`), el('span', '', t.thien_phu.mo_ta)); wrap.append(p); }
   // Điểm tiềm năng
   const co = diemCo(s, D), con = diemCon(s, D), cong = congCua(s, D), n = T.diem.moi;

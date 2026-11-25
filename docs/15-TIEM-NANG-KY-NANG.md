@@ -16,8 +16,8 @@ Phần này nói thiết kế đã chốt, số đang dùng, chỗ code, việc 
 
 ## 2. Tiềm năng
 
-**Huyết mạch.** Lúc Cây Thế Giới nhận linh căn, Cây gọi luôn tên tộc. Một đời một lượt, quay xong ghi vào bản lưu rồi mới mở màn lễ (thoát giữa lễ cũng không quay lại được).
-Người mới: lệnh truyện `{ "le_toc": "truong-thon" }` ngay sau lễ linh căn ở Thanh Khê, trưởng thôn đứng lễ. Người đang chơi (đã thức tỉnh trước khi có Tiềm năng): lúc màn hình yên đủ 4 giây (không thoại, không bảng, không quái đang đuổi), Hệ Thống báo rồi mở lễ, đúng một lần.
+**Huyết mạch.** Cây Thế Giới gọi tên tộc. Một đời một lượt, quay xong ghi vào bản lưu rồi mới mở màn lễ (thoát giữa lễ cũng không quay lại được).
+**Từ 25/11/2026 (chủ dự án 12:55: "sửa lại huyết mạch thì trúc cơ là thức tỉnh"; `docs/20-THE-CHAT.md` mục 5): huyết mạch thức tỉnh khi đột phá Trúc Cơ** (`le.mo` = 1, tính theo cảnh giới cao nhất từng đạt). Lúc màn hình yên đủ 4 giây (không thoại, không bảng, không quái đang đuổi), Hệ Thống báo rồi mở lễ, đúng một lần. Ai đã có huyết mạch từ trước (kể cả đang Luyện Khí) thì giữ nguyên. Lệnh truyện `{ "le_toc": "truong-thon" }` sau lễ linh căn ở Thanh Khê vẫn nằm trong `data/story.json` nhưng với người Luyện Khí thì bỏ qua. (Trước 25/11: lễ làm ngay sau lễ linh căn, trưởng thôn đứng lễ.) Thể chất, thức tỉnh ở Kim Đan, hiện cạnh ô Huyết mạch: `docs/20-THE-CHAT.md`.
 
 | Tộc | Tỉ lệ | Hướng chỉ số | Thiên phú |
 |---|---|---|---|

@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { kyCfg, bcCfg, tnCfg, maCfg, sameJson } from './ky-cfg.mjs';
+import { kyCfg, bcCfg, tnCfg, maCfg, tcCfg, sameJson } from './ky-cfg.mjs';
 
 const errors = [];
 const SKIP = new Set(['.git', 'node_modules']);
@@ -208,6 +208,9 @@ try {
   // Tiềm năng, sách Kỹ năng: máy chủ quay huyết mạch và kiểm sách theo bảng p2d_ky_cfg dòng 'tn' (tools/ky-cfg.mjs tn dựng); đổi tộc, điểm, kỹ năng, mốc, bước truyện thì thêm migration mới
   { const m = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('tn'/).match(/values \('tn', '(\{[^']*\})'::jsonb\)/);
     need(m && sameJson(JSON.parse(m[1]), tnCfg(read)), 'tiem-nang / ky-nang / story: số khác bảng p2d_ky_cfg dòng tn trên máy chủ; chạy node tools/ky-cfg.mjs tn rồi thêm migration mới'); }
+  // Thể chất: máy chủ quay theo bảng p2d_ky_cfg dòng 'tc' (tools/ky-cfg.mjs tc dựng); đổi tỉ lệ phẩm, thêm bớt thể chất, đổi cảnh giới mở thì thêm migration mới (tools/the-chat-sql.py)
+  { const m = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('tc'/).match(/values \('tc', '(\{[^']*\})'::jsonb\)/);
+    need(m && sameJson(JSON.parse(m[1]), tcCfg(read)), 'the-chat: tỉ lệ phẩm, danh sách thể chất hoặc cảnh giới mở khác bảng p2d_ky_cfg dòng tc trên máy chủ; chạy python3 tools/the-chat-sql.py thành migration mới'); }
   // Hóa ma: máy chủ tính điểm ma, công đức, trần Linh Thạch mỗi ngày, mức mất (Linh Thạch, tu vi theo thanh linh khí máy khách) theo dòng 'ma'
   // (tools/ky-cfg.mjs ma dựng từ data/pvp.json → ma, server.ma và data/realms.json); đổi số thì thêm migration mới
   { const m = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('ma'/).match(/values \('ma', '(\{[^']*\})'::jsonb\)/);
@@ -450,6 +453,13 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   if (r.status !== 0) errors.push(`co-duyen: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
   const f = join('supabase', 'migrations', '20261125030000_p2d_su_do_dan.sql'), g = spawnSync('python3', [join('tools', 'su-do-sql.py')], { encoding: 'utf8' });
   if (g.status !== 0 || !existsSync(f) || readFileSync(f, 'utf8') !== g.stdout) errors.push('su-do: migration 20261125030000_p2d_su_do_dan.sql khác bản sinh từ data/ (đổi số thì thêm migration mới bằng tools/su-do-sql.py)');
+}
+// Thể chất (25/11/2026; docs/20-THE-CHAT.md): 24 thể chất, cân lực chiến, quay, bản lưu sửa tay; migration sinh bằng tools/the-chat-sql.py phải khớp data/
+{
+  const r = spawnSync(process.execPath, [join('tools', 'the-chat.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`the-chat: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+  const f = join('supabase', 'migrations', '20261125060000_p2d_the_chat.sql'), g = spawnSync('python3', [join('tools', 'the-chat-sql.py')], { encoding: 'utf8' });
+  if (g.status !== 0 || !existsSync(f) || readFileSync(f, 'utf8') !== g.stdout) errors.push('the-chat: migration 20261125060000_p2d_the_chat.sql khác bản sinh từ data/ (đổi số thì thêm migration mới bằng tools/the-chat-sql.py)');
 }
 // Thu chiến lợi phẩm sau khi hạ người (src/game/pvp-thu.js, 22/11/2026): báo lúc hạ, nhận thư người gục trả, báo của ai, hết lượt, không có thư
 {

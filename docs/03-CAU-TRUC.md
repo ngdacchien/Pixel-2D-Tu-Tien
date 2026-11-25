@@ -743,3 +743,22 @@ Thiết kế, số, chỗ code, bài thử ở `docs/19-SU-DO-CO-DUYEN.md`. Lu�
 - Đổi đan phương, tỉ lệ lò (`data/cave.json → lo`, `pills.*.recipe / pham`) thì máy chủ phải có `p2d_lo_cfg()` khớp (`python3 tools/lo-dan-phuong-sql.py cfg` in riêng hàm này).
 - Trạng thái đả tọa có tọa vong đi hồ sơ phòng là `st: 'tv'` (`data/dong-bo.json`); thêm giá trị `st` mới thì chạy `node tools/dong-bo.mjs --ghi`.
 - Bài thử máy chủ không dùng tài khoản claude_kiem khi đang đóng vai người chơi (tài khoản bị khoá, trigger `p2d_chan_bi_cam` chặn ghi dòng nhân vật của nó).
+
+## Thể chất, huyết mạch ở Trúc Cơ (`data/the-chat.json`, `data/tiem-nang.json → le.mo`, chủ dự án 25/11/2026 12:53–12:55)
+
+Thiết kế, số, chỗ code, bài thử ở `docs/20-THE-CHAT.md`. Luật phải giữ khi sửa:
+
+- Bản lưu chỉ giữ MÃ thể chất (`save.theChat`); chỉ số lấy từ `data/the-chat.json → the.<mã>.chi_so`. Không thêm số nào của thể chất vào bản lưu.
+- `chi_so` do `node tools/the-chat-can.mjs --ghi` cân ra, không gõ tay. Đổi `huong`, `tran`, `pham.*.luc`, `do`, hay luật chiến đấu (`data/he-chien.json`, `stdList`,
+  `powerOf`) thì chạy lại; `tools/the-chat.test.mjs` báo đỏ nếu data khác bản cân, nếu Tiên phẩm thêm quá 20% lực chiến trên tu sĩ chuẩn ở bất cứ cảnh giới nào, hoặc
+  phẩm cao yếu hơn phẩm thấp.
+- Mức của phẩm đo trên tu sĩ chuẩn; người thật lệch quanh đó tuỳ đồ (số đo ở `docs/20-THE-CHAT.md` mục 2). Chủ dự án 25/11/2026 14:3x chọn **"Bảng % cố định"** thay
+  cho cách dò % theo từng nhân vật để ai cùng phẩm cũng thêm đúng một mức: đừng tự đổi sang cách dò khi chưa hỏi.
+- Thêm / bớt thể chất, đổi tỉ lệ phẩm (`pham.*.w`), đổi cảnh giới mở (`mo`): máy chủ quay theo bảng `p2d_ky_cfg` dòng `tc`, nên chạy `python3 tools/the-chat-sql.py`
+  thành migration MỚI (giữ tệp đã áp), thử bằng `node tools/kiem/thu-the-chat.mjs` trong giao dịch huỷ ngược, áp, rồi mới gộp máy khách. Không xoá mã thể chất đã có
+  người mang (máy khách gặp mã không còn trong data thì không cộng gì và cũng không mở lại lễ: người đó mất thể chất).
+- Có tài khoản thì chỉ máy chủ quay (`p2d_quay_the_chat`); máy khách không quay tạm khi máy chủ chưa trả lời (`src/game/le-the.js` xinQuay). Trigger
+  `p2d_kiem_the_chat` chỉ chạy khi `data.theChat` đổi: đừng thêm việc khác vào trigger này mà quên điều kiện đó (mỗi lần lưu của mọi người đều đi qua).
+- Đổi cách thể chất vào chỉ số (`src/game/the-chat.js`, `stats.js`, `he-chien.js`): gói lại `node tools/goi-luc-chien.mjs`, commit `supabase/functions/luc-chien/game.js`,
+  đưa hàm `luc-chien` lên lại Supabase sau khi game lên (hàm đọc `data/the-chat.json` từ trang game; danh sách tệp ở `index.ts → TEP`).
+- Huyết mạch ở Trúc Cơ chỉ là điều kiện phía máy khách (`src/game/le-toc.js` tocMo, `data/tiem-nang.json → le.mo`); người đã có huyết mạch không bao giờ bị thu lại.

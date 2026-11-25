@@ -69,6 +69,9 @@ jobs:
       # Câu cá (24/11/2026, docs/18-CAU-CA.md): nước thật, cá bay về tay, thẻ nhận ở lại, giằng co, đứt dây, mục Câu cá, Lão Ngư Ông bán / khai trai, Tự câu
       - run: node ../tools/kiem/cau-ca.thu.mjs
         working-directory: _site
+      # Thể chất, huyết mạch ở Trúc Cơ (25/11/2026, docs/20-THE-CHAT.md): Kim Đan tự mở lễ thể phách, ghi bản lưu, chỉ số tăng đúng data, hai ô Huyết mạch | Thể chất
+      - run: node ../tools/kiem/the-chat.thu.mjs
+        working-directory: _site
       # Quái chung (đã bật 21/11/2026): hai máy cùng tinh cầu qua phòng giả chạy đúng mã cloud/src/quai.js: máu chung, chia công, hồi sinh
       - run: node ../tools/quai-chung.thu.mjs
         working-directory: _site

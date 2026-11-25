@@ -1,5 +1,5 @@
 {
- "_note": "Tiềm năng (chủ dự án 21/11/2026 17:23 và bảng câu hỏi 17:4x; docs/15-TIEM-NANG-KY-NANG.md). Lúc Cây Thế Giới nhận linh căn, Cây gọi luôn tên HUYẾT MẠCH: quay đúng MỘT lượt, ra tộc (toc.*.w là tỉ lệ) và vài chỉ số gốc theo hướng của tộc đó; quay rồi khoá, đổi tộc phải qua nghi lễ (chưa mở). Các tộc khác hướng nhưng ngang sức: mọi tộc quay chung một khoảng tổng điểm quay.tong, chỉ khác chia vào chỉ số nào (toc.*.huong: phần của từng chỉ số, mỗi phần lệch ngẫu nhiên ± quay.lech rồi chia lại cho đủ tổng). Tộc hiếm có thêm một thiên phú (thien_phu). ĐIỂM ở đây là Công % tương đương: đổi ra % của chỉ số bằng tỷ giá quy bên dưới (1 điểm = Công 1% = Sinh lực 1,9% = Phòng ngự 3,6% = Sát thương bạo 5,5%...), 1 điểm vào chỉ số nào cũng tăng lực chiến như nhau. Lực chiến tăng chừng 0,45% mỗi điểm, nên người hên nhất hơn người xui nhất chừng 2% lực chiến. Mỗi lần đột phá đại cảnh giới nhận diem.moi điểm tiềm năng (tính thẳng từ cảnh giới đang ở, người chơi cũ tự có đủ); mỗi điểm cộng diem.k điểm vào một chỉ số trong diem.chi_so, mỗi chỉ số tối đa diem.tran lần cộng (riêng: diem.tran_rieng). Tẩy điểm: diem.tay.free lần đầu miễn phí, sau đó gia × grow^cảnh giới Linh Thạch. Lưu ở save.tiem { toc, goc: { chỉ số: điểm }, cong: { chỉ số: số lần cộng }, tay: số lần đã tẩy } (khoá tn là Tiên Ngọc, máy chủ tự ghi đè, không dùng được). Code: src/game/tiem-nang.js (tính), src/game/le-toc.js (lễ), src/ui/le-toc.js (màn lễ), src/ui/tiem-nang-view.js (mục Tiềm năng trong bảng Nhân vật, ngay dưới Trang bị). CHƯA CÓ: máy chủ quay và khoá kết quả (đang quay trên máy người chơi như linh căn; cần migration, chờ chủ dự án), nghi lễ đổi tộc, hình nhân vật riêng từng tộc.",
+ "_note": "Tiềm năng (chủ dự án 21/11/2026 17:23 và bảng câu hỏi 17:4x; docs/15-TIEM-NANG-KY-NANG.md). Lúc Cây Thế Giới nhận linh căn, Cây gọi luôn tên HUYẾT MẠCH: quay đúng MỘT lượt, ra tộc (toc.*.w là tỉ lệ) và vài chỉ số gốc theo hướng của tộc đó; quay rồi khoá, đổi tộc phải qua nghi lễ (chưa mở). Các tộc khác hướng nhưng ngang sức: mọi tộc quay chung một khoảng tổng điểm quay.tong, chỉ khác chia vào chỉ số nào (toc.*.huong: phần của từng chỉ số, mỗi phần lệch ngẫu nhiên ± quay.lech rồi chia lại cho đủ tổng). Tộc hiếm có thêm một thiên phú (thien_phu). ĐIỂM ở đây là Công % tương đương: đổi ra % của chỉ số bằng tỷ giá quy bên dưới (1 điểm = Công 1% = Sinh lực 1,9% = Phòng ngự 3,6% = Sát thương bạo 5,5%...), 1 điểm vào chỉ số nào cũng tăng lực chiến như nhau. Lực chiến tăng chừng 0,45% mỗi điểm, nên người hên nhất hơn người xui nhất chừng 2% lực chiến. Mỗi lần đột phá đại cảnh giới nhận diem.moi điểm tiềm năng (tính thẳng từ cảnh giới đang ở, người chơi cũ tự có đủ); mỗi điểm cộng diem.k điểm vào một chỉ số trong diem.chi_so, mỗi chỉ số tối đa diem.tran lần cộng (riêng: diem.tran_rieng). Tẩy điểm: diem.tay.free lần đầu miễn phí, sau đó gia × grow^cảnh giới Linh Thạch. Lưu ở save.tiem { toc, goc: { chỉ số: điểm }, cong: { chỉ số: số lần cộng }, tay: số lần đã tẩy } (khoá tn là Tiên Ngọc, máy chủ tự ghi đè, không dùng được). Code: src/game/tiem-nang.js (tính), src/game/le-toc.js (lễ), src/ui/le-toc.js (màn lễ), src/ui/tiem-nang-view.js (mục Tiềm năng trong bảng Nhân vật, ngay dưới Trang bị). CHƯA CÓ: máy chủ quay và khoá kết quả (đang quay trên máy người chơi như linh căn; cần migration, chờ chủ dự án), nghi lễ đổi tộc, hình nhân vật riêng từng tộc. ĐỔI 25/11/2026 12:55 (chủ dự án: \"sửa lại huyết mạch thì trúc cơ là thức tỉnh\"): lễ gọi huyết mạch chỉ mở khi đã đạt cảnh giới le.mo (1 = Trúc Cơ); lệnh truyện le_toc ở Thanh Khê còn đó nhưng người mới (Luyện Khí) đi qua không làm lễ. Ai đã có huyết mạch từ trước thì giữ nguyên (bảng chọn \"Giữ nguyên\").",
  "on": true,
  "quy": {
   "atk_pct": 1,
@@ -177,10 +177,11 @@
   }
  },
  "le": {
-  "_note": "Màn lễ (src/ui/le-toc.js): quay_s giây các ấn tộc chạy vòng rồi chậm dần, dừng ở tộc quay được; dong_s giây giữa hai dòng chỉ số; tu_dong_s: đang Tự hành / Tự đánh thì tự nhận sau ngần này giây. Tiếng: sfx.*.",
+  "_note": "Màn lễ (src/ui/le-toc.js): quay_s giây các ấn tộc chạy vòng rồi chậm dần, dừng ở tộc quay được; dong_s giây giữa hai dòng chỉ số; tu_dong_s: đang Tự hành / Tự đánh thì tự nhận sau ngần này giây. Tiếng: sfx.*. mo: cảnh giới thấp nhất để Cây gọi tên huyết mạch (1 = Trúc Cơ, 25/11/2026).",
   "quay_s": 3.2,
   "dong_s": 0.45,
   "tu_dong_s": 2.2,
+  "mo": 1,
   "sfx": {
    "mo": "chuong",
    "nhip": "pluck",
@@ -200,7 +201,7 @@
    "tuyet": "{toc}... Lão sống từng này tuổi, mới thấy Cây gọi cái tên ấy một lần. Con giữ lấy, đừng khoe."
   },
   "he_thong": {
-   "truoc": "Đinh! Cây Thế Giới vừa gọi tên huyết mạch của ký chủ. Đứng yên nào, bổn hệ thống chép lại.",
+   "truoc": "Đinh! Rễ của ký chủ đã cắm đủ sâu. Cây Thế Giới đang gọi tên huyết mạch của ký chủ. Đứng yên nào, bổn hệ thống chép lại.",
    "thuong": "{toc}. Chép rồi. Trấn Ma Kỷ không xếp hạng huyết mạch, ký chủ, nó chỉ chép ai đã đứng chắn.",
    "hiem": "{toc}? Ký chủ giấu kỹ thật. Bổn hệ thống chép thêm một dấu sao bên lề.",
    "tuyet": "...{toc}. Bổn hệ thống xin phép chép dòng này bằng mực đỏ."
@@ -208,7 +209,7 @@
  },
  "text": {
   "title": "Huyết mạch",
-  "chua": "Cây Thế Giới chưa gọi tên huyết mạch của bạn. Hãy thức tỉnh linh căn trước.",
+  "chua": "Cây Thế Giới chưa gọi tên huyết mạch của bạn. Đột phá Trúc Cơ, Cây sẽ gọi tên.",
   "goc": "Trời cho",
   "thien_phu": "Thiên phú",
   "khoa": "Huyết mạch đã định. Muốn đổi tộc phải qua nghi lễ, hiện chưa mở.",

@@ -14,7 +14,7 @@ let banThat: string | null = null;
 
 // Các tệp data/ mà code tính Lực chiến đọc (tools/luc-chien.test.mjs soát: thiếu tệp là báo đỏ). Không lấy cả data/_all.json (3 MB).
 const TEP = ['realms', 'weapons', 'items', 'config', 'daovan', 'phap-bao', 'gear', 'techniques', 'elements', 'skills', 'heroes', 'fashion',
-  'tiem-nang', 'cave', 'he-chien', 'status', 'pets', 'companions', 'npcs', 'ky-nang', 'than-phap', 'shop', 'gender'];
+  'tiem-nang', 'the-chat', 'cave', 'he-chien', 'status', 'pets', 'companions', 'npcs', 'ky-nang', 'than-phap', 'shop', 'gender'];
 const GOC = ['https://auraloracultivation-dotcom.github.io/Pixel-2D-Tu-Tien/', 'https://www.pixel2dtutien.com/'];
 let nho: { luc: number; data: Record<string, unknown> } | null = null;
 

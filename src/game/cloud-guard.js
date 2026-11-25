@@ -74,6 +74,7 @@ export function applyFix(game, sent, sua) {
   if (sua.thu) applyThu(game, sua.thu);
   // Huyết mạch, điểm tiềm năng, sách Kỹ năng (migration 20261122030000_p2d_tiem_ky_nang.sql): lấy bản máy chủ
   if (sua.tiem && typeof sua.tiem === 'object') s.tiem = sua.tiem;
+  if ('the' in sua) { if (typeof sua.the === 'string' && sua.the) s.theChat = sua.the; else delete s.theChat; }   // Thể chất: mã do máy chủ quay và giữ (migration 20261125060000_p2d_the_chat.sql)
   if (sua.kn && typeof sua.kn === 'object') { for (const k of ['knSach', 'knTrong', 'knMoc']) { if (sua.kn[k] == null) delete s[k]; else s[k] = sua.kn[k]; } }
   game.refreshStats?.();
   if (game.player) game.player.hp = Math.min(game.player.hp, game.player.maxHp);

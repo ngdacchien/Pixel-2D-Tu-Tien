@@ -124,11 +124,18 @@ export function maCfg(read) {
     co_thu: { tu_vi: P.ma.co_thu.tu_vi, share: P.ma.co_thu.share, farm_h: read('config.json').meditate.farm_h } };   // co_thu: Cổ Thụ Ngàn Năm (23/11/2026, p2d_pvp_tra 'ma_sh', p2d_co_thu_hap); tui: túi Linh Thạch (22/11/2026 16:14, p2d_lt_nhat)
 }
 
+// Thể chất (migration 20261125060000_p2d_the_chat.sql sinh bằng tools/the-chat-sql.py, bảng p2d_ky_cfg dòng 'tc'): máy chủ quay thể chất đúng
+// tỉ lệ máy khách (src/game/the-chat.js quayThe) và chỉ nhận mã có trong bảng; chỉ số của từng thể chất không nằm ở máy chủ (bản lưu chỉ giữ mã)
+export function tcCfg(read) {
+  const C = read('the-chat.json');
+  return { mo: C.mo, pham: C.pham.map(p => p.w), the: Object.fromEntries(Object.entries(C.the).map(([id, t]) => [id, t.pham])) };
+}
+
 // So hai giá trị JSON không kể thứ tự khoá
 export const sameJson = (a, b) => {
   const norm = v => Array.isArray(v) ? v.map(norm) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, norm(v[k])])) : v;
   return JSON.stringify(norm(a)) === JSON.stringify(norm(b));
 };
 
-// node tools/ky-cfg.mjs: chuỗi JSON dòng 'cfg' · node tools/ky-cfg.mjs bi_canh: dòng 'bi_canh' · node tools/ky-cfg.mjs tn: dòng 'tn' · node tools/ky-cfg.mjs ma: dòng 'ma'
-if (process.argv[1]?.endsWith('ky-cfg.mjs')) { const read = f => JSON.parse(readFileSync(join('data', f), 'utf8')); console.log(JSON.stringify(process.argv[2] === 'bi_canh' ? bcCfg(read) : process.argv[2] === 'tn' ? tnCfg(read) : process.argv[2] === 'ma' ? maCfg(read) : kyCfg(read))); }
+// node tools/ky-cfg.mjs: chuỗi JSON dòng 'cfg' · node tools/ky-cfg.mjs bi_canh: dòng 'bi_canh' · node tools/ky-cfg.mjs tn: dòng 'tn' · node tools/ky-cfg.mjs ma: dòng 'ma' · node tools/ky-cfg.mjs tc: dòng 'tc'
+if (process.argv[1]?.endsWith('ky-cfg.mjs')) { const read = f => JSON.parse(readFileSync(join('data', f), 'utf8')); console.log(JSON.stringify(process.argv[2] === 'bi_canh' ? bcCfg(read) : process.argv[2] === 'tn' ? tnCfg(read) : process.argv[2] === 'ma' ? maCfg(read) : process.argv[2] === 'tc' ? tcCfg(read) : kyCfg(read))); }

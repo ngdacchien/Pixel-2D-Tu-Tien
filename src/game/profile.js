@@ -90,7 +90,8 @@ export function cleanSave(data, s) {
     pet, pets: pet ? { [pet]: beast(pst) } : {},
     companion: comp, companion2: comp2, comps,
     mount, mounts: mount ? { [mount]: 1 } : {}, mountLine: ml && data.items.stats[ml.s] && Number.isFinite(ml.v) ? { [mount]: lines([ml])[0] } : {},   // mounts: để mountKeyOf ra đúng bản (trước thiếu nên dòng thú cưỡi không được tính)
-    tiem, outfitKey: ol ? ok : undefined, outfits: ol ? { [ok]: 1 } : {}, outfitLine: ol ? { [ok]: ol } : {},
+    tiem, theChat: typeof s.theChat === 'string' && data['the-chat']?.the?.[s.theChat] ? s.theChat : undefined,   // Thể chất: chỉ nhận mã có trong data (số lấy từ data)
+    outfitKey: ol ? ok : undefined, outfits: ol ? { [ok]: 1 } : {}, outfitLine: ol ? { [ok]: ol } : {},
     phapBao,
     look, outfit, gioi: s.gioi,
   };
