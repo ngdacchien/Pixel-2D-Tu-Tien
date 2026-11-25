@@ -345,7 +345,7 @@ export function createGame(data, screen, input, ui, audio) {
     if (game.trip) { updateTrip(game, dt); return; }
     if (!game.save || !game.player || (game.traveling && !game.tt)) return;   // pháp trận truyền tống (game.tt): traveling bật cho các hệ khác đứng chờ, thế giới vẫn chạy; chưa có nhân vật: đang chờ hỏi trận tông môn lúc vào game (vi-tri.js vaoTran, tới 3 giây), 24/11/2026 lỗi swingT của null ~180 người
     pilotDialog(game, dt);
-    const keep = game.uiOpen && !game.dialog.open && (game.pilot || game.auto || game.tuCau);   // tự hành, tự đánh, tự câu chạy tiếp khi mở bảng (báo lỗi #6)
+    const keep = game.uiOpen && !game.dialog.open && (game.pilot || game.auto || game.tuCau || game.player?.meditating);   // tự hành, tự đánh, tự câu, đả tọa chạy tiếp khi mở bảng (báo lỗi #6, CSKH #291)
     const blocked = (game.dialog.open || game.uiOpen) && !keep;
     game.paused = blocked;
     nhipMang(game, dt); const tt = ttTick(game, dt);   // người khác, hồ sơ và vị trí của mình: chạy cả lúc mở bảng / hội thoại (src/game/nhip-mang.js); trận truyền tống đang chạy: người đứng yên (truyen-tong.js)

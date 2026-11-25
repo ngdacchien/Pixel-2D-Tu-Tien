@@ -5,9 +5,15 @@
   background: linear-gradient(180deg, #ffd56a, #f09a2a); border: 2px solid #fff3c4; color: #4a1f04;
   font: 800 13px var(--f-body); letter-spacing: .03em; box-shadow: 0 2px 0 #8a4310, 0 0 10px rgba(255, 196, 80, .55); }
 #btn-cskh i { font-style: normal; font-size: 16px; line-height: 1; }
+/* nhỏ, sát mép, kéo được (CSKH #286, 26/11/2026; src/ui/cskh-keo.js): chỉ còn biểu tượng tròn, chữ CSKH giữ cho máy đọc màn hình */
+#btn-cskh { right: calc(env(safe-area-inset-right) + 2px); width: 30px; height: 30px; padding: 0; justify-content: center; border-radius: 50%;
+  border-width: 1.5px; touch-action: none; opacity: .92; }
+#btn-cskh b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#btn-cskh i { font-size: 15px; }
+#btn-cskh.dang-keo { opacity: .7; transition: none; }
 #btn-cskh:active { transform: translateY(1px); box-shadow: 0 1px 0 #8a4310; }
 /* lúc chơi: ngay dưới dòng mùa (#sky đặt ở hud-bang.css: top = --st + --tren-h + 6px) */
-html body.hud-bang:has(#menu[hidden]) #btn-cskh { top: calc(var(--st) + var(--tren-h) + 26px); right: calc(var(--sr) + 8px); }
+html body.hud-bang:has(#menu[hidden]) #btn-cskh { top: calc(var(--st) + var(--tren-h) + 26px); right: calc(var(--sr) + 2px); }
 
 .panel.cskh { display: flex; flex-direction: column; z-index: 2147483640;   /* trên mọi bảng, màn tải (chủ dự án 25/11/2026) */
   height: min(78vh, 680px); max-height: none; }

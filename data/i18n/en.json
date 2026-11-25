@@ -5855,5 +5855,8 @@
 "Huyết mạch: {name}": "Bloodline: {name}",
 "Huyết mạch: chưa thức tỉnh": "Bloodline: not awakened",
 "Thể chất: {name} · {pham}": "Physique: {name} · {pham}",
-"Thể chất: chưa thức tỉnh": "Physique: not awakened"
+"Thể chất: chưa thức tỉnh": "Physique: not awakened",
+"Rời trận": "Leave battle",
+"Bấm lần nữa để rời trận. Tông chủ rời thì trận tính thua.": "Tap again to leave. If the sect leader leaves, the battle counts as a loss.",
+"Đã rời trận Khai Tinh.": "Left the Planet Founding battle."
 }

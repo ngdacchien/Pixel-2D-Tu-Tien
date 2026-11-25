@@ -1,5 +1,5 @@
 // Cảnh giới, linh khí, chỉ số người chơi. Công thức lấy số từ data/realms.json.
-import { gearStats, artOf } from './items.js';
+import { gearStats, artOf, gemFlat } from './items.js';
 import { techStats } from './techniques.js';
 import { pillHp } from './cave.js';
 import { setStats } from './enhance.js';
@@ -98,7 +98,9 @@ export function playerStats(save, data) {
   // Luật chiến đấu mới (data/he-chien.json on, chủ dự án 16/11/2026 16:20 bật cho mọi người): 14 món + ngọc theo luật mới; công pháp,
   // bộ đồ, Đạo Vận, đan Bồi Nguyên thành thưởng nhỏ có trần; dòng thời trang tính như dòng tẩy luyện cùng màu. Giữ tốc chạy, tốc tu, linh lực của luật cũ.
   if (!data['he-chien']?.on) return st;
-  return playerStatsHC(save, data, st, { outfit: outfitLineOf(save, data), tech: tg, set: setStats(data, save).stats, dao: daoVanStats(save, data), pill: pillHp(save, data), tiem: tiemPct(save, data), the: thePct(save, data) });
+  const gf = gemFlat(data, save);   // mốc đổi % không tính ngọc (CSKH #265)
+  const gemOld = { atk: gf.atk * (1 + v('atk_pct') / 100) * rk, hp: gf.hp * (1 + v('hp_pct') / 100) * rk, def: gf.def };
+  return playerStatsHC(save, data, st, { gemOld, outfit: outfitLineOf(save, data), tech: tg, set: setStats(data, save).stats, dao: daoVanStats(save, data), pill: pillHp(save, data), tiem: tiemPct(save, data), the: thePct(save, data) });
 }
 
 // Cộng linh khí; trả về số tầng vừa đột phá (0 nếu chưa), hoặc -1 nếu kẹt ở đỉnh cảnh giới (cần thiên kiếp)

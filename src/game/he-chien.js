@@ -222,7 +222,7 @@ export function extraPct(H, map, base, capK) {
 // tốc chạy, tốc tu, linh lực). ext: phần ngoài 14 món của luật cũ { outfit: dòng thời trang đang mặc, tech, set, dao: bảng chỉ số
 // công pháp / bộ đồ / Đạo Vận, pill: Máu đan Bồi Nguyên }. Thêm hc: chỉ số gốc của luật mới (lực chiến, sát thương).
 export function playerStatsHC(save, data, old = {}, ext = {}) {
-  const H = HC(data), E = H.extra_cap || {}, base = { atk: old.atk, hp: old.maxHp, def: old.def }, pct = {};
+  const H = HC(data), E = H.extra_cap || {}, g0 = ext.gemOld || {}, base = { atk: old.atk - (g0.atk || 0), hp: old.maxHp - (g0.hp || 0), def: old.def - (g0.def || 0) }, pct = {};   // mốc đổi số phẳng ra % bỏ phần ngọc luật cũ (CSKH #265)
   const put = m => { for (const [k, v] of Object.entries(m)) pct[k] = (pct[k] || 0) + v; };
   put(extraPct(H, ext.tech, base, E.tech ?? 10));
   put(extraPct(H, ext.set, base, E.set ?? 6));

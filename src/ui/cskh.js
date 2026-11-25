@@ -6,6 +6,7 @@
 // Chưa đăng nhập (màn đăng nhập, chơi thử, quên mật khẩu): vẫn gửi được, không ảnh, kèm tên tài khoản / cách liên hệ (p2d_cskh_khach,
 // chủ dự án 24/11/2026 23:5x: "K dẫn sang zalo, cố gắng để đọc đc hết ý kiến của khách kể cả chưa đăng nhập"). Chữ ở data/community.json → cskh.
 // Chữ người chơi gõ chỉ gán textContent / value.
+import { choGoc, keoCskh } from './cskh-keo.js';
 import { shotScreen, fromFile, context } from './feedback-shot.js';
 import { goc, BUILD } from '../core/build.js';
 import { ready, translateData } from '../core/i18n.js';
@@ -38,7 +39,8 @@ function laNutX(e) {
 }
 export function neX(btn) {
   if (!btn?.isConnected) return;
-  btn.style.top = '';
+  if (btn.classList.contains('dang-keo')) return;   // đang kéo (cskh-keo.js)
+  btn.style.top = choGoc(btn);
   const xs = [...document.querySelectorAll(NUT_X)].filter(laNutX);
   for (let lan = 0; lan < 3; lan++) {
     const b = btn.getBoundingClientRect(), dem = 4;
@@ -66,6 +68,7 @@ export function createCskh(game) {
   root.append(head, tabs, body);
   document.body.append(btn, root);
   for (const e of [btn, root]) e.addEventListener('pointerdown', ev => ev.stopPropagation());
+  keoCskh(btn);   // nút nhỏ kéo được (CSKH #286)
   setInterval(() => neX(btn), 250);   // nút CSKH không được đè nút tắt ✕ của bảng nào (chủ dự án 25/11/2026)
   root.addEventListener('keydown', ev => ev.stopPropagation());   // gõ chữ không điều khiển nhân vật
 

@@ -247,6 +247,9 @@
   ]
  },
  "text": {
+  "roi": "Rời trận",
+  "roi_hoi": "Bấm lần nữa để rời trận. Tông chủ rời thì trận tính thua.",
+  "roi_msg": "Đã rời trận Khai Tinh.",
   "need_tv": "Lập tinh cầu mới cần tông môn có ít nhất {n} thành viên (hiện có {co}).",
   "tab": "Tinh cầu",
   "body_kind": "Tinh cầu tông môn",

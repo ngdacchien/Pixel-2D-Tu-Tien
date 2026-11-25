@@ -5854,5 +5854,8 @@
 "Huyết mạch: {name}": "血脈：{name}",
 "Huyết mạch: chưa thức tỉnh": "血脈：未覺醒",
 "Thể chất: {name} · {pham}": "體質：{name} · {pham}",
-"Thể chất: chưa thức tỉnh": "體質：未覺醒"
+"Thể chất: chưa thức tỉnh": "體質：未覺醒",
+"Rời trận": "離開戰場",
+"Bấm lần nữa để rời trận. Tông chủ rời thì trận tính thua.": "再按一次離開。宗主離開則此戰判負。",
+"Đã rời trận Khai Tinh.": "已離開開星之戰。"
 }

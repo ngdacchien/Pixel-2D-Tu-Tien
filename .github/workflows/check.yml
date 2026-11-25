@@ -54,6 +54,9 @@ jobs:
       # CSKH 25/11/2026: khung Sắp xếp giao diện đè lên không che nút Lưu / Huỷ; thiếu công pháp khởi đầu thì vào game tự nhận
       - run: node ../tools/kiem/sap-cong-phap.thu.mjs
         working-directory: _site
+      # CSKH 26/11/2026: nút CSKH nhỏ kéo được (#286), đả tọa mở bảng vẫn chạy (#291), nút Rời trận Khai Tinh (#267)
+      - run: node ../tools/kiem/cskh-26-11.thu.mjs
+        working-directory: _site
       # CSKH #237 (25/11/2026): món phẩm Thiên trở lên bấm Phân giải / Bán / Tẩy luyện phải hỏi lại, Thôi thì món còn nguyên
       - run: node ../tools/kiem/hoi-thien.thu.mjs
         working-directory: _site

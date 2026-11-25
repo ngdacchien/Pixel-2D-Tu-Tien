@@ -231,6 +231,14 @@ export function gearStats(data, save) {
   return sum;
 }
 
+// Phần Công / Máu / Thủ phẳng do ngọc khảm cộng theo bảng luật cũ (chưa kẹp trần): luật mới tính ngọc riêng (he-chien.js), phần này
+// chỉ để bỏ ra khỏi mốc đổi số phẳng công pháp / bộ / Đạo Vận ra % (CSKH #265: ngọc cấp cao làm % công pháp tụt).
+export function gemFlat(data, save) {
+  const o = { atk: 0, hp: 0, def: 0 };
+  for (const it of equipped(save)) for (const g of it.sockets || []) if (g) { const gi = gemInfo(data, g); if (gi.stat in o) o[gi.stat] += gi.value; }
+  return o;
+}
+
 export function statText(data, s, v) {
   const def = data.items.stats[s];
   return `${def.name} +${v}${def.pct ? '%' : ''}`;

@@ -98,6 +98,7 @@ import { createPvpBtn } from './ui/pvp-btn.js';
 import { batPhongHao } from './game/phong-hao.js';   // phong hào trước tên: tải bảng Sức mạnh, Ma hóa để tra hạng (data/status.json → phong_hao)
 import { createOtherMenu } from './ui/other-menu.js';
 import { createDuelBtn } from './ui/duel-btn.js';
+import { createKhRoiBtn } from './ui/kh-roi-btn.js';
 import { createSapXep } from './ui/sap-xep.js';
 import { gemIcon } from './ui/gem-icon.js';
 import { spriteIcon } from './ui/sprite-icon.js';
@@ -160,6 +161,7 @@ async function boot() {
   startSuDo(game); createSuDoPanel(game);   // sư đồ: chỉ điểm, hành lễ (src/game/su-do.js)
   createMangLeave(game);   // nút Rời đi vùng Thôn Thiên Mãng
   createDuelBtn(game);   // nút Rời đài lúc so tài
+  createKhRoiBtn(game);   // nút Rời trận lúc ở bản đồ trận Khai Tinh (CSKH #267)
   createOtherMenu(game);   // chạm người chơi khác: Trò chuyện / Xem thông tin / Kết bạn
   game.dialog.iconOf = (k, size) => (k.startsWith('gem:') ? gemIcon(game, k.slice(4), size) : !game.data.art.sprites[k] && k.startsWith('ui.vk-') && laDoCau(game.data, k.slice(6)) ? caIco(game.data, k.slice(6), size, 'mt-ico') : spriteIcon(game, k, 0, size, 'mt-ico', true));   // hình món ở lưới quầy bán (ui/dialog.js); đồ câu chưa có ảnh GPT: vẽ bằng code (ui/cau-ico.js)
   createCauThe(game);   // thẻ nhận đồ câu, giữ trên màn tới khi bấm đóng (src/ui/cau-the.js)
