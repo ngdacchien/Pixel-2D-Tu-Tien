@@ -261,10 +261,19 @@ try {
       need(srv && sameJson(srv.pool, pool) && sameJson(srv.bh, B.bao_hiem) && sameJson(srv.loa, { b: B.loa, ten: B.ten }), 'he-thong.bac / pool: bảng quà chia bậc khác migration mới nhất (chạy python3 tools/he-thong-sql.py bac rồi thêm migration mới)');
       need(!B.on || (srv && srv.qua_dau === H.qua_dau.diem), 'he-thong.qua_dau.diem khác số quà gặp mặt trong migration triệu hồi chia bậc');
     } }
-  const rl = read('realms.json'), lk = lastWith(/function public\.p2d_tong_lk/).match(/round\((\d+) \* power\(([\d.]+), least\(i, (\d+)\)\) \* power\(([\d.]+), greatest/);
+  const rl = read('realms.json'), lk = lastWith(/function public\.p2d_tong_lk\(/).match(/round\((\d+) \* power\(([\d.]+), least\(i, (\d+)\)\) \* power\(([\d.]+), greatest/);
   need(lk && +lk[1] === rl.qi_base && +lk[2] === rl.qi_growth && +lk[3] === rl.qi_soft_from && +lk[4] === rl.qi_soft_growth, 'realms: linh khí mỗi tầng khác hàm p2d_tong_lk trên máy chủ (hạn mức linh khí); đổi số thì thêm migration mới');
   // Bảng linh khí riêng từng tầng (realms.need_layer, việc 6 dòng 18d): đủ số tầng, tăng dần, và không tầng nào cần ít hơn công thức gốc của máy chủ
   // (máy khách cần ít hơn thì mỗi lần lên tầng máy chủ thấy tổng linh khí nhảy vọt, cắt và ghi cờ người chơi thật)
+  // Bộ hãm linh khí đo mức tăng bằng linh khí THẬT của từng tầng (p2d_lk_can_that, migration 20261126020000): phải ra đúng số của
+  // src/game/stats.js qiNeed cho mọi tầng (need_layer, need_mul, qi_*); lệch là nhảy tầng lại được tính rẻ hơn giá thật
+  { const f = lastWith(/function public\.p2d_lk_can_that/).match(/when p_n < (\d+) then \((\d+) \* power\((\d+)::numeric[^\n]*\n\s*else round\((\d+) \* power\(([\d.]+)::numeric, least\(p_n, (\d+)\)\) \* power\(([\d.]+)::numeric[^\n]*\n\s*\* \(array\[([\d., ]+)\]::numeric\[\]\)\[least\(p_n \/ (\d+), (\d+)\) \+ 1\]/);
+    const mul = f ? f[8].split(',').map(Number) : [], L = rl.layers;
+    const mc = n => n < +f[1] ? +f[2] * (+f[3]) ** Math.max(n, 0) : Math.round(+f[4] * (+f[5]) ** Math.min(n, +f[6]) * (+f[7]) ** Math.max(0, n - +f[6]) * mul[Math.min(Math.floor(n / +f[9]), +f[10])]);
+    const mk = n => { const r = Math.floor(n / L), T = rl.need_layer?.[r], m = rl.need_mul?.[r] ?? 1;
+      return T ? Math.round(T[n % L] * m) : Math.round(rl.qi_base * rl.qi_growth ** Math.min(n, rl.qi_soft_from) * (rl.qi_soft_growth || 1) ** Math.max(0, n - rl.qi_soft_from) * m); };
+    const lech = f ? [...Array(rl.names.length * L).keys()].filter(n => Math.abs(mc(n) - mk(n)) > Math.max(1, mk(n) * 1e-9)) : [-1];
+    need(!lech.length, `realms: linh khí cần của tầng ${lech.slice(0, 5).join(', ')} khác hàm p2d_lk_can_that trên máy chủ (bộ hãm linh khí đo theo số thật); đổi need_layer / need_mul / qi_* thì thêm migration mới sửa hàm đó`); }
   { const goc = i => Math.round(rl.qi_base * rl.qi_growth ** Math.min(i, rl.qi_soft_from) * rl.qi_soft_growth ** Math.max(0, i - rl.qi_soft_from));
     need(Object.entries(rl.need_layer || {}).every(([r, a]) => rl.names[+r] && Array.isArray(a) && a.length === rl.layers
       && a.every((v, i) => v > 0 && (i === 0 || v > a[i - 1]) && v * (rl.need_mul?.[+r] ?? 1) >= goc(+r * rl.layers + i))),
