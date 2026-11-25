@@ -52223,6 +52223,198 @@
     180
    ],
    "note": "icon pb-ho-lo (ảnh GPT icon-c.png)"
+  },
+  "ui.vk-lang-nha-kiem": {
+   "file": "assets/art/ui-vk-lang-nha-kiem.png",
+   "v": "a4185c1d",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon lang-nha-kiem (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-khieu-nguyet-dao": {
+   "file": "assets/art/ui-vk-khieu-nguyet-dao.png",
+   "v": "78a4b7ff",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon khieu-nguyet-dao (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-lang-hon-kich": {
+   "file": "assets/art/ui-vk-lang-hon-kich.png",
+   "v": "c2cd81c1",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon lang-hon-kich (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-tuyet-lang-phien": {
+   "file": "assets/art/ui-vk-tuyet-lang-phien.png",
+   "v": "e1b1c268",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon tuyet-lang-phien (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-huyen-nguyet-liem": {
+   "file": "assets/art/ui-vk-huyen-nguyet-liem.png",
+   "v": "f73c7231",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon huyen-nguyet-liem (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-u-nguyet-luan": {
+   "file": "assets/art/ui-vk-u-nguyet-luan.png",
+   "v": "45ea020c",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon u-nguyet-luan (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-phe-lang-phu": {
+   "file": "assets/art/ui-vk-phe-lang-phu.png",
+   "v": "c5fecc82",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon phe-lang-phu (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-lang-ngam-cam": {
+   "file": "assets/art/ui-vk-lang-ngam-cam.png",
+   "v": "d81c5609",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon lang-ngam-cam (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-truy-nguyet-cung": {
+   "file": "assets/art/ui-vk-truy-nguyet-cung.png",
+   "v": "9089a185",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon truy-nguyet-cung (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-song-lang-chuy": {
+   "file": "assets/art/ui-vk-song-lang-chuy.png",
+   "v": "db63ccd6",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon song-lang-chuy (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-tinh-nguyet-truong": {
+   "file": "assets/art/ui-vk-tinh-nguyet-truong.png",
+   "v": "8cda25e7",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon tinh-nguyet-truong (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-phe-hon-ho-lo": {
+   "file": "assets/art/ui-vk-phe-hon-ho-lo.png",
+   "v": "262d7951",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon phe-hon-ho-lo (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-lang-vuong-chuy": {
+   "file": "assets/art/ui-vk-lang-vuong-chuy.png",
+   "v": "913cffe8",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon lang-vuong-chuy (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-am-nguyet-tan": {
+   "file": "assets/art/ui-vk-am-nguyet-tan.png",
+   "v": "608b105c",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon am-nguyet-tan (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-song-phong-nhan": {
+   "file": "assets/art/ui-vk-song-phong-nhan.png",
+   "v": "b5e1b25b",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon song-phong-nhan (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "ui.vk-lang-than-thu": {
+   "file": "assets/art/ui-vk-lang-than-thu.png",
+   "v": "d940767f",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon lang-than-thu (ảnh GPT icon-vu-khi-lang.png)"
   }
  }
 }
