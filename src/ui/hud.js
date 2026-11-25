@@ -172,10 +172,10 @@ export function createHud(audio, dlgCfg) {
   return ui;
 }
 
-// Biểu tượng pixel của chiêu (data/art.json icon.<loại>): theo fx của chiêu, không có fx thì theo kiểu chiêu.
+// Biểu tượng của chiêu: hình riêng ui.vk-<mã> (kỹ năng, ảnh GPT icon-b.png 25/11/2026) trước, rồi icon.<loại> theo fx / kiểu chiêu.
 function skillIcon(d, id) {
   const s = id && d.skills[id];
   if (!s) return '';
-  const spr = (pxOn({ data: d }) && d.art.sprites['pxi.' + id]) || d.art.sprites['vfx.' + (d.vfx?.skills?.[id]?.icon || id)] || d.art.sprites['icon.' + (s.icon || s.fx || { heal: 'heal', shield: 'shield', buff: 'buff' }[s.type] || 'orb')];   // hình riêng từng chiêu (ảnh GPT 05/11/2026)
+  const spr = d.art.sprites['ui.vk-' + id] || (pxOn({ data: d }) && d.art.sprites['pxi.' + id]) || d.art.sprites['vfx.' + (d.vfx?.skills?.[id]?.icon || id)] || d.art.sprites['icon.' + (s.icon || s.fx || { heal: 'heal', shield: 'shield', buff: 'buff' }[s.type] || 'orb')];   // hình riêng từng chiêu (ảnh GPT 05/11/2026)
   return spr ? `url("${spr.file}?v=${spr.v}")` : '';
 }

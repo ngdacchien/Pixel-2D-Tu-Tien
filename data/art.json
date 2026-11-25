@@ -51790,7 +51790,8 @@
     180,
     180
    ],
-   "note": "câu cá truc-can (ảnh GPT cau-4.png)"  },
+   "note": "câu cá truc-can (ảnh GPT cau-4.png)"
+  },
   "tv.bach-luyen": {
    "file": "assets/art/tv-bach-luyen.png",
    "v": "eb335e48",
@@ -51802,6 +51803,294 @@
     80
    ],
    "note": "Bách Luyện Tinh 24/11/2026: bảy lát quạt từ hình bảy tinh cầu farm (tools/art/tv_bach_luyen.py), 8 khung/giây"
+  },
+  "ui.vk-thiet-gioi": {
+   "file": "assets/art/ui-vk-thiet-gioi.png",
+   "v": "a7cc1277",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon thiet-gioi (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-linh-ngoc-gioi": {
+   "file": "assets/art/ui-vk-linh-ngoc-gioi.png",
+   "v": "b7395645",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon linh-ngoc-gioi (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-xich-diem-gioi": {
+   "file": "assets/art/ui-vk-xich-diem-gioi.png",
+   "v": "4fdcf85a",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon xich-diem-gioi (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-han-bang-gioi": {
+   "file": "assets/art/ui-vk-han-bang-gioi.png",
+   "v": "82ec6d44",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon han-bang-gioi (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-hac-phong-gioi": {
+   "file": "assets/art/ui-vk-hac-phong-gioi.png",
+   "v": "ea847385",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon hac-phong-gioi (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-thanh-moc-gioi": {
+   "file": "assets/art/ui-vk-thanh-moc-gioi.png",
+   "v": "7a20de98",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon thanh-moc-gioi (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-kim-cang-gioi": {
+   "file": "assets/art/ui-vk-kim-cang-gioi.png",
+   "v": "95f07b70",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon kim-cang-gioi (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-hau-tho-gioi": {
+   "file": "assets/art/ui-vk-hau-tho-gioi.png",
+   "v": "28e7881b",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon hau-tho-gioi (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-dao-van-gioi": {
+   "file": "assets/art/ui-vk-dao-van-gioi.png",
+   "v": "b7b0e6b8",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon dao-van-gioi (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-thai-hu-gioi": {
+   "file": "assets/art/ui-vk-thai-hu-gioi.png",
+   "v": "70c4919f",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon thai-hu-gioi (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-manh-vo-tinh-cau": {
+   "file": "assets/art/ui-vk-manh-vo-tinh-cau.png",
+   "v": "7e350df5",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon manh-vo-tinh-cau (ảnh GPT icon-a.png)"
+  },
+  "ui.ic-thu-lenh": {
+   "file": "assets/art/ui-ic-thu-lenh.png",
+   "v": "7980aec0",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon ui.ic-thu-lenh (ảnh GPT icon-a.png)"
+  },
+  "ui.ic-qtv": {
+   "file": "assets/art/ui-ic-qtv.png",
+   "v": "77173c0d",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon ui.ic-qtv (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-keo-gay": {
+   "file": "assets/art/ui-vk-keo-gay.png",
+   "v": "bd2143c2",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon keo-gay (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-bao-li-xi": {
+   "file": "assets/art/ui-vk-bao-li-xi.png",
+   "v": "e40caa66",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon bao-li-xi (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-keo-bi": {
+   "file": "assets/art/ui-vk-keo-bi.png",
+   "v": "4aa7878b",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon keo-bi (ảnh GPT icon-a.png)"
+  },
+  "ui.vk-pha-van-thuc": {
+   "file": "assets/art/ui-vk-pha-van-thuc.png",
+   "v": "3d9f8ce5",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon pha-van-thuc (ảnh GPT icon-b.png)"
+  },
+  "ui.vk-viem-nhan": {
+   "file": "assets/art/ui-vk-viem-nhan.png",
+   "v": "b53f957a",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon viem-nhan (ảnh GPT icon-b.png)"
+  },
+  "ui.vk-han-nhan": {
+   "file": "assets/art/ui-vk-han-nhan.png",
+   "v": "7a986840",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon han-nhan (ảnh GPT icon-b.png)"
+  },
+  "ui.vk-dang-nhan": {
+   "file": "assets/art/ui-vk-dang-nhan.png",
+   "v": "61037434",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon dang-nhan (ảnh GPT icon-b.png)"
+  },
+  "ui.vk-kim-nhan": {
+   "file": "assets/art/ui-vk-kim-nhan.png",
+   "v": "888d230c",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon kim-nhan (ảnh GPT icon-b.png)"
+  },
+  "ui.vk-thach-nhan": {
+   "file": "assets/art/ui-vk-thach-nhan.png",
+   "v": "2a5d99e0",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon thach-nhan (ảnh GPT icon-b.png)"
+  },
+  "ui.vk-liep-phong-bo": {
+   "file": "assets/art/ui-vk-liep-phong-bo.png",
+   "v": "1ad59cd5",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon liep-phong-bo (ảnh GPT icon-b.png)"
+  },
+  "ui.vk-mau-thu-tan": {
+   "file": "assets/art/ui-vk-mau-thu-tan.png",
+   "v": "e6e26160",
+   "w": 360,
+   "h": 360,
+   "frames": 1,
+   "anchor": [
+    180,
+    180
+   ],
+   "note": "icon mau-thu-tan (ảnh GPT icon-b.png)"
   }
  }
 }

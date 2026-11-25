@@ -8,7 +8,7 @@ import { manaCost } from '../game/mana.js';
 import { totalLayer } from '../game/stats.js';
 import { el, fill, so, olCss, khungCap, oVuong, luoi, hinhDau, tamDau, nut, hangNut } from './o-luoi.js';
 
-const hinh = (d, id) => { const s = d.skills[id], spr = d.art.sprites['pxi.' + id] || d.art.sprites['vfx.' + id] || d.art.sprites['icon.' + (s.icon || s.fx || 'orb')]; return spr ? `url("${spr.file}?v=${spr.v}")` : ''; };
+const hinh = (d, id) => { const s = d.skills[id], spr = d.art.sprites['ui.vk-' + id] || d.art.sprites['pxi.' + id] || d.art.sprites['vfx.' + id] || d.art.sprites['icon.' + (s.icon || s.fx || 'orb')]; return spr ? `url("${spr.file}?v=${spr.v}")` : ''; };
 
 export function renderKyNang(game, st, mid, bar, changed) {
   olCss();

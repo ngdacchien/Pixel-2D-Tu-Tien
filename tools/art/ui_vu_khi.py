@@ -40,17 +40,21 @@ LUOI = {
     'cau-3.png': (4, 'luu-quang-mau thien-thuy-mau mac-chuong trai-song so-diep trai-huyen co-bang long-bang tran-chau huyen-chau long-chau giay-rach rong-reu binh-gom kiem-gay bi-kip-uot'),
     'cau-4.png': (4, 'ruong-chim ngoc-ty giun-dat linh-me hoa-trung bang-ha kim-sa da-quang huyet-nhuc tinh-sa long-tien truc-can thanh-dang-can han-thiet-can ngoc-linh-can long-cot-can'),
     'cau-5.png': (3, 'thien-tam-can dinh-hai-can ca-nuong canh-chua hap-la-sen kho-to goi-bang ngoc-thang con-yen'),
+    # icon còn thiếu (ảnh GPT 25/11/2026, lệnh ở nguon/ai/icon-thieu/lenh-gpt.md): mã có dấu chấm là khoá đầy đủ, không thêm ui.vk-
+    'icon-a.png': (4, 'thiet-gioi linh-ngoc-gioi xich-diem-gioi han-bang-gioi hac-phong-gioi thanh-moc-gioi kim-cang-gioi hau-tho-gioi dao-van-gioi thai-hu-gioi manh-vo-tinh-cau ui.ic-thu-lenh ui.ic-qtv keo-gay bao-li-xi keo-bi'),
+    'icon-b.png': (4, 'pha-van-thuc viem-nhan han-nhan dang-nhan kim-nhan thach-nhan liep-phong-bo mau-thu-tan'),   # kỹ năng: 4 cột × 2 hàng
 }
 
 
-def build_luoi(save):
+def build_luoi(save, chi=None):
     n = 0
     for f, (k, ten) in LUOI.items():
+        if chi and f not in chi: continue
         if not (SRC / f).exists(): continue
         a = np.array(Image.open(SRC / f).convert('RGBA')); a[:, :, 3] = np.where(a[:, :, 3] >= 64, a[:, :, 3], 0)
-        H, W = a.shape[:2]
+        H, W = a.shape[:2]; R = -(-len(ten.split()) // k)   # số hàng theo số món (bảng kỹ năng 4 × 2)
         for i, m in enumerate(ten.split()):
-            r, c = divmod(i, k); o = a[r * H // k:(r + 1) * H // k, c * W // k:(c + 1) * W // k]
+            r, c = divmod(i, k); o = a[r * H // R:(r + 1) * H // R, c * W // k:(c + 1) * W // k]
             lab, nl = nd.label(o[:, :, 3] > 0)
             if nl:   # chỉ giữ khối lớn (bỏ vụn quầng của ô bên cạnh lấn sang)
                 cnt = nd.sum(np.ones_like(lab), lab, range(1, nl + 1)); keep = np.isin(lab, [j + 1 for j, v in enumerate(cnt) if v >= cnt.max() * 0.04])
@@ -60,7 +64,8 @@ def build_luoi(save):
             oy, ox = (S - c2.shape[0]) // 2, (S - c2.shape[1]) // 2; sq[oy:oy + c2.shape[0], ox:ox + c2.shape[1]] = c2
             sq = np.array(Image.fromarray(sq).resize((ONE_S, ONE_S), Image.LANCZOS))
             cv = Canvas(ONE_S, ONE_S); cv.a = np.ascontiguousarray(sq)
-            save('ui.vk-' + m, [cv], (ONE_S // 2, ONE_S // 2), f'câu cá {m} (ảnh GPT {f})'); n += 1
+            key = m if '.' in m else 'ui.vk-' + m
+            save(key, [cv], (ONE_S // 2, ONE_S // 2), f"{'icon' if f.startswith('icon') else 'câu cá'} {m} (ảnh GPT {f})"); n += 1
     return n
 
 
