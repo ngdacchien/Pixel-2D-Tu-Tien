@@ -16,5 +16,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(net.then(res => {
     if (res.ok) { const c = res.clone(); caches.open(KHO).then(k => k.put(r, c)); }
     return res;
-  }).catch(() => caches.match(r).then(x => x || caches.match(r, { ignoreSearch: true })).then(x => x || Response.error())));
+  }).catch(() => caches.match(r).then(x => x || (r.mode === 'navigate' ? caches.match(r, { ignoreSearch: true }) : null)).then(x => x || Response.error())));
 });
+// Mạng hỏng: chỉ trả đúng tệp đã lưu (cùng ?v=). Trước 26/11/2026 trả cả bản khác ?v= (ignoreSearch) cho mọi tệp: hình nhân vật đổi cỡ
+// (thêm khung chớp mắt 24/11) mà mạng chập là nhận tấm cũ sai cỡ, game coi như chưa có hình. Bỏ qua ?v= chỉ còn cho trang chính lúc mất mạng.

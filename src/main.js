@@ -104,6 +104,7 @@ import { gemIcon } from './ui/gem-icon.js';
 import { spriteIcon } from './ui/sprite-icon.js';
 import { createMangLeave } from './ui/mang-leave.js';
 import { startAnalyticsHook } from './game/analytics-hook.js';
+import { startHinhBao } from './game/hinh-bao.js';   // hình tải hỏng thì máy báo về bảng lỗi (26/11/2026)
 import { hcData } from './game/he-chien.js';
 import { mocThu } from './game/thu-moc.js';   // móc cho bài thử tự động (chỉ khi ?thu=1)
 
@@ -188,6 +189,7 @@ async function boot() {
   createLeTocUI(game); createLeToc(game);   // Tiềm năng: lễ Cây Thế Giới gọi tên huyết mạch, một đời một lượt (src/game/le-toc.js, màn lễ src/ui/le-toc.js)
   createMung(game); createMungCanh(game); createMungThem(game);   // màn mừng mạnh lên: cường hoá, tẩy luyện… (src/ui/mung.js); lên tầng, đột phá cảnh giới (src/ui/mung-canh.js); linh thú, động phủ, ngọc, công pháp (src/ui/mung-them.js); docs/10-CAI-HON.md việc 4b
   startBayCanh(game);   // bố cục đồ chủ dự án tự bày (máy chủ), nút Bày cho người có quyền (src/ui/bay-canh*.js)
+  startHinhBao(game);
   startAnalyticsHook(game);   // đo người chơi bằng PostHog (data/config.json → analytics), bọc game.begin nên đặt trước màn đăng nhập
   watchTuVao(game);   // trang tự tải lại (bản mới, mất kết nối lâu) thì vào lại game, bật lại Tự đánh / Tự hành (src/ui/tu-vao.js)
   startTreoMay(game);   // đứng yên quá treo_may.phut phút mà không treo việc gì: lưu rồi về màn đăng nhập (src/game/treo-may.js)

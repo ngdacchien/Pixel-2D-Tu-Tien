@@ -78,6 +78,9 @@ jobs:
       # Hình tải hỏng (26/11/2026): máy chủ giả trả 404 hai lần đầu cho hình nền và hình khung; nền, khung phải tự tải lại, không gọi dồn dập
       - run: node ../tools/kiem/hinh-hong.thu.mjs
         working-directory: _site
+      # Hình sai cỡ (26/11/2026): tấm nhân vật tải về khác cỡ hai lần đầu; game phải tự tải lại, nhân vật hiện lại, sổ hình ghi đúng
+      - run: node ../tools/kiem/hinh-sai-co.thu.mjs
+        working-directory: _site
       # Quái chung (đã bật 21/11/2026): hai máy cùng tinh cầu qua phòng giả chạy đúng mã cloud/src/quai.js: máu chung, chia công, hồi sinh
       - run: node ../tools/quai-chung.thu.mjs
         working-directory: _site

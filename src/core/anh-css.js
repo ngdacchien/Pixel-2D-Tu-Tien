@@ -3,6 +3,7 @@
 // Ở đây: theo dõi các hình do CSS gọi (PerformanceObserver, chỉ những hình trình duyệt ĐÃ gọi, không tải trước hình nào); hình nào hỏng thì tải
 // lại bằng fetch cache 'reload' (ghi đè luôn bản hỏng trình duyệt còn lưu tạm), 2 giây, 4, 8… tối đa 30 giây một lần; tải được thì nạp lại tệp
 // CSS có hình đó cho khung hiện ra. Chỉ tải lại tệp tĩnh của chính trang game, không đụng game. Bài thử: tools/kiem/hinh-hong.thu.mjs.
+import { ghiHinh, boHinh } from './hinh-so.js';
 const LA_HINH = /\.(png|webp|jpe?g|gif|svg)(\?|#|$)/i;
 
 // Các thẻ <link> có tệp CSS nhắc tới hình này (so theo tên tệp)
@@ -31,8 +32,9 @@ export function canhAnhCss() {
     }, 600));
   };
   const cuu = (url, lan = 0) => {
+    if (!lan) ghiHinh('css', url);
     setTimeout(async () => {
-      try { const r = await fetch(url, { cache: 'reload' }); if (r.ok) { await r.blob(); theChua(url).forEach(napLai); return; } } catch { /* mạng còn hỏng: thử tiếp */ }
+      try { const r = await fetch(url, { cache: 'reload' }); if (r.ok) { await r.blob(); boHinh('css', url); theChua(url).forEach(napLai); return; } } catch { /* mạng còn hỏng: thử tiếp */ }
       cuu(url, lan + 1);
     }, Math.min(30000, 2000 * 2 ** lan) + Math.random() * 800);
   };
@@ -41,7 +43,8 @@ export function canhAnhCss() {
     da.add(e.name);
     if (e.responseStatus >= 400) { cuu(e.name); return; }
     if (e.responseStatus >= 200) return;   // trình duyệt báo rõ là tải được
-    const im = new Image(); im.onerror = () => cuu(e.name); im.src = e.name;   // trình duyệt không báo trạng thái: thử bằng một thẻ hình (đã tải được thì lấy từ bộ nhớ đệm)
+    // trình duyệt không báo trạng thái (Safari): thử bằng một thẻ hình (đã tải được thì lấy từ bộ nhớ đệm); tải xong mà cỡ 0 cũng là hỏng
+    const im = new Image(); im.onerror = () => cuu(e.name); im.onload = () => { if (!im.naturalWidth) cuu(e.name); }; im.src = e.name;
   };
   try { new PerformanceObserver(l => l.getEntries().forEach(xet)).observe({ type: 'resource', buffered: true }); } catch { /* máy cũ: thôi */ }
 }

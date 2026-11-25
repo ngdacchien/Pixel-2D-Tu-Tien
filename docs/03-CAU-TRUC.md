@@ -784,3 +784,9 @@ hình tải hỏng. Luật phải giữ:
 - **Tải lại lệch giờ**: `data/config.json → guard.ban_moi.tre_s` [ít nhất, nhiều nhất] giây chờ thêm ngẫu nhiên trước khi tải lại.
 - Bài thử `tools/kiem/hinh-hong.thu.mjs` (CI): máy chủ giả trả 404 hai lần đầu cho hình nền và hình khung; nền, khung phải tự về.
 - Các tab không đưa bản sát nhau: mỗi lần đưa là một lần mọi máy tải lại.
+- **Tải được mà không vẽ** (26/11/2026 02:2x, iPhone chủ dự án tắt mở lại vẫn mất hình nhân vật): tấm tải xong mà cỡ 0 (Safari không giải
+  mã được) tính như hỏng; tấm SAI CỠ so với data/art.json (bản cũ còn lưu tạm) tải lại có `&l=` tối đa 3 lần. `sw.js` lúc mất mạng chỉ trả
+  đúng tệp đã lưu (cùng `?v=`); bỏ qua `?v=` chỉ cho trang chính. Bài thử `tools/kiem/hinh-sai-co.thu.mjs` (CI).
+- **Máy báo hình hỏng**: mọi lần hỏng ghi vào sổ `src/core/hinh-so.js`; `src/game/hinh-bao.js` lúc 30 giây, 2 phút, 6 phút sau khi mở trang
+  còn hình hỏng thì gửi một dòng về `p2d_loi` (`ban` = `hinh`, tin "hinh: N hong, M sai co, K co 0, C khung css", kèm tên vài tấm, service
+  worker, mạng, độ nét, số tệp, kho canvas). Soát: `select * from p2d_loi where ban = 'hinh' order by cuoi desc`.
