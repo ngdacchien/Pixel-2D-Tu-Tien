@@ -1,4 +1,5 @@
 {
+ "hoi_lai": {"_note": "Hỏi lại trước khi phân giải, bán, tẩy luyện món phẩm Thiên trở lên ở tấm chi tiết món (src/ui/bag-detail.js; chủ dự án 25/11/2026 sau CSKH #237: một người bấm nhầm Phân giải mất kiếm Thiên +10). pham: mã phẩm (items.line_tiers.list) phải hỏi lại.", "pham": ["vang", "do", "den"], "chu_pg": "Phân giải {item} (phẩm {tier})? Làm xong không lấy lại được món.", "chu_ban": "Bán {item} (phẩm {tier})? Làm xong không lấy lại được món.", "ok_pg": "Phân giải", "ok_ban": "Bán", "ok_tay": "Tẩy luyện", "chu_tay": "Tẩy luyện {item} (phẩm {tier})? Thạch và Linh Thạch đã tốn không hoàn lại.", "thoi": "Thôi"},
  "qty": {"_note": "Chọn số lượng khi mua ở quầy (src/game/so-luong.js; chủ dự án 20/11/2026 01:20 \"mua số lượng lớn\").", "steps": [1, 10, 50], "max": "Tối đa", "type": "Nhập số", "ask": "Mua bao nhiêu? (tối đa {n})", "ok": "Mua", "no": "Thôi", "cur": "Linh Thạch"},
  "_note": "Linh Thạch: tiền chung. Quái rơi khi hạ (chance, số = linh khí quái × per_qi, boss chắc chắn và gấp boss_mul). Bán đồ cho tiệm theo độ hiếm (sell). Vạn Bảo Lâu bán đan, nguyên liệu, ngọc cấp 1 theo giá price; need: cờ cần có mới bán.",
  "name": "Linh Thạch",

@@ -54,6 +54,9 @@ jobs:
       # CSKH 25/11/2026: khung Sắp xếp giao diện đè lên không che nút Lưu / Huỷ; thiếu công pháp khởi đầu thì vào game tự nhận
       - run: node ../tools/kiem/sap-cong-phap.thu.mjs
         working-directory: _site
+      # CSKH #237 (25/11/2026): món phẩm Thiên trở lên bấm Phân giải / Bán / Tẩy luyện phải hỏi lại, Thôi thì món còn nguyên
+      - run: node ../tools/kiem/hoi-thien.thu.mjs
+        working-directory: _site
       # Pháp trận truyền tống (23/11/2026): nút Dịch chuyển giữa trận, Tinh đồ chế độ truyền tống, trận 2–5 giây, tới nơi không màn che Đang tải
       - run: node ../tools/kiem/truyen-tong.thu.mjs
         working-directory: _site

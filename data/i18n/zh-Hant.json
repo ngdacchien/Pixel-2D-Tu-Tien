@@ -5668,5 +5668,9 @@
 "· có {x}": "· 持有 {x}",
 "Lúc này ăn không có tác dụng.": "現在吃也沒有效果。",
 "Đã có bản Android của Pixel 2D Tu Tiên. Bạn có muốn tải xuống không?": "像素2D修仙 Android 版已推出，要下載嗎？",
-"Tải xuống": "下載"
+"Tải xuống": "下載",
+"Phân giải {item} (phẩm {tier})? Làm xong không lấy lại được món.": "分解 {item}（{tier}品）？分解後無法找回。",
+"Bán {item} (phẩm {tier})? Làm xong không lấy lại được món.": "出售 {item}（{tier}品）？出售後無法找回。",
+"Tẩy luyện {item} (phẩm {tier})? Thạch và Linh Thạch đã tốn không hoàn lại.": "洗煉 {item}（{tier}品）？已花費的洗煉石與靈石不退還。",
+"Phân giải": "分解"
 }

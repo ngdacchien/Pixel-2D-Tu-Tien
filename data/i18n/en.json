@@ -5669,5 +5669,9 @@
 "· có {x}": "· have {x}",
 "Lúc này ăn không có tác dụng.": "Eating it now would have no effect.",
 "Đã có bản Android của Pixel 2D Tu Tiên. Bạn có muốn tải xuống không?": "The Android version of Pixel 2D Cultivation is out. Would you like to download it?",
-"Tải xuống": "Download"
+"Tải xuống": "Download",
+"Phân giải {item} (phẩm {tier})? Làm xong không lấy lại được món.": "Dismantle {item} ({tier} grade)? The item cannot be recovered afterwards.",
+"Bán {item} (phẩm {tier})? Làm xong không lấy lại được món.": "Sell {item} ({tier} grade)? The item cannot be recovered afterwards.",
+"Tẩy luyện {item} (phẩm {tier})? Thạch và Linh Thạch đã tốn không hoàn lại.": "Refine {item} ({tier} grade)? Stones and Spirit Stones spent are not refunded.",
+"Phân giải": "Dismantle"
 }
