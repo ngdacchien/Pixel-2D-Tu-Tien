@@ -41,6 +41,10 @@ export function watchBuild(c, { toast, flush }) {
       const v = await latest();
       if (!v || v === CUR || tried(v)) return;
       clearInterval(timer);
+      // Không tải lại ngay giây đầu: mỗi máy chờ thêm một quãng ngẫu nhiên tre_s [ít nhất, nhiều nhất] (26/11/2026). Lúc vừa đưa bản mới GitHub
+      // còn đang đổi bản, tải lại đúng lúc đó dễ hỏng hình; và cả trăm máy cùng tải lại một giây là dồn tải lên máy chủ. Chữ báo chỉ hiện wait_s giây cuối.
+      const tre = Array.isArray(c.tre_s) ? c.tre_s[0] + Math.random() * Math.max(0, c.tre_s[1] - c.tre_s[0]) : 0;
+      if (tre > 0) await new Promise(ok => setTimeout(ok, tre * 1000));
       const wait = Math.max(1, c.wait_s || 8);
       try { toast?.(String(c.text || '').replace('{n}', wait), wait); } catch { /* chưa có giao diện */ }
       setTimeout(async () => {

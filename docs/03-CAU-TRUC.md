@@ -770,3 +770,17 @@ Thiết kế, số, chỗ code, bài thử ở `docs/20-THE-CHAT.md`. Luật ph�
 - Đổi cách thể chất vào chỉ số (`src/game/the-chat.js`, `stats.js`, `he-chien.js`): gói lại `node tools/goi-luc-chien.mjs`, commit `supabase/functions/luc-chien/game.js`,
   đưa hàm `luc-chien` lên lại Supabase sau khi game lên (hàm đọc `data/the-chat.json` từ trang game; danh sách tệp ở `index.ts → TEP`).
 - Huyết mạch ở Trúc Cơ chỉ là điều kiện phía máy khách (`src/game/le-toc.js` tocMo, `data/tiem-nang.json → le.mo`); người đã có huyết mạch không bao giờ bị thu lại.
+
+## Hình tải hỏng thì tự tải lại; bản mới thì tải lại lệch giờ (26/11/2026)
+
+Mỗi lần đưa bản mới, mọi máy đang chơi tự tải lại (`src/net/ban-moi.js`). Máy nào tải lại đúng lúc GitHub Pages đang đổi bản, hoặc mạng chập, thì vài
+hình tải hỏng. Luật phải giữ:
+
+- **Hình vẽ lên khung (data/art.json)**: `src/render/sprites.js` spriteImage. Tấm hỏng tự tải lại (1,5 / 3 / 6… tối đa 30 giây một lần, thêm `&l=<lần>`).
+  Đừng thêm chỗ `new Image()` riêng cho hình của game: đi qua spriteImage để có luật này.
+- **Nền đất** (`src/world/draw-nen.js` nenReady): gọi HẾT các tấm một lượt rồi mới xét đủ chưa. Thiếu một tấm là cả nền vẽ khối màu tạm.
+- **Hình trong CSS** (khung bảng, ô nút): `src/core/anh-css.js` theo dõi hình do CSS gọi, hỏng thì tải lại và nạp lại tệp CSS. Chỉ cứu được hình
+  nằm trong tệp CSS gắn bằng thẻ `<link>` cùng nguồn.
+- **Tải lại lệch giờ**: `data/config.json → guard.ban_moi.tre_s` [ít nhất, nhiều nhất] giây chờ thêm ngẫu nhiên trước khi tải lại.
+- Bài thử `tools/kiem/hinh-hong.thu.mjs` (CI): máy chủ giả trả 404 hai lần đầu cho hình nền và hình khung; nền, khung phải tự về.
+- Các tab không đưa bản sát nhau: mỗi lần đưa là một lần mọi máy tải lại.

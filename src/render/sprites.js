@@ -3,9 +3,19 @@
 import { khoCanvas, traCanvas, canvasNhap, coHinh } from './canvas-kho.js';
 const imgs = {};
 
+// Tấm tải HỎNG (mạng chập, GitHub đang đổi bản lúc trang tự tải lại) thì tự tải lại: 1,5 giây, 3, 6… tối đa 30 giây một lần, không giới hạn số
+// lần (26/11/2026 00:40: máy chủ dự án tải lại đúng lúc đưa bản mới, vài tấm nền hỏng, trước đây không bao giờ thử lại nên cả nền vẽ khối màu
+// tới khi mở lại game). Lần thử lại thêm &l=<lần> để khỏi dính bản hỏng trình duyệt còn lưu tạm. Tấm sai cỡ không phải hỏng mạng: không thử lại.
+function taiAnh(src, lan = 0) {
+  const im = new Image();
+  im.onerror = () => { setTimeout(() => { imgs[src] = taiAnh(src, lan + 1); }, Math.min(30000, 1500 * 2 ** lan) + Math.random() * 800); };
+  im.src = lan ? `${src}${src.includes('?') ? '&' : '?'}l=${lan}` : src;
+  return im;
+}
+
 export function spriteImage(spr) {
   const src = spr.v ? `${spr.file}?v=${spr.v}` : spr.file;
-  if (!imgs[src]) { const im = new Image(); im.src = src; imgs[src] = im; }
+  if (!imgs[src]) imgs[src] = taiAnh(src);
   const im = imgs[src];
   return im.complete && im.naturalWidth === spr.w * spr.frames && im.naturalHeight === spr.h * (spr.rows || 1) ? im : null;
 }
