@@ -6,13 +6,13 @@ import { spriteImage } from '../render/sprites.js';
 
 const cache = new Map();
 // Ảnh vuông (data URL) của một khung hình, căn giữa, giữ tỉ lệ; hình chưa tải xong thì trả '' (lần sau thử lại)
-export function pbIcon(game, id, f = 0, size = 48) {
-  const key = `${id}:${f}:${size}`;
+export function pbIcon(game, id, f = 0, size = 48, fit = 0.92) {
+  const key = `${id}:${f}:${size}:${fit}`;
   if (cache.has(key)) return cache.get(key);
   const S = game.data.art.sprites[id], im = S && spriteImage(S);
   if (!im) return '';
   const c = document.createElement('canvas'); c.width = c.height = size;
-  const x = c.getContext('2d'), k = Math.min(size / S.w, size / S.h) * 0.92, w = S.w * k, h = S.h * k;
+  const x = c.getContext('2d'), k = Math.min(size / S.w, size / S.h) * fit, w = S.w * k, h = S.h * k;
   x.imageSmoothingEnabled = k < 1;
   x.drawImage(im, (f % S.frames) * S.w, 0, S.w, S.h, (size - w) / 2, (size - h) / 2, w, h);
   const url = `url("${c.toDataURL()}")`;
@@ -20,7 +20,8 @@ export function pbIcon(game, id, f = 0, size = 48) {
   return url;
 }
 // Hình trên nút và trong bảng giữ hình cũ (chủ dự án 13/11/2026 07:39: không thích ảnh GPT làm HIỆU ỨNG chiêu chứ hình pháp bảo thì giữ)
-export const typeIcon = (game, T, size) => pbIcon(game, T.icon, T.icon_f || 0, size || 48);
+// icon_k (data/phap-bao.json): phần ô hình chiếm; icon ảnh GPT 25/11/2026 cắt sát mép nên thu nhỏ cho bằng cỡ các icon khác (chủ dự án 25/11/2026 12:16)
+export const typeIcon = (game, T, size) => pbIcon(game, T.icon, T.icon_f || 0, size || 48, game.data['phap-bao']?.icon_k || 0.92);
 
 const css = (el, k, v) => { const m = el._css ||= {}; if (m[k] !== v) { m[k] = v; el.style.setProperty(k, v); } };
 

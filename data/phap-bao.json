@@ -19,6 +19,7 @@
  "swap_cd": 3,
  "groups": {"cong": "Công", "thu": "Thủ"},
  "_types_18_11": "Chủ dự án 18/11/2026 06:08: hồi chiêu gốc 60–150 giây (trước 120–300), sát thương mỗi lần tung giảm 50% (mult chia đôi).",
+ "icon_k": 0.66, "_icon_k": "Chủ dự án 25/11/2026 12:16: icon pháp bảo mới (ui.vk-pb-*) hơi to so với icon khác: hình chiếm 0,66 ô (trước 0,92). src/ui/phap-bao-hud.js typeIcon.",
  "tu_linh": {"_note": "Chủ dự án 18/11/2026 09:59: trước khi tung pháp bảo khựng một nhịp nhỏ tụ linh rồi mới bắn (src/game/tu-linh.js). s giây khựng, r bán kính vòng tụ, motes số hạt linh khí, burst_r vòng chớp lúc bắn, sfx tiếng lúc bắt đầu tụ; on: false thì bắn ngay như cũ.", "on": true, "s": 0.25, "r": 26, "motes": 16, "burst_r": 16, "sfx": "chime"},
  "types": {
   "phi-kiem": {"name": "Phi Kiếm", "group": "cong", "icon": "ui.vk-pb-phi-kiem", "cd": 60, "mp": 12, "mult": 0.75, "color": "#9fd8ff", "base": {"atk_pct": 4, "crit": 3}, "emit": {"kind": "shot", "look": "kiem", "speed": 390, "range": 255, "r": 14, "ret": true}, "desc": "Phóng một thanh phi kiếm chém xuyên tới mục tiêu rồi bay về.", "good": "Đánh boss, đánh đơn", "bad": "Quái đông"},
