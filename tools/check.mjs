@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { kyCfg, bcCfg, tnCfg, maCfg, tcCfg, sameJson } from './ky-cfg.mjs';
+import { kyCfg, bcCfg, tnCfg, maCfg, tcCfg, lkCfg, sameJson } from './ky-cfg.mjs';
 import { bangLkThat } from './lk-that.mjs';
 
 const errors = [];
@@ -212,6 +212,9 @@ try {
   // Thể chất: máy chủ quay theo bảng p2d_ky_cfg dòng 'tc' (tools/ky-cfg.mjs tc dựng); đổi tỉ lệ phẩm, thêm bớt thể chất, đổi cảnh giới mở thì thêm migration mới (tools/the-chat-sql.py)
   { const m = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('tc'/).match(/values \('tc', '(\{[^']*\})'::jsonb\)/);
     need(m && sameJson(JSON.parse(m[1]), tcCfg(read)), 'the-chat: tỉ lệ phẩm, danh sách thể chất hoặc cảnh giới mở khác bảng p2d_ky_cfg dòng tc trên máy chủ; chạy python3 tools/the-chat-sql.py thành migration mới'); }
+  // Bộ hãm linh khí: thùng, tốc hồi, lần lưu đầu theo bảng p2d_ky_cfg dòng 'lk' (data/realms.json → lk_may_chu, tools/ky-cfg.mjs lk); đổi số thì thêm migration mới
+  { const m = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('lk'/).match(/values \('lk', '(\{[^']*\})'::jsonb\)/);
+    need(m && sameJson(JSON.parse(m[1]), lkCfg(read)), "realms.lk_may_chu: số khác bảng p2d_ky_cfg dòng 'lk' trên máy chủ; chạy node tools/ky-cfg.mjs lk rồi thêm migration mới"); }
   // Hóa ma: máy chủ tính điểm ma, công đức, trần Linh Thạch mỗi ngày, mức mất (Linh Thạch, tu vi theo thanh linh khí máy khách) theo dòng 'ma'
   // (tools/ky-cfg.mjs ma dựng từ data/pvp.json → ma, server.ma và data/realms.json); đổi số thì thêm migration mới
   { const m = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('ma'/).match(/values \('ma', '(\{[^']*\})'::jsonb\)/);
