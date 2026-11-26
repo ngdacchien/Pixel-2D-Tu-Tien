@@ -6006,5 +6006,6 @@
 "{tn} Tiên Ngọc": "{tn} Jade",
 "{v} điểm câu": "{v} fishing pts",
 "Điểm mỗi con theo phẩm: Phàm {p0}, Linh {p1}, Huyền {p2}, Địa {p3}, Thiên {p4}, Tiên {p5}, Thượng Cổ {p6}. Tính mọi con từng câu (kể cả đã bán, ăn, phóng sinh), không tính bảo vật chìm.": "Points per catch by grade: Common {p0}, Spirit {p1}, Mystic {p2}, Earth {p3}, Heaven {p4}, Immortal {p5}, Ancient {p6}. Counts every catch ever (sold, eaten or released too), not sunken treasures.",
-"+{n} loài": "+{n} species"
+"+{n} loài": "+{n} species",
+"Bộ {n} chưa lưu. Mở Túi đồ → Trang bị, mặc đồ như ý rồi bấm Lưu.": "Set {n} is not saved. Open Bag → Equipment, wear what you want, then tap Save."
 }
