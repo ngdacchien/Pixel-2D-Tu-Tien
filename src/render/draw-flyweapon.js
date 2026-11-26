@@ -1,6 +1,7 @@
 // Vẽ vũ khí bay (ngự kiếm, src/game/flyweapon.js tính vị trí): hình fw.<loại vũ khí> xoay sẵn 32 hướng (tools/art/flyweapons.py),
 // quầng linh lực màu linh căn nhấp nháy, đốm linh khí bay lên; lúc lao ra có bóng mờ màu linh căn phía sau.
 // Gọi hai lần quanh hình nhân vật: layer 'back' (đang treo sau lưng) và 'front' (đang lao ra, hoặc lượn phía trước lúc đả tọa).
+import { theoGan } from '../game/others-theo.js';
 import { spriteImage, tintedImage } from './sprites.js';
 import { weaponId } from '../game/stats.js';
 import { heroLook } from './draw-hero.js';
@@ -40,8 +41,9 @@ export function drawOtherWeapon(ctx, game, o, t, front, fit) {
   if (sw > 0) { const R = 18 * sw; x = x + (o.x + Math.cos(dir) * R - x) * sw; y = y + (o.y - 6 + Math.sin(dir) * R - y) * sw; a = a + (dir - a) * sw; }
   const el = (o.element && game.data.elements[o.element]?.color) || '#bff4ff', glow = tintedImage(ws.spr, ws.im, el);
   ctx.save(); ctx.imageSmoothingEnabled = false;
+  const gan = game.others?.visible?.().indexOf(o) ?? 0;   // quầng màu hệ (4 lần vẽ) chỉ cho người gần nhất lúc đông (realtime.theo_gan, others-theo.js)
   ctx.globalAlpha = (c.halo ?? 0.3) + 0.12 * Math.sin(t * 4);
-  for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) blit(ctx, ws, glow, x + ox, y + oy, a, k);
+  if (gan < theoGan(game)) for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) blit(ctx, ws, glow, x + ox, y + oy, a, k);
   ctx.globalAlpha = 1; blit(ctx, ws, ws.im, x, y, a, k);
   ctx.restore();
 }

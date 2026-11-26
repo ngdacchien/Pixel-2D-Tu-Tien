@@ -31,8 +31,11 @@ export function stepTheo(game, o, dt) {
 }
 
 // Thêm vào danh sách vẽ (render/draw.js, xếp theo y cùng mọi thứ khác)
+// Đông người (CSKH #288, đo khung_dong 26/11/2026: lúc boss 20–40 người, vẽ chiếm 20 ms mỗi khung, phần lớn là kẻ đi theo, thú cưỡi, vũ khí của
+// người khác): chỉ vẽ linh thú, khôi lỗi của theoGan người gần nhất (data/config.json → realtime.theo_gan theo mức nhẹ máy). Nhân vật của mình không đổi.
+export const theoGan = game => { const R = game.data.config.realtime?.theo_gan || [99], lv = +(document.body?.dataset?.perf || 0) || 0; return R[Math.min(lv, R.length - 1)]; };
 export function theoEnts(game) {
-  const out = [];
-  for (const o of game.others.visible()) for (const f of Object.values(o.theo || {})) if (f.x != null) out.push([f.kind, f]);
+  const out = [], K = theoGan(game);
+  for (const o of game.others.visible().slice(0, K)) for (const f of Object.values(o.theo || {})) if (f.x != null) out.push([f.kind, f]);
   return out;
 }
