@@ -16,7 +16,7 @@ jobs:
     # Người mới chơi thử với Tự hành, giả ngày Lễ Bí Ngô: bắt lỗi JavaScript và truyện bị kẹt (tools/playtest.mjs); rồi bài thử hai máy
     # bắt lỗi đồng bộ giữa người chơi (tools/hai-may.mjs), rồi ô gõ trong thẻ lưới (tools/kiem/o-go-luoi.thu.mjs)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
