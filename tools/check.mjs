@@ -481,6 +481,11 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   const r = spawnSync(process.execPath, [join('tools', 'pvp-thu.test.mjs')], { encoding: 'utf8' });
   if (r.status !== 0) errors.push(`pvp-thu: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
+// Thưởng linh khí theo % tầng (việc ngày, Mốc quà) cộng đúng số ghi, không nhân thêm (26/11/2026: nhân thêm là vượt hạn mức máy chủ, cờ linh_khi oan)
+{
+  const r = spawnSync(process.execPath, [join('tools', 'qua-linh-khi.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`qua-linh-khi: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
 // Tiền bán hàng ở Chợ Phiên (src/game/ban-thu.js, 23/11/2026): số bay lên, tiếng, chữ báo bán món gì được bao nhiêu, gộp nhiều thư, Lịch sử ghi cho-ban
 {
   const r = spawnSync(process.execPath, [join('tools', 'ban-thu.test.mjs')], { encoding: 'utf8' });

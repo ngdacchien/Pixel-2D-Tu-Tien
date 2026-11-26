@@ -139,8 +139,8 @@ export function renderTasks(game, body, api) {
 const needPct = (game, k) => (k && game.save ? Math.round(qiNeed(game.save, game.data.realms) * k) : 0);
 function dayQi(game, last) {
   const N = game.data['he-thong'].ngay, n = needPct(game, N.qi_pct), big = last ? needPct(game, N.qi_all) : 0;
-  if (n) game.gainQi(n, game.player.x, game.player.y, false, true, true);   // số thật, không nhân đôi Thăng Linh Đan
+  if (n) game.gainQi(n, game.player.x, game.player.y, false, true, true, true);   // đúng số ghi: không nhân Thăng Linh Đan, Hấp thu linh khí, đạo lữ, sư đồ (game.js gainQi thuan)
   if (!big) return;
-  game.gainQi(big, game.player.x, game.player.y, false, true, true);   // cộng ngay, màn mừng chỉ để xem (tải lại giữa chừng không mất)
+  game.gainQi(big, game.player.x, game.player.y, false, true, true, true);   // cộng ngay, màn mừng chỉ để xem (tải lại giữa chừng không mất)
   game.rewardGive?.({ qua: { ray: '#9fe8ff', ink: '#bff4ff', lvl: 2, name: `+${big.toLocaleString('vi-VN')} ${N.all_name}`, tag: N.all_tag, sub: '', spr: { id: 'ui.ic-tu-luyen' } } });
 }
