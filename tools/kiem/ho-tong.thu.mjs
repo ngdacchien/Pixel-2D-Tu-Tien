@@ -71,7 +71,9 @@ for (const [vai, m] of Object.entries(may)) {
     ok(`[${vai}] có một dòng báo gia trì`, u.tin.filter(s => s.includes(`+${pct}%`)).length === 1);
     if (process.env.ANH) await m.p.screenshot({ path: `${process.env.ANH}/ho-tong-${vai}.png` });
     await m.di('thien-kiem-phong');
-    const r = await cho(async () => { const x = await m.xem(); return x.ht === 0 && x; }, 6000) || await m.xem();
+    await cho(async () => (await m.xem()).ht === 0, 6000);
+    await m.p.waitForTimeout(700);   // như lúc vào: chữ HUD (lực chiến) cập nhật theo nhịp, máy CI chậm thì đọc ngay còn số cũ
+    const r = await m.xem();
     ok(`[${vai}] rời tinh cầu tông môn: chỉ số về gốc, giữ tỉ lệ máu`, r.ht === 0 && gan(r.max, g0.max) && gan(r.atk, g0.atk) && gan(r.def, g0.def) && Math.abs(r.hp / r.max - g0.hp / g0.max) < 0.03 && !r.sky.includes('Hộ Tông') && +r.luc === +g0.luc,
       `máu ${r.hp}/${r.max}, công ${r.atk}, lực chiến ${r.luc}`);
     ok(`[${vai}] có dòng báo hết gia trì`, r.tin.includes(H.text.off));
