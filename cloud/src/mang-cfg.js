@@ -15,3 +15,5 @@ export const PVP = {"map": "vet-nut-ngoai", "range": 160, "gap_s": 0.5, "gap_tol
 // Lịch boss (bản sao data/thien-mang.json → lich; chủ dự án 06/11/2026 20:59): mở nhận sát thương từ phút from tới to mỗi ngày theo giờ
 // múi tz (giờ VN = +7). Hết giờ thì worker tự tổng kết (index.js scheduled → mang.js tongKet).
 export const LICH = { tz: 7, from: 20 * 60 + 30, to: 21 * 60 };
+// Hộ Tông gia trì (bản sao data/guild.json → ho_tong; chủ dự án 26/11/2026): % lực chiến theo chức vụ khi đứng trên tinh cầu của tông môn mình (ho-tong.js)
+export const HO_TONG = {"on": true, "pct": {"chu": 60, "pho": 50, "lao": 40, "de": 20}};

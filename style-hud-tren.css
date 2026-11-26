@@ -38,6 +38,7 @@ html body #power { grid-area: pow; display: flex !important; align-items: center
   background: none !important; font: 0/15px system-ui, sans-serif !important; color: transparent !important; text-shadow: none !important; white-space: nowrap; overflow: hidden; }
 html body #power::before { content: ''; flex: none; width: 14px; height: 14px; background: url("assets/art/ui-nv-luc-chien.png") center / contain no-repeat; }
 html body #power::after { content: attr(data-n); font: 800 12px/15px system-ui, sans-serif; color: #ffd766; text-shadow: 0 1px 0 #000, 0 0 4px rgba(255, 160, 40, .45); letter-spacing: .3px; }
+html body #power.ho-tong::after { color: #a8f57c; text-shadow: 0 1px 0 #000, 0 0 5px rgba(110, 230, 90, .6); }   /* Hộ Tông gia trì đang có (src/game/ho-tong.js): số lực chiến đã nhân, tô lục */
 /* mùa: chữ nhỏ bên trái bản đồ tròn, dưới nút mắt */
 html body #sky { position: fixed !important; right: calc(env(safe-area-inset-right) + 94px) !important; left: auto !important; top: calc(env(safe-area-inset-top) + 34px) !important;
   width: 64px !important; text-align: right; font: 700 9px/12px system-ui, sans-serif !important; color: #bfe6ff !important; text-shadow: 0 1px 0 #000, 0 0 3px #000 !important; }

@@ -106,6 +106,7 @@ import { createMangLeave } from './ui/mang-leave.js';
 import { startAnalyticsHook } from './game/analytics-hook.js';
 import { startHinhBao } from './game/hinh-bao.js';   // hình tải hỏng thì máy báo về bảng lỗi (26/11/2026)
 import { hcData } from './game/he-chien.js';
+import { startHoTong } from './game/ho-tong.js';   // Hộ Tông gia trì: + sức mạnh theo chức vụ khi ở tinh cầu tông môn mình (26/11/2026)
 import { mocThu } from './game/thu-moc.js';   // móc cho bài thử tự động (chỉ khi ?thu=1)
 
 async function boot() {
@@ -154,7 +155,7 @@ async function boot() {
   createCskh(game);   // nút CSKH (thay mục Góp ý của Hệ Thống, data/community.json → cskh); sau Hệ Thống để game.openGopY trỏ về CSKH
   createFaq(game);   // nút ! góc trên phải: bảng Câu hỏi thường gặp cho người mới (data/faq.json)
   createNotice(game); createNameNudge(game);   // nhắc người còn tên mặc định đặt tên; nút 📢 bảng thông báo, nút sự kiện trên bảng điều khiển (data/notice.json)
-  startNetWatch(game); if (!game.data.daily?.off) startCheckinNudge(game); khWatch(game);   // khWatch: tinh cầu khai hoang (src/game/khai-hoang.js); game online: mất liên lạc máy chủ quá 10 giây thì đứng hình, quá 1 phút về màn đăng nhập (data/config.json → net_watch)
+  startNetWatch(game); if (!game.data.daily?.off) startCheckinNudge(game); khWatch(game); startHoTong(game);   // startHoTong: Hộ Tông gia trì (src/game/ho-tong.js); khWatch: tinh cầu khai hoang (src/game/khai-hoang.js); game online: mất liên lạc máy chủ quá 10 giây thì đứng hình, quá 1 phút về màn đăng nhập (data/config.json → net_watch)
   startChatPush(game);   // chat, truyền âm máy chủ đẩy qua Realtime; các vòng đọc cũ thành đọc bù (data/config.json → realtime)
   createInbox(game); startInbox(game);   // nút Hòm thư cạnh Menu, gom tin chợ, truyền âm, tông môn, thế giới (data/inbox.json)
   createSelfPanel(game); createRetreatPanel(game); createFriendsPanel(game); hookVisit(game);   // bạn bè, thăm nhà bạn   // bảng thưởng bế quan tích luỹ (Nhiệm vụ)   // chạm tên / cảnh giới: bảng nhân vật (nhóm D)

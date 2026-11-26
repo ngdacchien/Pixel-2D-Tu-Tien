@@ -35,7 +35,7 @@ export function createWorldMap(game) {
     : game.map.def.tower || game.map.def.res ? 'Đang trong tháp hoặc bí cảnh, ra cổng trước đã.'
     : game.trib.active ? 'Đang độ kiếp!' : game.story.busy ? 'Đang có chuyện, đợi xong đã.' : null;
 
-  const seen = b => b.sun || b.kind === 'lost' || b.kind === 'soon' || !!data.maps[b.map]?.demon || !!game.save.visited?.[b.map] || !!b.kh || (!!b.map && flyOpen(game, b.map));
+  const seen = b => b.sun || b.kind === 'lost' || b.kind === 'soon' || !!data.maps[b.map]?.demon || !!game.save.visited?.[b.map] || !!b.kh || !!b.mo || (!!b.map && flyOpen(game, b.map));   // mo: tinh cầu mở cho mọi người (hệ thứ hai)
 
   function fit() {
     const box = $('world-sky'), dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -117,6 +117,11 @@ export function createWorldMap(game) {
   // Chạm: chọn thiên thể gần nhất; chạm chỗ trống thì đóng thẻ
   function tap(x, y) {
     if (mode === 'here') { hop(x, y); return; }
+    if (view.ex > 4 && view.z < 1.05) {   // Tinh đồ hai hệ: chạm mũi tên ở mép trái / phải thì lướt sang phần chưa thấy
+      const w = canvas.clientWidth;
+      if (x < 34 && view.x < view.ex - 4) { view.toi = view.x + w * 0.75; return; }
+      if (x > w - 34 && view.x > -view.ex + 4) { view.toi = view.x - w * 0.75; return; }
+    }
     let best = null, bd = Infinity;
     for (const p of pts) {
       const d = Math.hypot(p.x - x, p.y - y);
@@ -130,9 +135,10 @@ export function createWorldMap(game) {
     tt = !!o.tt;
     game.uiOpen = true; $('world').hidden = false;
     bodies = bodiesOf(game.data.starmap, data.maps);
+    if (view) view.reset();   // mở lại: về cỡ thường, canh vào tinh cầu đang đứng
     if (!canvas) {
       canvas = el('canvas'); ctx = canvas.getContext('2d');
-      view = panZoom(canvas, { max: 3.5, onTap: tap });
+      view = panZoom(canvas, { max: 3.5, onTap: tap }); view.canh = true;
       $('world-sky').prepend(canvas);
       tabs = el('div', 'world-tabs');
       for (const [m, label] of [['here', sm.texts.tab_here], ['sys', sm.texts.tab_sys]]) {
@@ -157,5 +163,5 @@ export function createWorldMap(game) {
   $('world-close').onclick = close;
   $('btn-world').addEventListener('pointerdown', ev => { ev.stopPropagation(); open(); });
   // Truyện bảo sang tinh cầu khác: mũi tên chỉ đường trỏ pháp trận (src/game/guide.js); nút Bản đồ thôi sáng nhắc vì Bản đồ không bay nữa
-  return { open, close, get pts() { return pts; } }; // pts: chỗ vẽ từng thiên thể (kiểm thử tự động chạm theo)
+  return { open, close, get pts() { return pts; }, get view() { return view; }, get sel() { return sel; } }; // pts: chỗ vẽ từng thiên thể (kiểm thử tự động chạm theo); view, sel: bài thử Tinh đồ hai hệ
 }

@@ -7,9 +7,10 @@ export function panZoom(el, { min = 1, max = 3, onTap }) {
   const rel = ev => { const r = el.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; };
 
   function clamp() {
-    const lx = el.clientWidth / 2 * (v.z - 1) + 20, ly = el.clientHeight / 2 * (v.z - 1) + 20;
+    // v.ex (nơi vẽ đặt): hình rộng hơn khung thì chưa phóng to cũng kéo ngang được ex điểm mỗi bên (Tinh đồ hai hệ mặt trời, 26/11/2026)
+    const ex = v.ex > 0 ? v.ex : 0, lx = el.clientWidth / 2 * (v.z - 1) + (v.z > 1 ? 20 : 0) + ex * v.z, ly = el.clientHeight / 2 * (v.z - 1) + 20;
     v.x = Math.max(-lx, Math.min(lx, v.x)); v.y = Math.max(-ly, Math.min(ly, v.y));
-    if (v.z === 1) v.x = v.y = 0;
+    if (v.z === 1) { v.y = 0; if (!ex) v.x = 0; }
   }
   // Phóng quanh một điểm (toạ độ trong khung) cho điểm đó đứng yên
   function zoomAt(f, px, py) {
@@ -23,7 +24,7 @@ export function panZoom(el, { min = 1, max = 3, onTap }) {
     ev.stopPropagation();
     try { el.setPointerCapture(ev.pointerId); } catch { /* trình duyệt cũ */ }
     const p = rel(ev);
-    pts.set(ev.pointerId, p);
+    pts.set(ev.pointerId, p); v.toi = null;   // đang lướt tự động thì dừng, theo tay
     if (pts.size === 1) { moved = false; start = p; } else moved = true;
   });
   el.addEventListener('pointermove', ev => {
@@ -50,6 +51,6 @@ export function panZoom(el, { min = 1, max = 3, onTap }) {
   el.addEventListener('pointerup', up);
   el.addEventListener('pointercancel', ev => { pts.delete(ev.pointerId); moved = true; });
   el.addEventListener('wheel', ev => { ev.preventDefault(); const p = rel(ev); zoomAt(ev.deltaY < 0 ? 1.15 : 1 / 1.15, p.x, p.y); }, { passive: false });
-  v.reset = () => { v.z = 1; v.x = v.y = 0; };
+  v.reset = () => { v.z = 1; v.x = v.y = 0; v.ex = 0; v.toi = null; v.canh = true; };   // canh: nơi vẽ canh lại vào chỗ đang đứng (Tinh đồ); ex, toi: nơi vẽ đặt lại
   return v;
 }

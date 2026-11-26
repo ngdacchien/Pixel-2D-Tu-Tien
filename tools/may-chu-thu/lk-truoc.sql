@@ -190,7 +190,7 @@ begin
     v_xo := least(v_tran + v_toc * v_x2, coalesce(old.qi_xo, v_tran) + v_toc * v_dt + v_toc * v_x2);
   end if;
   v_tang := public.p2d_tong_lk_that((new.data ->> 'realm')::integer, (new.data ->> 'layer')::integer, (new.data ->> 'qi')::numeric)
-          - public.p2d_tong_lk_that(v_r, v_l, (old.data ->> 'qi')::numeric);   -- 20261126020000: linh khí thật (need_mul), nhảy tầng không còn rẻ
+          - public.p2d_tong_lk_that(v_r, v_l, (old.data ->> 'qi')::numeric);   -- 20261126040000: linh khí thật (need_mul), nhảy tầng không còn rẻ
   new.qi_luc := now();
   if v_tang <= v_xo + v_th then
     v_dung := least(v_th, greatest(v_tang - v_xo, 0));

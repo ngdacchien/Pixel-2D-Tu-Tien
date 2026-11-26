@@ -21,6 +21,7 @@ import { renderKyNang } from './ky-nang-view.js';
 import { renderThanPhap } from './than-phap-view.js';
 import { renderCongPhap } from './cong-phap-view.js';
 import { renderCau } from './cau-view.js';
+import { hoTongAp } from '../game/ho-tong.js';
 import { patch, patchList } from './morph.js';
 
 const PAGES = [['do', 'ui.nv-tab-trang-bi', 'Trang bị'], ['tiem', 'ui.nv-tu-luyen', 'Huyết mạch'], ['kho', 'ui.nv-tab-kho', 'Kho'], ['lt', 'ui.ic-linh-thu', 'Linh thú'], ['cp', 'ui.nv-tab-cong-phap', 'Công pháp'], ['ca', 'ui.nv-tab-ca', 'Câu cá'], ['tt', 'ui.nv-tab-thoi-trang', 'Thời trang'], ['ld', 'ui.k-i-lo-dan', 'Luyện đan']];   // biểu tượng mục; Luyện đan: lò luyện đan (chủ dự án 20/11/2026 13:3x, src/ui/lo-dan-view.js) (ảnh GPT 03:03)
@@ -95,7 +96,7 @@ export function createSelfPanel(game) {
   }
 
   function render() {
-    const s = game.save, d = game.data, stt = playerStats(s, d);
+    const s = game.save, d = game.data, stt = hoTongAp(game, playerStats(s, d));   // đang có Hộ Tông gia trì thì hiện chỉ số đã nhân (src/game/ho-tong.js)
     before = snap(game);
     root.classList.toggle('ld-on', st.page === 'ld');   // Luyện đan: ẩn thẻ nhân vật, lò + kho chiếm cả khung (src/ui/lo-dan.css)
     patchList(rail, PAGES.map(([id, ico, name]) => tabBtn('sv-pg', st.page === id, ico, name, () => go(id))));

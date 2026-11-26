@@ -17,6 +17,7 @@ import { knHud } from './ky-nang-hud.js';
 import { pbHud } from './phap-bao-hud.js';
 import { pxOn } from '../game/pfx.js';
 import { hudHurt } from './hud-hurt.js';
+import { hoTongPct, hoTongLuc } from '../game/ho-tong.js';
 import { hasMount } from '../game/inst.js';
 
 const $ = id => document.getElementById(id);
@@ -137,10 +138,10 @@ export function createHud(audio, dlgCfg) {
     $('daily-badge').hidden = !game.newDaily;
     $('achv-badge').hidden = !game.newAchv;
     $('menu-badge').hidden = !(game.newItems || game.newSkills || game.newPets || game.newDaily || game.newAchv);
-    const tl = teaLeft(game), pw = `Lực chiến ${power(game).toLocaleString('vi-VN')}` + (tl ? ` · Trà ${tl} phút` : '');
-    if ($('power').textContent !== pw) { $('power').textContent = pw; $('power').dataset.n = power(game).toLocaleString('vi-VN') + (tl ? ` · Trà ${tl}′` : ''); }   // data-n: chỉ số (khung trên mới đặt trên bảng song kiếm, style-hud-tren.css)
+    const tl = teaLeft(game), ht = hoTongPct(game), lc = hoTongLuc(game, power(game)).toLocaleString('vi-VN'), pw = `Lực chiến ${lc}` + (tl ? ` · Trà ${tl} phút` : '');   // ht: Hộ Tông gia trì (src/game/ho-tong.js), HUD hiện lực chiến đã nhân
+    if ($('power').textContent !== pw) { $('power').textContent = pw; $('power').dataset.n = lc + (tl ? ` · Trà ${tl}′` : ''); $('power').classList.toggle('ho-tong', ht > 0); }   // data-n: chỉ số (khung trên mới đặt trên bảng song kiếm, style-hud-tren.css)
     const H = game.data.weather.hud, se = season(game);   // mùa, giờ, trời (luôn đêm: chỉ ghi chữ Đêm khi đúng giờ đêm, đả tọa +20%, không ghi Ban ngày dưới trời trăng)
-    const sky = [se && H.season.replace('{name}', se.name), (!d.daynight.always_night || phase(game).id === 'dem') && phase(game).name, game.raining && H.rain.replace('{pct}', Math.round((d.weather.rain.meditate - 1) * 100))].filter(Boolean).join(' · ');
+    const sky = [se && H.season.replace('{name}', se.name), (!d.daynight.always_night || phase(game).id === 'dem') && phase(game).name, game.raining && H.rain.replace('{pct}', Math.round((d.weather.rain.meditate - 1) * 100)), ht > 0 && d.guild.ho_tong.text.hud.replace('{pct}', ht)].filter(Boolean).join(' · ');
     if ($('sky').textContent !== sky) $('sky').textContent = sky;
     $('btn-auto').classList.toggle('on', !!game.auto);
     $('btn-pilot').classList.toggle('on', !!game.pilot);

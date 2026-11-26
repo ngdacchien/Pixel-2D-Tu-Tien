@@ -1931,6 +1931,65 @@
     ],
     "mood": "toi"
    },
+   "tc-luc-da": {
+    "root": 261.63,
+    "bpm": 54,
+    "lead": "sao",
+    "amb": [
+     "gio",
+     "chim"
+    ],
+    "mood": "sang"
+   },
+   "tc-viem-duong": {
+    "root": 220.0,
+    "bpm": 66,
+    "lead": "tranh",
+    "amb": [
+     "lua",
+     "gio"
+    ],
+    "mood": "sang"
+   },
+   "tc-chu-tuoc": {
+    "root": 220.0,
+    "bpm": 66,
+    "lead": "tranh",
+    "amb": [
+     "lua",
+     "gio"
+    ],
+    "mood": "sang"
+   },
+   "tc-suong-nguyet": {
+    "root": 246.94,
+    "bpm": 57,
+    "lead": "sao",
+    "amb": [
+     "gio",
+     "nuoc"
+    ],
+    "mood": "sang"
+   },
+   "tc-huyen-phong": {
+    "root": 207.65,
+    "bpm": 68,
+    "lead": "tranh",
+    "amb": [
+     "gio"
+    ],
+    "mood": "toi"
+   },
+   "tc-thuy-lam": {
+    "root": 246.94,
+    "bpm": 57,
+    "lead": "sao",
+    "amb": [
+     "chim",
+     "gio"
+    ],
+    "mood": "sang"
+   },
    "bach-luyen": {
     "root": 220.0,
     "bpm": 72,

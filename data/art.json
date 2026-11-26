@@ -52415,6 +52415,90 @@
     180
    ],
    "note": "icon lang-than-thu (ảnh GPT icon-vu-khi-lang.png)"
+  },
+  "tv.sun2": {
+   "file": "assets/art/tv-sun2.png",
+   "v": "b337c0ac",
+   "w": 174,
+   "h": 174,
+   "frames": 32,
+   "anchor": [
+    87,
+    87
+   ],
+   "note": "hệ mặt trời thứ hai 26/11/2026: hình tv.sun xoay màu (tools/art/tv_he_hai.py), 8 khung/giây"
+  },
+  "tv.tc-luc-da": {
+   "file": "assets/art/tv-tc-luc-da.png",
+   "v": "2efaae8e",
+   "w": 172,
+   "h": 172,
+   "frames": 32,
+   "anchor": [
+    86,
+    86
+   ],
+   "note": "hệ mặt trời thứ hai 26/11/2026: hình tv.thien-kiem-phong xoay màu (tools/art/tv_he_hai.py), 8 khung/giây"
+  },
+  "tv.tc-viem-duong": {
+   "file": "assets/art/tv-tc-viem-duong.png",
+   "v": "c0254a0c",
+   "w": 168,
+   "h": 168,
+   "frames": 16,
+   "anchor": [
+    84,
+    84
+   ],
+   "note": "hệ mặt trời thứ hai 26/11/2026: hình tv.dao-xich-dien xoay màu (tools/art/tv_he_hai.py), 8 khung/giây"
+  },
+  "tv.tc-chu-tuoc": {
+   "file": "assets/art/tv-tc-chu-tuoc.png",
+   "v": "07ae3506",
+   "w": 168,
+   "h": 168,
+   "frames": 16,
+   "anchor": [
+    84,
+    84
+   ],
+   "note": "hệ mặt trời thứ hai 26/11/2026: hình tv.dao-xich-dien xoay màu (tools/art/tv_he_hai.py), 8 khung/giây"
+  },
+  "tv.tc-suong-nguyet": {
+   "file": "assets/art/tv-tc-suong-nguyet.png",
+   "v": "1edced98",
+   "w": 168,
+   "h": 168,
+   "frames": 16,
+   "anchor": [
+    84,
+    84
+   ],
+   "note": "hệ mặt trời thứ hai 26/11/2026: hình tv.dao-han-bang xoay màu (tools/art/tv_he_hai.py), 8 khung/giây"
+  },
+  "tv.tc-huyen-phong": {
+   "file": "assets/art/tv-tc-huyen-phong.png",
+   "v": "436884dd",
+   "w": 180,
+   "h": 180,
+   "frames": 16,
+   "anchor": [
+    90,
+    90
+   ],
+   "note": "hệ mặt trời thứ hai 26/11/2026: hình tv.hac-phong-dao xoay màu (tools/art/tv_he_hai.py), 8 khung/giây"
+  },
+  "tv.tc-thuy-lam": {
+   "file": "assets/art/tv-tc-thuy-lam.png",
+   "v": "37a6276b",
+   "w": 162,
+   "h": 162,
+   "frames": 16,
+   "anchor": [
+    81,
+    81
+   ],
+   "note": "hệ mặt trời thứ hai 26/11/2026: hình tv.dao-moc xoay màu (tools/art/tv_he_hai.py), 8 khung/giây"
   }
  }
 }

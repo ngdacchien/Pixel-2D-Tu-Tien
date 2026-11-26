@@ -45,6 +45,27 @@
   },
   "vet-nut-ngoai": {
    "kind": "hu"
+  },
+  "tc-luc-da": {
+   "kind": "hoa",
+   "rain": 0.2
+  },
+  "tc-viem-duong": {
+   "kind": "tro"
+  },
+  "tc-chu-tuoc": {
+   "kind": "tro"
+  },
+  "tc-suong-nguyet": {
+   "kind": "tuyet"
+  },
+  "tc-huyen-phong": {
+   "kind": "bui",
+   "rain": 0.15
+  },
+  "tc-thuy-lam": {
+   "kind": "la",
+   "rain": 0.3
   }
  },
  "motes": {
@@ -70,7 +91,13 @@
    "lang-tinh-linh": "#c8ffb0",
    "co-thu-tam": "#c8ffb0",
    "boss": "#ffd0a0",
-   "bach-luyen": "#ffe8a8"
+   "bach-luyen": "#ffe8a8",
+   "tc-luc-da": "#ffe8a8",
+   "tc-viem-duong": "#ffb070",
+   "tc-chu-tuoc": "#ffb070",
+   "tc-suong-nguyet": "#cfeaff",
+   "tc-huyen-phong": "#d8b8ff",
+   "tc-thuy-lam": "#c8ffb0"
   },
   "off": []
  },

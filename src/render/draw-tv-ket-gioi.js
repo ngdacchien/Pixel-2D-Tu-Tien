@@ -3,6 +3,7 @@
 // thường mờ, bị đánh thì sáng lên, đánh dồn càng sáng, rồi mờ nhanh; 8 trụ kiếm; chớp vết nứt và loạt sét đánh vào rìa vào lúc ngẫu nhiên.
 // Số ở data/starmap.json → tv. Bản xem trước: tools/art/tinh_vuc_ban_do.py.
 import { spriteImage } from './sprites.js';
+import { trenVien } from './tv-vien.js';
 
 const TAU = Math.PI * 2;
 const hits = [];   // { t, g, kind: 'chop' | 'set', seed }
@@ -17,7 +18,7 @@ function put(ctx, sp, x, y, k, f = 0, flip = false) {
   ctx.drawImage(im, f * s.w, 0, s.w, s.h, Math.round(-w / 2), Math.round(-h / 2), Math.round(w), Math.round(h));
   ctx.restore();
 }
-const on = (v, g, d = 0) => [v.cx + Math.cos(g) * (v.rx + d), v.cy + Math.sin(g) * (v.ry + d)];
+const on = trenVien;   // điểm trên viền kết giới theo góc (elip, hoặc viên thuốc khi v.L)
 
 // Góc trên rìa: phần lớn phía phải (ma khí dày), còn lại phía trái
 const goc = D => Math.random() < D.right ? rand(-1.1, 1.1) : rand(Math.PI - 0.9, Math.PI + 0.9);
@@ -73,14 +74,27 @@ export function drawKetGioi(ctx, art, T, v, t, P, truK = 0.75) {
   for (const h of hits) if (t >= h.t) E += (h.kind === 'chop' ? D.chop_e : D.set_e) * Math.exp(-(t - h.t) / D.fade);
   const vg = sheet(art, V.sprite);
   if (vg?.im) {   // ảnh vòng đặt cho đường giữa dải sét trùng elip kết giới
-    const sx = v.rx / V.rx, sy = v.ry / V.ry, x0 = v.cx - V.cx * sx, y0 = v.cy - V.cy * sy, { s, im } = vg;
+    const sx = v.rx / V.rx, sy = v.ry / V.ry, x0 = v.cx - V.cx * sx, y0 = v.cy - V.cy * sy, { s, im } = vg, L = v.L || 0;
+    // Viên thuốc (hai hệ): nửa trái, nửa phải của ảnh vòng đặt ở hai đầu, giữa lát một khúc ngắn quanh đỉnh / đáy vòng (soi gương xen kẽ cho liền mạch)
+    const ve = fx => {
+      if (!L) { ctx.drawImage(im, fx, 0, s.w, s.h, x0, y0, s.w * sx, s.h * sy); return; }
+      ctx.drawImage(im, fx, 0, V.cx, s.h, x0 - L, y0, V.cx * sx, s.h * sy);
+      ctx.drawImage(im, fx + V.cx, 0, s.w - V.cx, s.h, v.cx + L, y0, (s.w - V.cx) * sx, s.h * sy);
+      const m = 96, n = 2 * Math.ceil(L / (m * sx)), wd = 2 * L / n;
+      for (let i = 0; i < n; i++) {
+        const xd = v.cx - L + i * wd;
+        if (xd + wd < v.x0 || xd > v.x1) continue;   // ngoài màn
+        if (i % 2) { ctx.save(); ctx.translate(Math.round(xd + wd), 0); ctx.scale(-1, 1); ctx.drawImage(im, fx + V.cx, 0, m, s.h, 0, y0, Math.ceil(wd) + 1, s.h * sy); ctx.restore(); }
+        else ctx.drawImage(im, fx + V.cx, 0, m, s.h, Math.round(xd), y0, Math.ceil(wd) + 1, s.h * sy);
+      }
+    };
     ctx.globalAlpha = Math.min(1, 0.4 + 0.3 * Math.min(1, E) + 0.04 * Math.sin(t * 0.8));
-    ctx.drawImage(im, 0, 0, s.w, s.h, x0, y0, s.w * sx, s.h * sy);
-    if (E > 0.04) { ctx.globalAlpha = Math.min(1, E * 0.8); ctx.drawImage(im, s.w, 0, s.w, s.h, x0, y0, s.w * sx, s.h * sy); }
+    ve(0);
+    if (E > 0.04) { ctx.globalAlpha = Math.min(1, E * 0.8); ve(s.w); }
     ctx.globalAlpha = 1;
   }
   const tru = sheet(art, 'tv.tru'), kt = v.rx / 756;
-  for (let i = 0; i < T.tru; i++) { const [x, y] = on(v, i * TAU / T.tru); put(ctx, tru, x, y - 6 * kt + 3 * kt * Math.sin(t * 0.6 + i), kt * truK); }
+  for (let i = 0, n = v.tru || T.tru; i < n; i++) { const [x, y] = on(v, i * TAU / n); put(ctx, tru, x, y - 6 * kt + 3 * kt * Math.sin(t * 0.6 + i), kt * truK); }
   const nut = sheet(art, 'tv.nut');
   for (const h of hits) {
     const f = (t - h.t) * 12;

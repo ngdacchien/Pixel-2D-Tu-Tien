@@ -91,6 +91,14 @@ Hai bộ khung GPT và màn đăng nhập giữ nguyên độ phân giải ảnh
 
 Nút Bản đồ nằm ngoài HUD (cạnh Tự hành), hai tab. **Tinh cầu này** (mở sẵn khi đang ở tinh cầu): tinh cầu vẽ mỗi ô một điểm ảnh, có bãi quái, cổng bí cảnh, việc truyện, NPC, chỗ mình đứng; chạm chỗ nào là nhân vật tự đi tới đó (23/11/2026: thôi ngự kiếm dịch chuyển tức thời; chạm trúng cây, nước thì tới ô đi được gần nhất; đang bay thì bay thẳng; đang độ kiếp, đang có chuyện thì không đi). Vẽ ở `src/ui/planet-map.js`, đặt đích ở `src/game/hop.js`, đi ở `src/game/di-toi.js`. **Tinh hệ**: tinh đồ Thiên Kiếm Tinh Hệ: Linh Nhật ở giữa, tinh cầu quay chậm trên quỹ đạo theo giờ thật, mặt trăng (bí cảnh, động phủ) quay quanh tinh cầu mẹ, vòng ma khí gợn sóng ở ngoài cùng. Kéo để dời, chụm hai ngón hoặc lăn chuột để phóng (`src/ui/pan-zoom.js`). Chạm thiên thể hiện thẻ: tên, loại, mô tả, màu nguy hiểm so cảnh giới (xanh / vàng / đỏ, màu ở `dungeon.json` → hint, không hiện số), nút sang tinh cầu đó nếu bản đồ có `world: true` và đã tới hoặc đường tới đó đã mở (cờ `need` của cổng `fly`, lệnh truyện `mo_bay`). Từ 23/11/2026 21:41 ("Bỏ bay ở Tinh hệ") Bản đồ chỉ để xem, không bay: nút là Tới pháp trận / Dịch chuyển (mục "Pháp trận truyền tống"). Vị trí và độ nguy hiểm ở `src/game/starmap.js`, vẽ ở `src/render/draw-starmap.js` kiểu pixel ấm (vẽ lên một tấm nhỏ rồi phóng nguyên lần, mỗi điểm ảnh tinh đồ bằng 2–4 điểm ảnh màn hình; tinh cầu ba tông theo hướng Linh Nhật, viền mực, quỹ đạo chấm vàng nhạt; chữ tên vẽ sau ở độ phân giải thật), bảng ở `src/ui/world-map.js`. Thêm tinh cầu mới: thêm vào `bodies` (bản đồ nào có `world` cũng phải có trên tinh đồ, `tools/check.mjs` kiểm).
 
+**Hai hệ mặt trời (26/11/2026)**, chủ dự án 00:17: "cái tinh vực này xây thành 2 trong đó thiên kiếm tinh ở giữ, 2 bên là 2 hệ mặt trời, bản đồ nếu bị tràn thì cứ để nó thế, vuốt kéo để xem thêm toàn cảnh". Sắp chỗ bằng `tools/the-gioi/tinh_vuc_hai_he.py` (ghi `tv.ngang` một lần):
+
+- Thế giới rộng `tv.ngang.rong` = 3612 điểm thiết kế (trước 1920), màn chỉ thấy 1560; phần thừa **vuốt ngang** (`src/ui/pan-zoom.js`: nơi vẽ đặt `view.ex` = quãng kéo được mỗi bên) hoặc **chạm mũi tên nhấp nháy ở mép** (`src/ui/world-map.js` đặt `view.toi`, nơi vẽ lướt tới). Mở Tinh đồ thì canh ngang vào tinh cầu đang đứng (`view.canh`).
+- Kết giới hình viên thuốc (`tv.ngang.vong.L` = nửa đoạn thẳng, `src/render/tv-vien.js`: `eVien`, `trenVien`, `duongVien`): hai nửa elip 756 × 475 như cũ nối bằng hai đoạn thẳng; ảnh vòng `tv.vong` đặt nửa trái, nửa phải ở hai đầu, giữa lát một khúc ngắn (không kéo giãn ảnh). Trụ kiếm (`tv.ngang.tru` = 12) và tinh cầu khai hoang rải đều theo chu vi (góc 0 = mép phải, 90° = đáy giữa, 180° = mép trái).
+- Nửa trái là Tinh đồ cũ, **giữ nguyên chỗ từng tinh cầu so với Linh Nhật**; Thiên Kiếm Tinh và Mảnh Vỡ Thanh Khê ra chính giữa; nửa phải là Huyền Nhật (`starmap.sun2`) với sáu tinh cầu mới (docs/12). `tv.ngang.he.sun` kê các mặt trời để vẽ quỹ đạo chấm và hạt linh khí.
+- Nhẹ máy: hai tấm nền (ma giới `draw-tv-ma-ngang.js`, trời sao trong kết giới) chỉ vẽ **một ô cửa** quanh phần đang thấy (rộng bằng màn + lề), theo toạ độ thế giới, 12 lần mỗi giây; thiên thể, mây ngoài màn không vẽ, không có tên, không chạm được. Đo trên cùng máy thử: Tinh đồ hai hệ 41 khung/giây, một hệ trước đó 39 (bản chưa cắt ô cửa chỉ 24).
+- Game chỉ chơi màn dọc (máy tính cũng là cột dọc), nên chỉ có một kiểu khung. Bài thử `tools/kiem/tinh-do-hai-he.thu.mjs`.
+
 ## Đi đường
 
 Tinh cầu sang tinh cầu: chỉ bằng pháp trận truyền tống, người chơi tự đi (23/11/2026 21:41; trước đó bay bằng Bản đồ; chủ dự án chốt 28/10/2026: đang farm lỡ giẫm cổng là bị truyền tống, nên không có cổng giẫm). Tự hành, cảnh truyện vẫn bay. Cổng cũ nối hai tinh cầu giữ trong dữ liệu với `"fly": true` (bỏ khỏi lưới, giẫm không còn gì) để giữ cờ mở đường và để tự hành tìm đường: tới lượt đi qua thì tự hành bay luôn (`flyLink` ở `src/game/pilot.js`). Cổng vào bí cảnh, động phủ, Làng Tinh Linh giữ nguyên. Đường bay qua không gian sao (Tự hành, cảnh truyện; `src/game/space-trip.js`, vẽ ở `src/render/draw-space.js`), dài 5 giây cộng 0,9 giây mỗi vòng quỹ đạo cách nhau trên tinh đồ, tối đa 12 giây. Tinh cầu vừa rời lùi dần, cổng trận pháp lướt qua, tinh cầu đến lớn dần. Kéo nửa trái màn để lượn nhặt sao linh khí (mỗi sao một phần nhỏ linh khí của tầng đang tu, đôi khi có sao vàng cho Linh Thạch); không chạm thì nhân vật tự lượn. Va mảnh vỡ hư không chỉ chậm lại, không bao giờ thua. Chạm nửa phải sau 1 giây để bỏ qua. Ra vào bí cảnh: xoáy truyền tống (chạm đâu cũng bỏ qua được). Số ở `config.travel`.
@@ -289,6 +297,26 @@ Sửa kèm (lỗi có sẵn, lộ ra lúc viết bài thử): `game.cloud.versio
 ## Tông môn người chơi
 
 `supabase/migrations/20261028010000_p2d_tong_mon.sql` (bảng `p2d_bang`, `p2d_bang_tv`, `p2d_bang_xin`, số ở `p2d_bang_cfg` khớp `data/guild.json`). Hàm `p2d_bang_*`: lập (Kim Đan + 20.000 Linh Thạch, trừ trên máy chủ), tìm, xin vào (tông môn mở thì vào thẳng), duyệt, đổi chức (Tông chủ, Phó tông chủ, Trưởng lão, Đệ tử), mời ra, nhường chức, rời, giải tán, điểm danh, góp Linh Thạch, nhận thưởng mốc tuần (mỗi người mỗi mốc một lần mỗi tuần, ghi ở `p2d_nhan_vat.bang_thuong`). Đồng môn được gọi bằng mã băm 12 ký tự, không lộ mã tài khoản. Chat tông môn là kênh `bang:<id>` của `p2d_chat`. Máy khách: `src/net/guild.js`, `src/game/guild.js` (lệnh đụng Linh Thạch chạy qua `cloud.run`), `src/ui/guild-panel.js`, `src/ui/guild-view.js`; chat theo kênh ở `src/game/world-chat.js`.
+
+### Hộ Tông gia trì (`data/guild.json` → `ho_tong`, 26/11/2026)
+
+Chủ dự án 26/11/2026 00:19 (lời báo trong nhóm cộng đồng): "thành viên của tông môn khi ở tông môn của bản thân tông chủ buff 60% sức mạnh, trưởng lão 40, thành viên 20%", "để họ có thể bảo về tông môn, cũng như dễ farm hơn"; bảng chọn 00:3x: "Phó tông 50%". Đứng trên **chính tinh cầu Khai Hoang đang sống của tông môn mình** thì: Tông chủ +60%, Phó tông chủ +50%, Trưởng lão +40%, Đệ tử +20%. Nơi khác (tinh cầu hệ, tinh cầu tông môn khác, bí cảnh) không có.
+
+Cách tính (chủ dự án chưa chọn, làm theo đề xuất của AI, ghi trong `_note`): **Công, Sinh lực, Thủ cùng nhân (1 + %)**; máy chủ phòng nhân **lực chiến** của người đó cùng bằng ấy. Lực chiến gốc (máy chủ lưu, bảng xếp hạng, thành tựu, hàm `luc-chien`) KHÔNG đổi.
+
+| Bước | Ở đâu |
+|---|---|
+| Chức vụ + tinh cầu của tông môn | Supabase `p2d_bang_vai_toi()` (migration `20261126050000`, chỉ đọc): `{ ten, chuc, tinh }`, gọi bằng vé của chính người vào phòng |
+| Hồ sơ lúc vào phòng | `cloud/src/ho-so.js` (một lần gọi thay `p2d_bang_ten_toi`; hàm mới chưa có thì hỏi tên như cũ, không gia trì) → `cloud/src/index.js` gắn `x-chuc`, `x-tinh` (máy khách tự gửi kèm bị gỡ) |
+| Phần trăm | `cloud/src/ho-tong.js` `hoTongPct(map, chuc, tinh)`: bản đồ của phòng phải đúng là tinh cầu của tông môn; số ở `mang-cfg.js HO_TONG` (bản sao `data/guild.json`) |
+| Trọng tài | `pwCua(a)` = lực chiến × (1 + %): máu và đòn PvP (`pvp.js`), ngân sách sát thương quái chung (`quai.js`) |
+| Báo máy khách | tin chào `'w'` có `ht` (chỉ của chính người đó) → `src/net/online-cf.js` phát sự kiện `p2d-ho-tong` |
+| Máy khách | `src/game/ho-tong.js`: chỉ nhân theo số phòng báo, đúng bản đồ đó (`refreshStats` ở `player.js` gọi `hoTongAp`); đổi gia trì thì giữ nguyên tỉ lệ máu (vào ra không hồi máu), báo một dòng; rời bản đồ là hết. Không vào được phòng thì không có |
+| Hiện | HUD: lực chiến đã nhân tô lục, dòng trời thêm "Hộ Tông +x%" (`src/ui/hud.js`); bảng Nhân vật hiện chỉ số đã nhân và dòng "Hộ Tông gia trì" |
+
+Trần Linh Thạch / nguyên liệu theo giờ của máy chủ dữ liệu (`p2d_luu`: 6 × 1,6^cảnh giới Linh Thạch mỗi giây) đo lúc làm: 24 giờ chỉ 1 người chạm trần Linh Thạch, không ai chạm trần nguyên liệu; người Trúc Cơ trở lên còn 97–100% hạn mức, nên farm nhanh thêm 20–60% chưa đụng trần. 177 người chơi trong 24 giờ thuộc tông môn có tinh cầu (7 tông chủ, 3 phó, 5 trưởng lão, 162 đệ tử).
+
+Bài thử: `tools/cloud/ho-tong.test.mjs` (số, hồ sơ, cổng vào, tin chào, PvP, quái chung), `tools/ho-tong.test.mjs` (máy khách), `tools/kiem/ho-tong.thu.mjs` (ba máy qua phòng giả trên game đã gói).
 
 ## Sao lưu hằng đêm
 
