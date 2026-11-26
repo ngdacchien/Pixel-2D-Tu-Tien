@@ -1,11 +1,13 @@
 // Ghi clip từ khung vẽ game: chép khung vẽ sang một tấm nhỏ hơn (nhẹ cho máy, kèm chữ góc), ghép tiếng game, ghi bằng MediaRecorder.
 // Không sửa vòng vẽ của game: mỗi khung hình trình duyệt, tấm nhỏ chép lại hình mới nhất của khung vẽ chính.
-// cfg.ui.on (chủ dự án 25/11/2026): quay cả màn, dán đè lớp giao diện HTML (bảng, nút, chữ) chụp bằng src/core/lop-ui.js.
+// cfg.ui.on (chủ dự án 25/11/2026): dán đè lớp giao diện HTML (bảng, nút, chữ) chụp bằng src/core/lop-ui.js, cắt đúng khung quay.
 import { lopUi } from './lop-ui.js';
 
-// Khung quay: có lớp giao diện thì quay cả màn (không cắt dải giữa như cfg.frame)
-export const khungQuay = cfg => (cfg.ui?.on ? { top: 0, bottom: 1 } : cfg.frame?.on ? cfg.frame : { top: 0, bottom: 1 });
-export const taoLop = (cfg, size) => (cfg.ui?.on ? lopUi(size.w, size.h, cfg.ui) : null);
+// Khung quay: dải giữa màn như ban đầu (cfg.frame, chủ dự án 09/11/2026 17:38), kể cả khi có lớp giao diện: chủ dự án 26/11/2026 02:51
+// "thích bản quay clip chi tiết nhưng trong khung hình giới hạn ban đầu… vẫn quay được cả kho, cả bảng xếp hạng khi đang mở".
+// ui.ca_man: true thì quay cả màn như bản 25/11.
+export const khungQuay = cfg => (cfg.frame?.on && !(cfg.ui?.on && cfg.ui.ca_man) ? cfg.frame : { top: 0, bottom: 1 });
+export const taoLop = (cfg, size, F) => (cfg.ui?.on ? lopUi(size.w, size.h, cfg.ui, F) : null);
 
 const TYPES = [
   ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'mp4'],
@@ -70,7 +72,7 @@ export function startRecording(src, master, cfg) {
   const copy = document.createElement('canvas');
   copy.width = size.w; copy.height = size.h;
   const ctx = copy.getContext('2d');
-  const lop = taoLop(cfg, size);
+  const lop = taoLop(cfg, size, F);
   ctx.imageSmoothingEnabled = !size.up; ctx.imageSmoothingQuality = 'high';   // phóng số nguyên lần: giữ ô vuông điểm ảnh; thu nhỏ: làm mịn, tắt thì điểm ảnh lúc rụng lúc còn, clip lăn tăn như giật
 
   // Chép đúng cfg.fps lần mỗi giây (không chép mỗi khung 60–120 Hz): đỡ nặng máy nên game và clip đều mượt hơn

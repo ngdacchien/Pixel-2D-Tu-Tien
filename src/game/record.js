@@ -47,9 +47,10 @@ export async function createRecord(game, audio) {
     btn.classList.toggle('gift', !rec && loggedIn(game) && giftReady(game));
   }
 
-  let starting = false;
+  let starting = false, dung = false;
   async function start() {
     if (rec || starting) return;
+    if (dung) { game.toast(T.dung_cho || T.fail, 2); return; }
     if (!pickType() && typeof VideoEncoder === 'undefined') { game.toast(T.unsupported, 3); return; }
     const canvas = document.getElementById('game');
     starting = true;
@@ -71,8 +72,11 @@ export async function createRecord(game, audio) {
   async function stop(msg) {
     if (!rec) return;
     const r = rec; rec = null; clearInterval(tick); paint();
-    let clip;
-    try { clip = await r.stop(); } catch { game.toast(T.fail, 2.5); return; }
+    let clip, lan = 0;
+    // dựng sau (src/core/dung-clip.js): báo phần trăm, mỗi giây tối đa một lần
+    const tien = p => { const t = performance.now(); if (t - lan < 900 && p < 1) return; lan = t; game.toast((T.dung || '{p}%').replace('{p}', Math.round(p * 100)), 1.4); };
+    dung = true; game.dungClip = !!r.sau;   // game vẽ ít khung lại trong lúc dựng (src/core/perf.js)
+    try { clip = await r.stop(r.sau ? tien : null); } catch { game.toast(T.fail, 2.5); return; } finally { dung = false; game.dungClip = false; }
     if (msg) game.toast(msg, 2.5);
     if (clip.sec < cfg.min_sec || !clip.blob.size) { game.toast(T.too_short, 2); return; }
     panel.openClip(clip);
