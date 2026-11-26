@@ -9,6 +9,11 @@ export async function fetchRank(kind) {
     return data;
   }
   if (kind === 'dps') return fetchDps();
+  if (kind === 'cau') {   // Câu cá (27/11/2026, supabase/migrations/20261127040000_p2d_bxh_cau.sql); máy chủ chưa có hàm thì như bảng sắp có
+    const { data, error } = await supabase.rpc('p2d_bxh_cau');
+    if (error) { if (missingFn(error)) return { top: [], toi: null, missing: true }; throw error; }
+    return data;
+  }
   const fn = kind === 'gop_y' || kind === 'dmt' || kind === 'ma' || kind === 'cong_duc' || kind.startsWith('bc:') ? 'p2d_bxh2_het' : 'p2d_bxh_het';   // ma, cong_duc: hóa ma 22/11/2026 (20261122040000_p2d_hoa_ma.sql)   // bản _het: tất cả người chơi, không chỉ top 50 (20261103040000_p2d_bxh_het.sql)
   const { data, error } = await supabase.rpc(fn, { p_loai: kind });
   if (error) throw error;

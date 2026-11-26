@@ -181,6 +181,11 @@
     "id": "cong_duc",
     "label": "Công đức",
     "_": "mỗi lần diệt một người đang hóa ma +1 công đức; p2d_bxh2_het('cong_duc')"
+   },
+   {
+    "id": "cau",
+    "label": "Câu cá",
+    "_": "chủ dự án 27/11/2026 00:16 (CSKH #405): điểm theo phẩm từng con đã câu (data/fishing.json → bxh), dưới tên ghi số con từng loài; Supabase p2d_bxh_cau"
    }
   ],
   "titles": {
@@ -204,8 +209,10 @@
    "bc": "qua {v} bậc",
    "dps": "{v} sát thương/giây",
    "ma": "{v} điểm ma",
-   "cong_duc": "{v} công đức"
+   "cong_duc": "{v} công đức",
+   "cau": "{v} điểm câu"
   },
+  "cau": {"diem": "Điểm mỗi con theo phẩm: Phàm {p0}, Linh {p1}, Huyền {p2}, Địa {p3}, Thiên {p4}, Tiên {p5}, Thượng Cổ {p6}. Tính mọi con từng câu (kể cả đã bán, ăn, phóng sinh), không tính bảo vật chìm.", "them": "+{n} loài", "gon": "Thu gọn"},
   "dps_note": "Đánh Mộc Nhân trong động phủ đủ 60 giây liền để ghi kết quả (sát thương/giây = tổng sát thương ÷ 60). Bảng giữ kết quả cao nhất của mỗi người.",
   "dps_soon": "Bảng Sát thương/giây đang được máy chủ chuẩn bị, quay lại sau nhé.",
   "flag": "⚑",

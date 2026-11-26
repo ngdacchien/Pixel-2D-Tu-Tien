@@ -112,12 +112,16 @@ export function spriteTone(spr, im) {
 // Bóng đổ theo dáng hình (chủ dự án 09/11/2026 15:10, mẫu game Sheepdog): khung f tô một màu, nằm xuống đất từ chân, ép dẹt
 // (squash: dài bóng / cao hình), xiên sang trái theo độ cao (skew), mờ alpha. Gọi khi ctx đặt chân hình ở gốc toạ độ (ngay trước
 // drawImage(-anchor)); hình lật ngang thì bóng vẫn xiên cùng một phía. Số ở data/config.json → shadow (setShadow mỗi khung).
-let SH = null;
+let SH = null, NHE = false;
 export const setShadow = s => { SH = s; };
+// Bóng nhẹ (CSKH #288, 27/11/2026): người khác ở xa lúc đông (ngoài realtime.theo_gan người gần nhất, render/draw.js) vẽ bóng bầu dục thay bóng theo dáng;
+// bóng theo dáng xiên + làm mịn tốn nhất khi vẽ (đo 30 người: bỏ hết bóng 17 → 21 khung / giây). Nhân vật của mình luôn bóng theo dáng.
+export const setBongNhe = v => { NHE = !!v; };
 export function drawShadowFrame(ctx, spr, im, f) {
   if (!SH || !im) return;
   const m = ctx.getTransform();
   if (!m.a) return;
+  if (NHE) { const w = spr.w * 0.32; ctx.save(); ctx.globalAlpha *= SH.alpha; ctx.fillStyle = SH.color; ctx.beginPath(); ctx.ellipse(0, 0, w, w * 0.32, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); return; }
   ctx.save();
   ctx.transform(1, 0, SH.skew * Math.abs(m.d) / m.a, -SH.squash, 0, 0);
   ctx.globalAlpha *= SH.alpha; ctx.imageSmoothingEnabled = true;

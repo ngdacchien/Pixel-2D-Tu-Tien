@@ -60,6 +60,9 @@ jobs:
       # CSKH #237 (25/11/2026): món phẩm Thiên trở lên bấm Phân giải / Bán / Tẩy luyện phải hỏi lại, Thôi thì món còn nguyên
       - run: node ../tools/kiem/hoi-thien.thu.mjs
         working-directory: _site
+      # Bộ trang bị 1–4 (27/11/2026): lưu, chạm là mặc cả bộ, ô 3 / 4 chỉ máy chủ mở bằng Tiên Ngọc
+      - run: node ../tools/kiem/bo-do.thu.mjs
+        working-directory: _site
       # Chợ Phiên dạng lưới (26/11/2026): ô khung theo phẩm, giá dưới ô, chạm ô mới hiện chi tiết và nút Mua / Thu về / ô nhập giá
       - run: node ../tools/kiem/cho-luoi.thu.mjs
         working-directory: _site

@@ -217,5 +217,12 @@
   "so_chua": "Sổ câu {n}/{tong}. Đủ {moc} loài ta có quà.",
   "hoi": ["Đêm xuống thì loài sống về đêm mới ngoi lên. Dạ Quang Trùng thả xuống, cả hồ như có sao.", "Mưa thì đừng về. Lôi Ngư, Thất Thải Ngư chỉ ngoi lên lúc trời mưa.", "Mép tinh cầu là tinh hải. Ở đó có Tinh Sa Ngư, có cả Thiên Mạch Ngư, nghe nói còn có Côn.", "Cần trúc kéo không nổi con to. Muốn kéo loài Địa phẩm thì tối thiểu phải Thanh Đằng Can.", "Gặp con lớn thì đừng giật bừa. Đợi kim vào vùng sáng hẵng kéo, trượt nhiều là nó sổng.", "Thả con vật về nước là tích phúc. Có phúc thì lần sau may hơn.", "Hồ Bích Thủy có con Thanh Long Ngư ngủ dưới đáy. Đêm mưa, có Long Tiên Hương, may ra nó mới trở mình.", "Trai, sò cứ mang tới đây ta khai cho. Có con trong ruột là cả ổ ngọc."],
   "dong": "Bến câu"
+ },
+ "bxh": {
+  "_note": "Bảng xếp hạng Câu cá (chủ dự án 27/11/2026 00:16: \"Bxh câu cá, ok, làm, mỗi con nhỏ bao nhiêu điểm, con to bao nhiêu điểm; và trong bxh sẽ ghi chi tiết bao nhiêu con gì con gì\"; CSKH #405). Chỉ tính con vật (nhóm cá, tôm cua ốc sứa mực, trai sò; bỏ bảo vật chìm: bo_nhom). Điểm mỗi con theo phẩm loài (data/cave.json → materials.<loài>.pham; loài phẩm cao là loài to, hiếm): diem[phẩm]. Máy chủ tính từ sổ câu trong bản lưu (save.cau.so, mọi con đã từng câu, kể cả đã bán / ăn / phóng sinh) bằng bảng p2d_ky_cfg dòng 'cau' (tools/ky-cfg.mjs cau dựng, tools/check.mjs so). Chống khai khống: một lần lưu chỉ được thêm tối đa (số giây từ lần sổ câu tăng trước) / giay + du con, quá thì máy chủ giữ sổ câu cũ (trigger p2d_giu_cau; một lượt câu nhanh nhất ~4,5 giây: tu.tha 0,6 + wait 3 + bay 0,9).",
+  "diem": [1, 2, 5, 15, 50, 200, 1000],
+  "giay": 3,
+  "du": 30,
+  "bo_nhom": ["bau"]
  }
 }

@@ -37,7 +37,7 @@ import { drawLoot, drawQuestPickups } from './draw-loot.js';
 import { drawCoDuyen, drawToaVong } from './draw-co-duyen.js';
 import { drawCoThu, drawCoThuTren } from './draw-co-thu.js';
 import { ring, disc } from './pixel-shapes.js';
-import { drawFlyWeapon } from './draw-flyweapon.js'; import { theoEnts } from '../game/others-theo.js';
+import { drawFlyWeapon } from './draw-flyweapon.js'; import { theoEnts, theoGan } from '../game/others-theo.js'; import { setBongNhe } from './sprites.js';
 import { drawNpcSprite } from './draw-npc-sprite.js';
 import { drawTorches, drawDarkness } from './draw-light.js';
 import { gatherLights, drawBloom } from './draw-lights.js';
@@ -248,7 +248,7 @@ export function drawWorld(game, screen, t) {
     else if (k === 'n') drawNpc(ctx, e, game, t);
     else if (k === 'm') drawMob(ctx, e, t, game);
     else if (k === 'c') drawCorpse(ctx, game, e);
-    else if (k === 'o') drawNguoi(ctx, game, e, e, t);   // người chơi khác: thân và hồ sơ là cùng một bản (game/others.js)
+    else if (k === 'o') { const xa = game.others.visible().indexOf(e) >= theoGan(game); if (xa) setBongNhe(true); try { drawNguoi(ctx, game, e, e, t); } finally { if (xa) setBongNhe(false); } }   // người chơi khác: thân và hồ sơ là cùng một bản (game/others.js); ở xa lúc đông thì bóng nhẹ (sprites.js)
     else if (k === 'pet') drawPet(ctx, e, t, game.data.art);
     else if (k === 'comp') drawComp(ctx, e, t, game.data.art);
     else drawNguoi(ctx, game, game.player, game.hoSo, t);   // mình: vẽ theo đúng hồ sơ gửi cho phòng (một hàm cho mình và người khác: draw-nguoi.js)

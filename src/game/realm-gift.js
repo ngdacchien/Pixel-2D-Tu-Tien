@@ -12,8 +12,8 @@ const total = s => (s.realm || 0) * 9 + (s.layer || 1) - 1;
 export function realmGifts(game) {
   const s = game.save, R = game.data.realms, G = R.gift, n = total(s);
   if (!G) return;
-  if (s.giftAt == null || s.giftAt > n) { s.giftAt = n; return; }
-  if (s.giftAt === n) return;
+  if (s.giftAt == null) { s.giftAt = n; return; }
+  if (s.giftAt >= n) return;   // tụt tầng (ma bị diệt) giữ mốc cao nhất: lên lại không nhận quà lần nữa (#370, 26/11/2026; máy chủ cũng giữ, p2d_giu_gift)
   let stones = 0, coins = 0, broke = null;
   for (let k = s.giftAt + 1; k <= n; k++) {
     const realm = Math.floor(k / R.layers), up = k % R.layers === 0, g = up ? G.realm : G.layer, mul = Math.pow(G.grow || 1, realm);

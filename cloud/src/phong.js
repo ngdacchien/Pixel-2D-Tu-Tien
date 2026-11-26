@@ -4,7 +4,7 @@
 // Mọi thứ ở đây chỉ để hiển thị (vị trí, hồ sơ, chào hỏi, hiệu ứng chiêu); đồ, Linh Thạch, sát thương vẫn do Supabase kiểm.
 import { DurableObject } from 'cloudflare:workers';
 import { HEAD, NEAR } from './mang-cfg.js';
-import { pvpToggle, pvpHit, pvpLoad, pvpTrack, pvpAnh, pvpTaiTao } from './pvp.js';
+import { pvpToggle, pvpHit, pvpPb, pvpLoad, pvpTrack, pvpAnh, pvpTaiTao } from './pvp.js';
 import { ganHoSo, pvpMa } from './ma.js';
 import { tpTin } from './thien-phat.js';
 import { coTin } from './co-thu.js';   // Cổ Thụ Ngàn Năm: đếm phút đả tọa trong vòng sáng (23/11/2026)   // thiên phạt: ma ở Thiên Kiếm Tinh, phòng làm trọng tài (22/11/2026 16:14)
@@ -97,7 +97,7 @@ export class Phong extends DurableObject {
         if (a.kind !== 'dao') break;
         const mv = this.kem(a, msg);
         if (mv) this.place(ws, a, mv, now);
-        await pvpHit(this, ws, a, msg.to);
+        if (msg.pb) await pvpPb(this, ws, a, Array.isArray(msg.to) ? msg.to : [msg.to]); else await pvpHit(this, ws, a, msg.to);   // pb: đòn pháp bảo (pvp.js pvpPb)
         break;
       }
       case 'd': { if (a.kind === 'dao') this.bossHit(ws, a, msg.n); break; }   // sát thương lên Cửu Đầu Thôn Thiên Mãng (src/mang.js)

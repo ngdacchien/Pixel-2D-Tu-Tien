@@ -57,3 +57,7 @@ body .sv .pf-acts2 .sv-gbtn .sv-aico { width: 17px; height: 17px; }
 .pf-sheet .d-head canvas.pf-spr { flex: none; image-rendering: pixelated; max-width: 30px; max-height: 26px; }
 .pf-sheet .d-sockets .socket { cursor: default; font-size: 8px; padding: 1px 4px; border: 1px solid var(--edge); border-radius: 4px; background: rgba(20, 18, 34, .6); color: var(--ink); }
 .pf-sheet .d-label { font: 700 8px var(--f-body); color: var(--gold); margin: 3px 0 1px; }
+/* Bảng Câu cá: dòng số con từng loài dưới tên (src/ui/rank-view.js cauLoai) */
+#rank-list div.rank-cau { display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 0 8px 6px 34px; font-size: 10px; line-height: 1.35; cursor: pointer; border-top: 0; }
+#rank-list div.rank-cau i { color: #a9c3ff; font-style: normal; }
+#rank-list div.rank-cau span { flex: none; overflow: visible; white-space: nowrap; }

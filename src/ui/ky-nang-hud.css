@@ -56,3 +56,16 @@ body:has(.panel:not([hidden]), #bag:not([hidden])) #buttons :is(#btn-k0, #btn-k1
 .kn-t.co b { color: #ffd76a; }
 .kn-t.co b::before { content: '✓ '; }
 .kn-t:disabled { opacity: .45; }
+/* Ô Bộ 1–4 mặc nhanh (src/ui/bo-do-hud.js; chủ dự án 27/11/2026 02:15): cột dọc sát mép phải, ngay trên ô Kỹ năng thứ ba; chưa có kỹ năng thì ngay trên Lướt.
+   Bộ 1 dưới cùng. Ô đang mặc viền vàng; ô chưa lưu mờ. */
+#bo-hud { position: absolute; z-index: 6; pointer-events: auto; display: flex; flex-direction: column-reverse; gap: 4px; width: 42px;
+  right: calc(env(safe-area-inset-right, 0px) + 6px); bottom: calc(env(safe-area-inset-bottom, 0px) + 150px + 3 * 48px); }
+html body.hud-bang #bo-hud { right: calc(var(--sr) + 6px); bottom: calc(var(--sb) + var(--d-top) + 10px + var(--tron) + 6px); }
+html body.hud-bang.co-kn #bo-hud { bottom: calc(var(--sb) + var(--d-top) + 10px + 3 * 48px); }
+#bo-hud .bo-o { width: 42px; height: 22px; margin: 0; padding: 0; box-sizing: border-box; border-radius: 6px; border: 1.5px solid #8a7fb0; background: rgba(23, 18, 31, .82);
+  color: #efe9dc; font: 700 9.5px/1 system-ui, sans-serif; text-shadow: 0 1px 1px #000; box-shadow: 0 0 0 1.5px #0b0810; touch-action: manipulation; }
+#bo-hud .bo-o.on { border-color: #ffd76a; color: #ffd76a; background: rgba(46, 37, 22, .9); box-shadow: 0 0 0 1.5px #0b0810, 0 0 7px rgba(255, 215, 106, .55); }
+#bo-hud .bo-o.trong { opacity: .45; border-style: dashed; }
+#bo-hud .bo-o:active { transform: scale(.92); }
+body:has(#dialog:not([hidden]), .panel:not([hidden]), #bag:not([hidden])) #bo-hud { visibility: hidden; }
+#buttons[hidden] #bo-hud { display: none; }

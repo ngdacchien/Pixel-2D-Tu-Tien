@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { kyCfg, bcCfg, tnCfg, maCfg, tcCfg, sameJson } from './ky-cfg.mjs';
+import { kyCfg, bcCfg, tnCfg, maCfg, tcCfg, lkCfg, cauCfg, sameJson } from './ky-cfg.mjs';
 import { bangLkThat } from './lk-that.mjs';
 
 const errors = [];
@@ -183,6 +183,8 @@ try {
   const tuples = (sql, table) => { const m = sql.match(new RegExp(`insert into public\\.${table} [^;]*?values([\\s\\S]*?)on conflict`)); return m ? [...m[1].matchAll(/\(([^()]*)\)/g)].map(x => x[1].split(',').map(v => v.trim().replace(/^'|'$/g, ''))) : []; };
   const tnRows = Object.fromEntries(tuples(lastWith(/insert into public\.p2d_tn_gia/), 'p2d_tn_gia').map(([k, v]) => [k, +v]));
   for (const x of tp.shop) need(tnRows[x.id] === x.tn, `topup/${x.id}: giá ${x.tn} khác giá trên máy chủ (p2d_tn_gia: ${tnRows[x.id]})`);
+  need(tnRows._doi_ten_tong === read('guild.json').rename?.tn, `guild.rename.tn khác giá trên máy chủ (p2d_tn_gia _doi_ten_tong: ${tnRows._doi_ten_tong})`);
+  for (const [n, v] of Object.entries(read('items.json').bo_do?.gia || {})) need(tnRows['_bo_do_' + n] === v, `items.bo_do.gia[${n}] khác giá trên máy chủ (p2d_tn_gia _bo_do_${n}: ${tnRows['_bo_do_' + n]})`);
   need(tnRows._qua_ra_mat === tp.starter && tnRows._the_ngay === tp.card.daily.tn && tnRows._the_ngay_lt === (tp.card.daily.give.coins || 0), 'topup: quà ra mắt / quà thẻ tháng khác số trên máy chủ (p2d_tn_gia)');
   const csRows = Object.fromEntries(tuples(lastWith(/insert into public\.p2d_chi_so/), 'p2d_chi_so').map(([k, a, b, c]) => [k, [+a, +b, c === 'true']]));
   for (const [k, d] of Object.entries(items.stats)) {
@@ -212,6 +214,12 @@ try {
   // Thể chất: máy chủ quay theo bảng p2d_ky_cfg dòng 'tc' (tools/ky-cfg.mjs tc dựng); đổi tỉ lệ phẩm, thêm bớt thể chất, đổi cảnh giới mở thì thêm migration mới (tools/the-chat-sql.py)
   { const m = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('tc'/).match(/values \('tc', '(\{[^']*\})'::jsonb\)/);
     need(m && sameJson(JSON.parse(m[1]), tcCfg(read)), 'the-chat: tỉ lệ phẩm, danh sách thể chất hoặc cảnh giới mở khác bảng p2d_ky_cfg dòng tc trên máy chủ; chạy python3 tools/the-chat-sql.py thành migration mới'); }
+  // Bộ hãm linh khí: thùng, tốc hồi, lần lưu đầu theo bảng p2d_ky_cfg dòng 'lk' (data/realms.json → lk_may_chu, tools/ky-cfg.mjs lk); đổi số thì thêm migration mới
+  { const m = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('lk'/).match(/values \('lk', '(\{[^']*\})'::jsonb\)/);
+    need(m && sameJson(JSON.parse(m[1]), lkCfg(read)), "realms.lk_may_chu: số khác bảng p2d_ky_cfg dòng 'lk' trên máy chủ; chạy node tools/ky-cfg.mjs lk rồi thêm migration mới"); }
+  // Bảng xếp hạng Câu cá: điểm theo phẩm loài, trần thêm con mỗi lần lưu (data/fishing.json → bxh) phải khớp dòng 'cau' trên máy chủ
+  { const m = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('cau'/).match(/values \('cau', '(\{[^']*\})'::jsonb\)/);
+    need(m && sameJson(JSON.parse(m[1]), cauCfg(read)), "fishing.bxh / cave.materials: số khác bảng p2d_ky_cfg dòng 'cau' trên máy chủ; chạy node tools/ky-cfg.mjs cau rồi thêm migration mới"); }
   // Hóa ma: máy chủ tính điểm ma, công đức, trần Linh Thạch mỗi ngày, mức mất (Linh Thạch, tu vi theo thanh linh khí máy khách) theo dòng 'ma'
   // (tools/ky-cfg.mjs ma dựng từ data/pvp.json → ma, server.ma và data/realms.json); đổi số thì thêm migration mới
   { const m = lastWith(/insert into public\.p2d_ky_cfg[^;]*values \('ma'/).match(/values \('ma', '(\{[^']*\})'::jsonb\)/);
