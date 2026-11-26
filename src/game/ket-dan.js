@@ -17,6 +17,17 @@ import { land } from './fly.js';
 import { phat } from './phat.js';
 
 const cfgOf = game => game.data.config.ket_dan;
+// Kiếp Kết Anh (chủ dự án 27/11/2026 01:09; data/config.json → ket_anh): nghi lễ có từ ket_anh.tu_dao đạo trở lên dùng bảng Kết Đan ghi đè bằng ket_anh
+// (dài gấp 3, nhiều vòng, nhiều màu, dòng linh khí cả tinh cầu thấy). Máy người xem biết qua số đạo trong tin kd-bd nên diễn đúng bảng.
+const tron = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b || {})) o[k] = v && typeof v === 'object' && !Array.isArray(v) && a?.[k] && typeof a[k] === 'object' && !Array.isArray(a[k]) ? tron(a[k], v) : v; return o; };
+const anhNho = new WeakMap();
+export function kdCfg(game, dao) {
+  const C = game.data.config, K = C.ket_dan, A = C.ket_anh;
+  if (!A || !(dao >= (A.tu_dao ?? 18))) return K;
+  let m = anhNho.get(C);
+  if (!m) { m = tron(K, A); anhNho.set(C, m); }
+  return m;
+}
 const smooth = x => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); };
 
 // Lịch sét: n đạo, mỗi đạo cách nhau một nhịp tim (t.set_nhip); sau một đạo có thể giáng liên hoàn thêm vài tia (lien.p, chủ dự án 20/11/2026 10:28).
@@ -49,7 +60,7 @@ export function kdLiftAt(K, T, t) {
   return K.lift * (1 - smooth((t - T.f) / K.t.ha));
 }
 
-const make = (game, who, dao, mine, seed) => { const K = cfgOf(game), H = kdPlan(K, dao, seed); return { t: 0, n: H.length, dao, sd: seed, who, mine, K, T: kdTimes(K, H), hit: 0, lead: 0, hitT: -9, hitPal: null, bolts: [], sparks: [], parts: [], acc: 0, sky: 0, ok: false, wait: 0, seed: Math.random() * 1000 }; };
+const make = (game, who, dao, mine, seed) => { const K = kdCfg(game, dao), H = kdPlan(K, dao, seed); return { t: 0, n: H.length, dao, sd: seed, who, mine, K, T: kdTimes(K, H), hit: 0, lead: 0, hitT: -9, hitPal: null, bolts: [], sparks: [], parts: [], acc: 0, sky: 0, ok: false, wait: 0, seed: Math.random() * 1000 }; };
 
 export function startKetDan(game, cfg, done) {
   const p = game.player, st = make(game, p, cfg.waves, true, Math.floor(Math.random() * 100));
@@ -140,7 +151,7 @@ function step(game, st, dt) {
     while (st.acc >= 1) {
       st.acc -= 1;
       const a = Math.random() * Math.PI * 2, d = K.from * (0.55 + Math.random() * 0.6);
-      st.parts.push({ a, d, spin: (Math.random() < 0.82 ? 1 : -1) * (0.7 + Math.random() * 0.8), s: Math.random(), x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d * 0.78, life: 0 });
+      st.parts.push({ a, d, spin: (Math.random() < 0.82 ? 1 : -1) * (0.7 + Math.random() * 0.8), s: Math.random(), x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d * 0.78, life: 0, pal: K.pals ? Math.floor(Math.random() * K.pals.length) : 0 });   // pal: dải màu (Kết Anh nhiều màu)
     }
   }
   const pull = K.pull * (1 + 9 * suck * suck);

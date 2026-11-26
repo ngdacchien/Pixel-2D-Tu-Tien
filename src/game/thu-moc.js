@@ -25,6 +25,7 @@ import { renderDetail } from '../ui/bag-detail.js';   // bài thử hỏi lại 
 import { nenReady } from '../world/draw-nen.js';   // bài thử hình tải hỏng (tools/kiem/hinh-hong.thu.mjs): nền đã đủ hình để vẽ chưa
 import { soHinh } from '../core/hinh-so.js';   // bài thử hình sai cỡ (tools/kiem/hinh-sai-co.thu.mjs): sổ hình hỏng máy sẽ báo về
 import { bodiesOf, whyNot } from './starmap.js';
+import { hoaAnh, taiTao } from './anh-the.js';   // bài thử hai máy: A hoá Nguyên Anh, Tái tạo (docs/21-NGUYEN-ANH.md)
 import { boDoHang } from '../ui/bo-do-hang.js';   // bài thử Bộ trang bị (tools/kiem/bo-do.thu.mjs): dựng hàng ô Bộ 1–4
 import { boLuu, boMac } from './bo-do.js';
 import { nhanSach, knDat, knO } from './ky-nang.js';
@@ -33,7 +34,7 @@ import { tpHoc, tpDat, tpO } from './than-phap.js';
 export function mocThu() {
   const q = new URLSearchParams(location.search);
   if (!q.has('thu')) return;
-  window.__thu = { usePill, togglePilot, dropLoot, updateLoot, phat, kiepWave, dien, cacHieuUng, demXem, hoSoCuaToi, epHoSo, togglePvp, hoaMa, hitMob, pvpPbHit, khState, khRebuild, tpDien, tranCua, trongTran, batDauTruyen, guideTarget, renderDetail, boDoHang,
+  window.__thu = { usePill, togglePilot, dropLoot, updateLoot, phat, kiepWave, dien, cacHieuUng, demXem, hoSoCuaToi, epHoSo, togglePvp, hoaMa, hitMob, pvpPbHit, khState, khRebuild, tpDien, tranCua, trongTran, batDauTruyen, guideTarget, renderDetail, hoaAnh, taiTao, boDoHang,
     bo: { boLuu, boMac, nhanSach, knDat, knO, tpHoc, tpDat, tpO },   // bài thử Bộ lưu toàn bộ (kỹ năng, thân pháp…)
     nenSan: () => nenReady(window.__game, window.__game.map), soHinh,
     tinhDo: () => bodiesOf(window.__game.data.starmap, window.__game.data.maps).filter(x => x.map).map(x => ({ map: x.map, chan: whyNot(window.__game, x) })),   // bài thử tinh cầu mới: Tinh đồ cho tới / chặn

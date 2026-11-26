@@ -18,6 +18,7 @@ import { playerStats, weaponId, artSkill } from './stats.js';
 import { usePill } from './cave.js';
 import { rideSpeed, toggleRide } from './pets.js';
 import { toggleFly, updateFly, flyMove } from './fly.js';
+import { anhStep } from './anh-the.js';   // đang là Nguyên Anh: chỉ chạy, không đánh (27/11/2026)
 import { comboSwing } from './juice.js';
 import { tpNhat, tpRa, tpTick } from './than-phap.js';
 import { drawKiemKhi } from '../render/draw-kiem-khi.js';
@@ -91,7 +92,7 @@ function swing(game) {
   const p = game.player, w = game.data.weapons[weaponId(game.save, game.data)], dmg = p.atk * basicMul(game);
   // Tự quay về phía quái gần nhất (dễ đánh trên điện thoại)
   const nguoi = pvpUuTien(game, reachW(game, w) + 24), target = nguoi ? null : nearestMob(game, reachW(game, w) + 24);   // ma tu / người đánh được trong tầm: quay về họ trước
-  p.dmgRef = dmg * mobTake(p.st.atk, target);   // mốc so cỡ số sát thương (src/render/draw-numbers.js); luật mới: đã trừ Thủ của quái
+  p.dmgRef = dmg * mobTake(p.st.atk, target); p.dmgGoc = dmg;   // mốc so cỡ số sát thương (src/render/draw-numbers.js); luật mới: đã trừ Thủ của quái. dmgGoc: đòn thường gốc, Nguyên Anh chém theo một phần (nguyen-anh.js)
   if (nguoi) { const a = Math.atan2(nguoi.y - p.y, nguoi.x - p.x); p.face = { x: Math.cos(a), y: Math.sin(a) }; }
   if (target) {
     const a = Math.atan2(target.y - p.y, target.x - p.x);
@@ -113,7 +114,7 @@ function mountSwing(game) {
   const p = game.player, c = game.data.pets.ride, dmg = p.atk * basicMul(game), id = game.save.mount, spr = game.data.art.sprites['mount.' + id];
   const w = { range: c.reach, arc: c.arc, attack: 'arc', color: game.data.pets.mounts[id]?.accent || '#ffffff' };
   const nguoi = pvpUuTien(game, c.reach + 24), target = nguoi ? null : nearestMob(game, c.reach + 24);   // ma tu / người đánh được trong tầm trước
-  p.dmgRef = dmg * mobTake(p.st.atk, target);
+  p.dmgRef = dmg * mobTake(p.st.atk, target); p.dmgGoc = dmg;
   const ai = nguoi || target;
   if (ai) { const a = Math.atan2(ai.y - p.y, ai.x - p.x); p.face = { x: Math.cos(a), y: Math.sin(a) }; }
   const ang = Math.atan2(p.face.y, p.face.x), hitF = spr?.atk ? Math.max(1, spr.atk.indexOf(spr.hit)) : 3;
@@ -168,6 +169,7 @@ export function updatePlayer(game, dt) {
   p.invT -= dt; p.flash -= dt; p.atkCd -= dt; p.swingT -= dt; p.dashT -= dt; p.tuLinhT = (p.tuLinhT || 0) - dt;
   p.skillCd = p.skillCd.map(c => c - dt);
   tpTick(game, dt);   // màn diễn Thân pháp của mình và người khác (src/game/than-phap.js)
+  if (game.anh) { anhStep(game, dt); return; }
   if (p.shieldT > 0 && (p.shieldT -= dt) <= 0) p.shield = 0;
   if (p.buffT > 0) p.buffT -= dt;
   if ((p.chain && chainStep(game, p, dt)) || (p.domain && domainHold(game, p)) || (p.charge && chargeHold(game, p, dt))) { updateFlyWeapon(game, dt); manaTick(game, dt); return; }   // đang lướt Thiểm Ảnh (skill-chain.js), giữ lĩnh vực (skill-domain.js), tụ lực Phá Thiên (skill-charge.js): bỏ đi lại, đánh

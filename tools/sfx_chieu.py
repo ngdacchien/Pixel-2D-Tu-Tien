@@ -529,6 +529,42 @@ S['kn.liep'] = {'to': -20, 'jit': 1, 'rev': 0.15, 'gap': 0.05, 'L': [   # Liệp
     swish(0.2, 400, 3000, 1.0, q=1.2, a=0.02, c=1.6), N(0.2, 0.4, 0.0, bp=700, bp2=1600, bq=0.7, a=0.02, c=1.6),
     swish(0.1, 2800, 800, 0.9, 0.11, q=1.3, a=0.003), swish(0.1, 2400, 700, 0.7, 0.16, q=1.3, a=0.003), *thump(190, 70, 0.16, 0.5, 0.11)]}
 
+# Nguyên Anh (chủ dự án 27/11/2026; src/game/nguyen-anh.js, le-anh.js): tiếng hơi thở và gió ấm, trầm, không chuông ngân, không pha lê cao.
+S['na.le'] = {'to': -21, 'jit': 0, 'rev': 0.4, 'gap': 0.1, 'L': [   # lễ Kết Anh: linh khí xoáy vào dâng dần, rền trầm, rồi một nhịp nứt khẽ
+    N(1.6, 0.7, 0.0, bp=260, bp2=900, bq=0.6, a=1.2, c=0.5), O(98, 1.7, 0.45, 0.0, w='tri', f2=147, g=0.3, lp=700, a=1.3, c=0.6),
+    swish(1.5, 300, 1400, 0.5, 0.1, q=0.9, a=1.2, c=0.5), crack(0.35, 1.55, 0.03, 900), *thump(140, 55, 0.3, 0.55, 1.58)]}
+S['na.ra'] = {'to': -21.5, 'jit': 1, 'rev': 0.35, 'gap': 0.08, 'L': [   # Nguyên Anh rời thân: hơi gió ấm vút lên, một tiếng ngân trầm rất khẽ
+    swish(0.42, 250, 1800, 1.0, q=1.0, a=0.06, c=1.4), N(0.4, 0.4, 0.02, bp=500, bp2=1300, bq=0.7, a=0.05, c=1.4),
+    O(196, 0.6, 0.35, 0.04, w='sine', f2=262, g=0.25, lp=1200, a=0.06, c=1.2), *thump(170, 70, 0.18, 0.4)]}
+S['na.ve'] = {'to': -24, 'jit': 1, 'rev': 0.3, 'gap': 0.08, 'L': [   # bay về đan điền: gió rút xuống, nhịp trầm nhỏ
+    swish(0.38, 1600, 300, 0.9, q=1.0, a=0.03, c=1.2), O(262, 0.4, 0.25, 0.0, w='sine', f2=147, g=0.2, lp=1000, a=0.04, c=1.4), *thump(130, 60, 0.16, 0.35, 0.3)]}
+
+# Màn thức tỉnh phẩm Nguyên Anh (src/ui/le-anh.js; chủ dự án 27/11/2026 01:28: "hiệu ứng phải đỉnh hơn cả thể phách và huyết mạch, âm thanh cũng
+# thế"): ù đêm sâu dâng lên, tim kim đan đập (thịch thịch), vết rạn (rắc trầm, không lách cách băng), VỠ (nổ lớn, sóng gió, rền dài, hợp âm trầm
+# dâng), hiện phẩm (đóng ấn trầm, hợp xướng ấm năm cung, mộc cầm đi lên), từng dòng công dụng (một nốt mộc cầm), nhận. Không chuông cao, không pha lê.
+S['na.u'] = {'to': -22, 'jit': 0, 'rev': 0.5, 'gap': 0.5, 'L': [
+    N(2.9, 0.6, 0.0, bp=220, bp2=520, bq=0.7, a=1.2, c=0.6), O(98, 2.9, 0.5, 0.0, w='tri', f2=110, g=2.5, lp=600, am=0.8, amd=0.3, a=1.0, c=0.7),
+    O(196, 2.7, 0.22, 0.2, am=3, amd=0.25, a=1.0, c=0.8), swish(2.4, 260, 900, 0.35, 0.3, q=0.8, a=1.6, c=0.5)]}
+S['na.tim'] = {'to': -24, 'jit': 0.3, 'rev': 0.3, 'gap': 0.1, 'L': [
+    *thump(170, 60, 0.18, 0.35), O(300, 0.14, 1.0, 0.0, w='tri', f2=170, lp=1000, a=0.003, c=2.0), N(0.12, 0.8, 0.0, bp=480, bq=1.3, a=0.003, c=2.0),
+    *thump(160, 58, 0.16, 0.22, 0.16), O(280, 0.12, 0.62, 0.16, w='tri', f2=160, lp=1000, a=0.003, c=2.0), N(0.1, 0.5, 0.16, bp=450, bq=1.3, a=0.003, c=2.0)]}
+S['na.nut'] = {'to': -22, 'jit': 1, 'rev': 0.35, 'gap': 0.12, 'L': [
+    crack(0.6, 0.0, 0.03, 700), gravel(0.28, 0.32, 0.01, f=900, rate=0.012), *thump(165, 70, 0.14, 0.4),
+    swish(0.22, 1500, 550, 0.4, 0.01, q=1.2, a=0.01, c=1.6)]}
+S['na.bung'] = {'to': -13, 'jit': 0, 'rev': 0.6, 'gap': 0.5, 'L': [
+    *boom(0.0, 1.5, 1.0), crack(0.7, 0.0, 0.035, 900), N(2.3, 0.6, 0.02, lp=2400, lp2=500, hp=150, a=0.01, c=1.4),
+    rumble(2.6, 0.6, 0.12, am=7), swish(0.5, 400, 2100, 0.45, 0.03, q=0.9, a=0.05, c=1.6),
+    O(DO / 2, 2.8, 0.3, 0.2, w='saw', lp=900, a=0.6, c=1.2), O(SOL / 2, 2.8, 0.24, 0.25, w='saw', lp=900, a=0.6, c=1.2),
+    O(DO, 2.6, 0.16, 0.3, w='saw', lp=1100, a=0.7, c=1.3, am=4.5, amd=0.2)]}
+S['na.hien'] = {'to': -16, 'jit': 0, 'rev': 0.6, 'gap': 0.5, 'L': [
+    *thump(118, 52, 0.32, 0.7, 0.4), N(0.3, 0.3, 0.4, bp=420, bq=0.9, a=0.004, c=2.0),
+    *[O(f, 3.0, 0.24, 0.04 * n, w='saw', lp=1300, a=0.45, c=1.3, am=4.5 + n * 0.7, amd=0.18) for n, f in enumerate([DO / 2, SOL / 2, DO, MI])],
+    *[M(f, 1.4, 0.5, 0.55 + 0.1 * n) for n, f in enumerate([DO, MI, SOL, DO * 2, MI * 2])], swish(1.6, 300, 1300, 0.3, 0.4, q=0.8, a=0.6, c=0.9)]}
+S['na.chu'] = {'to': -24, 'jit': 0.5, 'rev': 0.4, 'gap': 0.1, 'L': [M(SOL, 1.0, 0.6), M(DO * 2, 0.9, 0.25, 0.05)]}
+S['na.nhan'] = {'to': -20, 'jit': 0, 'rev': 0.45, 'gap': 0.3, 'L': [
+    swish(0.5, 300, 1500, 0.6, q=1.0, a=0.1, c=1.4), *mallets([SOL, DO * 2, MI * 2], gap=0.06, d=1.2, v=0.5, t=0.05),
+    O(DO / 2, 1.2, 0.25, 0.0, w='tri', lp=700, a=0.1, c=1.4)]}
+
 # Pháp trận truyền tống (chủ dự án 23/11/2026 19:31; src/game/truyen-tong.js): trận khởi (đá trận nghiến, tám đá cổ tự sáng lần lượt như chuỗi
 # ngọc gõ lên ngũ cung, gió dâng), nhịp ngân lúc cột sáng chọc trời (ù trong, khẽ, lặp mỗi data/config.json → truyen_tong.vang giây, to dần),
 # bùng sáng rời đi (hít vào, nổ sáng, hợp âm ngọc vút lên), tới nơi (cột sáng giáng xuống: vút từ cao xuống, nện êm, hợp âm ngân, lấp lánh).

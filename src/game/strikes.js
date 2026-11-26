@@ -15,12 +15,12 @@ export function updateStrikes(game, dt) {
     s.hit = true;
     game.sfx(s.kind, s.see ? 0.6 : 1);
     game.screen.shake(s.see ? 2 : s.kind === 'thunder' ? 4 : 3, 0.2);
-    addFx(game, { type: 'ring', x: s.x, y: s.y, r: s.r, color: s.color, life: 0.35, fill: true });
+    if (!s.vo) addFx(game, { type: 'ring', x: s.x, y: s.y, r: s.r, color: s.color, life: 0.35, fill: true });   // sét chỉ để nhìn (trăm đạo dồn): bỏ vòng tròn đặc kẻo thành chùm bong bóng
     if (s.trib) tribBolt(game, s.x, s.y, { pal: s.pal, fade: s.see ? 3 : undefined });   // sét thiên kiếp: to, màu theo cảnh giới, vùng nổ, vết cháy (trib-sky.js)
     else if (s.kind === 'thunder') boltFx(game, s.x, s.y, true, s.seed);   // sét từ trời: cùng hình với vệt tiên dẫn (src/render/draw-bolt.js)
     else burstFx(game, 'fire', s.x, s.y, s.r);   // lửa bằng hình pixel tại chỗ giáng
     if (s.see) s.hitSee?.(s);   // sét kiếp của người khác (kiep-see.js): đứng gần thì bị đánh cùng
-    else if (dist(s, p) < s.r + p.r) {
+    else if (!s.vo && dist(s, p) < s.r + p.r) {   // vo: sét chỉ để nhìn (kiếp còn khoá, tribulation.js)
       const hp = p.hp; hitPlayer(game, s.dmg, s); if (p.hp < hp) s.onHit?.(); }
   }
   game.strikes = game.strikes.filter(s => s.t < s.delay + 0.3);

@@ -90,6 +90,7 @@ export function juiceUp(game, big, color, who = null) {   // who: người khác
 // Một nhát đánh thường / đòn thú cưỡi có trúng quái (src/game/player.js strike, đạn đánh thường ở combat.js): Liên Kích +1,
 // window giây không trúng thì đứt; nhát chia hết cho mốc nào thì nhận hiệu ứng mốc đó (src/game/combo-moc.js, chủ dự án 17/11/2026)
 export function comboSwing(game) {
+  game.naDanh?.();   // Nguyên Anh đang ở ngoài thì chém theo nhát này (src/game/nguyen-anh.js)
   const S = juice(game), C = J(game)?.combo;
   if (!C) return;
   S.combo = S.comboT > 0 ? S.combo + 1 : 1; S.comboT = C.window; S.comboPop = 0.12;

@@ -15,7 +15,7 @@
   "pet": {"kieu": "ma", "bang": "pets.pets", "lay": "save.pet", "_": "linh thú đang mang (đi theo sau)"},
   "comp": {"kieu": "ma", "bang": "companions.list", "lay": "save.companion", "_": "khôi lỗi thứ nhất"},
   "comp2": {"kieu": "ma", "bang": "companions.list", "lay": "save.companion2", "_": "khôi lỗi thứ hai"},
-  "st": {"kieu": "chon", "gia_tri": ["bay", "toa", "guc", "cau", "tv"], "_": "đang bay / đả tọa / gục chờ hồi sinh / câu cá (render/draw-fish.js) / tv: đả tọa có dược lực Tọa Vong Đan (linh khí xoáy vào người, render/draw-co-duyen.js)"},
+  "st": {"kieu": "chon", "gia_tri": ["bay", "toa", "guc", "cau", "tv", "anh"], "_": "đang bay / đả tọa / gục chờ hồi sinh / câu cá (render/draw-fish.js) / anh: thân hủy, đang là Nguyên Anh trong suốt (game/anh-the.js, vẽ render/draw-nguyen-anh.js veAnhThe) / tv: đả tọa có dược lực Tọa Vong Đan (linh khí xoáy vào người, render/draw-co-duyen.js)"},
   "ri": {"kieu": "so", "dai": 2, "_": "cảnh giới (hào quang)"},
   "title": {"kieu": "ma", "bang": "status.titles", "_": "danh hiệu đang đeo"},
   "toc": {"kieu": "ma", "bang": "tiem-nang.toc", "lay": "save.tiem.toc", "_": "tộc huyết mạch: chữ đầu phong hào trước tên (chủ dự án 23/11/2026 22:47; src/game/phong-hao.js; hạng tra ở bảng xếp hạng của máy chủ nên không tự khai được bậc)"},

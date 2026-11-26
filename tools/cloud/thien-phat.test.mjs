@@ -60,7 +60,7 @@ function phongMoi(map = TK) {
     },
     ltNhat: async (u, id, m, x, y) => { lt.push([u, id, m, x, y]); return st.ltTra; } }) } };
   let r = new Phong(ctx, env);
-  const hh = (uid, pw, tl = 30) => new Map([['x-uid', uid], ['x-kind', 'dao'], ['x-cap', '40'], ['x-map', map], ['x-name', encodeURIComponent('N' + uid)], ['x-power', String(pw)], ['x-co', '0'], ['x-tl', String(tl)]]);
+  const hh = (uid, pw, tl = 20) => new Map([['x-uid', uid], ['x-kind', 'dao'], ['x-cap', '40'], ['x-map', map], ['x-name', encodeURIComponent('N' + uid)], ['x-power', String(pw)], ['x-co', '0'], ['x-tl', String(tl)]]);
   const vao = async (uid, pw = 1000) => { await r.fetch({ headers: hh(uid, pw) }); return ctx.list.at(-1); };
   const gui = (w, o) => r.webSocketMessage(w, JSON.stringify(o));
   return { get r() { return r; }, ctx, maDb, maEv, lt, st, pks, vao, gui, ngu() { for (const h of [...hen]) clearTimeout(h.id); r = new Phong(ctx, env); } };

@@ -25,7 +25,7 @@ const server = createServer(async (req, res) => {
 }).listen(PORT);
 
 const visited = Object.fromEntries(['thien-kiem-phong', 'thanh-khe', 'dao-xich-dien', 'dao-han-bang', 'hac-phong-dao', 'dao-moc', 'dao-thien-kim', 'dao-hau-tho'].map(k => [k, true]));
-const save = { step: 52, stepDone: true, mua: 2, map: 'thien-kiem-phong', spawn: 'vao', element: 'moc', weapon: 'kiem', realm: 4, layer: 6, qi: 0, gioi: 'nu', flags: { 'dong-phu': true }, visited,
+const save = { step: 52, stepDone: true, mua: 2, map: 'thien-kiem-phong', spawn: 'vao', element: 'moc', weapon: 'kiem', realm: 4, layer: 6, qi: 0, gioi: 'nu', flags: { 'dong-phu': true, 'na-thuc': true }, visited,
   tiem: { toc: 'nhan', goc: { atk_pct: 2, hp_pct: 2, def_pct: 2 }, cong: {}, max: 4 } };
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, locale: 'vi-VN' });

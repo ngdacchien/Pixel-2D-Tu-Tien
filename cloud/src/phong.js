@@ -4,7 +4,7 @@
 // Mọi thứ ở đây chỉ để hiển thị (vị trí, hồ sơ, chào hỏi, hiệu ứng chiêu); đồ, Linh Thạch, sát thương vẫn do Supabase kiểm.
 import { DurableObject } from 'cloudflare:workers';
 import { HEAD, NEAR } from './mang-cfg.js';
-import { pvpToggle, pvpHit, pvpPb, pvpLoad, pvpTrack } from './pvp.js';
+import { pvpToggle, pvpHit, pvpPb, pvpLoad, pvpTrack, pvpAnh, pvpTaiTao } from './pvp.js';
 import { ganHoSo, pvpMa } from './ma.js';
 import { tpTin } from './thien-phat.js';
 import { coTin } from './co-thu.js';   // Cổ Thụ Ngàn Năm: đếm phút đả tọa trong vòng sáng (23/11/2026)   // thiên phạt: ma ở Thiên Kiếm Tinh, phòng làm trọng tài (22/11/2026 16:14)
@@ -88,6 +88,8 @@ export class Phong extends DurableObject {
       case 'k': { const c = cleanCast(msg); if (c) { this.casts.push([a.id, c]); this.later(); } break; }
       case 'n': { if (a.kind === 'dao') await nhipVao(this, ws, a, msg.ph); break; }   // nhịp sống (src/nhip.js)
       case 'bv': { if (a.kind === 'dao') await pvpToggle(this, ws, a, !!msg.off, msg.off ? this.kem(a, msg) : null); break; }   // PvP: tắt / bật bảo vệ (src/pvp.js); tắt thì kèm chỗ đang đứng
+      case 'an': { if (a.kind === 'dao') pvpAnh(this, ws, a); break; }   // hoá Nguyên Anh vì gục ngoài PvP (src/pvp.js)
+      case 'ta': { if (a.kind === 'dao') pvpTaiTao(this, ws, a); break; }   // Nguyên Anh bấm Tái tạo
       case 'mh': { if (a.kind === 'dao') { await pvpMa(this, ws, a, this.kem(a, msg)); tpTin(this, ws, ws.deserializeAttachment() || a, Date.now()); } break; }
       case 'lt': { if (a.kind === 'dao') await ltNhat(this, ws, a, msg.id, this.kem(a, msg)); break; }   // nhặt túi Linh Thạch (src/tui.js), kèm chỗ đang đứng
       case 'ltm': { if (a.kind === 'dao') ltMoi(this, ws); break; }   // máy người gục vừa trả nợ ra túi trên bản đồ này: người khác hỏi lại danh sách   // hóa ma (src/ma.js), kèm chỗ đang đứng như lúc tắt khiên

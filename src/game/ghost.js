@@ -13,6 +13,7 @@ import { toiMa } from './pvp-ma.js';
 import { choMa } from './ma-hoi-sinh.js';
 import { maNoiDen, maDayDi } from './thien-phat.js';
 import { taiTranTong, veTranTong } from './diem-ve.js';
+import { hoaAnh } from './anh-the.js';   // từ Nguyên Anh: lần đầu bị hạ thì hoá Nguyên Anh, không gục (27/11/2026)
 
 // Gục ngoài trời: không phải đài so tài, độ kiếp, bí cảnh, tháp, trong nhà, động phủ
 const ngoai = game => !game.duel && !game.trib?.active && !game.dungeon && !game.map.def.tower && !game.map.def.indoor && !(game.map.def.rooms || []).length
@@ -31,6 +32,7 @@ export function maHoiSinh(game) {
 }
 
 export function startGhost(game) {
+  if (hoaAnh(game)) return;   // thân hủy, Nguyên Anh còn: không tính là bị hạ (src/game/anh-the.js)
   const G = game.data.config.ghost || { sec: 5 }, p = game.player, ve = veTran(game);
   game.ghost = { t: 0, sec: G.sec, x: p.x, y: p.y, ve };
   p.invT = game.ghost.sec + 2; p.kx = p.ky = 0; p.dashT = 0; p.moving = false;

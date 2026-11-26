@@ -41,7 +41,7 @@ export function createOnline(me, handlers, opts = {}) {
     else if (m.t === 'l' && people.delete(m.id)) push();
     else if (m.t === 'bx') handlers.onBoss?.(m);   // bảng sát thương boss thế giới (cloud/src/mang.js)
     else if (m.t === 'tp' || m.t === 'ltn' || m.t === 'lt-' || m.t === 'ltx' || m.t === 'ltm' || m.t === 'sh' || m.t === 'ct' || m.t === 'ctl') handlers.onPvp?.(m);   // thiên phạt, túi Linh Thạch, Cổ Thụ (cloud/src/thien-phat.js, tui.js, co-thu.js)
-    else if (m.t === 'pk' || m.t === 'ph' || m.t === 'pd' || m.t === 'pe') {   // PvP Ngoại Vực (cloud/src/pvp.js)
+    else if (m.t === 'pk' || m.t === 'ph' || m.t === 'pd' || m.t === 'pe' || m.t === 'pa') {   // pa: hoá Nguyên Anh (cloud/src/pvp.js naSan)   // PvP Ngoại Vực (cloud/src/pvp.js)
       let cu = 0;   // hóa ma (cloud/src/ma.js): tin pk mang điểm ma; hồ sơ giữ dạng chuỗi số như máy chủ phòng gắn (data/dong-bo.json ma)
       if (m.t === 'pk' && people.has(m.id)) { const u = people.get(m.id); cu = +u.ma || 0; u.pk = m.on; if ('ma' in m) u.ma = m.ma > 0 ? String(m.ma) : null; push(); }
       handlers.onPvp?.(m.t === 'pk' ? { ...m, cu } : m);
@@ -91,6 +91,8 @@ export function createOnline(me, handlers, opts = {}) {
   // Túi Linh Thạch (22/11/2026, cloud/src/tui.js): nhặt túi id kèm chỗ mình đứng (phòng gửi lõi Mang ký, Supabase xét gần đủ chưa); báo túi mới cho người khác
   function ltNhat(id, p) { if (!conn?.ready()) return false; conn.send({ t: 'lt', id, x: Math.round(p.x), y: Math.round(p.y) }); return true; }
   function ltMoi() { conn?.send({ t: 'ltm' }); }
+  // Nguyên Anh (27/11/2026, cloud/src/pvp.js): 'an' hoá Nguyên Anh vì gục ngoài PvP, 'ta' bấm Tái tạo
+  function anh(t) { if (!conn?.ready() || (t !== 'an' && t !== 'ta')) return false; conn.send({ t }); return true; }
   // Quái chung: quái mình đang giữ (m) và đòn mình đánh (h), kèm số thứ tự tin n và chỗ mình đứng (phòng xét tầm theo đó). false: chưa nối được
   function quai(body, p) { return !!(conn?.ready() && conn.send({ t: 'q', x: Math.round(p.x), y: Math.round(p.y), ...body })); }
   function rename(name) { me.name = name; conn?.send({ t: 'p', p: { name, ...prof } }); }
@@ -98,5 +100,5 @@ export function createOnline(me, handlers, opts = {}) {
   const line = () => conn?.line() || 0;
   const ready = () => !!conn?.ready();   // đã nối phòng bản đồ đang ở (tin gửi trước lúc nối là mất: pháp trận truyền tống gửi tin lúc tới sau khi nối)
 
-  return { me, join, leave, send, say, cast, bossDmg, pvpOff, pvpHit, pvpPb, pvpMa, ltNhat, ltMoi, quai, rename, setProfile, line, ready };
+  return { me, join, leave, send, say, cast, bossDmg, pvpOff, pvpHit, pvpPb, pvpMa, ltNhat, ltMoi, anh, quai, rename, setProfile, line, ready };
 }

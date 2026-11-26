@@ -29,7 +29,8 @@ for (const id of MOI) DS.push({ id, m: await doc(`data/maps/${id}.json`), can: r
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, locale: 'vi-VN' });
 await ctx.route(/supabase-js|posthog/, r => r.abort());
 const save = { step: 52, stepDone: true, mua: 2, map: 'thien-kiem-phong', spawn: 'vao', element: 'hoa', weapon: 'kiem', realm: Math.max(1, ...DS.map(x => Math.floor(x.can / realms.layers) + 1)), layer: 9, qi: 0, gioi: 'nam',
-  flags: { 'dong-phu': true }, visited: { 'thien-kiem-phong': true, 'thanh-khe': true }, ht: { intro: 1 }, tiem: { toc: 'nhan', goc: { atk_pct: 3, hp_pct: 3, def_pct: 3 }, cong: {}, max: 2 }, theChat: 'moc-linh' };
+  flags: { 'dong-phu': true, 'na-thuc': true }, visited: { 'thien-kiem-phong': true, 'thanh-khe': true },   // na-thuc: đã qua lễ Kết Anh (lễ tự mở sẽ dừng game giữa bài)
+  ht: { intro: 1 }, tiem: { toc: 'nhan', goc: { atk_pct: 3, hp_pct: 3, def_pct: 3 }, cong: {}, max: 2 }, theChat: 'moc-linh' };
 await ctx.addInitScript(s => { localStorage.setItem('p2d.save.v1:guest', s); }, JSON.stringify(save));
 const p = await ctx.newPage();
 let dang = '';

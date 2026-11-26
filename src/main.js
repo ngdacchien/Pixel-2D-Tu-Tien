@@ -24,9 +24,13 @@ import { createChuLon } from './ui/chu-lon.js';
 import { createDauTruyen } from './game/dau-truyen.js';
 import { createLeToc } from './game/le-toc.js';
 import { createLeThe } from './game/le-the.js';
+import { createNguyenAnh } from './game/nguyen-anh.js';
+import { createLeAnh } from './game/le-anh.js';
+import { createAnhBtn } from './ui/anh-btn.js';
 import { createLeTheUI } from './ui/le-the.js';
 import { knNap } from './game/ky-nang.js';   // Kỹ năng: bộ kỹ năng theo truyện vào bảng chiêu của bộ máy lúc nạp (data/ky-nang.json → chieu)
 import { createLeTocUI } from './ui/le-toc.js';
+import { createLeAnhUI } from './ui/le-anh.js';
 import { startHenMai } from './game/hen-mai.js';
 import { watchTuVao, tuVao } from './ui/tu-vao.js';
 import { drawWorld, drawOverlay } from './render/draw.js';
@@ -187,6 +191,7 @@ async function boot() {
   createHenMai(game); startHenMai(game);   // thẻ "Hẹn ngày mai": bế quan được gì, quà ngày mai, bậc kế tiếp (docs/10-CAI-HON.md việc 5b)
   createRewardShow(game);   // nghi lễ nhận thưởng: nền tối, vầng sáng xoay sau món đồ (src/ui/reward-show.js, docs/10-CAI-HON.md việc 4)
   createChuLon(game); createDauTruyen(game);   // Trấn Ma Kỷ đi theo nhiệm vụ chính: hàng chữ lớn bên trái màn cho khẩu quyết và khoảnh khắc truyện (src/ui/chu-lon.js), dấu việc đã làm để lại trên bản đồ (src/game/dau-truyen.js)
+  createNguyenAnh(game); createLeAnhUI(game); createLeAnh(game); createAnhBtn(game);   // Nguyên Anh: lễ Kết Anh lần đầu, xuất khiếu đánh cùng (src/game/nguyen-anh.js, le-anh.js; docs/21)
   createLeTheUI(game); createLeThe(game);   // Thể chất: lễ thức tỉnh thể phách lúc Kết Đan, một đời một lượt (src/game/le-the.js, màn lễ src/ui/le-the.js)
   createLeTocUI(game); createLeToc(game);   // Tiềm năng: lễ Cây Thế Giới gọi tên huyết mạch, một đời một lượt (src/game/le-toc.js, màn lễ src/ui/le-toc.js)
   createMung(game); createMungCanh(game); createMungThem(game);   // màn mừng mạnh lên: cường hoá, tẩy luyện… (src/ui/mung.js); lên tầng, đột phá cảnh giới (src/ui/mung-canh.js); linh thú, động phủ, ngọc, công pháp (src/ui/mung-them.js); docs/10-CAI-HON.md việc 4b
