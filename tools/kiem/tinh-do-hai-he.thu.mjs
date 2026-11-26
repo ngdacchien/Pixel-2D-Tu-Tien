@@ -24,7 +24,7 @@ thu(MOI.length === 6 && MOI.every(id => N.pos[id]) && Math.abs(N.pos['thien-kiem
 const b = await chromium.launch(), errs = [];
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, locale: 'vi-VN' });
 await ctx.route(/supabase-js|posthog/, r => r.abort());
-const save = { step: 52, stepDone: true, mua: 2, map: 'thien-kiem-phong', spawn: 'vao', element: 'hoa', weapon: 'kiem', realm: 3, layer: 9, qi: 0, gioi: 'nam', flags: { 'dong-phu': true },
+const save = { step: 52, stepDone: true, mua: 2, map: 'thien-kiem-phong', spawn: 'vao', element: 'hoa', weapon: 'kiem', realm: 3, layer: 9, qi: 0, gioi: 'nam', flags: { 'dong-phu': true, 'na-thuc': true },
   visited: { 'thien-kiem-phong': true, 'thanh-khe': true }, ht: { intro: 1 },
   tiem: { toc: 'nhan', goc: { atk_pct: 3, hp_pct: 3, def_pct: 3 }, cong: {}, max: 2 }, theChat: 'moc-linh' };   // đã thức tỉnh huyết mạch, thể chất: bài này chạm thật nên máy tính là "có mặt", chưa thức tỉnh thì màn lễ che Tinh đồ giữa chừng
 await ctx.addInitScript(s => { localStorage.setItem('p2d.save.v1:guest', s); }, JSON.stringify(save));

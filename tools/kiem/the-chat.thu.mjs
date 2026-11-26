@@ -1,6 +1,6 @@
 // Bài thử Thể chất và huyết mạch ở Trúc Cơ (chủ dự án 25/11/2026 12:53–12:55; docs/20-THE-CHAT.md), trên bản đã gói, chơi khách:
 // (1) Kim Đan đã có huyết mạch, chưa có thể chất: màn hình yên thì lễ thức tỉnh thể phách tự mở, ra đúng thể chất, bấm Nhận là ghi vào bản
-//     lưu, chỉ số tăng đúng như data, lễ không mở lại; mục Huyết mạch có hai ô Huyết mạch | Thể chất, chạm ô Thể chất thấy tên và chỉ số.
+//     lưu, chỉ số tăng đúng như data, lễ không mở lại; mục Huyết mạch có ba ô Huyết mạch | Thể chất | Nguyên Anh (27/11/2026), chạm ô Thể chất thấy tên và chỉ số.
 // (2) Luyện Khí chưa có huyết mạch: không lễ nào mở (huyết mạch chờ Trúc Cơ, thể chất chờ Kim Đan), hai ô đều khoá và ghi rõ cảnh giới.
 // (3) Vừa lên Trúc Cơ: lễ huyết mạch tự mở; lễ thể chất thì chưa.
 // (4) Kim Đan đang treo máy (không ai chạm màn, như lúc trang tự tải lại rồi tự vào game): lễ KHÔNG mở, không câu thoại nào chặn Tự đánh;
@@ -82,7 +82,7 @@ const mo_ = s => document.querySelector(s) && !document.querySelector(s).hidden;
   await p.evaluate(() => { const g = window.__game; g.closeAll?.(); g.openSelf('tiem'); });
   await p.waitForSelector('.tn-hai .tn-o', { timeout: 8000 }).catch(() => {});
   const o = await p.evaluate(() => [...document.querySelectorAll('.tn-hai .tn-o')].map(e => e.textContent));
-  thu(o.length === 2 && o[1].includes(T.ten), 'mục Huyết mạch có hai ô, ô Thể chất ghi tên thể chất');
+  thu(o.length === 3 && o[1].includes(T.ten), 'mục Huyết mạch có ba ô (Huyết mạch, Thể chất, Nguyên Anh từ 27/11/2026), ô Thể chất ghi tên thể chất');
   await p.evaluate(() => document.querySelectorAll('.tn-hai .tn-o')[1].click());
   await p.waitForTimeout(500);
   const ct = await p.evaluate(() => document.querySelector('.tn')?.textContent || '');
@@ -99,7 +99,7 @@ const mo_ = s => document.querySelector(s) && !document.querySelector(s).hidden;
   await p.evaluate(() => { const g = window.__game; g.closeAll?.(); g.openSelf('tiem'); });
   await p.waitForSelector('.tn-hai .tn-o', { timeout: 8000 }).catch(() => {});
   const o = await p.evaluate(() => [...document.querySelectorAll('.tn-hai .tn-o')].map(e => e.textContent));
-  thu(o.length === 2 && o[0].includes(C.text.toc_chua_ngan) && o[1].includes(C.text.chua_ngan), `hai ô khoá ghi "${C.text.toc_chua_ngan}" và "${C.text.chua_ngan}"`);
+  thu(o.length === 3 && o[0].includes(C.text.toc_chua_ngan) && o[1].includes(C.text.chua_ngan), `ô khoá ghi "${C.text.toc_chua_ngan}" và "${C.text.chua_ngan}" (ô thứ ba: Nguyên Anh)`);
   // (3) lên Trúc Cơ: lễ huyết mạch mở, lễ thể chất chưa. Không ai chạm màn thì lễ chờ; chạm một cái mới mở.
   await p.evaluate(() => { const g = window.__game; g.closeAll?.(); g.chamLuc = 0; g.save.realm = 1; g.save.layer = 1; g.refreshStats(); });
   await p.waitForTimeout((C.le.yen_s + 5) * 1000);

@@ -22,7 +22,7 @@ const server = createServer(async (req, res) => {
 }).listen(PORT);
 
 const SAVE = { step: 52, stepDone: true, mua: 2, map: 'thien-kiem-phong', spawn: 'vao', element: 'moc', weapon: 'kiem', realm: 4, layer: 6, qi: 0, gioi: 'nu',
-  flags: { 'dong-phu': true, 'ngu-kiem': true }, visited: { 'thien-kiem-phong': true }, tiem: { toc: 'yeu', goc: { atk_pct: 2, hp_pct: 2, def_pct: 2 }, cong: {}, max: 4 } };
+  flags: { 'dong-phu': true, 'ngu-kiem': true, 'na-thuc': true }, visited: { 'thien-kiem-phong': true }, tiem: { toc: 'yeu', goc: { atk_pct: 2, hp_pct: 2, def_pct: 2 }, cong: {}, max: 4 } };
 const XA = 'dao-han-bang';   // tinh cầu farm để gục (ngoài trời; nền tuyết sáng nên thân hoá đen dễ đo)
 const KH = { id: '00000000-0000-4000-8000-00000000c0de', ten: 'Tinh Cầu Thử', mat_dat: 'co', hat: 4242, cap: 3, vong: 1, goc: 0, trong: false, bang: 'Thử', bay: [], rieng: {} };
 
