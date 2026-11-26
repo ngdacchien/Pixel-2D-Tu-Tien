@@ -117,15 +117,17 @@ export function createWorldMap(game) {
   // Chạm: chọn thiên thể gần nhất; chạm chỗ trống thì đóng thẻ
   function tap(x, y) {
     if (mode === 'here') { hop(x, y); return; }
-    if (view.ex > 4 && view.z < 1.05) {   // Tinh đồ hai hệ: chạm mũi tên ở mép trái / phải thì lướt sang phần chưa thấy
-      const w = canvas.clientWidth;
-      if (x < 34 && view.x < view.ex - 4) { view.toi = view.x + w * 0.75; return; }
-      if (x > w - 34 && view.x > -view.ex + 4) { view.toi = view.x - w * 0.75; return; }
-    }
     let best = null, bd = Infinity;
     for (const p of pts) {
       const d = Math.hypot(p.x - x, p.y - y);
       if (d < Math.max(16, p.r + 8) && d - p.r < bd) { bd = d - p.r; best = p.b; }
+    }
+    // Tinh đồ hai hệ: chạm mũi tên ở mép trái / phải thì lướt sang phần chưa thấy. Chạm TRÚNG một thiên thể sát mép thì vẫn là chọn nó
+    // (26/11/2026, soát bản thật sau khi đưa lên: vuốt hết sang phải thì Lục Dã Tinh nằm ngay chỗ mũi tên trái, chạm nó lại thành lướt).
+    if (!best && view.ex > 4 && view.z < 1.05) {
+      const w = canvas.clientWidth;
+      if (x < 34 && view.x < view.ex - 4) { view.toi = view.x + w * 0.75; return; }
+      if (x > w - 34 && view.x > -view.ex + 4) { view.toi = view.x - w * 0.75; return; }
     }
     sel = best; card();
   }

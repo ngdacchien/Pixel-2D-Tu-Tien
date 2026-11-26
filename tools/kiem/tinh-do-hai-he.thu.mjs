@@ -39,6 +39,10 @@ const quaThoai = () => p.evaluate(() => { const g = window.__game;   // thoại,
   if (g.dialog.open) { const c = document.querySelector('#dlg-choices .choice'); if (c && c.offsetParent) c.click(); else document.querySelector('#dialog')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); }
   for (const e of document.querySelectorAll('.ht-back')) e.click(); return g.dialog.open; });
 for (let i = 0; i < 30 && (await quaThoai() || i < 4); i++) await p.waitForTimeout(300);
+// Tinh cầu tông môn giả như trên máy chủ thật (cấp tới 5: kết giới nở, thế giới rộng thêm, tinh cầu sát mép hơn)
+await p.evaluate(() => { const sm = window.__game.data.starmap; sm.kinds.khai ??= 'Khai hoang';
+  [[4, 'tuyet', 0], [1, 'cat', 20], [4, 'tuyet', 52], [1, 'tro', 105], [5, 'rung', 137], [3, 'da-den', 190], [3, 'hau-tho', 242], [3, 'co', 275], [2, 'da-den', 327]].forEach(([cap, mat, goc], i) =>
+    sm.bodies.push({ kh: true, map: 'kh-thu-' + i, name: 'Tông thử ' + (i + 1), kind: 'khai', orbit: 6, cap, ground: mat, angle: goc, size: 3 + cap, color: '#9a8aff', realm: 2, desc: 'thử' })); });
 await p.evaluate(() => document.querySelector('#btn-world').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
 await p.waitForTimeout(400);
 await p.evaluate(() => [...document.querySelectorAll('.world-tabs button')].find(x => x.dataset.mode === 'sys').click());
@@ -57,6 +61,11 @@ v = await xem();
 thu(Math.abs(v.x + v.ex) < 2, 'vuốt hết sang trái: dừng đúng mép phải của thế giới');
 thu(trong(v, 'sun2') && MOI.filter(id => trong(v, id)).length >= 5 && !trong(v, 'sun'), `hệ thứ hai: thấy Huyền Nhật và ${MOI.filter(id => trong(v, id)).length} / 6 tinh cầu mới, không còn thấy Linh Nhật`);
 if (ANH) await p.screenshot({ path: `${ANH}/tinh-do-phai.png` });
+// Lục Dã Tinh lúc này nằm sát mép trái, ngay chỗ mũi tên: chạm trúng nó là CHỌN nó, không lướt (lỗi soát được trên bản thật 26/11/2026)
+{ const q = v.pts['tc-luc-da'], x0 = v.x; await p.mouse.click(v.l + q[0], v.t + q[1]); await p.waitForTimeout(700);
+  const u = await xem();
+  thu(q[0] < 34 && u.sel === 'tc-luc-da' && Math.abs(u.x - x0) < 2, `chạm Lục Dã Tinh sát mép trái (cách mép ${Math.round(q[0])} điểm): chọn nó, bản đồ đứng yên`);
+  v = u; }
 { const q = v.pts['tc-thuy-lam']; await p.mouse.click(v.l + q[0], v.t + q[1]); await p.waitForTimeout(300); }
 v = await xem();
 const the = await p.evaluate(() => document.querySelector('#world-card')?.textContent || document.querySelector('.world-card')?.textContent || '');
@@ -78,7 +87,8 @@ if (ANH) await p.screenshot({ path: `${ANH}/tinh-do-chon.png` });
   await keo(-900); v = await xem();
 }
 await p.mouse.click(v.l + v.w * 0.5, v.t + v.h * 0.04); await p.waitForTimeout(200);   // chạm chỗ trống: đóng thẻ
-{ const x0 = v.x; await p.mouse.click(v.l + 12, v.t + v.h / 2); await p.waitForTimeout(1400); v = await xem();
+{ const x0 = v.x, trong_mep = Object.values(v.pts).filter(q => q[0] < 60).map(q => q[1]), y = [0.5, 0.3, 0.7, 0.15, 0.85].map(k => v.h * k).find(yy => trong_mep.every(py => Math.abs(py - yy) > 40)) ?? v.h * 0.5;   // một chỗ ở mép trái không trúng thiên thể nào
+  await p.mouse.click(v.l + 12, v.t + y); await p.waitForTimeout(1400); v = await xem();
   thu(v.x > x0 + v.w * 0.6, `chạm mũi tên mép trái: lướt sang trái ${Math.round(v.x - x0)} điểm`); }
 await keo(900); await keo(900);
 v = await xem();

@@ -22,29 +22,35 @@ const thu = (dk, ten) => { console.log(`${dk ? 'ĐẠT ' : 'HỎNG'}  ${ten}`); 
 thu(MOI.length === 6 && MOI.every(id => cfg.maps.includes(id) && cfg.quai_chung.maps.includes(id)), `Tinh đồ có ${MOI.length} tinh cầu hệ thứ hai, đều trong danh sách bản đồ và quái chung`);
 const b = await chromium.launch();
 const errs = [];
-for (const id of MOI) {
-  const m = await doc(`data/maps/${id}.json`), can = realms.map_open[id] || 0, loai = [...new Set(m.spawners.map(s => s.mob))];
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, locale: 'vi-VN' });
-  await ctx.route(/supabase-js|posthog/, r => r.abort());
-  const save = { step: 52, stepDone: true, mua: 2, map: id, spawn: 'vao', element: 'hoa', weapon: 'kiem', realm: Math.floor(can / realms.layers) + 1, layer: 9, qi: 0, gioi: 'nam',
-    flags: { 'dong-phu': true }, visited: { 'thien-kiem-phong': true, 'thanh-khe': true }, ht: { intro: 1 } };
-  await ctx.addInitScript(s => { localStorage.setItem('p2d.save.v1:guest', s); }, JSON.stringify(save));
-  const p = await ctx.newPage();
-  p.on('pageerror', e => errs.push(`${id}: ${e.message}`));
-  await p.goto(`http://localhost:${PORT}/?thu=1`);
-  await p.waitForSelector('#btn-guest:not([disabled])', { timeout: 30000 });
-  await p.waitForTimeout(600);
-  await p.tap('#btn-guest');
-  await p.waitForFunction(() => window.__game?.save && window.__game.map && window.__game.player, null, { timeout: 30000 });
-  await p.evaluate(() => { window.__manh = true; setInterval(() => {   // thoại, bảng lúc vào game: cho qua (hộp thoại mở thì vòng game đứng chờ, quái không mọc)
-    const g = window.__game;
-    if (g.dialog.open) { const c = document.querySelector('#dlg-choices .choice'); if (c && c.offsetParent) c.click(); else document.querySelector('#dialog')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); }
-    for (const e of document.querySelectorAll('.ht-back')) e.click();
-    if (window.__manh && g.player?.st) { g.player.st.atk = 5e5; g.player.maxHp = g.player.hp = 9e9; }   // bài thử đường đi bãi → Tự đánh → đếm quái, không thử cân bằng: người thử đánh một đòn là hạ và không gục (gục là bị đưa về Thiên Kiếm Tinh)
-  }, 300); });
+// MỘT trình duyệt đi lần lượt qua sáu tinh cầu (26/11/2026: trước đây mỗi tinh cầu mở game lại một lần, bước này mất 95 giây trên CI,
+// đẩy cả việc choi-thu quá giới hạn giờ). Tu vi đủ cho tinh cầu khó nhất.
+const DS = [];
+for (const id of MOI) DS.push({ id, m: await doc(`data/maps/${id}.json`), can: realms.map_open[id] || 0 });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, locale: 'vi-VN' });
+await ctx.route(/supabase-js|posthog/, r => r.abort());
+const save = { step: 52, stepDone: true, mua: 2, map: 'thien-kiem-phong', spawn: 'vao', element: 'hoa', weapon: 'kiem', realm: Math.max(1, ...DS.map(x => Math.floor(x.can / realms.layers) + 1)), layer: 9, qi: 0, gioi: 'nam',
+  flags: { 'dong-phu': true }, visited: { 'thien-kiem-phong': true, 'thanh-khe': true }, ht: { intro: 1 }, tiem: { toc: 'nhan', goc: { atk_pct: 3, hp_pct: 3, def_pct: 3 }, cong: {}, max: 2 }, theChat: 'moc-linh' };
+await ctx.addInitScript(s => { localStorage.setItem('p2d.save.v1:guest', s); }, JSON.stringify(save));
+const p = await ctx.newPage();
+let dang = '';
+p.on('pageerror', e => errs.push(`${dang}: ${e.message}`));
+await p.goto(`http://localhost:${PORT}/?thu=1`);
+await p.waitForSelector('#btn-guest:not([disabled])', { timeout: 30000 });
+await p.waitForTimeout(600);
+await p.tap('#btn-guest');
+await p.waitForFunction(() => window.__game?.save && window.__game.map && window.__game.player, null, { timeout: 30000 });
+await p.evaluate(() => { window.__manh = true; setInterval(() => {   // thoại, bảng lúc vào game: cho qua (hộp thoại mở thì vòng game đứng chờ, quái không mọc)
+  const g = window.__game;
+  if (g.dialog.open) { const c = document.querySelector('#dlg-choices .choice'); if (c && c.offsetParent) c.click(); else document.querySelector('#dialog')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); }
+  for (const e of document.querySelectorAll('.ht-back')) e.click();
+  if (window.__manh && g.player?.st) { g.player.atk = g.player.st.atk = 5e5; g.player.maxHp = g.player.hp = 9e9; }   // bài thử đường đi bãi → Tự đánh → đếm quái, không thử cân bằng: người thử đánh một đòn chết quái, không gục (đặt cả player.atk: đòn đánh thường đọc số này; trước 26/11 chỉ đặt st.atk nên tinh cầu Trúc Cơ, Kim Đan mất 16–27 giây mới hạ được một con)
+}, 300); });
+await p.waitForTimeout(1200);
+for (const { id, m } of DS) {
+  dang = id;
+  const loai = [...new Set(m.spawners.map(s => s.mob))];
   // người đã có động phủ vào game luôn ở Thiên Kiếm Tinh (data/home.json start_map): sang tinh cầu mới bằng lệnh đi của game (như cổng / Tự hành)
-  await p.waitForTimeout(1200);
-  await p.evaluate(to => { const g = window.__game; g.closeAll?.(); if (g.map.id !== to) g.travel(to, 'vao', true); }, id);
+  await p.evaluate(to => { const g = window.__game; g.auto = false; g.closeAll?.(); if (g.map.id !== to) g.travel(to, 'vao', false, { force: true }); }, id);   // sang thẳng, không diễn cảnh bay (bài này thử tinh cầu, đường truyền tống đã có tinh-do-hai-he.thu.mjs thử)
   await p.waitForFunction(to => window.__game.map?.id === to && !window.__game.traveling && !window.__game.trip, id, { timeout: 30000 }).catch(() => {});
   const nen = await p.waitForFunction(() => window.__thu.nenSan(), null, { timeout: 20000 }).then(() => true, () => false);
   const v = await p.evaluate(() => { const g = window.__game, T = g.map.T, t = g.map.def.phap_tran.at;
@@ -65,8 +71,8 @@ for (const id of MOI) {
   if (ANH) await p.screenshot({ path: `${ANH}/${id}.png` });
   const td = await p.evaluate(mo => { const g = window.__game; const ds = window.__thu.tinhDo ? window.__thu.tinhDo() : null; return ds; }, id);
   if (td) thu(td.find(x => x.map === id)?.chan === null, `${m.name}: Tinh đồ cho tới khi đủ tu vi`);
-  await ctx.close();
 }
+await ctx.close();
 thu(errs.length === 0, `không lỗi JS${errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''}`);
 await b.close(); server.close();
 if (hong) { console.error(`${hong} bước hỏng`); process.exit(1); }

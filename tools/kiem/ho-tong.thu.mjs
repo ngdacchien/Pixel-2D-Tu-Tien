@@ -62,8 +62,8 @@ for (const [vai, m] of Object.entries(may)) {
   await m.di(KH.id);
   const co = await cho(async () => { const v = await m.xem(); return (pct ? v.ht === pct : v.bao === 0 && v.map === KH.id) && v; }, 8000);
   const v = co || await m.xem();
-  await m.p.waitForTimeout(700);
-  const u = await m.xem();
+  // HUD vẽ lại sau chỉ số một nhịp (lúc đang chuyển cảnh còn chậm hơn): chờ tới khi HUD theo kịp rồi mới soát, không soát đúng khung vừa đổi
+  const u = (pct ? await cho(async () => { const x = await m.xem(); return x.ht === pct && x.sky.includes('Hộ Tông') && gan(+x.luc, +g0.luc * k) && x.tin.some(s => s.includes(`+${pct}%`)) && x; }, 8000) : null) || (await m.p.waitForTimeout(1200), await m.xem());
   if (pct) {
     ok(`[${vai}] phòng báo +${pct}%, máy nhân Công, Sinh lực, Thủ × ${k}`, u.ht === pct && gan(u.max, g0.max * k) && gan(u.atk, g0.atk * k) && gan(u.def, g0.def * k), `máu tối đa ${g0.max} → ${u.max}, công ${g0.atk} → ${u.atk}, thủ ${g0.def} → ${u.def}`);
     ok(`[${vai}] giữ tỉ lệ máu (không hồi máu nhờ vào ra)`, Math.abs(v.hp / v.max - g0.hp / g0.max) < 0.03, `${g0.hp}/${g0.max} → ${v.hp}/${v.max}`);
@@ -71,7 +71,7 @@ for (const [vai, m] of Object.entries(may)) {
     ok(`[${vai}] có một dòng báo gia trì`, u.tin.filter(s => s.includes(`+${pct}%`)).length === 1);
     if (process.env.ANH) await m.p.screenshot({ path: `${process.env.ANH}/ho-tong-${vai}.png` });
     await m.di('thien-kiem-phong');
-    const r = await cho(async () => { const x = await m.xem(); return x.ht === 0 && x; }, 6000) || await m.xem();
+    const r = await cho(async () => { const x = await m.xem(); return x.ht === 0 && +x.luc === +g0.luc && !x.sky.includes('Hộ Tông') && x.tin.includes(H.text.off) && x; }, 10000) || await m.xem();   // chờ cả HUD lẫn dòng báo theo kịp
     ok(`[${vai}] rời tinh cầu tông môn: chỉ số về gốc, giữ tỉ lệ máu`, r.ht === 0 && gan(r.max, g0.max) && gan(r.atk, g0.atk) && gan(r.def, g0.def) && Math.abs(r.hp / r.max - g0.hp / g0.max) < 0.03 && !r.sky.includes('Hộ Tông') && +r.luc === +g0.luc,
       `máu ${r.hp}/${r.max}, công ${r.atk}, lực chiến ${r.luc}`);
     ok(`[${vai}] có dòng báo hết gia trì`, r.tin.includes(H.text.off));
