@@ -16,7 +16,7 @@ jobs:
     # Người mới chơi thử với Tự hành, giả ngày Lễ Bí Ngô: bắt lỗi JavaScript và truyện bị kẹt (tools/playtest.mjs); rồi bài thử hai máy
     # bắt lỗi đồng bộ giữa người chơi (tools/hai-may.mjs), rồi ô gõ trong thẻ lưới (tools/kiem/o-go-luoi.thu.mjs)
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 25   # 26/11/2026: việc này đã chạy sát 15 phút (PR #823 bị huỷ ở phút 15 khi mọi bước trước đều xanh); nới giới hạn, bài thử nặng thì rút ngắn
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
