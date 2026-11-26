@@ -6,6 +6,7 @@ import { qiNeed, realmLabel } from './stats.js';
 import { addStrike } from './strikes.js';
 import { addFx } from './combat.js';
 import { upSnap, realmUp } from './len-tang.js';
+import { leAnh, anhTruoc } from './le-anh.js';   // lên Nguyên Anh: thức tỉnh Nguyên Anh trước, chúc mừng sau (chủ dự án 27/11/2026 03:0x)
 import { tribSkyTick, tribSkyEnd, scorchTick, tribPal } from './trib-sky.js';   // mưa sét theo cảnh giới, vết cháy (17/11/2026)
 import { startCele, celeTick } from './trib-cele.js';   // lễ ăn mừng độ kiếp thành công
 import { startKetDan, kdTick, kdStop } from './ket-dan.js';   // nghi lễ kết đan lên Kim Đan (chủ dự án 20/11/2026 01:35)
@@ -122,7 +123,8 @@ export function createTribulation(game) {
       addFx(game, { type: 'ring', x: game.player.x, y: game.player.y, r: 70, color: '#fff7d6', life: 1.2, fill: true });
       game.sfx('breakthrough'); game.screen.shake(6, 0.6);
       if (le) phat(game, 'ks-up', 1);   // kết đan: người khác thấy cột sáng lên cảnh giới (kiếp sét thì lễ bùm ks-ok đã có cột sáng)
-      if (!realmUp(game, before)) { game.toast(`Độ kiếp thành công! ${realmLabel(s, game.data.realms)}`, 3); game.checkUnlocks(); }   // nghi lễ đột phá cả màn; công tắc mung tắt thì dòng báo như cũ
+      const mung = () => { if (!realmUp(game, before)) { game.toast(`Độ kiếp thành công! ${realmLabel(s, game.data.realms)}`, 3); game.checkUnlocks(); } };   // nghi lễ đột phá cả màn; công tắc mung tắt thì dòng báo như cũ
+      if (anhTruoc(game)) leAnh(game).finally(mung); else mung();   // vừa lên Nguyên Anh: màn thức tỉnh Nguyên Anh diễn trước, xong mới tới bảng chúc mừng
       game.story.notify('realm');
       game.persist();
     },

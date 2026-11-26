@@ -28,7 +28,8 @@ Phần này nói thiết kế, số đang dùng, chỗ code, cách thử, việc
 3. **Phẩm Nguyên Anh** = 5 − phẩm thể chất (`naPham`), cùng tên, màu với phẩm thể chất; chưa bật Thể chất thì Huyền. Không quay, không đổi được.
 4. **Lễ Kết Anh** (`src/game/le-anh.js`): ai đã tới Nguyên Anh mà chưa qua lễ, lúc màn yên thì Hệ Thống báo, rồi **màn thức tỉnh phẩm cả màn**
    (`src/ui/le-anh.js`, mục 3), rồi trên bản đồ Nguyên Anh bay ra khỏi thân, lơ lửng, về đan điền (người cùng tinh cầu thấy cảnh bản đồ qua `na-le`).
-   Ghi cờ `na-thuc`. Huyết mạch, thể chất chưa thức tỉnh thì chờ hai lễ đó trước.
+   Ghi cờ `na-thuc`. Huyết mạch, thể chất chưa thức tỉnh thì chờ hai lễ đó trước. **Vừa qua kiếp Kết Anh** thì lễ diễn ngay, trước bảng chúc mừng
+   đột phá (chủ dự án 27/11/2026 03:0x: "thức tỉnh nguyên anh trước, sau đó mới chúc mừng"; `tribulation.js` ascend, `le-anh.js` anhTruoc).
 5. **Xuất khiếu** (`src/game/nguyen-anh.js`): lâm trận (nhát trúng quái) thì một Nguyên Anh y hệt mình bằng vàng rời thân `ra_s` giây, đứng phía bên kia con
    mồi, mỗi nhát chém thường của mình nó chém theo một nhát `k` × sát thương nhát đó; về đan điền rồi nghỉ `hoi` giây. Người khác thấy qua `na-ra`.
 6. **Thân hủy, Anh còn** (`src/game/anh-the.js`): lần gục đầu tiên (mọi nguồn) hoá Nguyên Anh vàng trong suốt: không nhận sát thương, chạy bằng tốc bay,

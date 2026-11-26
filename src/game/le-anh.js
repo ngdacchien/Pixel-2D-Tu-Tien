@@ -13,6 +13,10 @@ import { startCoMat, coMat } from './co-mat.js';
 
 const cho = ms => new Promise(r => setTimeout(r, ms));
 
+// Vừa qua kiếp Kết Anh mà chưa thức tỉnh: tribulation.js cho lễ diễn ngay, trước bảng chúc mừng (chủ dự án 27/11/2026 03:0x: "thức tỉnh nguyên anh
+// trước, sau đó mới chúc mừng"), không chờ màn yên
+export const anhTruoc = game => { const s = game.save; return naOn(game.data) && !!s?.element && !s.flags?.['na-thuc'] && !game.leDang && naMo(s, game.data); };
+
 export async function leAnh(game) {
   const C = NA(game.data), s = game.save;
   if (!naOn(game.data) || !s?.element || s.flags?.['na-thuc'] || game.leDang || !naMo(s, game.data)) return false;
