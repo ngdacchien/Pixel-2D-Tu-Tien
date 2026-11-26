@@ -6,7 +6,7 @@ import { qiNeed, realmLabel } from './stats.js';
 import { addStrike } from './strikes.js';
 import { addFx } from './combat.js';
 import { upSnap, realmUp } from './len-tang.js';
-import { leAnh, anhTruoc } from './le-anh.js';   // lên Nguyên Anh: thức tỉnh Nguyên Anh trước, chúc mừng sau (chủ dự án 27/11/2026 03:0x)
+import { leTruoc, coLeTruoc } from './le-truoc.js';   // lễ thức tỉnh đang chờ (huyết mạch, thể phách, Nguyên Anh) diễn trước, chúc mừng sau (27/11/2026)
 import { tribSkyTick, tribSkyEnd, scorchTick, tribPal } from './trib-sky.js';   // mưa sét theo cảnh giới, vết cháy (17/11/2026)
 import { startCele, celeTick } from './trib-cele.js';   // lễ ăn mừng độ kiếp thành công
 import { startKetDan, kdTick, kdStop } from './ket-dan.js';   // nghi lễ kết đan lên Kim Đan (chủ dự án 20/11/2026 01:35)
@@ -65,13 +65,29 @@ export function createTribulation(game) {
     game.toast('Tâm ma đuổi tới sát bên!', 1.4);
   }
 
+  // Kiếp còn khoá (data/realms.json → by_realm[i].khoa; chủ dự án 27/11/2026 04:38: tạm chưa cho lên Hóa Thần, "ấn cái là 100 tia cùng dí xuống
+  // thất bại ngay lập tức, để mình thiết kế hiệu ứng xong đã rồi mới cho đột phá"): trăm đạo thiên lôi dồn xuống người trong chưa tới một giây rồi
+  // thất bại. Không trừ máu, không mất linh khí (cửa còn đóng, không phải lỗi của người chơi). Người cùng tinh cầu thấy qua tin kiếp (ks-w, ks-hong).
+  function khoa(cfg) {
+    const K = cfg.khoa, p = game.player, n = K.tia ?? 100, dai = K.giay ?? 0.8, pal = tribPal(game);
+    run = { wave: 0, t: 1e9, cfg, khoa: true, het: dai + (K.cho ?? 0.7) };
+    p.meditating = false; game.auto = false; game.darkTarget = 0.7; game.sfx('roar');
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * (K.r ?? 46);
+      addStrike(game, { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d * 0.8, r: 14, delay: 0.12 + dai * i / n, trib: true, pal, dmg: 0, vo: true, kind: 'thunder', color: cfg.info.color });
+    }
+    phat(game, 'ks-bd'); for (let i = 0; i < 5; i++) kiepWave(game, 20);
+  }
+
   return {
     get active() { return !!run; },
+    get khoa() { return !!tribOf(game).khoa; },   // đột phá cảnh giới này còn khoá: Hệ Thống thôi giục độ kiếp
     get wave() { return run ? run.wave : 0; },
     get wantsAuto() { return !!run?.shadow; },   // kiếp có tâm ma: cho Tự đánh (chủ dự án 09/11/2026 10:42 báo độ kiếp treo: không tự đánh được, tâm ma máu dày)
     canStart() { return !run && !game.cele && atPeak(game) && !game.dungeon && !game.map.def.no_trib; },
     async start() {
       const cfg = tribOf(game), info = cfg.info;
+      if (cfg.khoa) { khoa(cfg); return; }
       await game.dialog.say([['', `Linh khí trong người đã đầy tới đỉnh. ${info.intro}`], ['', `${info.name}, ${cfg.waves} đợt. ${info.tip}`]]);
       run = { wave: 0, t: 1, cfg, shadow: null };
       game.player.meditating = false; game.auto = false;
@@ -83,6 +99,7 @@ export function createTribulation(game) {
     },
     update(dt) {
       scorchTick(game, dt); celeTick(game, dt); kdTick(game, dt);
+      if (run?.khoa) { if ((run.het -= dt) <= 0) this.fail(); return; }
       if (!run || run.le) return;
       tribSkyTick(game, dt);
       if (run.shadow && !run.shadow.dead && !game.mobs.includes(run.shadow)) spawnShadow();   // đổi bản đồ giữa kiếp: tâm ma cũ mất theo bản đồ, cho hiện lại (trước đây kiếp kẹt mãi)
@@ -124,7 +141,7 @@ export function createTribulation(game) {
       game.sfx('breakthrough'); game.screen.shake(6, 0.6);
       if (le) phat(game, 'ks-up', 1);   // kết đan: người khác thấy cột sáng lên cảnh giới (kiếp sét thì lễ bùm ks-ok đã có cột sáng)
       const mung = () => { if (!realmUp(game, before)) { game.toast(`Độ kiếp thành công! ${realmLabel(s, game.data.realms)}`, 3); game.checkUnlocks(); } };   // nghi lễ đột phá cả màn; công tắc mung tắt thì dòng báo như cũ
-      if (anhTruoc(game)) leAnh(game).finally(mung); else mung();   // vừa lên Nguyên Anh: màn thức tỉnh Nguyên Anh diễn trước, xong mới tới bảng chúc mừng
+      if (coLeTruoc(game)) leTruoc(game).catch(() => {}).finally(mung); else mung();   // lễ thức tỉnh của cảnh giới mới diễn trước, xong mới tới bảng chúc mừng
       game.story.notify('realm');
       game.persist();
     },
@@ -134,10 +151,11 @@ export function createTribulation(game) {
       const c = run.cfg;
       if (run.shadow) run.shadow.dead = true;
       if (!run.le) phat(game, 'ks-hong');
+      const giu = run.khoa;   // kiếp còn khoá: không mất linh khí
       run = null; game.strikes = []; tribSkyEnd(game); kdStop(game);
-      game.save.qi = Math.floor(game.save.qi * (1 - c.fail_qi));
+      if (!giu) game.save.qi = Math.floor(game.save.qi * (1 - c.fail_qi));
       game.darkTarget = game.map.def.dark || 0;
-      game.toast(`Độ kiếp thất bại... mất ${Math.round(c.fail_qi * 100)}% linh khí. Tu luyện thêm rồi thử lại.`, 3);
+      game.toast(giu ? c.khoa.bao : `Độ kiếp thất bại... mất ${Math.round(c.fail_qi * 100)}% linh khí. Tu luyện thêm rồi thử lại.`, giu ? 4 : 3);
       game.persist();
     },
   };

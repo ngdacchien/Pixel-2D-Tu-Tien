@@ -29,7 +29,8 @@ Phần này nói thiết kế, số đang dùng, chỗ code, cách thử, việc
 4. **Lễ Kết Anh** (`src/game/le-anh.js`): ai đã tới Nguyên Anh mà chưa qua lễ, lúc màn yên thì Hệ Thống báo, rồi **màn thức tỉnh phẩm cả màn**
    (`src/ui/le-anh.js`, mục 3), rồi trên bản đồ Nguyên Anh bay ra khỏi thân, lơ lửng, về đan điền (người cùng tinh cầu thấy cảnh bản đồ qua `na-le`).
    Ghi cờ `na-thuc`. Huyết mạch, thể chất chưa thức tỉnh thì chờ hai lễ đó trước. **Vừa qua kiếp Kết Anh** thì lễ diễn ngay, trước bảng chúc mừng
-   đột phá (chủ dự án 27/11/2026 03:0x: "thức tỉnh nguyên anh trước, sau đó mới chúc mừng"; `tribulation.js` ascend, `le-anh.js` anhTruoc).
+   đột phá (chủ dự án 27/11/2026 03:0x: "thức tỉnh nguyên anh trước, sau đó mới chúc mừng"; 04:38 áp luôn cho huyết mạch lên Trúc Cơ và thể phách lên
+   Kim Đan: `src/game/le-truoc.js`, gọi từ `tribulation.js` ascend).
 5. **Xuất khiếu** (`src/game/nguyen-anh.js`): lâm trận (nhát trúng quái) thì một Nguyên Anh y hệt mình bằng vàng rời thân `ra_s` giây, đứng phía bên kia con
    mồi, mỗi nhát chém thường của mình nó chém theo một nhát `k` × sát thương nhát đó; về đan điền rồi nghỉ `hoi` giây. Người khác thấy qua `na-ra`.
 6. **Thân hủy, Anh còn** (`src/game/anh-the.js`): lần gục đầu tiên (mọi nguồn) hoá Nguyên Anh vàng trong suốt: không nhận sát thương, chạy bằng tốc bay,
@@ -39,6 +40,11 @@ Phần này nói thiết kế, số đang dùng, chỗ code, cách thử, việc
    cảnh giới tin cậy ≥ 27 (Nguyên Anh tầng 1) mà lá chắn sẵn sàng thì gửi `pa` (hoá Nguyên Anh) thay vì hạ; không cần đổi cơ sở dữ liệu.
 8. **Ô Nguyên Anh** trong mục Tiềm năng (bảng Nhân vật), cạnh Huyết mạch và Thể chất (`src/ui/tiem-anh.js`): ấn 嬰, phẩm, phần sát thương; chi tiết vẽ
    Nguyên Anh vàng của chính mình bằng code, lời Hệ Thống, công dụng, dòng nghịch phẩm.
+
+9. **Lên Hóa Thần TẠM KHOÁ** (04:38: "tạm thời hoá thần chưa cho gamer đột phá, ấn cái là 100 tia cùng dí xuống thất bại ngay lập tức, để mình thiết kế
+   hiệu ứng xong đã rồi mới cho đột phá"): `data/realms.json → tribulation.by_realm[3].khoa`. Bấm Độ thiên kiếp ở Nguyên Anh tầng 9: 100 đạo sét dồn xuống
+   người trong 0,8 giây rồi thất bại, báo "Thiên đạo chưa mở đường Hóa Thần…". Không trừ máu, không mất linh khí (AI chọn: cửa còn đóng không phải lỗi
+   của người chơi); Hệ Thống thôi giục độ kiếp ở mốc này. Mở lại: xoá khối `khoa`.
 
 ## 3. Màn thức tỉnh phẩm (`src/ui/le-anh.js`, `le-anh.css`, số ở `data/nguyen-anh.json → le.man`)
 

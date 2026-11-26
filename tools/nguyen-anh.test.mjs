@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { NA, naPham, naK, naMo, naThuc } from '../src/game/nguyen-anh.js';
 import { kdCfg, kdPlan, kdTimes } from '../src/game/ket-dan.js';
+import { tocCho, theCho } from '../src/game/le-truoc.js';
 
 const read = f => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8'));
 const C = read('nguyen-anh'), TC = read('the-chat'), cfg = read('config'), R = read('realms'), TG = read('tieng-chieu');
@@ -40,6 +41,20 @@ assert.ok(Math.abs(dai(K2) / dai(K1) - 3) < 0.15, `Kết Anh phải dài gấp 3
 assert.ok(K2.rings.length > K1.rings.length && (K2.pals?.length || 0) >= 3 && K2.khi_xa?.n > 0, 'Kết Anh: nhiều vòng, nhiều dải màu, có dòng linh khí');
 assert.equal(K2.lien.p, K1.lien.p, 'khoá không ghi đè thì như Kết Đan');
 
+// Lên Hóa Thần TẠM KHOÁ (chủ dự án 27/11/2026 04:38: "ấn cái là 100 tia cùng dí xuống thất bại ngay lập tức"): khối khoa ở kiếp Nguyên Anh → Hóa Thần,
+// chỉ ở đó (các kiếp khác vẫn qua được), có lời báo đã dịch
+const KH = R.tribulation.by_realm[3].khoa;
+assert.equal(R.names[4], 'Hóa Thần'); assert.ok(KH && KH.tia === 100 && KH.bao, 'kiếp lên Hóa Thần phải còn khoá (100 tia)');
+assert.ok(R.tribulation.by_realm.every((b, i) => i === 3 || !b.khoa), 'chỉ kiếp lên Hóa Thần bị khoá');
+
+// Thức tỉnh trước, chúc mừng sau (04:38): lên Trúc Cơ chưa có huyết mạch thì lễ huyết mạch chờ; lên Kim Đan có huyết mạch, chưa có thể phách thì lễ thể phách chờ
+{
+  const TN = read('tiem-nang'), D = { ...data, 'tiem-nang': TN };
+  const g = (realm, o = {}) => ({ data: D, save: { element: 'kim', realm, flags: {}, ...o } });
+  assert.ok(tocCho(g(1)) && !tocCho(g(0)) && !tocCho(g(1, { tiem: { toc: 'nhan' } })), 'lễ huyết mạch chờ khi vừa lên Trúc Cơ');
+  assert.ok(theCho(g(2, { tiem: { toc: 'nhan' } })) && !theCho(g(1, { tiem: { toc: 'nhan' } })) && !theCho(g(2, { tiem: { toc: 'nhan' }, theChat: 'pham-thai' })), 'lễ thể phách chờ khi vừa lên Kim Đan');
+}
+
 // Màn thức tỉnh phẩm: nhịp tăng dần, vỡ sau tim và vết nứt cuối; mọi tiếng có trong data/tieng-chieu.json; dòng công dụng có nhãn
 const M = C.le.man, N = M.nhip;
 for (const a of [N.tim, N.nut]) for (let i = 1; i < a.length; i++) assert.ok(a[i] > a[i - 1], 'nhịp tim, vết nứt phải tăng dần');
@@ -49,7 +64,7 @@ for (const ten of Object.values(C.tieng)) assert.ok(TG.sfx[ten], `tiếng ${ten}
 for (const d of M.dong) assert.equal(d.split('|').length, 2, `dòng công dụng phải có dạng "nhãn|lời": ${d}`);
 
 // Bản dịch: chữ người chơi thấy của Nguyên Anh có đủ en, zh-Hant
-const chu = [C.le.truoc, ...C.le.sau, M.goi_dau, M.ten, ...M.dong, M.mot_luot, C.text.chua_ngan, C.text.cho_le, C.text.chua, C.text.nghich, C.anh.nut, C.anh.bao, C.anh.xong];
+const chu = [KH.bao, C.le.truoc, ...C.le.sau, M.goi_dau, M.ten, ...M.dong, M.mot_luot, C.text.chua_ngan, C.text.cho_le, C.text.chua, C.text.nghich, C.anh.nut, C.anh.bao, C.anh.xong];
 for (const ng of ['en', 'zh-Hant']) { const d = JSON.parse(readFileSync(new URL(`../data/i18n/${ng}.json`, import.meta.url), 'utf8')); for (const s of chu) assert.ok(d[s], `${ng}: chưa dịch "${s.slice(0, 40)}"`); }
 
 console.log('nguyen-anh: đạt', `· Kết Anh ${dai(K2).toFixed(1)} giây (Kết Đan ${dai(K1).toFixed(1)}) · ${dao2} đạo`);

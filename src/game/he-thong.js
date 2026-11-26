@@ -46,7 +46,7 @@ export function htTick(game, dt) {
   if (s.nvMoi == null) { const S = game.data.story, md = S.steps.findIndex(x => x.id === S.mo_dau); s.nvMoi = C.nudge.nv_moi && st === md && game.save.stepDone ? now + 6000 : 0; s.nvBuoc = st; }
   if (s.nvMoi && now > s.nvMoi) { s.nvMoi = 0; if (st === s.nvBuoc && !game.pilot && game.story?.goal?.()) return C.nudge.nv_moi; }
   // đầy linh khí chờ độ kiếp: tự hành không tự độ (pilot.peak), người mới không biết phải bấm (test 10/11/2026: kẹt Luyện Khí 9)
-  if (C.nudge.kiep && game.trib?.canStart?.() && !game.trib.active && ok('kiep')) { s.last.kiep = now; return C.nudge.kiep; }
+  if (C.nudge.kiep && game.trib?.canStart?.() && !game.trib.active && !game.trib.khoa && ok('kiep')) { s.last.kiep = now; return C.nudge.kiep; }
   // đứng yên không làm gì
   const busy = p.moving || game.auto || game.pilot || game.uiOpen || p.meditating || game.fish;
   s.idle = busy ? 0 : s.idle + dt;
