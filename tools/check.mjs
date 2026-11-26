@@ -443,6 +443,11 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   const r = spawnSync(process.execPath, [join('tools', 'truyen.test.mjs')], { encoding: 'utf8' });
   if (r.status !== 0) errors.push(`truyen: bài thử chuỗi nhiệm vụ trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
+// Nhiệm vụ săn rải (src/game/san-rai.js, 26/11/2026): tính đúng nơi, đủ mọi nơi mới xong, người chơi Tự hành chia đều ra các nơi và các bãi (bài thử thuần Node)
+{
+  const r = spawnSync(process.execPath, [join('tools', 'san-rai.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`san-rai: bài thử nhiệm vụ săn rải trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
 
 // Tiềm năng (data/tiem-nang.json, src/game/tiem-nang.js): tỉ lệ tộc, khoảng quay, các tộc ngang sức, bản lưu sửa tay không vượt luật (bài thử thuần Node)
 {

@@ -4213,6 +4213,744 @@
    }
   },
   {
+   "id": "nv-van-kiem",
+   "once": true,
+   "ten": "Tiếng mài kiếm",
+   "do": [
+    {
+     "say": [
+      [
+       "he-thong",
+       "Kim Đan tầng bảy. Mạch tới Thiên Kim Tinh mở rồi. ...Ký chủ nghe không? Như có ai đang mài kiếm, ở rất xa."
+      ]
+     ]
+    }
+   ],
+   "goal": "Tới Thiên Kim Tinh",
+   "until": {
+    "map": "dao-thien-kim"
+   }
+  },
+  {
+   "id": "nv-nguoi-giu-mo",
+   "once": true,
+   "ten": "Người giữ mộ",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.3,
+      "tieng": [
+       "metal_hit",
+       0.5
+      ],
+      "cho": 1.2
+     }
+    },
+    {
+     "say": [
+      [
+       "",
+       "Cát ở đây màu sắt. Khắp bãi là kiếm cắm xuống đất, thanh nào cũng buộc một dải vải ở chuôi."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Bãi mộ kiếm. Người Thiên Kim không chôn người. Họ chôn kiếm của người. ...Đằng kia có ông lão đang quét cát."
+      ]
+     ]
+    }
+   ],
+   "goal": "Gặp Kiếm Lão ở bãi mộ kiếm",
+   "target_map": "dao-thien-kim",
+   "until": {
+    "talk": "kiem-lao"
+   }
+  },
+  {
+   "id": "nv-kiem-khong-nam",
+   "once": true,
+   "ten": "Kiếm không chịu nằm",
+   "do": [
+    {
+     "say": [
+      [
+       "kiem-lao",
+       "Mỗi thanh kiếm ở đây là một đời người. Ta giữ chúng sáu mươi năm, chưa thanh nào tự rút khỏi đất."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "kiem-lao",
+       "Ba đêm nay chúng dậy hết. Kiếm hồn đi khắp tinh cầu. Có con theo mạch rễ trôi sang tận Thúy Lâm, nhập vào cây."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "kiem-lao",
+       "Đừng chém gãy. Đánh cho chúng nằm xuống là được. Bảy nơi, mỗi nơi một ít, chớ dồn một chỗ: kiếm đông thì hung."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Bốn bãi ở Thiên Kim, ba khu rừng ở Thúy Lâm. Đi nơi nào trước tuỳ ký chủ, bổn hệ thống đếm riêng từng nơi."
+      ]
+     ]
+    }
+   ],
+   "goal": "Đưa kiếm hồn về nằm yên ở bảy nơi ({n}/5000)",
+   "until": {
+    "san": [
+     {
+      "in": "dao-thien-kim",
+      "at": [
+       25,
+       40
+      ],
+      "r": 14,
+      "ten": "Bãi Mộ Kiếm",
+      "n": 715
+     },
+     {
+      "in": "dao-thien-kim",
+      "at": [
+       57,
+       42
+      ],
+      "r": 12,
+      "ten": "Dốc Kiếm Gãy",
+      "n": 715
+     },
+     {
+      "in": "dao-thien-kim",
+      "at": [
+       45,
+       21
+      ],
+      "r": 17,
+      "ten": "Đồi Cát Sắt",
+      "n": 715
+     },
+     {
+      "in": "dao-thien-kim",
+      "at": [
+       42,
+       60
+      ],
+      "r": 17,
+      "ten": "Bãi Giáp Trùng",
+      "n": 715
+     },
+     {
+      "in": "tc-thuy-lam",
+      "at": [
+       25,
+       58
+      ],
+      "r": 17,
+      "ten": "Rừng Tây Thúy Lâm",
+      "n": 715
+     },
+     {
+      "in": "tc-thuy-lam",
+      "at": [
+       43,
+       23
+      ],
+      "r": 18,
+      "ten": "Rừng Bắc Thúy Lâm",
+      "n": 715
+     },
+     {
+      "in": "tc-thuy-lam",
+      "at": [
+       72,
+       42
+      ],
+      "r": 18,
+      "ten": "Rừng Đông Thúy Lâm",
+      "n": 710
+     }
+    ],
+    "n": 5000
+   }
+  },
+  {
+   "id": "nv-chuoi-quay-ve",
+   "once": true,
+   "ten": "Chuôi quay về một hướng",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.15,
+      "cho": 0.9
+     }
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Năm nghìn. Bảy nơi yên rồi. ...Ký chủ có để ý không? Con nào gục xuống cũng quay chuôi về một hướng."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Hướng Kiếm Trủng. Về hỏi ông lão đi."
+      ]
+     ]
+    }
+   ],
+   "goal": "Về bãi mộ kiếm gặp Kiếm Lão",
+   "target_map": "dao-thien-kim",
+   "until": {
+    "talk": "kiem-lao"
+   }
+  },
+  {
+   "id": "nv-re-nuoi-kiem",
+   "once": true,
+   "ten": "Rễ nuôi kiếm",
+   "do": [
+    {
+     "say": [
+      [
+       "kiem-lao",
+       "Chúng không tự dậy. Có người gọi. ...Người giữ mộ trước ta. Thầy ta."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "kiem-lao",
+       "Ông ấy sợ người chết bị quên, nên muốn kiếm của họ đứng mãi. Sáu mươi năm trước ông vào Kiếm Trủng, không ra nữa."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "kiem-lao",
+       "Ta dạy ngươi cách người giữ mộ cắm kiếm. Cắm cho nó đứng thì dễ. Cắm cho nó chịu nằm mới khó."
+      ]
+     ]
+    },
+    {
+     "than_phap": "quy-trung"
+    },
+    {
+     "say": [
+      [
+       "kiem-lao",
+       "Có rễ ma bò từ Thúy Lâm sang nuôi chúng. Chặt rễ ở sáu nơi thì cửa Kiếm Trủng mới thưa kiếm. Con bé Thiết Lan còn kẹt trong đó."
+      ]
+     ]
+    }
+   ],
+   "goal": "Chặt rễ ma nuôi kiếm hồn ở sáu nơi ({n}/5000)",
+   "until": {
+    "san": [
+     {
+      "in": "tc-thuy-lam",
+      "at": [
+       25,
+       58
+      ],
+      "r": 17,
+      "ten": "Rừng Tây Thúy Lâm",
+      "n": 835
+     },
+     {
+      "in": "tc-thuy-lam",
+      "at": [
+       43,
+       23
+      ],
+      "r": 18,
+      "ten": "Rừng Bắc Thúy Lâm",
+      "n": 835
+     },
+     {
+      "in": "tc-thuy-lam",
+      "at": [
+       58,
+       76
+      ],
+      "r": 19,
+      "ten": "Rừng Nam Thúy Lâm",
+      "n": 835
+     },
+     {
+      "in": "tc-thuy-lam",
+      "at": [
+       72,
+       42
+      ],
+      "r": 18,
+      "ten": "Rừng Đông Thúy Lâm",
+      "n": 835
+     },
+     {
+      "in": "dao-thien-kim",
+      "at": [
+       57,
+       42
+      ],
+      "r": 12,
+      "ten": "Dốc Kiếm Gãy",
+      "n": 830
+     },
+     {
+      "in": "dao-thien-kim",
+      "at": [
+       45,
+       21
+      ],
+      "r": 17,
+      "ten": "Đồi Cát Sắt",
+      "n": 830
+     }
+    ],
+    "n": 5000
+   }
+  },
+  {
+   "id": "nv-tieng-bua",
+   "once": true,
+   "ten": "Tiếng búa trong mộ",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.15,
+      "cho": 0.9
+     }
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Sáu nơi sạch rễ. Kiếm hồn quanh cửa Kiếm Trủng thưa hẳn."
+      ]
+     ]
+    },
+    {
+     "flag": "mo-kiem-trung"
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "...Bổn hệ thống nghe có tiếng búa trong đó. Đều tay lắm. Người sống mới gõ đều như vậy."
+      ]
+     ]
+    }
+   ],
+   "goal": "Vào Kiếm Trủng, hạ Vạn Kiếm Ma Tướng",
+   "target_map": "dao-thien-kim",
+   "target": [
+    61,
+    40
+   ],
+   "until": {
+    "kill": "van-kiem-ma-tuong",
+    "n": 1,
+    "in": "kiem-trung"
+   }
+  },
+  {
+   "id": "nv-kiem-biet-nam",
+   "once": true,
+   "ten": "Kiếm biết nằm yên",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.45,
+      "fx": "dom",
+      "mau": "#f2d98a",
+      "cho": 1.4
+     }
+    },
+    {
+     "flag": "thiet-lan-ve"
+    },
+    {
+     "npc_add": "thiet-lan",
+     "near_player": true
+    },
+    {
+     "say": [
+      [
+       "",
+       "Vạn Kiếm Ma Tướng khuỵu xuống giữa vạn thanh kiếm. Tay ông vẫn lần từng chuôi, miệng đọc tên. Sáu mươi năm, không sót một ai."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "thiet-lan",
+       "Ông ấy không giam ta. Ông bắt ta rèn lại những thanh gãy. ...Bảo kiếm còn đứng thì người còn được nhớ."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "",
+       "Thanh cuối cùng ông cầm không buộc dải vải nào. Ông nhìn nó rất lâu, rồi tự tay cắm xuống cát."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "...Thanh ấy là của chính ông. Ra thôi, ký chủ. Ngoài kia có người quét cát chờ sáu mươi năm rồi."
+      ]
+     ]
+    }
+   ],
+   "goal": "Đưa Thiết Lan ra gặp Kiếm Lão",
+   "target_map": "dao-thien-kim",
+   "until": {
+    "talk": "kiem-lao"
+   }
+  },
+  {
+   "id": "nv-van-kiem-ve-mo",
+   "once": true,
+   "ten": "Vạn kiếm về mộ",
+   "do": [
+    {
+     "say": [
+      [
+       "kiem-lao",
+       "Thầy nằm rồi à. ...Ta quét cát sáu mươi năm, chờ ông ra để nói một câu thôi."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "kiem-lao",
+       "Kiếm tốt không cần sắc nhất. Kiếm tốt là kiếm biết lúc nào nên nằm yên."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "thiet-lan",
+       "Ma Tôn gọi ta là chìa Kim. Hắn cần ta sống, nên ông ấy mới giữ ta trong đó. ...Ta không làm chìa cho ai. Ta làm thợ rèn."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "thiet-lan",
+       "Kiếm ngoài kia vẫn chưa chịu nằm. Ngươi đưa chúng về, thanh nào gãy ta rèn lại. Cầm lấy nhịp búa của ông nội ta mà đi."
+      ]
+     ]
+    },
+    {
+     "ky_nang": "lac-chuy"
+    }
+   ],
+   "goal": "Đưa vạn kiếm về mộ ở tám nơi ({n}/5000)",
+   "until": {
+    "san": [
+     {
+      "in": "dao-thien-kim",
+      "at": [
+       25,
+       40
+      ],
+      "r": 14,
+      "ten": "Bãi Mộ Kiếm",
+      "n": 625
+     },
+     {
+      "in": "dao-thien-kim",
+      "at": [
+       57,
+       42
+      ],
+      "r": 12,
+      "ten": "Dốc Kiếm Gãy",
+      "n": 625
+     },
+     {
+      "in": "dao-thien-kim",
+      "at": [
+       45,
+       21
+      ],
+      "r": 17,
+      "ten": "Đồi Cát Sắt",
+      "n": 625
+     },
+     {
+      "in": "dao-thien-kim",
+      "at": [
+       42,
+       60
+      ],
+      "r": 17,
+      "ten": "Bãi Giáp Trùng",
+      "n": 625
+     },
+     {
+      "in": "tc-thuy-lam",
+      "at": [
+       25,
+       58
+      ],
+      "r": 17,
+      "ten": "Rừng Tây Thúy Lâm",
+      "n": 625
+     },
+     {
+      "in": "tc-thuy-lam",
+      "at": [
+       43,
+       23
+      ],
+      "r": 18,
+      "ten": "Rừng Bắc Thúy Lâm",
+      "n": 625
+     },
+     {
+      "in": "tc-thuy-lam",
+      "at": [
+       58,
+       76
+      ],
+      "r": 19,
+      "ten": "Rừng Nam Thúy Lâm",
+      "n": 625
+     },
+     {
+      "in": "tc-thuy-lam",
+      "at": [
+       72,
+       42
+      ],
+      "r": 18,
+      "ten": "Rừng Đông Thúy Lâm",
+      "n": 625
+     }
+    ],
+    "n": 5000
+   }
+  },
+  {
+   "id": "nv-mui-thep-nong",
+   "once": true,
+   "ten": "Mùi thép nóng",
+   "do": [
+    {
+     "canh": {
+      "toi": 0.15,
+      "cho": 0.9
+     }
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Năm nghìn nữa. Tám nơi im rồi. ...Lần này không con nào quay chuôi về Kiếm Trủng. Chúng tự nằm."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Thiết Lan nhóm lò từ nãy. Bổn hệ thống ngửi thấy mùi thép nóng."
+      ]
+     ]
+    }
+   ],
+   "goal": "Về bãi mộ kiếm gặp Thiết Lan",
+   "target_map": "dao-thien-kim",
+   "until": {
+    "talk": "thiet-lan"
+   }
+  },
+  {
+   "id": "nv-thanh-moi",
+   "once": true,
+   "ten": "Thanh mới, tốt hơn",
+   "do": [
+    {
+     "say": [
+      [
+       "thiet-lan",
+       "Kiếm của cha ta gãy trong đó rồi. Không sao. Ta rèn thanh mới, tốt hơn."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "thiet-lan",
+       "Đứng cạnh lò mà xem. Thép phải qua lửa, qua búa, qua nước. Vũ khí của ngươi chịu được, ngươi cũng chịu được."
+      ]
+     ]
+    },
+    {
+     "than_phap": "bach-luyen"
+    },
+    {
+     "say": [
+      [
+       "kiem-lao",
+       "Còn một thanh chưa có dải vải. Của thầy ta. Ngươi cho ông ấy nằm, thì ngươi buộc."
+      ]
+     ]
+    }
+   ],
+   "goal": "Buộc dải vải lên thanh kiếm của người giữ mộ",
+   "target_map": "dao-thien-kim",
+   "target": [
+    28,
+    37
+   ],
+   "until": {
+    "reach": [
+     28,
+     37
+    ],
+    "r": 2,
+    "nut": "Buộc dải vải"
+   }
+  },
+  {
+   "id": "nv-dai-vai-trang",
+   "once": true,
+   "ten": "Dải vải trắng",
+   "do": [
+    {
+     "flag": "dai-vai-trang"
+    },
+    {
+     "canh": {
+      "fx": "dom",
+      "tai": [
+       28.0,
+       36.6
+      ],
+      "mau": "#fff6d8",
+      "tieng": "sparkle",
+      "cho": 1.6
+     }
+    },
+    {
+     "chu": {
+      "ky": true,
+      "cau": [
+       "Người giữ mộ Kiếm Trủng.",
+       "Đã nằm yên."
+      ],
+      "mau": "#f2d98a",
+      "giu": 2.6,
+      "cho": 3.6
+     }
+    },
+    {
+     "say": [
+      [
+       "kiem-lao",
+       "Sáu mươi năm ta chưa rời bãi này một bước. ...Giờ đi được rồi, mà lại chẳng muốn đi nữa."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "kiem-lao",
+       "Cầm theo trận giữ mộ của ta. Kiếm của ngươi còn phải đứng lâu. Tới lúc nó cần nằm, ngươi sẽ biết."
+      ]
+     ]
+    },
+    {
+     "ky_nang": "tran-trung"
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "Trưởng lão Vân Hạc vừa gióng chuông gọi về. Ba tiếng. Bổn hệ thống chưa nghe ông ấy gióng ba tiếng bao giờ."
+      ]
+     ]
+    }
+   ],
+   "goal": "Về Thiên Kiếm Tinh gặp Trưởng lão Vân Hạc",
+   "target_map": "thien-kiem-phong",
+   "until": {
+    "talk": "van-hac"
+   }
+  },
+  {
+   "id": "nv-quyen-de-trang",
+   "once": true,
+   "ten": "Quyển cuối để trắng",
+   "do": [
+    {
+     "say": [
+      [
+       "van-hac",
+       "Theo ta lên Cấm Kỵ Các. Một nghìn quyển. Chín trăm chín mươi chín quyển là những thứ phải đổi bằng thọ nguyên. Quyển cuối để trắng."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "van-hac",
+       "Ma Tôn cần năm chìa sống để ghép ma vào năm rễ cái. Hỏa, Mộc, Kim, Thổ còn người mang. Chìa Thủy ngã lâu rồi. Là Lâm Uyên."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "van-hac",
+       "Thiếu một chìa thì hắn tìm thứ thay được: một cái rễ ghép, nối vào rễ nào cũng sống."
+      ]
+     ]
+    },
+    {
+     "flag": "biet-nam-chia"
+    },
+    {
+     "say": [
+      [
+       "he-thong",
+       "...Ký chủ đừng nhìn bổn hệ thống như thế. Phải. Là ký chủ. Chìa Thổ ở Hậu Thổ Tinh, mạch mở ở Nguyên Anh. Ta phải tới trước hắn."
+      ]
+     ]
+    }
+   ],
+   "goal": "Tu luyện tới Nguyên Anh",
+   "until": {
+    "realm": 3
+   }
+  },
+  {
    "id": "con-tiep",
    "once": true,
    "do": [
@@ -4220,7 +4958,7 @@
      "say": [
       [
        "he-thong",
-       "Kim Đan tầng bảy rồi. ...Thiên Kim Tinh đang chờ. Bổn hệ thống đang chép tiếp, đừng đi đâu xa."
+       "Nguyên Anh rồi. ...Hậu Thổ Tinh đang chờ. Bổn hệ thống đang chép tiếp, đừng đi đâu xa."
       ]
      ]
     }
@@ -4416,6 +5154,16 @@
    ],
    "kieu": "mam",
    "mau": "#9ff0b0"
+  },
+  {
+   "co": "dai-vai-trang",
+   "map": "dao-thien-kim",
+   "at": [
+    28.0,
+    36.6
+   ],
+   "kieu": "the",
+   "mau": "#fff6d8"
   }
  ]
 }

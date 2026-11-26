@@ -87,8 +87,14 @@ if (ANH) await p.screenshot({ path: `${ANH}/tinh-do-chon.png` });
   await keo(-900); v = await xem();
 }
 await p.mouse.click(v.l + v.w * 0.5, v.t + v.h * 0.04); await p.waitForTimeout(200);   // chạm chỗ trống: đóng thẻ
-{ const x0 = v.x, trong_mep = Object.values(v.pts).filter(q => q[0] < 60).map(q => q[1]), y = [0.5, 0.3, 0.7, 0.15, 0.85].map(k => v.h * k).find(yy => trong_mep.every(py => Math.abs(py - yy) > 40)) ?? v.h * 0.5;   // một chỗ ở mép trái không trúng thiên thể nào
-  await p.mouse.click(v.l + 12, v.t + y); await p.waitForTimeout(1400); v = await xem();
+{ const x0 = v.x, trong_mep = Object.values(v.pts).filter(q => q[0] < 60).map(q => q[1]), ys = [0.5, 0.3, 0.7, 0.15, 0.85].map(k => v.h * k).filter(yy => trong_mep.every(py => Math.abs(py - yy) > 40));   // chỗ ở mép trái không trúng thiên thể nào
+  // Máy CI chậm (26/11/2026, PR #827 lần chạy hai: "lướt sang trái 0 điểm" dù lần chạy trước của cùng mã đạt): lần chạm đầu có khi chỉ kịp đóng thẻ
+  // đang mở, hoặc 1,4 giây chưa đủ cho khung hình lướt. Chờ theo trạng thái (tối đa 3 giây mỗi lần chạm), chưa lướt thì chạm lại ở chỗ trống khác.
+  for (const y of (ys.length ? ys : [v.h * 0.5]).slice(0, 3)) {
+    await p.mouse.click(v.l + 12, v.t + y);
+    for (let i = 0; i < 12 && !(v.x > x0 + v.w * 0.6); i++) { await p.waitForTimeout(250); v = await xem(); }
+    if (v.x > x0 + v.w * 0.6) break;
+  }
   thu(v.x > x0 + v.w * 0.6, `chạm mũi tên mép trái: lướt sang trái ${Math.round(v.x - x0)} điểm`); }
 await keo(900); await keo(900);
 v = await xem();

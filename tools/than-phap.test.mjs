@@ -109,6 +109,8 @@ gan(MOT['khai-thien'], A['khai-thien'].mul, 0.01, 'Khai Thiên');
 gan(MOT['thien-tran'], A['thien-tran'].mul, 0.01, 'Thiên Kiếm Trấn');
 gan(MOT['thu-vong'], A['thu-vong'].mul + A['thu-vong'].lan2 + A['thu-vong'].keo, 0.01, 'Thu Võng');
 gan(MOT['huyen-vuc'], A['huyen-vuc'].n * A['huyen-vuc'].mul, 0.01, 'Huyền Vực (một con: cả mười nhát vào nó)');
+gan(MOT['quy-trung'], A['quy-trung'].vay + A['quy-trung'].dot * A['quy-trung'].mul + A['quy-trung'].cuoi, 0.01, 'Quy Trủng (vây + bốn đợt cắm + kiếm lớn nằm xuống)');
+gan(MOT['bach-luyen'], A['bach-luyen'].mul + A['bach-luyen'].lan2 + A['bach-luyen'].cuoi, 0.01, 'Bách Luyện (ba nhát búa)');
 assert.ok(MOT['bach-thu'] >= A['bach-thu'].cuoi + 0.5 && MOT['bach-thu'] <= A['bach-thu'].n * A['bach-thu'].mul + A['bach-thu'].cuoi + 0.01, `Bách Thứ: ${MOT['bach-thu'].toFixed(2)}`);
 // Bách Thứ dồn trúng con đang khoá (chủ dự án chọn 22/11/2026 10:10): trung bình ít nhất 16/20 nhát vào nó dù đứng sát, đứng xa hay lệch hướng mặt
 { const B = A['bach-thu'], tb = (mob, lan = 200) => { let s = 0; for (let i = 0; i < lan; i++) s += chay(san({ mobs: [mob] }), 'bach-thu').q0 || 0; return s / lan; };
@@ -123,6 +125,8 @@ for (const a of Object.keys(A)) for (const b of Object.keys(A)) {
   assert.ok(k > 1.02 && k < 1.32, `chuỗi chém-đâm-xuyên-${a}-${b}: sát thương mỗi giây ×${k.toFixed(3)} so với chém thường (cho phép 1,02–1,32)`);
   DPS[0] = Math.min(DPS[0], k); DPS[1] = Math.max(DPS[1], k);
 }
+// Hai thức Thiên Kim trúng cả đám quanh chỗ diễn, và kẻ đứng ngoài tầm lớn nhất thì không trúng
+for (const kind of ['quy-trung', 'bach-luyen']) { const G = san({ mobs: [[150, 92], [170, 100], [140, 80], [162, 84], [330, 92]] }); const h = chay(G, kind); assert.ok(h.q0 && h.q1 && h.q2 && h.q3 && !h.q4, `${kind}: phải trúng bốn con quanh chỗ diễn và không trúng con ở xa (${JSON.stringify(h)})`); }
 // Đám đông: Thiên Kiếm Trấn, Khai Thiên trúng cả đám
 { const G = san({ mobs: [[150, 92], [160, 100], [150, 108], [140, 98], [165, 90]] }); const h = chay(G, 'thien-tran'); assert.ok(Object.keys(h).length >= 4, `Thiên Kiếm Trấn chỉ trúng ${Object.keys(h).length}/5 con đứng sát nhau`); }
 { const G = san({ mobs: [[140, 92], [190, 100], [240, 90], [120, 110]] }); const h = chay(G, 'khai-thien'); assert.ok(Object.keys(h).length >= 4, `Khai Thiên chỉ trúng ${Object.keys(h).length}/4 con trên đường chém`); }

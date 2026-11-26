@@ -35,7 +35,7 @@ if (!THAT) {
     for (let i = 0; i < 40 && !s.gioi; i++) { document.querySelector('#dlg-choices .choice')?.click(); await wait(100); }
     const md = g.data.story.steps.findIndex(x => x.id === g.data.story.mo_dau), st = start ? g.data.story.steps.findIndex(x => x.id === start) : -1;
     Object.assign(s, { step: md, stepDone: true, storyV: 2, element: 'hoa', realm: 0, layer: 5, qi: 0, map: 'thien-kiem-phong', spawn: 'vao', weapon: 'kiem' });
-    if (st > md) { Object.assign(s, { step: st, stepDone: false, layer: 8 }, canh.length === 2 ? { realm: canh[0], layer: canh[1] } : {}); s.tiem ??= { toc: 'nhan', goc: {}, cong: {}, tay: 0 }; for (const x of ['kn-pha-van', 'kn-linh-nhan', 'kn-liep-phong', 'da-giong-chuong', 'a-luc-ve', 'dao-ve-cha']) s.flags[x] = true; }
+    if (st > md) { Object.assign(s, { step: st, stepDone: false, layer: 8 }, canh.length === 2 ? { realm: canh[0], layer: canh[1] } : {}); s.tiem ??= { toc: 'nhan', goc: {}, cong: {}, tay: 0 }; for (const x of ['kn-pha-van', 'kn-linh-nhan', 'kn-liep-phong', 'da-giong-chuong', 'a-luc-ve', 'dao-ve-cha']) s.flags[x] = true; for (const x of g.data.config.season?.open_flags || []) s.flags[x] = true; s.theChat ??= 'moc-linh'; }   // cờ mở tinh cầu, bí cảnh như người đã chọn linh căn (src/game/story.js chooseElement); thể chất có sẵn để lễ thức tỉnh không chen vào
     s.root ||= 'pham'; (s.ht ??= {}).intro = 1; s.visited = { 'thanh-khe': true, 'thien-kiem-phong': true };
     Object.assign(s.flags, { 'bac-mo-danh': true, 'bac-mo-hanh': true });
     if (!cu) Object.assign(s.flags, { 'lac-tuyet-vang': true, 'bac-xong': true, 'leo-bac': true, 'mat-tieu-hoa': true });
@@ -90,6 +90,27 @@ while ((Date.now() - t0) / 1000 < MAX) {
     if (!(truoc > 0 || FARM.phut) || !sau || sau.n < can) { errs.push(`nhiệm vụ farm ${s.id}: số đếm không giữ qua lần tải lại (${JSON.stringify(sau)})`); console.log('LỖI', errs.at(-1)); }
     await chup('tua-' + s.id);
   }
+  // Săn rải (26/11/2026, src/game/san-rai.js): chờ con đầu tiên được tính ở nơi Tự hành tự chọn, rồi ghi đủ mọi nơi trừ MỘT nơi ở tinh cầu khác
+  // (còn thiếu 6 con), tải lại trang: số từng nơi phải còn, thẻ phải chỉ đúng nơi còn thiếu, Tự hành phải tự bay sang tinh cầu ấy đánh nốt.
+  const sanDs = !THAT && s.done && !s.busy && !seen.has('ff:' + s.id) ? await ev(() => window.__game.story.current()?.until?.san?.map(k => ({ in: k.in, n: k.n, ten: k.ten })) || null) : null;
+  if (sanDs) {
+    seen.add('ff:' + s.id); let truoc = 0;
+    for (let i = 0; i < 120 && !(truoc > 0); i++) {
+      await cho(1000);
+      truoc = (await ev(() => { const g = window.__game; for (const m of g.mobs) if (!m.dead && m.hp > 40) m.hp = 40; g.player.hp = g.player.maxHp; if (!g.pilot && !g.dialog.open) document.getElementById('nv-hud')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return g.story.goal()?.n; })) || 0;
+    }
+    const dang = await ev(() => { const G = window.__game.story.goal(); return { i: G?.san?.i ?? 0, map: window.__game.map.id, hud: document.getElementById('nv-hud')?.innerText.replace(/\s+/g, ' ') }; });
+    const khac = sanDs.findIndex(k => k.in !== sanDs[dang.i].in), j = khac < 0 ? dang.i : khac, c = { san: 0 };
+    sanDs.forEach((k, i) => { c['san:' + i] = i === j ? k.n - 6 : k.n; c.san += c['san:' + i]; });
+    await ev(([id, c]) => { const g = window.__game; g.story.notify = () => {}; g.save.nvDem = { s: id, c }; g.persist(); }, [s.id, c]);   // thôi nghe tin hạ quái trước khi ghi: một con gục lúc chờ tải lại sẽ ghi đè số vừa đặt
+    await cho(400); await p.reload(); await vao(); await cho(3000);
+    await ev(async () => { const g = window.__game, wait = ms => new Promise(r => setTimeout(r, ms)); for (let i = 0; i < 30 && g.dialog.open; i++) { g.dialog.skip(); await wait(60); } });
+    const sau = await ev(() => { const G = window.__game.story.goal(); return G && { n: G.n, of: G.of, noi: G.san?.ten, da: G.san?.da, hud: document.getElementById('nv-hud')?.innerText.replace(/\s+/g, ' ') }; });
+    console.log(`săn rải ${s.id}: con đầu tiên tính ở "${sanDs[dang.i].ten}" (${dang.map}) · thẻ lúc đó: ${dang.hud} · sau khi tải lại ${JSON.stringify(sau)} · nơi còn thiếu "${sanDs[j].ten}" (${sanDs[j].in})`);
+    if (!(truoc > 0) || !sau || sau.n !== c.san || sau.noi !== sanDs[j].ten || sau.da !== sanDs[j].n - 6) { errs.push(`săn rải ${s.id}: số đếm / nơi đang nhắm không đúng sau lần tải lại (${JSON.stringify(sau)})`); console.log('LỖI', errs.at(-1)); }
+    await chup('san-' + s.id);
+  }
+  if (!THAT && s.done && /\|Tu luyện tới Nguyên Anh$/.test(s.goal || '') && !seen.has('na')) { seen.add('na'); await cho(1500); await ev(() => { const g = window.__game; Object.assign(g.save, { realm: 3, layer: 1, qi: 0 }); g.refreshStats?.(); }); }   // Thiên Kim: đích cuối là Nguyên Anh
   { const kd = !THAT && s.done && /Kim Đan tầng (\d)/.exec(s.goal || '');   // Thanh Mộc: tu tới Kim Đan tầng 4 / tầng 7 (Rễ Mẫu Thụ, Thiên Kim)
     if (kd && !seen.has('kd' + kd[1])) { seen.add('kd' + kd[1]); await cho(1500); await ev(t => { const g = window.__game; Object.assign(g.save, { realm: 2, layer: t }); g.refreshStats?.(); }, +kd[1]); } }
   if (!THAT && s.done && s.goal?.includes('Trúc Cơ tầng 5') && !seen.has('tc5')) { seen.add('tc5'); await cho(1500); await ev(() => { const g = window.__game; Object.assign(g.save, { realm: 1, layer: 5 }); g.refreshStats?.(); }); }
@@ -97,7 +118,7 @@ while ((Date.now() - t0) / 1000 < MAX) {
   await cho(250);
 }
 if (cur) lines.push(`[${curId}] ${cur}`);
-const s = await tt(), co = await ev(() => Object.keys(window.__game.save.flags).filter(k => /^(vi-ai|da-giong|dat-the|a-luc|dao-ve|den-cua|tp-)/.test(k)));
+const s = await tt(), co = await ev(() => Object.keys(window.__game.save.flags).filter(k => /^(vi-ai|da-giong|dat-the|a-luc|dao-ve|den-cua|tp-|kn-|thiet-lan|dai-vai|biet-nam)/.test(k)));
 console.log('--- lời đã hiện ---\n' + lines.join('\n'));
 console.log(`cuối ${((Date.now() - t0) / 1000).toFixed(0)}s: bước ${s.id}${s.done ? ' (xong)' : ''}, cảnh giới ${s.canh}, lực chiến ${s.lc}, gục ${s.chet} lần · cờ: ${co.join(', ')} · ${errs.length} lỗi JavaScript`);
 await p.screenshot({ path: `${out}/99-cuoi.png` }).catch(() => {});

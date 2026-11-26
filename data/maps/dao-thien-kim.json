@@ -1,7 +1,7 @@
 {
  "id": "dao-thien-kim",
  "name": "Thiên Kim Tinh",
- "_note": "Cốt truyện cũ đã xoá (02/11/2026): bỏ chỗ đứng Thiết Lan ở [16, 23] (need cuu-thiet-lan); giờ là khôi lỗi mua ở Ngự Thú Sư.",
+ "_note": "Cốt truyện cũ đã xoá (02/11/2026): bỏ chỗ đứng Thiết Lan ở [16, 23] (need cuu-thiet-lan); giờ là khôi lỗi mua ở Ngự Thú Sư. Truyện Thiên Kim 26/11/2026 (nhiệm vụ chính 72–83): Thiết Lan đứng ở [24, 41] cạnh Kiếm Lão sau khi được cứu khỏi Kiếm Trủng (need thiet-lan-ve).",
  "sky": "#e8c88a",
  "dark": 0,
  "ground": "#e0c070",
@@ -96,7 +96,7 @@
  "spawns": {"vao": [22, 40], "tu-kiem-trung": [59, 41]},
  "phap_tran": {"at": [22, 40]},
  "portals": [{"at": [20, 40], "to": "thien-kiem-phong", "spawn": "tu-thien-kim", "label": "Truyền tống về Thiên Kiếm Tinh", "fly": true}, {"at": [61, 40], "to": "kiem-trung", "spawn": "vao", "need": "mo-kiem-trung", "kind": "portal", "label": "Kiếm Trủng"}],
- "npcs": [{"id": "kiem-lao", "at": [26, 39], "need": "dao-kim"}, {"id": "tieu-dong", "at": [30, 41], "need": "dao-kim"}, {"id": "tho-kim-sa", "at": [50, 63]}, {"id": "co-ban-nuoc", "at": [49, 21]}, {"id": "dc-kim-y-thien-kim-nam", "at": [48, 62]}, {"id": "dc-kim-y-thien-kim-nu", "at": [32, 39]}],
+ "npcs": [{"id": "kiem-lao", "at": [26, 39], "need": "dao-kim"}, {"id": "tieu-dong", "at": [30, 41], "need": "dao-kim"}, {"id": "thiet-lan", "at": [24, 41], "need": "thiet-lan-ve"}, {"id": "tho-kim-sa", "at": [50, 63]}, {"id": "co-ban-nuoc", "at": [49, 21]}, {"id": "dc-kim-y-thien-kim-nam", "at": [48, 62]}, {"id": "dc-kim-y-thien-kim-nu", "at": [32, 39]}],
  "spawners": [{"mob": "kim-giap-trung", "at": [37, 38], "n": 4, "spread": 3, "respawn": 7}, {"mob": "sa-ma", "at": [41, 44], "n": 3, "spread": 3, "respawn": 8}, {"mob": "kim-giap-trung", "at": [34, 35], "n": 2, "spread": 2, "respawn": 7}, {"mob": "kiem-hon", "at": [52, 37], "n": 3, "spread": 2, "respawn": 7}, {"mob": "kiem-hon", "at": [54, 45], "n": 3, "spread": 2, "respawn": 7}, {"mob": "kim-giap-trung", "at": [40, 59], "farm": true}, {"mob": "kim-giap-trung", "at": [19, 39], "farm": true}, {"mob": "kiem-hon", "at": [41, 22], "farm": true}, {"mob": "sa-ma", "at": [62, 39], "farm": true}, {"mob": "kiem-hon", "at": [58, 24], "farm": true, "mul": 2}, {"mob": "sa-ma", "at": [62, 52], "farm": true, "mul": 2}, {"mob": "kiem-hon", "at": [36, 65], "farm": true, "mul": 2}, {"mob": "kim-giap-trung", "at": [16, 44], "farm": true, "mul": 2}, {"mob": "kim-giap-trung", "at": [30, 18], "farm": true, "mul": 2}, {"mob": "kim-giap-trung", "at": [51, 72], "farm": true, "mul": 4}, {"mob": "kiem-hon", "at": [7, 38], "farm": true, "mul": 4}, {"mob": "sa-ma", "at": [55, 10], "farm": true, "mul": 4}],
  "rooms": [],
  "hamlets": [[50, 63], [49, 21]],

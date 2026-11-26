@@ -68,7 +68,18 @@ function soat(u, at, noiMap) {
   if (un.nut) assert.ok(un.reach && u.target && u.target_map, `${at}: việc tay "${un.nut}" phải có ô tới (until.reach), ô chỉ đường (target) và target_map`);
   if (un.realm != null) assert.ok(un.realm > 0 && un.realm < realms.names.length, `${at}: cảnh giới ${un.realm} không có`);
   if (un.phut != null) assert.ok(un.phut > 0 && un.in && maps[un.in], `${at}: nhiệm vụ đánh theo phút (until.phut) cần số phút > 0 và bản đồ in`);
-  const dem = un.phut || (un.kill || un.collect ? un.n : 0);   // việc có đếm: chữ việc phải có ({n}/N) đúng số, thẻ nhiệm vụ cắt phần ấy và hiện số riêng
+  if (un.san) {   // săn rải (src/game/san-rai.js): 6–8 nơi, tổng hạn mức đúng bằng n, nơi nào cũng ở tinh cầu quái chung, tâm đi được, trong vòng có ít nhất ba bãi công khai mà một bãi là quái thường
+    assert.ok(un.san.length >= 6 && un.san.length <= 8, `${at}: săn rải phải có 6–8 nơi (đang ${un.san.length})`);
+    assert.equal(un.san.reduce((t, k) => t + k.n, 0), un.n, `${at}: tổng hạn mức các nơi khác until.n`);
+    assert.equal(new Set(un.san.map(k => k.ten)).size, un.san.length, `${at}: hai nơi trùng tên`);
+    for (const k of un.san) {
+      assert.ok(maps[k.in] && cfg.quai_chung.maps.includes(k.in), `${at}: nơi "${k.ten}" không ở tinh cầu quái chung (${k.in})`);
+      assert.ok(k.ten && k.n > 0 && k.r >= 8 && di(k.in, k.at[0], k.at[1]), `${at}: nơi "${k.ten}" thiếu tên, hạn mức, bán kính ≥ 8 ô, hoặc tâm ${k.at} không đi được`);
+      const bai = maps[k.in].spawners.filter(q => !q.need && !q.unless && !q.cp && Math.hypot(q.at[0] - k.at[0], q.at[1] - k.at[1]) <= k.r);
+      assert.ok(bai.length >= 3 && bai.some(q => !q.mul), `${at}: nơi "${k.ten}" chỉ có ${bai.length} bãi trong vòng (cần ≥ 3, có ít nhất một bãi quái thường)`);
+    }
+  }
+  const dem = un.phut || (un.kill || un.collect || un.san ? un.n : 0);   // việc có đếm: chữ việc phải có ({n}/N) đúng số, thẻ nhiệm vụ cắt phần ấy và hiện số riêng
   if (dem > 1 && u.goal) assert.ok(u.goal.endsWith(`({n}/${dem})`), `${at}: việc đếm tới ${dem} mà chữ việc không kết thúc bằng "({n}/${dem})"`);
   if (u.goal) assert.ok(u.ten, `${at}: nhiệm vụ có việc (goal) mà chưa có tên (ten) cho thẻ nhiệm vụ`);
 }

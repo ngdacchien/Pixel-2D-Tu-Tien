@@ -163,7 +163,7 @@ export function createGame(data, screen, input, ui, audio) {
     eventKill(game, m);
     dailyKill(game, m);
     if (m.rare) dailyEvent(game, 'rare', m.id);
-    game.story.notify('kill', m.id);
+    game.story.notify('kill', m.id, m);
     if (m.def.ai === 'boss') { if (!m.wb) game.story.notify('boss'); game.toast(`Hạ ${m.def.name}!`, 2); }
   };
 

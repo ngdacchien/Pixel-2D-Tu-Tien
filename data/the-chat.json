@@ -470,14 +470,15 @@
   }
  },
  "le": {
-  "_note": "Màn lễ thức tỉnh thể phách (src/ui/le-the.js): sáu bậc phẩm xếp thành tháp từ Phàm lên Tiên, đan hoả từ Kim Đan xông lên từng bậc (bac_s giây một bậc, bậc sau lâu hơn bậc trước grow lần), tới bậc của mình thì xung thêm xung lần rồi dừng; ấn thể chất nở ra, hiện tên, phẩm, lai lịch, từng dòng chỉ số (dong_s giây một dòng). Chạm lúc đang xông: chạy nhanh tới kết quả. tu_dong_s: đang Tự hành / Tự đánh thì tự nhận. yen_s: màn yên bấy nhiêu giây mới mở lễ. thu_lai_s: có tài khoản mà máy chủ chưa quay được thì hoãn lễ bấy nhiêu giây rồi thử lại (không quay tạm tại máy). co_mat_s: lễ chỉ tự mở khi người chơi vừa chạm màn / bấm phím thật trong bấy nhiêu giây (src/game/co-mat.js): đang treo máy không ai ngồi đó thì chờ.",
+  "_note": "Màn lễ thức tỉnh thể phách (src/ui/le-the.js), làm lại 26/11/2026 (chủ dự án: \"hiệu ứng nhận thể phách cũng hoành tráng hơn, tắt các ô hiện phẩm cấp khi đang thức tỉnh thể phách để người chơi đỡ so sánh\"): không còn tháp sáu bậc phẩm, không ô ghi phẩm trên màn lễ; ai cũng một màn như nhau, chỉ khác màu. Kim Đan soi lên, linh khí xoáy về, huyet khiếu trên thân lần lượt sáng (huyet_s giây một khiếu, khiếu sau lâu hơn một chút), đủ thì xung lần nhịp xung (xung_s giây một nhịp) rồi bùng; ấn thể chất nở ra giữa vầng tia, hiện tên, đặc điểm, lai lịch, từng dòng chỉ số (dong_s giây một dòng). mau_soi: màu lúc đang soi (chưa lộ màu của thể chất). Chạm lúc đang soi: chạy nhanh tới kết quả. tu_dong_s: đang Tự hành / Tự đánh thì tự nhận. yen_s: màn yên bấy nhiêu giây mới mở lễ. thu_lai_s: có tài khoản mà máy chủ chưa quay được thì hoãn lễ bấy nhiêu giây rồi thử lại (không quay tạm tại máy). co_mat_s: lễ chỉ tự mở khi người chơi vừa chạm màn / bấm phím thật trong bấy nhiêu giây (src/game/co-mat.js): đang treo máy không ai ngồi đó thì chờ.",
   "yen_s": 4,
   "thu_lai_s": 60,
   "co_mat_s": 15,
-  "bac_s": 0.55,
-  "grow": 1.22,
-  "xung": 2,
-  "xung_s": 0.42,
+  "huyet": 9,
+  "huyet_s": 0.3,
+  "xung": 3,
+  "xung_s": 0.32,
+  "mau_soi": "#ffd98a",
   "dong_s": 0.42,
   "tu_dong_s": 2.4,
   "sfx": {
@@ -502,8 +503,7 @@
    "...{the}. Bổn hệ thống xin phép chép dòng này bằng mực vàng.",
    "...{the}. Trấn Ma Kỷ mấy trăm năm chưa chép lại cái tên này. Bổn hệ thống run tay rồi."
   ],
-  "chu_lon": "Thể phách thức tỉnh",
-  "hong": "Không phá nổi"
+  "chu_lon": "Thể phách thức tỉnh"
  },
  "text": {
   "title": "Thể chất",

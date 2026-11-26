@@ -23,6 +23,14 @@
   "mau-thu": {
    "co": "kn-mau-thu",
    "id": "mau-thu-tan"
+  },
+  "lac-chuy": {
+   "co": "kn-lac-chuy",
+   "id": "lac-chuy"
+  },
+  "tran-trung": {
+   "co": "kn-tran-trung",
+   "id": "tran-trung-tran"
   }
  },
  "kham": {
@@ -288,6 +296,37 @@
    "slow": 1,
    "color": "#7ae08a",
    "desc": "Thức của người giữ rễ, Diệp Nương dạy Thanh Diệp từ thuở bé: tán Cây mẹ che xuống quanh mình, quái bên dưới bị rễ níu chân và mất máu dần, đứng dưới tán thì được hồi máu."
+  },
+  "lac-chuy": {
+   "name": "Lạc Chùy",
+   "day": "Thiết Lan",
+   "hinh": "loi-dinh",
+   "fx": "bolt",
+   "type": "aoe",
+   "cd": 12,
+   "mp": 20,
+   "mult": 0.95,
+   "radius": 34,
+   "offset": 34,
+   "stun": 0.8,
+   "color": "#ffb24a",
+   "desc": "Nhịp búa ông nội dạy Thiết Lan trước khi dạy cầm đũa: một búa lửa lò giáng xuống chỗ trước mặt, quái trúng bị choáng."
+  },
+  "tran-trung-tran": {
+   "name": "Trấn Trủng Kiếm Trận",
+   "day": "Kiếm Lão",
+   "hinh": "kim-luan",
+   "fx": "slash",
+   "type": "zone",
+   "cd": 15,
+   "mp": 24,
+   "mult": 0.16,
+   "radius": 34,
+   "dur": 5,
+   "tick": 0.33,
+   "follow": true,
+   "color": "#f2d98a",
+   "desc": "Trận giữ mộ Kiếm Lão dùng sáu mươi năm để không thanh kiếm nào đổ: một vòng kiếm quang đi theo bước chân trong 5 giây, quái bước vào vòng bị chém liên tục."
   }
  }
 }

@@ -477,6 +477,29 @@ S['tp.diep_no'] = {'to': -18, 'jit': 0.4, 'rev': 0.45, 'L': [   # nổ ở cội
     crack(0.45, 0.0, 0.02, 1100), *thump(170, 70, 0.26, 0.75),
     *[M(f, 0.6, 0.3, 0.02 + k * 0.045) for k, f in enumerate([DO * 2, MI * 2, SOL * 2, LA * 2])],
     N(0.42, 0.4, 0.03, hp=1200, lp=3600, crackle=0.02, a=0.01, c=1.6)]}
+# Truyện Thiên Kim (26/11/2026): Vạn Kiếm Quy Trủng (Kiếm Lão), Bách Luyện Thiên Chùy (Thiết Lan). Tiếng kim loại giữ ngắn và trầm
+# (chủ dự án chê "ting ting", "chói tai" 09/11/2026): keng nằm quanh Đô–Mi quãng giữa, thân là tiếng nện và đất.
+S['tp.trung_cam'] = {'to': -22.5, 'jit': 0.5, 'rev': 0.25, 'L': [   # cắm vũ khí xuống đất: phập, đất rền nhẹ
+    crack(0.6, 0.0, 0.02, 900), N(0.12, 0.9, 0.0, bp=1000, bp2=520, bq=0.9, a=0.003, c=1.8), *thump(250, 120, 0.15, 0.45), rumble(0.3, 0.3, 0.03, am=10, top=900)]}
+S['tp.trung_troi'] = {'to': -20, 'jit': 0.4, 'rev': 0.35, 'L': [   # mười hai thanh kiếm lần lượt trồi lên: chuỗi tiếng rút khỏi đất, bốn nốt ngũ cung dâng
+    *[swish(0.07, 500 + k * 40, 1500 + k * 60, 0.5, 0.03 * k, q=1.5, a=0.01, c=1.8) for k in range(12)],
+    *[F(f, 0.25, 0.1, 0.09 * k, r=2.0, i=1.2, a=0.01, c=1.8) for k, f in enumerate([DO, RE, SOL, LA])],
+    rumble(0.45, 0.35, 0.0, am=12, top=700)]}
+S['tp.trung_ha'] = {'to': -24, 'jit': 1.5, 'gap': 0.05, 'rev': 0.2, 'L': [   # một đợt ba thanh lao vào gò: vút rồi phập
+    swish(0.07, 1800, 600, 0.8, q=1.4, a=0.004), crack(0.4, 0.06, 0.02, 800), *thump(210, 90, 0.12, 0.6, 0.06)]}
+S['tp.trung_nam'] = {'to': -16, 'jit': 0.4, 'rev': 0.55, 'L': [   # thanh kiếm lớn nằm xuống: nện nặng, đất nứt, một tiếng chuông mộ trầm ngân dài
+    crack(0.7, 0.0, 0.03, 900), *boom(0.0, 1.2, 1.0), rumble(1.1, 0.5, 0.05, am=6, top=800), gravel(0.5, 0.3, 0.08),
+    F(DO / 2, 1.5, 0.3, 0.03, r=1.41, i=2.6, c=1.5), F(SOL / 2, 1.2, 0.14, 0.05, r=2.0, i=1.2, c=1.6)]}
+S['tp.luyen_lua'] = {'to': -22, 'jit': 0.5, 'rev': 0.2, 'L': [   # đe lửa hiện, bễ thổi: lửa ù lên
+    N(0.32, 0.9, lp=500, lp2=1800, hp=160, am=18, amd=0.5, a=0.1, c=1.0), swish(0.3, 300, 1200, 0.5, q=0.9, a=0.12, c=1.2)]}
+S['tp.luyen_bua'] = {'to': -19.5, 'jit': 0.8, 'gap': 0.05, 'rev': 0.3, 'L': [   # một nhát búa trên đe: keng trầm ngắn, hoa lửa lách tách
+    crack(0.6, 0.0, 0.02, 1000), F(MI, 0.22, 0.4, 0.0, r=2.76, i=2.2, c=2.2), *thump(200, 80, 0.16, 0.7),
+    N(0.25, 0.35, 0.02, hp=1200, lp=3800, crackle=0.03, a=0.005, c=1.6)]}
+S['tp.luyen_bua3'] = {'to': -16, 'jit': 0.4, 'rev': 0.5, 'L': [   # nhát thứ ba: nện lớn, đất nứt, keng trầm ngân
+    crack(0.8, 0.0, 0.03, 900), *boom(0.0, 1.1, 1.0), F(DO, 0.6, 0.3, 0.0, r=2.76, i=2.6, c=1.8), F(SOL / 2, 0.9, 0.2, 0.02, r=1.41, i=2.0, c=1.6),
+    N(0.5, 0.4, 0.03, hp=1100, lp=3600, crackle=0.03, a=0.01, c=1.5), rumble(0.7, 0.4, 0.05, am=8, top=800)]}
+S['tp.luyen_toi'] = {'to': -21, 'jit': 0.5, 'rev': 0.3, 'L': [   # tôi vào nước: xèo dài, hơi bốc
+    N(0.7, 0.9, bp=1500, bp2=750, bq=0.8, lp=2400, a=0.01, c=1.3), N(0.5, 0.4, 0.02, hp=600, lp=2200, crackle=0.02, a=0.02, c=1.4)]}
 
 # Pháp trận truyền tống (chủ dự án 23/11/2026 19:31; src/game/truyen-tong.js): trận khởi (đá trận nghiến, tám đá cổ tự sáng lần lượt như chuỗi
 # ngọc gõ lên ngũ cung, gió dâng), nhịp ngân lúc cột sáng chọc trời (ù trong, khẽ, lặp mỗi data/config.json → truyen_tong.vang giây, to dần),

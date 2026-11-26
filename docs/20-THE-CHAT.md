@@ -81,11 +81,15 @@ Phần này nói thiết kế, số đang dùng, chỗ code, cách thử, việc
 
 ## 4. Lễ thức tỉnh và bảng
 
-- Lễ (`src/game/le-the.js` điều phối, `src/ui/le-the.js` + `.css` màn lễ, chữ và nhịp ở `data/the-chat.json → le`): Hệ Thống báo một câu, màn tối lại, **tháp sáu bậc
-  phẩm** hiện ra (Phàm dưới cùng, Tiên trên cùng), Kim Đan ở chân tháp phun đan hoả xông lên từng bậc; mỗi bậc sáng lên lâu hơn bậc trước, tháp rung; tới bậc của mình
-  thì đan hoả xung thêm `xung` 2 lần mà không lên nữa. Rồi tháp thu nhỏ, **ấn chữ Hán** của thể chất nở ra (Địa trở lên có tia xoay, Thiên và Tiên chớp cả màn), hiện
-  tên, phẩm, đặc điểm, lai lịch, các chỉ số trời cho, dòng "một đời chỉ thức tỉnh một lần" và nút **Nhận thể chất**. Xong lễ: chữ lớn giữa màn hình + Hệ Thống nói một
-  câu theo phẩm. Chạm màn hình để đi nhanh; đang treo máy (pilot / tự động) thì tự nhận sau `le.tu_dong_s`.
+- Lễ (`src/game/le-the.js` điều phối, `src/ui/le-the.js` + `.css` màn lễ, chữ và nhịp ở `data/the-chat.json → le`). **Làm lại 26/11/2026** (chủ dự án 13:4x: "hiệu
+  ứng nhận thể phách cũng hoành tráng hơn, tắt các ô hiện phẩm cấp khi đang thức tỉnh thể phách để người chơi đỡ so sánh"): **không còn tháp sáu bậc phẩm**, không
+  dòng "Không phá nổi", không ô ghi tên phẩm nào trên màn lễ; ai cũng diễn MỘT màn như nhau, chỉ khác màu của thể chất lúc ấn nở. Phẩm vẫn xem được ở Túi đồ →
+  Huyết mạch (ô Thể chất). Trình tự: Hệ Thống báo một câu, màn tối lại; Kim Đan dưới chân soi lên, linh khí bốn phương xoáy về (canvas phủ màn), **chín khiếu** trên
+  thân ảnh lần lượt sáng từ dưới lên (`huyet` 9, `huyet_s` 0,3 giây, khiếu sau lâu hơn một chút), cột đan hoả dâng theo, hai vành ấn xoay ngược chiều lớn dần quanh
+  đan; đủ chín khiếu thì `xung` 3 nhịp xung (màn rung, vành nảy) rồi cả màn chớp sáng; **ấn chữ Hán** của thể chất nở ra giữa vầng tia xoay, đốm sáng bung ra rồi rơi
+  như mưa suốt lúc xem kết quả; hiện tên, đặc điểm, lai lịch, các chỉ số trời cho, dòng "một đời chỉ thức tỉnh một lần" và nút **Nhận thể chất**. Lúc đang soi màu
+  là `mau_soi` (vàng đan hoả) cho mọi người, màu của thể chất chỉ lộ khi ấn nở. Xong lễ: chữ lớn giữa màn hình + Hệ Thống nói một câu. Chạm màn hình để đi nhanh;
+  đang treo máy (pilot / tự động) thì tự nhận sau `le.tu_dong_s`. Bài thử `tools/kiem/the-chat.thu.mjs` chặn màn lễ hiện lại ô phẩm (tháp bậc, tên phẩm).
 - Kết quả ghi vào bản lưu TRƯỚC khi mở màn lễ: thoát giữa lễ không quay lại được lượt khác.
 - Bảng: Túi đồ → **Huyết mạch** (`src/ui/tiem-nang-view.js`, `tiem-nang.css`): trên cùng hai ô **Huyết mạch | Thể chất** cạnh nhau (ấn chữ Hán, tên, độ hiếm / phẩm;
   chưa thức tỉnh thì ô mờ, dấu "?", ghi "Trúc Cơ sẽ thức tỉnh" / "Kết Đan sẽ thức tỉnh"). Chạm ô nào xem ô đó: thể chất hiện đặc điểm, lai lịch, các chỉ số trời cho.

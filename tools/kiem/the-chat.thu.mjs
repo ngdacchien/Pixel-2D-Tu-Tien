@@ -66,8 +66,10 @@ const mo_ = s => document.querySelector(s) && !document.querySelector(s).hidden;
   await p.evaluate(() => document.querySelector('#le-the').click());   // chạm: chạy nhanh tới kết quả
   const ra = await p.waitForSelector('#le-the.ra .lh-nut', { timeout: 20000 }).then(() => true, () => false);
   const chu = await p.evaluate(() => document.querySelector('#le-the')?.textContent || '');
-  thu(ra && chu.includes(T.ten) && chu.includes(C.pham[T.pham].ten) && chu.includes(T.dac_diem), `màn kết quả hiện tên, phẩm, đặc điểm (${T.ten}, ${C.pham[T.pham].ten})`);
-  thu(await p.evaluate(n => document.querySelectorAll('#le-the .lh-bac.sang').length === n, T.pham + 1), `số bậc sáng = ${T.pham + 1} (Phàm tới ${C.pham[T.pham].ten})`);
+  thu(ra && chu.includes(T.ten) && chu.includes(T.dac_diem), `màn kết quả hiện tên, đặc điểm (${T.ten})`);
+  // 26/11/2026 (chủ dự án: "tắt các ô hiện phẩm cấp khi đang thức tỉnh thể phách để người chơi đỡ so sánh"): màn lễ không còn tháp bậc phẩm, không chữ tên phẩm nào
+  thu(!C.pham.some(q => chu.includes(q.ten)) && await p.evaluate(() => !document.querySelector('#le-the .lh-bac, #le-the .lh-pham, #le-the .lh-thap')), 'màn lễ không hiện ô phẩm cấp nào (tháp bậc, tên phẩm)');
+  thu(await p.evaluate(n => document.querySelectorAll('#le-the .lh-huyet.sang').length === n, C.le.huyet), `đủ ${C.le.huyet} khiếu sáng trước khi ra ấn (ai cũng như nhau)`);
   thu(await p.evaluate(n => document.querySelectorAll('#le-the .lh-so').length === n, Object.keys(T.chi_so).length), 'đủ các dòng chỉ số trời cho');
   await p.waitForTimeout(Math.round((1.1 + Object.keys(T.chi_so).length * C.le.dong_s + 0.9) * 1000));
   await p.evaluate(() => document.querySelector('#le-the .lh-nut').click());

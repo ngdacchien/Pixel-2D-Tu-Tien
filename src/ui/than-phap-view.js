@@ -41,6 +41,8 @@ function icon(game, id, mau) {
   else if (id === 'bach-thu') { net(1, 0.9); x.beginPath(); for (let i = 0; i < 7; i++) { const a = -0.35 + i * 0.12; x.moveTo(6, 20); x.lineTo(6 + Math.cos(a) * 32, 20 + Math.sin(a) * 32); } x.stroke(); vk(26, 20, 0, 0.9); }
   else if (id === 'huyen-vuc') { const g = x.createRadialGradient(20, 22, 2, 20, 22, 17); g.addColorStop(0, '#05020a'); g.addColorStop(0.75, '#2a0f44'); g.addColorStop(1, mau); x.fillStyle = g; x.beginPath(); x.ellipse(20, 22, 17, 12, 0, 0, Math.PI * 2); x.fill(); net(1, 0.9); x.strokeStyle = '#ff3d7e'; x.beginPath(); x.moveTo(9, 14); x.lineTo(31, 30); x.moveTo(31, 14); x.lineTo(9, 30); x.stroke(); vk(20, 20, -0.6, 0.8); }
   else if (id === 'khai-thien') { net(3, 0.85); x.beginPath(); x.ellipse(14, 20, 16, 16, 0, -1.1, 1.1); x.stroke(); net(1.2, 1); x.strokeStyle = '#ffffff'; x.stroke(); vk(13, 20, -Math.PI / 2, 1.1); }
+  else if (id === 'quy-trung') { net(1.4, 0.85); x.beginPath(); x.ellipse(20, 31, 15, 5, 0, 0, Math.PI * 2); x.stroke(); for (let i = 0; i < 4; i++) vk(7 + i * 8.6, 13 + (i % 2) * 4, Math.PI / 2, 0.7, 0.75); vk(20, 30, 0, 1.25); }   // vòng mộ, kiếm cắm, một thanh nằm
+  else if (id === 'bach-luyen') { net(2, 0.85); x.beginPath(); x.ellipse(20, 33, 13, 4, 0, 0, Math.PI * 2); x.stroke(); net(1, 0.95); x.beginPath(); for (let i = 0; i < 6; i++) { const a = -2.7 + i * 0.45; x.moveTo(22, 30); x.lineTo(22 + Math.cos(a) * (9 + (i % 2) * 5), 30 + Math.sin(a) * (9 + (i % 2) * 5)); } x.stroke(); vk(17, 17, 1.2, 1.4); }   // đe lửa, hoa lửa, vũ khí nện xuống
   return c;
 }
 

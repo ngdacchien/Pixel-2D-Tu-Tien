@@ -27,7 +27,9 @@ export function createNvHud(game) {
   const tag = el('b', 'bh-tag'), soBox = el('span', 'bh-so'), soCu = el('i'), soMoi = el('i'); soBox.append(soCu, soMoi); tag.append(truoc || '', soBox, sau || '');
   const name = el('span', 'bh-name'), goal = el('span', 'bh-goal'), cnt = el('em', 'bh-cnt'), gift = el('i', 'bh-gift'), lab = el('small', null, X.reward || '');
   const top = el('div', 'bh-row'), bot = el('div', 'bh-row'), right = el('span', 'bh-right'); right.append(lab, gift);
-  top.append(tag, name, right); bot.append(goal, cnt); box.append(top, bot); document.body.append(box);
+  // Săn rải (src/game/san-rai.js): dòng thứ ba ghi nơi đang nhắm và số của riêng nơi ấy
+  const noiRow = el('div', 'bh-row bh-noi'), noiTen = el('span'), noiSo = el('em'); noiRow.append(noiTen, noiSo); noiRow.hidden = true;
+  top.append(tag, name, right); bot.append(goal, cnt); box.append(top, bot, noiRow); document.body.append(box);
   box.addEventListener('pointerdown', e => {   // chạm thẻ: Tự hành làm nhiệm vụ này (như khung mục tiêu cũ, src/ui/hud.js)
     e.stopPropagation();
     if (!game.player) return;
@@ -56,6 +58,9 @@ export function createNvHud(game) {
       right.hidden = !spr && !pb;
       box.hidden = false;
     }
+    const sr = G.san, tn = sr ? sr.ten : '', sn = sr ? `${sr.da}/${sr.of}` : '';
+    if (noiTen.textContent !== tn) { noiTen.textContent = tn; noiRow.hidden = !tn; fit = false; }
+    if (noiSo.textContent !== sn) noiSo.textContent = sn;
     if (G.n !== n) { if (G.n > n) { popT = game.time; game.sfx?.('click'); } n = G.n; }
     const t = G.of ? `${G.n}/${G.of}` : '';   // việc không đếm (gặp người, hạ trùm): không hiện số
     if (cnt.textContent !== t) cnt.textContent = t;

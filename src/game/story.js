@@ -6,6 +6,7 @@ import { tpHoc } from './than-phap.js';
 import { pbGive } from './phap-bao-grant.js';
 import { scaleMobBy } from './mobs.js';
 import { dan, hetCanh } from './dan-canh.js';
+import { sanDa, sanXong, sanO, sanTin } from './san-rai.js';
 // Chọn hệ linh căn ở đá linh căn. Bảng chọn bị đóng ngang (đổi bản đồ, bảng khác bật lên) thì hộp thoại trả null: hỏi lại tới khi chọn
 // (báo lỗi 13/11/2026: hai tài khoản người chơi đi qua bước này mà không có hệ, không hiện linh căn). Phẩm linh căn đã có thì giữ.
 async function chooseElement(g) {
@@ -94,7 +95,7 @@ export function createStory(game) {
   const luuDem = (u, k) => {
     const n = Math.floor(st.counters[k] || 0), buoc = k === 'phut' ? 60 : Math.max(1, Math.floor((u.until?.n || 20) / 20)), cu = game.save.nvDem;
     const nac = Math.floor(n / buoc), nacCu = cu?.s === u.id && cu.c?.[k] != null ? Math.floor(cu.c[k] / buoc) : nac;
-    game.save.nvDem = { s: u.id, c: { [k]: n } };
+    game.save.nvDem = { s: u.id, c: k === 'san' ? Object.fromEntries(Object.entries(st.counters).filter(([q]) => q.startsWith('san'))) : { [k]: n } };   // săn rải: giữ số của từng nơi
     if (nac !== nacCu) { game.persist?.(); game.cloud?.flush?.(); }
   };
   async function runStep() {
@@ -207,6 +208,7 @@ export function createStory(game) {
     if (u.any) return u.any.some(check);
     if (u.reach) { const c = g.map.center(u.reach[0], u.reach[1]), gan = Math.hypot(p.x - c.x, p.y - c.y) < (u.r || 1) * g.map.T; return u.nut ? gan && !!st.events.lam : gan; }   // nut: tới nơi rồi còn phải tự tay làm (bấm nút việc tay)
     if (u.collect) return (st.counters[u.collect] || 0) >= u.n;
+    if (u.san) return sanXong(u, st.counters);   // săn rải: đủ hạn mức ở mọi nơi (src/game/san-rai.js)
     if (u.kill) return (st.counters['kill:' + u.kill] || 0) >= u.n;
     if (u.phut) return (st.counters.phut || 0) >= u.phut * 60;
     if (u.realm) return g.save.realm >= u.realm;
@@ -275,11 +277,17 @@ export function createStory(game) {
       }
       advance();
     },
-    notify(type, id) {
+    notify(type, id, m) {
       const u = unit(), un = u?.until;
       if (type === 'collect') st.counters[id] = (st.counters[id] || 0) + 1;
       else if (type === 'kill') {   // until.kill '*': con nào cũng tính; until.in: chỉ tính quái hạ ở bản đồ đó (bậc "Dọn hai phòng quái": lỡ ra ngoài hạ quái bãi thì không tính)
         if (un?.in && game.map.id !== un.in) return;
+        if (un?.san) {   // săn rải: con quái gục trong vòng của nơi nào thì tính cho nơi đó; ngoài mọi vòng, hay nơi ấy đã đủ, thì không tính
+          const i = sanO(game, un, st.counters, m?.x ?? game.player.x, m?.y ?? game.player.y);
+          if (i < 0) return;
+          st.counters['san:' + i] = (st.counters['san:' + i] || 0) + 1; st.counters.san = sanDa(un, st.counters);
+          if (game.save.stepDone && st.xong == null) luuDem(u, 'san');
+        }
         st.danhT = performance.now() / 1000;   // nhiệm vụ đánh theo phút: vừa hạ một con (giờ thật, cùng đồng hồ với update)
         st.counters['kill:' + id] = (st.counters['kill:' + id] || 0) + 1; st.counters['kill:*'] = (st.counters['kill:*'] || 0) + 1;
         if (un?.kill && un.n >= 20 && game.save.stepDone && st.xong == null) luuDem(u, 'kill:' + un.kill);   // nhiệm vụ farm nhiều con: số đã hạ ghi vào bản lưu
@@ -293,9 +301,10 @@ export function createStory(game) {
       const s = unit();
       if (!s || !game.save.stepDone || !s.goal || s.until.never) return null;   // hết truyện (cày bí cảnh + nhiệm vụ): không còn khung nhiệm vụ truyện, chỉ còn cột nhiệm vụ ngày
       const u = s.until;   // talk, collect, hunt, toi: cho mũi tên chỉ đường (src/game/guide.js) khi bước không có ô đích: gặp ai, nhặt gì, dọn quái / hạ trùm, sang tinh cầu nào
-      const key = u.collect || (u.kill && 'kill:' + u.kill);
+      const key = u.collect || (u.kill && 'kill:' + u.kill) || (u.san && 'san'), sr = u.san && st.xong == null ? sanTin(game, u, st.counters) : null;   // sr: nơi săn rải đang nhắm
       const n = key ? Math.min(st.counters[key] || 0, u.n) : u.phut ? Math.min(Math.floor((st.counters.phut || 0) / 60), u.phut) : 0;   // phut: số phút đã đánh
-      return { so: s.nv || 0, ten: tenCua(s), goc: s.goal, xong: st.xong != null, text: s.goal.replace('{n}', n), target: (s.target_map || s.map || step().map) === game.map.id ? s.target : null, kill: u.kill || (u.phut ? '*' : null), talk: u.talk || null, collect: u.collect || null, hunt: !!(u.boss_dead || u.kill_all), toi: u.map || null, n, of: key ? u.n : u.phut || 0 };
+      // Săn rải: thẻ nhiệm vụ có thêm dòng nơi đang nhắm (san); mũi tên chỉ tới pháp trận sang tinh cầu ấy / tâm nơi ấy, đã đứng trong vòng thì chỉ con quái gần nhất
+      return { so: s.nv || 0, ten: tenCua(s), goc: s.goal, xong: st.xong != null, text: s.goal.replace('{n}', n), target: sr ? (sr.o && !sr.trong ? sr.at : null) : (s.target_map || s.map || step().map) === game.map.id ? s.target : null, kill: u.kill || (u.phut || sr?.trong ? '*' : null), talk: u.talk || null, collect: u.collect || null, hunt: !!(u.boss_dead || u.kill_all), toi: u.map || (sr && !sr.o ? sr.in : null), n, of: key ? u.n : u.phut || 0, san: sr };
     },
     // Bậc đang leo của chặng leo bậc: { i: bậc thứ mấy, n: tổng số bậc, u: bậc (goal, until, thuong) }, null khi không ở chặng này. Đang leo bậc thì chưa dùng
     // Tự hành, Tự đánh (người chơi tự tay đánh): src/game/pilot.js, auto.js hỏi game.story.rung()

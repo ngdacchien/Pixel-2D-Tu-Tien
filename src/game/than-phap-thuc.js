@@ -5,6 +5,7 @@
 import { gan, tren, danh, hat, toe, tieng, rnd, ev, chay, cho, mucTieu, ease, lerp } from './than-phap-cu.js';
 import { THUC2 } from './than-phap-thuc2.js';
 import { THUC3 } from './than-phap-thuc3.js';   // Vạn Diệp Quy Căn (truyện Thanh Mộc, 23/11/2026)
+import { THUC4 } from './than-phap-thuc4.js';   // Vạn Kiếm Quy Trủng, Bách Luyện Thiên Chùy (truyện Thiên Kim, 26/11/2026)
 
 const DAM = {   // nhát 2: vệt đâm sáng dài theo vũ khí bay (đòn trúng tính ở player.js lúc vũ khí tới nơi)
   bat(game, I) { I.T = 0.34; I.L = I.R; ev(I, 0.13, () => { tieng(game, I, 'tp.dam', 0.85); const x = I.x + I.ca * I.L, y = I.y + I.sa * I.L; for (let i = 0; i < 7; i++) { const a = I.dir + (rnd(I) - 0.5) * 1.4, v = 60 + rnd(I) * 80; hat(I, x, y, Math.cos(a) * v, Math.sin(a) * v, 0.25, i % 2 ? I.mau : '#fff', 1, 0, 5); } }); },
@@ -101,4 +102,4 @@ const VONG = {   // Tinh Hải Thu Võng: quăng vũ khí, bung thành lưới s
   },
 };
 
-export const THUC = { dam: DAM, xuyen: XUYEN, 'anh-kiem': ANH, 'thu-vong': VONG, ...THUC2, ...THUC3 };
+export const THUC = { dam: DAM, xuyen: XUYEN, 'anh-kiem': ANH, 'thu-vong': VONG, ...THUC2, ...THUC3, ...THUC4 };

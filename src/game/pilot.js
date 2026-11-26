@@ -19,6 +19,7 @@ import { talkTo } from './interact.js';
 import { phase } from './daynight.js';
 import { etaText } from './eta.js';
 import { unstuck } from './unstuck.js';
+import { baiNha } from './san-rai.js';
 import { t } from '../core/i18n.js';   // chữ ghép: dịch theo khuôn
 
 const C = game => game.data.config.pilot;
@@ -56,7 +57,7 @@ export function stopPilot(game, text) {
 // Đang chờ tu luyện (truyện cần lên tầng, cảnh giới): tự hành làm việc vặt. Màn tối (nút Tắt màn: treo máy, src/ui/man-toi.js) thì cũng coi như đang chờ:
 // không đi việc của nhiệm vụ chính sau phần mở đầu, cảnh truyện không diễn lúc không ai xem (bật màn lại thì đi tiếp).
 // Tắt màn treo máy thì truyện chờ người xem (không đi gặp người, không diễn cảnh); riêng nhiệm vụ farm (đánh quái theo phút, hạ từ 20 con) thì vẫn farm tiếp
-const farm = u => !!(u.phut || (u.kill && u.n >= 20));
+const farm = u => !!(u.phut || u.san || (u.kill && u.n >= 20));
 const waiting = game => { const u = game.story.current()?.until; return !u || u.never || u.realm || u.total || u.layer || !!(game.manToi && game.story.sauMoDau && !farm(u)); };
 
 // Gục khi đang tự hành (game.js gọi lúc hồi sinh): đang làm việc vặt ở đảo ngoài trời thì tạm tránh loài vừa hạ mình rồi làm tiếp;
@@ -200,17 +201,26 @@ function plan(game) {
     const j = dailyJob(game, routeTo);
     return j?.meditate ? sit(game) : j || idle(game);
   }
-  const dest = u.map || u.in || s.target_map || s.map || game.map.id;   // u.in: việc chỉ tính quái hạ trong bản đồ đó (bậc "Dọn hai phòng quái" của bí cảnh): lỡ ra ngoài thì quay vào, không đứng ngoài đánh quái bãi mãi (19/11/2026)
+  const noi = u.san ? game.story.goal()?.san : null;   // săn rải (src/game/san-rai.js): nơi đang nhắm, mỗi người một vòng đi riêng
+  const dest = noi?.in || u.map || u.in || s.target_map || s.map || game.map.id;   // u.in: việc chỉ tính quái hạ trong bản đồ đó (bậc "Dọn hai phòng quái" của bí cảnh): lỡ ra ngoài thì quay vào, không đứng ngoài đánh quái bãi mãi (19/11/2026)
   if (game.map.id !== dest) {
     const pt = routeTo(game, dest);
     return pt ? { go: tileOf(game, pt.at), to: dest } : bayToi(game, dest) || sit(game);
   }
   if (u.map) { const pt = routeTo(game, u.map); return pt ? { go: tileOf(game, pt.at), to: u.map } : null; }   // đã tới nơi: đứng chờ truyện sang bước (đừng bay lại)
-  if (u.phut) { const m = nearest(game, alive(game).filter(m => !skipped(m) && m.def.qi && m.def.ai !== 'boss')); return m ? { fight: m } : idle(game); }   // đánh quái đủ phút: con gần nhất trên bản đồ
+  if (noi) {   // săn rải: chỉ đánh quái trong vòng của nơi đang nhắm (ngoài vòng không tính), hết quái thì về giữa vòng chờ; con vòng ngoài quá sức mình thì chừa lại
+    const c = tileOf(game, noi.at), R = noi.r * game.map.T;
+    const m = nearest(game, alive(game).filter(m => !skipped(m) && m.def.qi && m.def.ai !== 'boss' && !avoided(game, m.id) && !(m.elite >= 4 && m.def.atk * 15 > p.maxHp) && dist(m, c) <= R));
+    return m ? { fight: m } : dist(p, c) > R * 0.45 ? { go: c } : null;
+  }
+  // Nhiệm vụ farm dài ở một bản đồ (hạ mấy nghìn con, đánh đủ giờ): mỗi người một bãi nhà khác nhau, đánh con gần bãi nhà nhất thay vì con gần mình
+  // nhất, để cả bọn Tự hành không dồn hết vào bãi cạnh cổng (chủ dự án 26/11/2026 13:40: "mọi người đi tới đó đông quá")
+  const nha = farm(u) && (u.phut || u.kill === '*') ? baiNha(game) : null, ganNha = ds => { let b = null, bd = Infinity; for (const m of ds) { const d = dist(m, nha) + dist(m, p) * 0.35; if (d < bd) { bd = d; b = m; } } return b; };
+  if (u.phut) { const ds = alive(game).filter(m => !skipped(m) && m.def.qi && m.def.ai !== 'boss'), m = nha ? ganNha(ds.filter(m => !m.elite)) || nearest(game, ds) : nearest(game, ds); return m ? { fight: m } : idle(game); }   // đánh quái đủ phút: con gần bãi nhà nhất (không có bãi nhà: con gần nhất trên bản đồ)
   if (u.talk) { const n = game.npcs.find(n => n.id === u.talk); return n ? { talk: n } : s.target ? { go: tileOf(game, s.target) } : null; }
   if (u.reach) { const v = u.nut && game.story.viec(); return v ? { tay: v } : { go: tileOf(game, u.reach) }; }   // nut: tới nơi thì đứng lại một nhịp (nút hành động hiện tên việc: Gióng chuông, Đặt thẻ) rồi tự tay làm như người chơi bấm (pilotMove)
   if (u.collect) { const k = nearest(game, game.pickups.filter(k => k.item === u.collect)); if (k) return { go: k }; }
-  if (u.kill) { const m = nearest(game, alive(game).filter(m => !skipped(m) && (u.kill === '*' || m.id === u.kill))); if (m) return { fight: m }; }
+  if (u.kill) { const ds = alive(game).filter(m => !skipped(m) && (u.kill === '*' || m.id === u.kill)), m = nha ? ganNha(ds.filter(m => !m.elite && m.def.qi && m.def.ai !== 'boss')) || nearest(game, ds) : nearest(game, ds); if (m) return { fight: m }; }
   if (u.boss_dead || u.kill_all || u.any || u.kill) {
     const m = nearest(game, alive(game).filter(m => m.story || m.room || m.aggro || m.id === u.kill));
     if (m) return { fight: m };

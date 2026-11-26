@@ -96,6 +96,9 @@ jobs:
       # Mở game không tải thừa (26/11/2026): không bấm nút Quay thì không hình nào bị đọc lại để chuẩn bị clip; bấm Quay mới chuẩn bị, quay được
       - run: node ../tools/kiem/mo-game-nhe.thu.mjs
         working-directory: _site
+      # Săn rải (26/11/2026): thẻ nhiệm vụ ghi nơi đang nhắm, quái gục trong vòng mới tính, Tự hành đánh trong vòng, số từng nơi còn sau khi tải lại, đủ mọi nơi thì sang bước kế
+      - run: node ../tools/kiem/san-rai.thu.mjs
+        working-directory: _site
       # Quái chung (đã bật 21/11/2026): hai máy cùng tinh cầu qua phòng giả chạy đúng mã cloud/src/quai.js: máu chung, chia công, hồi sinh
       - run: node ../tools/quai-chung.thu.mjs
         working-directory: _site

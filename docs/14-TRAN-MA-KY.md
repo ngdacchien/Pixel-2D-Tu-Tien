@@ -547,6 +547,18 @@ bản thứ nhất, nhịp và phần thưởng không đổi. Nhiệm vụ 15 �
 | 69 | Rừng thở lại | Về gốc cây quế già gặp Thanh Diệp | "Gió trong rừng lại có mùi lá, mùi đất ẩm." |
 | 70 | Ở lại | Về Thiên Kiếm Tinh, gieo hạt cạnh quả chuông (việc tay "Gieo hạt") | "Hắn gọi ta là chìa. …Chìa thì nằm cạnh cửa. Ta ở lại." Hạt lấy từ Ma Chủng, đã sạch, "ấm như vừa phơi nắng". "Gieo ở chỗ ngươi gọi là nhà." |
 | 71 | Cái mầm cạnh quả chuông | Tu luyện tới Kim Đan tầng 7 | Cái mầm hai lá cạnh quả chuông (dấu `mam`). **Trấn Ma Kỷ chép:** "Cạnh quả chuông có mầm. Không có nắng, nó mọc về phía người." Vân Hạc: "Chuông thì gọi, cây thì chờ." Hết: "Kim Đan tầng bảy rồi. …Thiên Kim Tinh đang chờ." (cuối phần đã viết) |
+| 72 | Tiếng mài kiếm | Tới Thiên Kim Tinh | Hệ Thống: "Như có ai đang mài kiếm, ở rất xa." (người đang chờ ở bước cuối cũ vào thẳng việc, không nghe lại câu này) |
+| 73 | Người giữ mộ | Gặp Kiếm Lão ở bãi mộ kiếm | "Cát ở đây màu sắt." Kiếm cắm khắp bãi, thanh nào cũng buộc một dải vải ở chuôi. "Người Thiên Kim không chôn người. Họ chôn kiếm của người." |
+| 74 | Kiếm không chịu nằm | **Săn rải**: đưa kiếm hồn về nằm yên ở bảy nơi, 5 000 con (bốn bãi Thiên Kim, ba khu rừng Thúy Lâm) | Kiếm Lão: "Ta giữ chúng sáu mươi năm, chưa thanh nào tự rút khỏi đất." "Đừng chém gãy. Đánh cho chúng nằm xuống là được. Bảy nơi, mỗi nơi một ít, chớ dồn một chỗ: kiếm đông thì hung." |
+| 75 | Chuôi quay về một hướng | Về bãi mộ kiếm gặp Kiếm Lão | Hệ Thống: "Con nào gục xuống cũng quay chuôi về một hướng. …Hướng Kiếm Trủng." |
+| 76 | Rễ nuôi kiếm | **Săn rải**: chặt rễ ma nuôi kiếm hồn ở sáu nơi, 5 000 con (bốn khu rừng Thúy Lâm, hai bãi Thiên Kim) | "Chúng không tự dậy. Có người gọi. …Người giữ mộ trước ta. Thầy ta." Kiếm Lão dạy thức **Vạn Kiếm Quy Trủng**: "Cắm cho nó đứng thì dễ. Cắm cho nó chịu nằm mới khó." Thiết Lan còn kẹt trong Kiếm Trủng. |
+| 77 | Tiếng búa trong mộ | Vào Kiếm Trủng, hạ Vạn Kiếm Ma Tướng | "Bổn hệ thống nghe có tiếng búa trong đó. Đều tay lắm. Người sống mới gõ đều như vậy." |
+| 78 | Kiếm biết nằm yên | Đưa Thiết Lan ra gặp Kiếm Lão | Ma Tướng khuỵu giữa vạn kiếm, tay vẫn lần từng chuôi đọc tên. Thiết Lan: "Ông ấy không giam ta. Ông bắt ta rèn lại những thanh gãy." Thanh cuối cùng không buộc dải vải nào: của chính ông, ông tự cắm xuống cát. |
+| 79 | Vạn kiếm về mộ | **Săn rải**: đưa vạn kiếm về mộ ở tám nơi, 5 000 con | Kiếm Lão: "Ta quét cát sáu mươi năm, chờ ông ra để nói một câu thôi. Kiếm tốt là kiếm biết lúc nào nên nằm yên." Thiết Lan: "Ma Tôn gọi ta là chìa Kim. …Ta không làm chìa cho ai. Ta làm thợ rèn." Dạy kỹ năng **Lạc Chùy**. |
+| 80 | Mùi thép nóng | Về bãi mộ kiếm gặp Thiết Lan | "Lần này không con nào quay chuôi về Kiếm Trủng. Chúng tự nằm." |
+| 81 | Thanh mới, tốt hơn | Buộc dải vải lên thanh kiếm của người giữ mộ (việc tay "Buộc dải vải") | "Kiếm của cha ta gãy trong đó rồi. Không sao. Ta rèn thanh mới, tốt hơn." Thiết Lan dạy thức **Bách Luyện Thiên Chùy**: "Thép phải qua lửa, qua búa, qua nước." Kiếm Lão: "Ngươi cho ông ấy nằm, thì ngươi buộc." |
+| 82 | Dải vải trắng | Về Thiên Kiếm Tinh gặp Trưởng lão Vân Hạc | Dấu `the` trên thanh kiếm. **Trấn Ma Kỷ chép:** "Người giữ mộ Kiếm Trủng. Đã nằm yên." Kiếm Lão dạy kỹ năng **Trấn Trủng Kiếm Trận**. Vân Hạc gióng ba tiếng chuông gọi về. |
+| 83 | Quyển cuối để trắng | Tu luyện tới Nguyên Anh | Cấm Kỵ Các: một nghìn quyển, quyển cuối để trắng. Năm chìa khoá sống; chìa Thủy đã ngã: Lâm Uyên. "Một cái rễ ghép, nối vào rễ nào cũng sống." Hệ Thống: "Phải. Là ký chủ." Hết: "Nguyên Anh rồi. …Hậu Thổ Tinh đang chờ." |
 
 Đoạn 15 → 27 khớp bản thiết lập thế nào: luật nhịp 3 "thắng không trọn" (Huyết Nha từng là một thợ săn bị giữ), luật 5 "vật nhỏ giữ chuyện lớn" (con dao đi qua bốn
 tay: Hệ Thống, bàn lễ, Lão Thiết, Lão Than; tấm thẻ đặt xuống rồi lấy lại), luật 6 "nói ít hơn một câu" (Lão Than). Mô-típ Tên (thẻ tên, dòng chép), ánh sáng do
@@ -613,6 +625,38 @@ tầng 7 mở Thiên Kim) là phần dài nhất của đoạn này, đúng ý "
 đã áp 23/11/2026 18:4x, TRƯỚC khi gộp bản này (sinh bằng `node tools/ky-cfg.mjs tn`, `tools/check.mjs` so với dữ liệu).
 **Soát:** `START=nv-rung-nghe CANH=2.1 node tools/do-don/thu-nv.mjs` chạy 54 → cuối bằng Tự hành (bài soát tự tua hai nhiệm vụ farm và hai chặng Kim Đan tầng 4 / 7).
 
+**Đoạn Thiên Kim (72 → 83, 26/11/2026)** khớp bản thiết lập thế nào: quyển 4 của phần A ("Vạn kiếm còn hồn"). Chủ dự án 26/11/2026 13:40: "Tiếp tục xây thêm cốt
+truyện nha, nhưng lần này làm rải rác ra 1 xíu, 3000 con ở 1 chỗ, mọi người đi tới đó đông quá… Làm cái nhiệm vụ săn quái lâu 1 chút thì không phải viết cốt truyện
+nhiều"; bảng câu hỏi: "5.000 con, 6–8 nơi", kỹ năng và thân pháp mới là "Thưởng nhiệm vụ cốt truyện". Nên đoạn này ít lời (mỗi cảnh hai tới bốn câu), ba nhiệm vụ
+săn dài gánh thời lượng. Thắng không trọn (luật nhịp 3): Vạn Kiếm Ma Tướng từng là người giữ mộ, thầy của Kiếm Lão, sợ người chết bị quên nên muốn kiếm của họ đứng
+mãi; ma chỉ biết giữ (Luật Ma) nên ông giữ cả vạn thanh kiếm thức, và giữ Thiết Lan lại để rèn những thanh gãy. Vật nhỏ giữ chuyện lớn (luật 5): dải vải buộc ở
+chuôi (thanh nào cũng có, trừ thanh của chính người giữ mộ; cuối đoạn người chơi buộc cho ông một dải trắng không đề tên). Câu sẵn có của Kiếm Lão "Kiếm tốt là
+kiếm biết lúc nào nên nằm yên" và của Thiết Lan "Ta rèn thanh mới, tốt hơn" nay có chỗ đứng trong truyện. "Chìa khoá sống" gieo ở nhiệm vụ 68 được nói rõ ở 79
+(Thiết Lan là chìa Kim) và 83 (Vân Hạc: năm chìa, chìa Thủy là Lâm Uyên của đoạn Hàn Băng, chìa thứ năm phải là một rễ ghép: ký chủ). Điều Hệ Thống giấu ở quyển
+4 ("nó đã ghi quá nhiều tên ký chủ vào sổ") chưa nói; cấm kỵ thành chiêu chơi được vẫn chờ chủ dự án (mục Còn chờ, việc 6).
+**Săn rải** (`until.san`, `src/game/san-rai.js`, bài thử `tools/san-rai.test.mjs`): ba nhiệm vụ 74, 76, 79, mỗi nhiệm vụ 5 000 con chia hạn mức cho 7, 6, 8 nơi.
+Một nơi là một vòng tròn trên tinh cầu quái chung (`in`, `at`, `r` tính bằng ô, `n`, `ten`): bốn bãi Thiên Kim (Bãi Mộ Kiếm, Dốc Kiếm Gãy, Đồi Cát Sắt, Bãi Giáp
+Trùng) và bốn khu rừng Thúy Lâm (Tây, Bắc, Nam, Đông); vòng nào cũng ôm ít nhất ba bãi quái, trong đó có bãi quái thường. Quái gục TRONG vòng nào tính cho nơi đó,
+đủ hạn mức thì nơi ấy thôi tính; thứ tự đi tuỳ người chơi. Thẻ nhiệm vụ có thêm dòng "➤ Dốc Kiếm Gãy 312/715" (nơi đang nhắm), mũi tên chỉ tới pháp trận / tâm nơi
+ấy. **Tự hành: mỗi người bắt đầu ở một nơi khác nhau** (lệch theo tên nhân vật) rồi đi vòng, nên cùng một nhiệm vụ mà người chơi tản đều ra tám nơi của hai tinh
+cầu; trong vòng thì chỉ đánh quái trong vòng, con vòng ngoài (×4) quá sức mình thì chừa. Số đếm từng nơi ghi ở `save.nvDem` (`san:0`…, `san`), thoát game không mất.
+Thúy Lâm được chọn vì là tinh cầu cùng tầm Kim Đan mới mở 26/11 còn vắng; không đưa người Kim Đan tầng 7 về Thanh Mộc (đang đông người làm nhiệm vụ 61, 68) hay
+các tinh cầu của người mới. Thời lượng: một nơi 4–6 bãi, mỗi bãi hồi chừng một con mỗi 2,5–7 giây cho một người, nên 5 000 con mất khoảng hai giờ; cả đoạn
+chừng sáu tới bảy giờ chơi cộng chặng tu luyện lên Nguyên Anh.
+**Nhiệm vụ farm cũ cũng bớt dồn** (42, 47, 61, 68: hạ 3 000 con / đánh 60 phút ở MỘT tinh cầu; không đổi số, không đổi bước, người đang làm dở giữ nguyên số đếm):
+Tự hành nay đánh quanh **bãi nhà** của riêng mỗi người (`baiNha`: một bãi quái thường chọn theo tên nhân vật, mười phút cả bọn dịch sang bãi kế) thay vì con gần
+mình nhất, nên không còn cảnh mọi người Tự hành dồn vào bãi cạnh pháp trận. Đo 26/11 13:5x: 34 người đang ở Hắc Phong Tinh, 20 người đang làm nhiệm vụ 42.
+**Chỗ đứng:** Kiếm Lão, Tiểu Đồng ở bãi mộ kiếm (có sẵn, cờ `dao-kim`); Thiết Lan hiện cạnh người chơi lúc Ma Tướng gục (`npc_add` `near_player`, đúng dù đang ở
+trong hay đã ra ngoài Kiếm Trủng), sau đó đứng ở [24, 41] cạnh Kiếm Lão (bản đồ `dao-thien-kim` → `npcs`, cờ `thiet-lan-ve`); dải vải trắng là dấu `the` ở
+[28, 36.6] (cờ `dai-vai-trang`). Lời thường của hai người đổi sau truyện (`lines_neu`).
+**Ai dạy:** Kiếm Lão dạy thức **Vạn Kiếm Quy Trủng** (nhiệm vụ 76, cờ `tp-quy-trung`) và kỹ năng **Trấn Trủng Kiếm Trận** (nhiệm vụ 82, cờ `kn-tran-trung`);
+Thiết Lan dạy kỹ năng **Lạc Chùy** (nhiệm vụ 79, cờ `kn-lac-chuy`) và thức **Bách Luyện Thiên Chùy** (nhiệm vụ 81, cờ `tp-bach-luyen`). Hình, số ở
+`docs/17-THAN-PHAP.md`, `docs/15-TIEM-NANG-KY-NANG.md`. Hiệu ứng vẽ bằng code, không tốn credit SpriteCook.
+**Máy chủ:** mốc sách trống 75 / 80 và hai kỹ năng mới làm đổi dòng `tn` (`kn.nv`, `kn.co`, `kn.ids`): migration `20261126080000_p2d_tn_thien_kim.sql` phải áp
+TRƯỚC khi gộp bản này (sinh bằng `node tools/ky-cfg.mjs tn`, `tools/check.mjs` so với dữ liệu). Không đụng dữ liệu người chơi.
+**Soát:** `START=nv-van-kiem CANH=2.7 node tools/do-don/thu-nv.mjs <thư mục> 1100` chạy 72 → cuối bằng Tự hành: mỗi nhiệm vụ săn rải chờ con đầu tiên được tính,
+ghi đủ mọi nơi trừ một nơi ở tinh cầu khác, tải lại trang (số từng nơi phải còn, thẻ phải chỉ đúng nơi còn thiếu), rồi Tự hành tự bay sang đánh nốt.
+
 ## Hai bản lời: người đã thấy cảnh mở đầu và người chơi cũ
 
 Người chơi từ trước 02/11/2026 được chuyển thẳng tới cuối phần mở đầu (`pickStory`): họ chưa thấy làng cháy, chưa thấy bàn tay, **Lạc Tuyết / Tiêu Dao của họ vẫn đứng
@@ -665,6 +709,9 @@ Thêm một bước vào cuối `data/story.json` → `steps` (trước bước 
 nhiệm vụ trước xong), `goal` (việc của nhiệm vụ này), `target_map` (+ `target`), `until`. Lệnh trong `do`: `say`, `canh` (`toi`, `rung`, `chop`, `tieng`, `fx`: dom / tia /
 khoi / la / vong / chuong, `mau`, `tai`, `cho`), `chu` (`cau` mỗi dòng ≤ 27 chữ, `ky: true` cho dòng chép sổ, `giu`, `cho`), `hoi`, `flag` / `unflag`, `pickups`
 (`at` hoặc `near`), và `neu` trên bất kỳ lệnh nào. `until`: `talk`, `reach` (+ `r`, `nut`), `collect`, `kill` (+ `in`), `map`, `layer` / `realm` / `total`.
+Nhiệm vụ săn dài viết theo kiểu **săn rải** (chủ dự án 26/11/2026: không dồn mấy nghìn con vào một chỗ): `until: { "san": [{ "in", "at", "r", "n", "ten" } × 6–8], "n": tổng }`,
+chữ việc kết thúc bằng `({n}/tổng)`; `tools/truyen.test.mjs` soát từng nơi (tinh cầu quái chung, tâm đi được, ít nhất ba bãi trong vòng). Cảnh của bước NGAY SAU một nhiệm vụ
+săn rải chỉ để Hệ Thống và lời dẫn nói (người chơi có thể đang đứng ở tinh cầu nào cũng được).
 Ô rải vật nhặt và ô đích phải đi được trên bản đồ THẬT (nhà, lò có vùng chắn mà lưới ô không thấy): xem bằng `node tools/do-don/o-chan.mjs <bản đồ> x0 y0 x1 y1`.
 Viết xong: `node tools/truyen.test.mjs`, rồi chạy cả chuỗi bằng Tự hành: `node tools/do-don/thu-nv.mjs <thư mục ra>`.
 
@@ -721,7 +768,7 @@ giây, bài hai máy 27/27.
 3. **Thẻ nhiệm vụ đảo một phần quyết định 12/11 11:05** (bỏ khung "Việc đang làm" và nút Dẫn đường của truyện cũ vì trùng nhiệm vụ Hệ Thống; `story_ui: false` vẫn giữ,
    khung `#goal` cũ vẫn tắt). Thẻ mới chỉ hiện nhiệm vụ chính của truyện, không trùng 110 nhiệm vụ Hệ Thống.
 4. **Thưởng cho nhiệm vụ chính 15+** (và nhiệm vụ Hệ Thống mới gắn theo truyện): cần bảng trên máy chủ, chưa làm.
-5. **Viết tiếp tới N**: Hàn Băng (nhiệm vụ 28–39) và Hắc Phong (40–53: Mặc Ảnh và bát canh cá, cứu Tiểu Hỏa) đã viết ngày 22/11/2026, Thanh Mộc (54–71: mùi nắng, Diệp Nương, Bóng Ma Tôn, hạt giống cạnh quả chuông) ngày 23/11/2026. Còn Thiên Kim, Hậu Thổ, Vết Nứt. Mặc Ảnh,
+5. **Viết tiếp tới N**: Hàn Băng (nhiệm vụ 28–39) và Hắc Phong (40–53: Mặc Ảnh và bát canh cá, cứu Tiểu Hỏa) đã viết ngày 22/11/2026, Thanh Mộc (54–71: mùi nắng, Diệp Nương, Bóng Ma Tôn, hạt giống cạnh quả chuông) ngày 23/11/2026, Thiên Kim (72–83: người giữ mộ, Thiết Lan, năm chìa khoá sống; ba nhiệm vụ săn rải) ngày 26/11/2026. Còn Hậu Thổ, Vết Nứt. Mặc Ảnh,
    Tiểu Hỏa đứng ở Ngoại Vực Vết Nứt từ truyện cũ đã dời theo truyện Hắc Phong.
 6. Các việc đụng máy chủ, phần thưởng hoặc tiền từ bản thứ nhất vẫn chờ: thọ nguyên là chỉ số thật và cấm kỵ thành chiêu chơi được; sự kiện cả máy chủ "vá Thiên
    Mạch"; thành tựu "Vá Thiên Mạch" (cờ `het-game`, có thưởng); hình minh hoạ SpriteCook cho cảnh lớn; tên tông môn thứ hai; tên game trên màn đăng nhập và cửa hàng;

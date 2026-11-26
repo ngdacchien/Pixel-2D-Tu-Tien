@@ -4,6 +4,7 @@
 import { vuKhi, bongVk, vet, vong, quang, ease, lerp, kep } from './draw-tp-cu.js';
 import { VE2 } from './draw-than-phap2.js';
 import { VE3 } from './draw-than-phap3.js';   // Vạn Diệp Quy Căn
+import { VE4 } from './draw-than-phap4.js';   // Vạn Kiếm Quy Trủng, Bách Luyện Thiên Chùy (truyện Thiên Kim)
 
 // Hạt sáng của màn diễn (than-phap-cu.js hat): màu tối (hắc khí) vẽ đè, màu sáng cộng sáng
 function veHat(ctx, I) {
@@ -85,7 +86,7 @@ export function drawThanPhap(ctx, game) {
   if (!L?.length) return;
   for (const I of L) {
     if (I.map !== game.map?.id) continue;
-    const f = VE[I.kind] || VE2[I.kind] || VE3[I.kind];
+    const f = VE[I.kind] || VE2[I.kind] || VE3[I.kind] || VE4[I.kind];
     if (f) f(ctx, game, I);
     veHat(ctx, I);
   }
