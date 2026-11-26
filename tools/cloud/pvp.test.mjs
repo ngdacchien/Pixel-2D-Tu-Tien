@@ -366,4 +366,31 @@ const trung = w => w.out.filter(o => o.t === 'ph');   // tin "trúng đòn" kế
   assert.ok(pd3 && pd3.k === 'giet' && pd3.loot === 0 && pd3.ma === 1, JSON.stringify(pd3));
   assert.equal(wm.deserializeAttachment().ma, 1);
 }
+// Đòn pháp bảo (CSKH #359 #395, 27/11/2026): tầm pb.range (Đại Ấn rơi xa hơn tầm đánh thường), vùng trúng tối đa pb.max người,
+// nhịp riêng pb.gap_s, không ăn vào nhịp đánh thường
+{
+  const P = C.PVP.pb, z = phongMoi(), map = 'thanh-khe';
+  const a = await z.vao('pa', 1000, map), ns = [];
+  for (const [i, x] of [[1, 210], [2, 215], [3, 220], [4, 225]].entries()) ns.push(await z.vao('pn' + i, 1e6, map)), await z.gui(ns.at(-1), { t: 'm', x: x[1], y: 10 });
+  await z.gui(a, { t: 'm', x: 10, y: 10 });
+  for (const w of [a, ...ns]) await z.gui(w, { t: 'bv', off: true });
+  T += 1000;
+  await z.gui(a, { t: 'h', to: 'pn0', x: 10, y: 10 });   // đánh thường: 200 xa hơn tầm 160 + 16
+  assert.equal(trung(ns[0]).length, 0, 'đánh thường trúng người ngoài tầm');
+  T += 1000;
+  await z.gui(a, { t: 'h', pb: 1, to: ['pn0', 'pn1', 'pn2', 'pn3', 'pn0'], x: 10, y: 10 });
+  const bi = ns.map(w => w.out.filter(o => o.t === 'ph' && o.from === 'pa' && o.to === w.deserializeAttachment().id).length);
+  assert.deepEqual(bi, [1, 1, 1, 0], 'pháp bảo: tầm ' + P.range + ', tối đa ' + P.max + ' người: ' + bi);
+  const n0 = ns[0].out.filter(o => o.t === 'ph' && o.to === 'pn0').at(-1).n;
+  assert.equal(n0, Math.round(1000 * C.PVP.dps_k * P.dt));
+  T += 500;
+  await z.gui(a, { t: 'h', pb: 1, to: ['pn0'], x: 10, y: 10 });   // chưa đủ nhịp pháp bảo
+  assert.equal(ns[0].out.filter(o => o.t === 'ph' && o.from === 'pa' && o.to === 'pn0').length, 1, 'pháp bảo trúng hai lần trong gap_s');
+  await z.gui(ns[0], { t: 'm', x: 100, y: 10 }); T += 1500;
+  await z.gui(a, { t: 'h', to: 'pn0', x: 10, y: 10 });   // đánh thường vẫn được ngay sau pháp bảo
+  assert.equal(ns[0].out.filter(o => o.t === 'ph' && o.from === 'pa' && o.to === 'pn0').length, 2, 'pháp bảo ăn mất nhịp đánh thường');
+  T += P.gap_s * 1000;
+  await z.gui(a, { t: 'h', pb: 1, to: 'pn1', x: 10, y: 10 });   // to một mã (không phải mảng) cũng nhận
+  assert.equal(ns[1].out.filter(o => o.t === 'ph' && o.from === 'pa' && o.to === 'pn1').length, 2);
+}
 console.log('pvp.test: ok');

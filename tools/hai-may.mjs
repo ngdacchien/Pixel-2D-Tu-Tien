@@ -210,6 +210,13 @@ for (const k of truongGui.filter(k => H[k].kieu === 'chon')) for (const gt of H[
   const thuDanh = await cho(async () => (phong.dem.len.h || 0) > h1, 3000);
   const cuoi = await A.p.evaluate(() => { const g = window.__game, r = g.player.riding; g.input.held.delete('atk'); g.save.ride = false; return r; });
   ok('Cưỡi thú đánh thường lúc tắt khiên: cũng gửi đòn PvP', noi.trongVong ? !thuDanh : !!thuDanh && cuoi === true, `đang cưỡi: ${cuoi}, tin đòn gửi thêm: ${(phong.dem.len.h || 0) - h1}`);
+  // Đòn pháp bảo trúng người (CSKH #359 #395, 27/11/2026): đòn vùng gửi danh sách người trong tầm, cờ pb; phòng tính đòn theo tầm, nhịp riêng
+  const h2 = phong.dem.len.h || 0, ph2 = phong.dem.xuong.ph || 0;
+  await A.p.evaluate(() => { const g = window.__game; g.pvp.pbCd = 0; window.__thu.pvpPbHit(g, 210, true); });
+  const tinPb = await cho(async () => ((phong.dem.len.h || 0) > h2 ? phong.dem.cuoi.h : null), 3000);
+  const trungPb = await cho(async () => (phong.dem.xuong.ph || 0) > ph2, 3000);
+  ok('Tung pháp bảo vùng lúc tắt khiên: gửi danh sách người, phòng tính đòn', noi.trongVong ? !tinPb : !!tinPb && tinPb.pb === 1 && Array.isArray(tinPb.to) && tinPb.to.includes('may-b') && !!trungPb,
+    noi.trongVong ? 'trong vòng pháp trận: không gửi đòn' : `tin: ${JSON.stringify(tinPb)}, tin trúng: ${(phong.dem.xuong.ph || 0) - ph2}`);
 }
 
 // 5. Nhịp mạng không bị bảng chặn: A mở bảng, đứng yên; máy C vào SAU vẫn phải thấy A có toạ độ và nhận hồ sơ A đổi lúc đang mở bảng

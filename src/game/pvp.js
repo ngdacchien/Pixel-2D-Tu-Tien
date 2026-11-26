@@ -58,6 +58,24 @@ export function pvpTryHit(game) {
   game.online.pvpHit(best.id, p);
 }
 
+// Đòn pháp bảo trúng người (CSKH #359 #395, 27/11/2026; máy chủ phòng cloud/src/pvp.js pvpPb kiểm lại tầm, số người, nhịp riêng): trước đây
+// pháp bảo chỉ tính như một nhát đánh thường vào người gần nhất trong tầm 160 nên Đại Ấn (rơi xa 210) không trúng người, đòn vùng chỉ trúng
+// một người. Nay: người đánh được trong tầm của đòn (kẹp server.pb.range), đòn bắn thẳng (shot) một người, đòn vùng tối đa server.pb.max người.
+export function pvpPbHit(game, tam, vung) {
+  const s = game.pvp, p = game.player, B = S(game).pb;
+  if (!B || !s || s.pbCd > 0 || !p || !pvpMap(game) || !game.online?.pvpPb || anToan(game, p.x, p.y)) return;
+  const R = Math.min(tam, B.range) * 0.95, ds = [];
+  for (const o of game.others.list.values()) {
+    if (o.x == null || !danhDuoc(game, o) || anToan(game, o.x, o.y)) continue;
+    const d = Math.hypot(o.x - p.x, o.y - p.y);
+    if (d <= R) ds.push([d, o.id]);
+  }
+  if (!ds.length) return;
+  ds.sort((a, b) => a[0] - b[0]);
+  s.pbCd = B.gap_s;
+  game.online.pvpPb(ds.slice(0, vung ? B.max : 1).map(x => x[1]), p);
+}
+
 // Mục tiêu người ưu tiên (chủ dự án 23/11/2026 03:05: "khi thấy ma tu và bật auto hoặc dùng kỹ năng thì ưu tiên tìm đánh người hóa ma
 // trước, người hóa ma auto cũng vậy"): mình là người thường thì ma tu mình đánh được; mình là ma thì người mình đánh được (không phải ma,
 // không phải người mới). Gần nhất trong R (hoặc trong khung đang nhìn: view), ngoài vòng pháp trận an toàn; mình đứng trong vòng thì không có.
@@ -84,7 +102,7 @@ export function updatePvp(game, dt) {
   tuiTick(game);
   coTick(game);
   if (s.map !== game.map?.id) s.map = game.map?.id;   // đổi bản đồ: máy chủ phòng báo lại khiên (pk) lúc vào phòng mới
-  s.cd = Math.max(0, s.cd - dt);
+  s.cd = Math.max(0, s.cd - dt); s.pbCd = Math.max(0, (s.pbCd || 0) - dt);
   // Ra đòn thường: vung đòn (swingT), hoặc đòn của thú cưỡi. Đòn của thú (player.js mountSwing) không đặt swingT, nên trước đợt sửa đêm 20/11/2026 người
   // đang cưỡi thú đánh thường vào người khác thì máy không gửi đòn PvP nào (chỉ chiêu mới gửi); nhận ra nó bằng đòn chờ mới p.hitQ kiểu 'thu'.
   const sw = p.swingT > 0.15, q = p.hitQ?.move === 'thu' ? p.hitQ : null;

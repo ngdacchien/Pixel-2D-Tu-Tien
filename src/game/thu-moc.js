@@ -10,7 +10,7 @@ import { phat } from './phat.js';
 import { dien, cacHieuUng } from './dien.js';
 import { demXem } from './others-nhan.js';
 import { hoSoCuaToi, epHoSo } from './ho-so-phong.js';
-import { togglePvp } from './pvp.js';
+import { togglePvp, pvpPbHit } from './pvp.js';
 import { hoaMa } from './pvp-ma.js';   // bài thử hai máy: bấm Hóa ma bằng đúng hàm của nút
 import { drawNameShield } from '../render/draw-pvp-tag.js';   // bài thử hai máy: nhãn tên người khác vẽ hình gì (đầu lâu khi họ là ma)
 import { hitMob } from './combat.js';   // bài thử quái chung (tools/quai-chung.thu.mjs) cho hai máy đánh cùng một con
@@ -30,7 +30,7 @@ import { boDoHang } from '../ui/bo-do-hang.js';   // bài thử Bộ trang bị 
 export function mocThu() {
   const q = new URLSearchParams(location.search);
   if (!q.has('thu')) return;
-  window.__thu = { usePill, togglePilot, dropLoot, updateLoot, phat, kiepWave, dien, cacHieuUng, demXem, hoSoCuaToi, epHoSo, togglePvp, hoaMa, hitMob, khState, khRebuild, tpDien, tranCua, trongTran, batDauTruyen, guideTarget, renderDetail, boDoHang,
+  window.__thu = { usePill, togglePilot, dropLoot, updateLoot, phat, kiepWave, dien, cacHieuUng, demXem, hoSoCuaToi, epHoSo, togglePvp, hoaMa, hitMob, pvpPbHit, khState, khRebuild, tpDien, tranCua, trongTran, batDauTruyen, guideTarget, renderDetail, boDoHang,
     nenSan: () => nenReady(window.__game, window.__game.map), soHinh,
     tinhDo: () => bodiesOf(window.__game.data.starmap, window.__game.data.maps).filter(x => x.map).map(x => ({ map: x.map, chan: whyNot(window.__game, x) })),   // bài thử tinh cầu mới: Tinh đồ cho tới / chặn
     phongHaoThu: (luc, ma) => { window.__game.phongHao = { luc: docBang(luc), ma: docBang(ma) }; }, phongHaoNguoi, phongHaoToi,
