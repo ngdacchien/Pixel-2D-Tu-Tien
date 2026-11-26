@@ -86,6 +86,7 @@ export async function createRecord(game, audio) {
     e.stopPropagation();
     if (rec) { stop(); return; }
     if (panel.open) return;
+    if (cfg.ui?.on) soanSan();   // chuẩn bị CSS cho lớp giao diện ngay lúc bấm nút Quay (xem ghi chú cuối hàm)
     if (loggedIn(game) && giftReady(game)) { panel.openGift(); return; }
     start();
   });
@@ -94,7 +95,11 @@ export async function createRecord(game, audio) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && rec) stop(T.hidden_stop); });
 
   paint();
-  if (cfg.ui?.on) setTimeout(() => (window.requestIdleCallback || setTimeout)(() => soanSan()), 8000);
+  // 26/11/2026 (chủ dự án 10:49: "cứ update là game của tui bị lỗi lag chậm"): trước đây 8 giây sau khi game nạp xong, MỌI máy tự chạy soanSan():
+  // đọc lại cả 209 hình trong CSS (5,3 MB), đổi sang chữ base64, nén lại WebP, dù người chơi không hề quay clip. Đo với mạng 1,5 Mbps trên trình
+  // duyệt không có requestIdleCallback (iPhone): 209 yêu cầu đó chen đúng 30 giây đầu vừa vào game, hình thứ 100 của game tải xong ở giây 83 thay
+  // vì giây 53 (nhân vật, quái, khung bảng hiện chậm, game như đứng hình). Mỗi lần có bản mới là mọi máy tải lại trang nên ai cũng dính lại.
+  // Giờ chỉ chuẩn bị khi bấm nút Quay (ở trên); lần chụp giao diện đầu của clip tự chờ boCss() như cũ (src/core/lop-ui.js).
   every(() => { if (!rec) paint(); }, 5000);   // đăng nhập xong, nhận quà xong thì đổi dấu trên nút
   return { start, stop, get recording() { return !!rec; } };
 }
