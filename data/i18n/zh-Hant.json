@@ -6002,5 +6002,8 @@
 "Cần đăng nhập để mở thêm ô bộ trang bị.": "需登入才能解鎖更多套裝。",
 "Chưa mở được, thử lại sau.": "暫時無法解鎖，請稍後再試。",
 "Mở": "解鎖",
-"{tn} Tiên Ngọc": "{tn} 仙玉"
+"{tn} Tiên Ngọc": "{tn} 仙玉",
+"{v} điểm câu": "{v} 垂釣分",
+"Điểm mỗi con theo phẩm: Phàm {p0}, Linh {p1}, Huyền {p2}, Địa {p3}, Thiên {p4}, Tiên {p5}, Thượng Cổ {p6}. Tính mọi con từng câu (kể cả đã bán, ăn, phóng sinh), không tính bảo vật chìm.": "每條依品階計分：凡 {p0}、靈 {p1}、玄 {p2}、地 {p3}、天 {p4}、仙 {p5}、上古 {p6}。計入所有釣過的（含已賣、已吃、放生），不計沉寶。",
+"+{n} loài": "+{n} 種"
 }

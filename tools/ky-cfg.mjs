@@ -133,6 +133,11 @@ export function lkCfg(read) { const L = read('realms.json').lk_may_chu; return {
 
 // Thể chất (migration 20261125060000_p2d_the_chat.sql sinh bằng tools/the-chat-sql.py, bảng p2d_ky_cfg dòng 'tc'): máy chủ quay thể chất đúng
 // tỉ lệ máy khách (src/game/the-chat.js quayThe) và chỉ nhận mã có trong bảng; chỉ số của từng thể chất không nằm ở máy chủ (bản lưu chỉ giữ mã)
+// Bảng xếp hạng Câu cá (data/fishing.json → bxh): điểm theo phẩm, phẩm từng loài, trần thêm con mỗi lần lưu
+export function cauCfg(read) {
+  const F = read('fishing.json'), M = read('cave.json').materials, B = F.bxh;
+  return { diem: B.diem, giay: B.giay, du: B.du, pham: Object.fromEntries(Object.keys(F.fish).filter(k => !(B.bo_nhom || []).includes(F.fish[k].nhom)).sort().map(k => [k, M[k]?.pham ?? 0])) };
+}
 export function tcCfg(read) {
   const C = read('the-chat.json');
   return { mo: C.mo, pham: C.pham.map(p => p.w), the: Object.fromEntries(Object.entries(C.the).map(([id, t]) => [id, t.pham])) };
@@ -145,4 +150,4 @@ export const sameJson = (a, b) => {
 };
 
 // node tools/ky-cfg.mjs: chuỗi JSON dòng 'cfg' · node tools/ky-cfg.mjs bi_canh: dòng 'bi_canh' · node tools/ky-cfg.mjs tn: dòng 'tn' · node tools/ky-cfg.mjs ma: dòng 'ma' · node tools/ky-cfg.mjs tc: dòng 'tc'
-if (process.argv[1]?.endsWith('ky-cfg.mjs')) { const read = f => JSON.parse(readFileSync(join('data', f), 'utf8')); console.log(JSON.stringify(process.argv[2] === 'bi_canh' ? bcCfg(read) : process.argv[2] === 'tn' ? tnCfg(read) : process.argv[2] === 'ma' ? maCfg(read) : process.argv[2] === 'tc' ? tcCfg(read) : process.argv[2] === 'lk' ? lkCfg(read) : kyCfg(read))); }
+if (process.argv[1]?.endsWith('ky-cfg.mjs')) { const read = f => JSON.parse(readFileSync(join('data', f), 'utf8')); console.log(JSON.stringify(process.argv[2] === 'bi_canh' ? bcCfg(read) : process.argv[2] === 'tn' ? tnCfg(read) : process.argv[2] === 'ma' ? maCfg(read) : process.argv[2] === 'tc' ? tcCfg(read) : process.argv[2] === 'lk' ? lkCfg(read) : process.argv[2] === 'cau' ? cauCfg(read) : kyCfg(read))); }

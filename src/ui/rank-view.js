@@ -34,7 +34,24 @@ export function createRankView(game) {
     const ph = !r.co && phongHaoDong(game, r);   // bị gắn cờ thì không phong hào (như trên đầu)
     if (ph) { const s = el('s', ph.sang ? 'ph sang' : 'ph', ph.chu); s.style.color = ph.mau; name.prepend(s); }
     d.append(el('b', null, r.hang), name, el('small', null, value(r)));
+    if (kind === 'cau' && r.so) d._cau = cauLoai(r.so);   // dòng chi tiết từng loài, gắn ngay dưới dòng tên
     return d;
+  }
+
+  // Bảng Câu cá: số con từng loài, loài phẩm cao trước (chủ dự án 27/11/2026: "trong bxh sẽ ghi chi tiết bao nhiêu con gì con gì").
+  // Hiện 6 loài đầu, chạm để mở hết.
+  function cauLoai(so) {
+    const M = game.data.cave.materials, C = R.cau;
+    const ds = Object.entries(so).map(([k, n]) => [k, +n, M[k]?.pham ?? 0]).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
+    const box = el('div', 'rank-cau');
+    const ve = mo => {
+      box.innerHTML = '';
+      for (const [k, n] of mo ? ds : ds.slice(0, 6)) { const s = el('span', null, `${M[k]?.name || k} ×${n.toLocaleString('vi-VN')}`); s.style.color = M[k]?.color || ''; box.append(s); }
+      if (ds.length > 6) box.append(el('i', null, mo ? C.gon : C.them.replace('{n}', ds.length - 6)));
+    };
+    box.onclick = () => { box.classList.toggle('mo'); ve(box.classList.contains('mo')); };
+    ve(false);
+    return box;
   }
 
   function msg(text, retry) {
@@ -87,9 +104,10 @@ export function createRankView(game) {
     ganBang(game, kindNow(), data);   // bảng Sức mạnh / Ma hóa vừa tải: phong hào theo đúng hạng đang hiện
     const L = $('rank-list'); L.innerHTML = '';
     if (kind === 'qtv') { renderQtv(L, data); return; }
-    if (!data?.top?.length) { msg(data?.missing ? R.dps_soon : R.empty); if (kind === 'dps') $('rank-note').textContent = R.dps_note; return; }
-    for (const r of data.top) L.append(row(r));
-    $('rank-note').textContent = `${data.toi ? R.me.replace('{n}', data.toi.hang) : R.me_none} ${data.toi?.co ? R.me_flag : kind === 'dps' ? R.dps_note : R.note}`;   // Sát thương/giây: cách ghi kết quả Mộc Nhân
+    if (!data?.top?.length) { msg(data?.missing && kind === 'dps' ? R.dps_soon : R.empty); if (kind === 'dps') $('rank-note').textContent = R.dps_note; return; }
+    for (const r of data.top) { const d = row(r); L.append(d); if (d._cau) L.append(d._cau); }
+    const cauNote = () => R.cau.diem.replace(/\{p(\d)\}/g, (_, i) => game.data.fishing.bxh.diem[+i]);
+    $('rank-note').textContent = `${data.toi ? R.me.replace('{n}', data.toi.hang) : R.me_none} ${data.toi?.co ? R.me_flag : kind === 'dps' ? R.dps_note : kind === 'cau' ? cauNote() : R.note}`;   // Sát thương/giây: cách ghi kết quả Mộc Nhân
   }
 
   game.rankKind = id => { if (R.tabs.some(t => t.id === id)) kind = id; };   // mở thẳng một bảng (Bảng quản trị viên từ bảng báo lỗi)
