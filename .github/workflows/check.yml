@@ -45,7 +45,7 @@ jobs:
       # Bay hút nguyên liệu đã đủ phần giờ (23/11/2026: toạ độ NaN, cột sáng vỡ khung vẽ, cả màn trắng xoá)
       - run: node ../tools/kiem/bay-nl.thu.mjs
         working-directory: _site
-      # Quay cả màn (25/11/2026): clip có cả bảng, nút, chữ (lớp giao diện src/core/lop-ui.js), đúng tỉ lệ cửa sổ
+      # Quay clip (25–26/11/2026): dải giữa màn có cả bảng, chữ; dựng sau khi dừng (src/core/dung-clip.js) và cách dán ngay đều chạy
       - run: node ../tools/kiem/quay-ui.thu.mjs
         working-directory: _site
       # Khung dọc trên máy tính (23/11/2026 22:02): luôn 390 × 844 như điện thoại, phóng vừa màn, vẽ đúng số điểm màn hình, chuột / phím đi qua
