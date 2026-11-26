@@ -1,8 +1,9 @@
 // Bộ trang bị (data/items.json → bo_do; chủ dự án 27/11/2026 00:16). save.boDo = { ds: [bộ | null, …], dang: chỉ số bộ đang chọn };
-// mỗi bộ = { eq: { ô: uid }, pb: [uid | null ×4] } (pháp bảo đang mang, src/game/phap-bao.js). save.boMo = số ô đã mở, máy chủ giữ
+// mỗi bộ = { eq: { ô: uid }, pb: [uid | null ×4] (pháp bảo đang mang, src/game/phap-bao.js), kn, tp, cp, pet, mk, kl, of, ok (src/game/bo-do-them.js) }. save.boMo = số ô đã mở, máy chủ giữ
 // (p2d_mo_bo_do trừ Tiên Ngọc; trigger p2d_giu_bo_mo không cho máy khách tự nâng). Mặc bộ chỉ đổi món đang có trong túi nên không
 // cần máy chủ; pháp bảo đổi qua pbWear nên vẫn chịu hồi chiêu đổi món như tay đổi.
 import { pbOn, pbState, pbWear, pbItem, wearN } from './phap-bao.js';
+import { luuThem, macThem } from './bo-do-them.js';   // kỹ năng, thân pháp, công pháp, linh thú, thú cưỡi, khôi lỗi, thời trang
 
 const C = game => game.data.items.bo_do;
 const st = game => (game.save.boDo ??= { ds: [], dang: 0 });
@@ -12,7 +13,7 @@ export const boDang = game => st(game).dang || 0;
 export const fill = (s, o) => Object.entries(o).reduce((t, [k, v]) => t.split(`{${k}}`).join(v), s);
 
 export function boLuu(game, i) {
-  const s = game.save, b = { eq: { ...(s.equip || {}) } };
+  const s = game.save, b = { eq: { ...(s.equip || {}) }, ...luuThem(game) };
   if (pbOn(game)) b.pb = pbState(game).wear.slice(0, wearN(game));
   st(game).ds[i] = b; st(game).dang = i;
   game.persist?.();
@@ -37,6 +38,7 @@ export function boMac(game, i) {
       if (pbItem(game, u)) pbWear(game, k, u); else thieu++;
     });
   }
+  thieu += macThem(game, b);
   st(game).dang = i;
   game.refreshStats?.(); game.persist?.();
   return thieu;

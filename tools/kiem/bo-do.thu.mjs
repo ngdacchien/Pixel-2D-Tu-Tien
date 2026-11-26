@@ -61,6 +61,37 @@ await p.evaluate(() => { const s = window.__game.save; s.bag = s.bag.filter(x =>
 await (await o(0)).click(); await p.waitForTimeout(100);
 e = await eq();
 thu(e['vu-khi'] === 91001 && e.mu === undefined, 'mũ đã bán: Bộ 1 vẫn mặc kiếm, bỏ qua ô mũ');
+// 27/11/2026 03:21: Lưu ghi cả kỹ năng, thân pháp, công pháp, linh thú, thú cưỡi, khôi lỗi; dùng bộ thì đổi theo
+const them = await p.evaluate(async () => {
+  const g = window.__game, s = g.save;
+  const kn = window.__thu.bo, tp = kn, bo = kn;   // bản đã gói không có tệp rời /src/…: hàm treo ở window.__thu (src/game/thu-moc.js)
+  const KN = Object.keys(g.data['ky-nang'].chieu), TPS = Object.keys(g.data['than-phap'].thuc), TC = Object.keys(g.data.techniques.list || {});
+  const PET = Object.keys(g.data.pets.pets), MT = Object.keys(g.data.pets.mounts), KL = Object.keys(g.data.pets.shop.puppets);
+  for (const id of KN.slice(0, 4)) kn.nhanSach(g, id);
+  for (const id of TPS.slice(0, 3)) tp.tpHoc?.(g, id);
+  s.techs ??= {}; for (const id of TC.slice(0, 4)) s.techs[id] ??= { lv: 1, exp: 0 };
+  s.pets ??= {}; s.pets[PET[0]] ??= { lv: 1, exp: 0 }; s.pets[PET[1]] ??= { lv: 1, exp: 0 };
+  s.mounts ??= {}; s.mounts[MT[0]] = true; s.mounts[MT[1]] = true;
+  s.comps ??= {}; s.comps[KL[0]] = { lv: 1, exp: 0 }; s.comps[KL[1]] = { lv: 1, exp: 0 };
+  const dat = k => {   // cấu hình k (0 hoặc 1)
+    kn.knDat(g, 0, KN[k]); kn.knDat(g, 1, KN[2 + k]);
+    s.techSlots = [TC[k], TC[2 + k]];
+    s.pet = PET[k]; s.mount = MT[k]; s.mountKey = MT[k];
+    s.companion = KL[k]; s.companion2 = null;
+    s.equip['vu-khi'] = k ? 91002 : 91001; tp.tpDat(g, 1, TPS[1 + k]);
+  };
+  const doc = () => ({ kn: kn.knO(g).slice(0, 2), cp: (s.techSlots || []).slice(), pet: s.pet, mk: s.mountKey, kl: s.companion, vk: s.equip['vu-khi'], tp: tp.tpO(g).slice() });
+  dat(0); bo.boLuu(g, 0); const a = doc();
+  dat(1); bo.boLuu(g, 1); const b = doc();
+  bo.boMac(g, 0); const a2 = doc();
+  bo.boMac(g, 1); const b2 = doc();
+  delete s.pets[PET[0]];   // linh thú của Bộ 1 đã mất
+  const k = bo.boMac(g, 0), a3 = doc();
+  return { a, b, a2, b2, a3, k, khac: JSON.stringify(a) !== JSON.stringify(b) };
+});
+thu(them.khac && JSON.stringify(them.a2) === JSON.stringify(them.a), 'Bộ 1: kỹ năng, công pháp, linh thú, thú cưỡi, khôi lỗi, vũ khí về đúng lúc lưu ' + JSON.stringify(them.a2));
+thu(JSON.stringify(them.b2) === JSON.stringify(them.b), 'Bộ 2: cũng đổi đủ ' + JSON.stringify(them.b2));
+thu(them.k >= 1 && them.a3.kn[0] === them.a.kn[0] && them.a3.mk === them.a.mk && them.a3.pet === them.b.pet, `linh thú Bộ 1 đã mất: bỏ qua (${them.k} thứ), phần khác vẫn đổi`);
 await (await o(2)).click(); await p.waitForTimeout(300);
 const hop = await p.$('.hn-nen');
 thu(!!hop && /60/.test(await p.textContent('.hn-chu')), 'ô 3 khoá: hỏi mở với 60 Tiên Ngọc');

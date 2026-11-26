@@ -26,11 +26,15 @@ import { nenReady } from '../world/draw-nen.js';   // bài thử hình tải h�
 import { soHinh } from '../core/hinh-so.js';   // bài thử hình sai cỡ (tools/kiem/hinh-sai-co.thu.mjs): sổ hình hỏng máy sẽ báo về
 import { bodiesOf, whyNot } from './starmap.js';
 import { boDoHang } from '../ui/bo-do-hang.js';   // bài thử Bộ trang bị (tools/kiem/bo-do.thu.mjs): dựng hàng ô Bộ 1–4
+import { boLuu, boMac } from './bo-do.js';
+import { nhanSach, knDat, knO } from './ky-nang.js';
+import { tpHoc, tpDat, tpO } from './than-phap.js';
 
 export function mocThu() {
   const q = new URLSearchParams(location.search);
   if (!q.has('thu')) return;
   window.__thu = { usePill, togglePilot, dropLoot, updateLoot, phat, kiepWave, dien, cacHieuUng, demXem, hoSoCuaToi, epHoSo, togglePvp, hoaMa, hitMob, pvpPbHit, khState, khRebuild, tpDien, tranCua, trongTran, batDauTruyen, guideTarget, renderDetail, boDoHang,
+    bo: { boLuu, boMac, nhanSach, knDat, knO, tpHoc, tpDat, tpO },   // bài thử Bộ lưu toàn bộ (kỹ năng, thân pháp…)
     nenSan: () => nenReady(window.__game, window.__game.map), soHinh,
     tinhDo: () => bodiesOf(window.__game.data.starmap, window.__game.data.maps).filter(x => x.map).map(x => ({ map: x.map, chan: whyNot(window.__game, x) })),   // bài thử tinh cầu mới: Tinh đồ cho tới / chặn
     phongHaoThu: (luc, ma) => { window.__game.phongHao = { luc: docBang(luc), ma: docBang(ma) }; }, phongHaoNguoi, phongHaoToi,

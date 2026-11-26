@@ -211,17 +211,17 @@
  "roi_o": {"_note": "Đồ rơi thường (items.js rollItem): ô nào ghi ở đây thì cả ô có tổng trọng số này, chia đều cho các món của ô; ô không ghi thì mỗi món trọng số 1. Vũ khí 8 = đúng phần ô vũ khí trước khi thêm 16 vũ khí hệ sói 26/11/2026 (8 món, mỗi món 1), để thêm món không làm đồ giáp, mũ, giày, nhẫn rơi thưa đi.", "vu-khi": 8},
  "_note_weapon": "Món ở ô Vũ khí có weapon: loại vũ khí quyết định cách đánh thường và chiêu vũ khí.",
  "bo_do": {
-  "_note": "Bộ trang bị (chủ dự án 27/11/2026 00:16: \"Lưu nhiều bộ trang bị, kiểu bộ 1 mặc thế này, bộ 2 mặc thế này; muốn mặc nhanh bộ 1 hoặc bộ 2 thì ấn vào; từ bộ thứ 3 sẽ mua bằng 60 tiên ngọc, bộ 4 120\"). Túi đồ → Trang bị có hàng ô Bộ 1–4 trên lưới: chạm ô đã lưu là mặc ngay cả bộ (6 ô trang bị, pháp tượng, pháp bảo đang mang), nút Lưu ghi đồ đang mặc vào bộ đang chọn. mien: số ô miễn phí; gia: Tiên Ngọc mở ô thứ n, máy chủ trừ (p2d_mo_bo_do, p2d_tn_gia '_bo_do_n', tools/check.mjs so); số ô đã mở giữ ở bản lưu data.boMo, máy chủ không cho máy khách tự nâng (trigger p2d_giu_bo_mo). Món trong bộ đã bán / phân giải thì bỏ qua ô đó. Code: src/game/bo-do.js, src/ui/bo-do-hang.js.",
+  "_note": "Bộ trang bị (chủ dự án 27/11/2026 00:16: \"Lưu nhiều bộ trang bị, kiểu bộ 1 mặc thế này, bộ 2 mặc thế này; muốn mặc nhanh bộ 1 hoặc bộ 2 thì ấn vào; từ bộ thứ 3 sẽ mua bằng 60 tiên ngọc, bộ 4 120\"). Túi đồ → Trang bị có hàng ô Bộ 1–4 trên lưới: chạm ô đã lưu là dùng ngay cả bộ (6 ô trang bị, pháp tượng, pháp bảo đang mang, ba ô kỹ năng, hai ô khảm thân pháp, ô công pháp, linh thú, thú cưỡi, hai khôi lỗi, thời trang: 27/11/2026 03:21 \"nút lưu là lưu lại toàn bộ… chứ không phải lưu mỗi ô trang bị\", src/game/bo-do-them.js), nút Lưu ghi tất cả thứ đang dùng vào bộ đang chọn. Ô Bộ ở màn chơi trên cột Kỹ năng (src/ui/bo-do-hud.js). mien: số ô miễn phí; gia: Tiên Ngọc mở ô thứ n, máy chủ trừ (p2d_mo_bo_do, p2d_tn_gia '_bo_do_n', tools/check.mjs so); số ô đã mở giữ ở bản lưu data.boMo, máy chủ không cho máy khách tự nâng (trigger p2d_giu_bo_mo). Món trong bộ đã bán / phân giải thì bỏ qua ô đó. Code: src/game/bo-do.js, src/ui/bo-do-hang.js.",
   "mien": 2,
   "max": 4,
   "gia": {"3": 60, "4": 120},
   "text": {
    "bo": "Bộ {n}",
    "luu": "Lưu",
-   "trong": "Bộ {n} chưa lưu. Mặc đồ như ý rồi bấm Lưu.",
-   "da_luu": "Đã lưu đồ đang mặc vào Bộ {n}.",
-   "mac": "Đã mặc Bộ {n}.",
-   "thieu": "Đã mặc Bộ {n} ({k} món không còn trong túi).",
+   "trong": "Bộ {n} chưa lưu. Chỉnh đồ, pháp bảo, kỹ năng, thú như ý rồi bấm Lưu.",
+   "da_luu": "Đã lưu vào Bộ {n}: trang bị, pháp bảo, kỹ năng, thân pháp, công pháp, linh thú, thú cưỡi, khôi lỗi, thời trang.",
+   "mac": "Đã dùng Bộ {n}.",
+   "thieu": "Đã dùng Bộ {n} ({k} thứ không còn nên bỏ qua).",
    "mo_hoi": "Mở ô Bộ {n} với {tn} Tiên Ngọc?",
    "mo_ok": "Đã mở ô Bộ {n}.",
    "mo_can_tk": "Cần đăng nhập để mở thêm ô bộ trang bị.",
@@ -230,7 +230,7 @@
    "mo": "Mở",
    "thoi": "Thôi",
    "tn": "{tn} Tiên Ngọc",
-   "hud_trong": "Bộ {n} chưa lưu. Mở Túi đồ → Trang bị, mặc đồ như ý rồi bấm Lưu."
+   "hud_trong": "Bộ {n} chưa lưu. Chỉnh đồ, pháp bảo, kỹ năng, thú như ý, mở Túi đồ → Trang bị rồi bấm Lưu."
   }
  }
 }
