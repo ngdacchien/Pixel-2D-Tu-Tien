@@ -8,6 +8,8 @@
 -- không còn lố. Ngưỡng ghi cờ, mức cắt, thùng, hạn mức quà không đổi. Phần máy khách (thưởng theo % tầng không nhân thêm) đi cùng PR.
 -- Thay đúng một đoạn trong định nghĩa đang chạy (đoạn cũ phải có đúng một lần, không thì báo lỗi, không đổi gì).
 -- Lùi: định nghĩa cũ sao lưu ở p2d_xu_ly lúc áp (hành động sao_ham_truoc_migration).
+-- ĐÃ ÁP 26/11/2026 08:53. Chạy thử trước trong giao dịch huỷ ngược: vượt 120 nghìn ghi 1 cờ và trả số về máy khách; vượt 30 nghìn
+-- (dưới ngưỡng ghi cờ) và lần lưu thường vẫn như cũ.
 
 do $x$
 declare
