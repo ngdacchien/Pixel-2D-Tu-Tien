@@ -21,7 +21,7 @@ export function pbHit(game, cast, node, m, from, e, opt = {}) {
   if (!m || m.dead || cast.see) return;   // đòn của người chơi khác chỉ để nhìn (pb-see.js)
   const now = game.time || 0, M = PB(game).mods, em = elementMul(game, node.els);
   let dmg = cast.atk * node.mul * cast.dmgMul * cast.lvMul * (opt.mul || 1) + (opt.flat || 0);
-  if ((m.pb?.brkT || 0) > now) dmg *= 1 + M.kim.brk * (m.pb.brkMul || 1);
+  if (m.pb && (m.pb.brkT || 0) > now) dmg *= 1 + M.kim.brk * (m.pb.brkMul || 1);   // m.pb chưa có mà đồng hồ game âm thì vế cũ (0 > now) đúng rồi đọc m.pb.brkMul ném lỗi (p2d_loi 26/11/2026 17:46, một máy)
   const ho = {
     color: node.els.length ? M[node.els[node.els.length - 1]].color : node.color, fromX: from.x, fromY: from.y, soft: !!opt.soft,
     stun: node.stun || 0,
