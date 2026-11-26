@@ -19,9 +19,12 @@ export function knNap(data) {
   if (!K?.chieu) return data;
   for (const [id, s] of Object.entries(K.chieu)) {
     data.skills[id] = s;
+    // Kỹ năng có màn diễn riêng vẽ bằng code (ve; src/game/kn-fx.js, 26/11/2026): không mượn hình của chiêu cũ nữa, chỉ còn mượn biểu tượng và tiếng.
+    // ghost: đạn nhớ 2 × (ghost + 1) chỗ vừa bay qua, mỗi khung một chỗ (src/game/vfx.js updateVfx), để vẽ đuôi dài chừng 0,4 giây.
+    if (s.ve && data.vfx) (data.vfx.skills ??= {})[id] = { kn: s.ve, ghost: 11 };
     const h = s.hinh;
     if (!h) continue;
-    for (const T of [data.vfx?.px, data.vfx?.skills, data['tieng-chieu']?.by_skill]) if (T?.[h] && !T[id]) T[id] = T[h];
+    for (const T of s.ve ? [data['tieng-chieu']?.by_skill] : [data.vfx?.px, data.vfx?.skills, data['tieng-chieu']?.by_skill]) if (T?.[h] && !T[id]) T[id] = T[h];
     for (const p of ['pxi.', 'vfx.']) if (data.art?.sprites?.[p + h] && !data.art.sprites[p + id]) data.art.sprites[p + id] = data.art.sprites[p + h];
   }
   return data;

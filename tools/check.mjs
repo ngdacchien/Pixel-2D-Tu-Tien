@@ -448,6 +448,12 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   const r = spawnSync(process.execPath, [join('tools', 'san-rai.test.mjs')], { encoding: 'utf8' });
   if (r.status !== 0) errors.push(`san-rai: bài thử nhiệm vụ săn rải trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
 }
+// Hiệu ứng riêng của ba kỹ năng đầu game (src/game/kn-fx.js, 26/11/2026 "Chỉ làm hiệu ứng"): số sát thương, vùng trúng giữ nguyên; kiểu nào cũng có màn tung, màn trúng,
+// bộ vẽ; vẽ không đưa số hỏng vào khung vẽ; có trần, tự hết; chỉ rung ở máy người ra chiêu (bài thử thuần Node)
+{
+  const r = spawnSync(process.execPath, [join('tools', 'kn-fx.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`kn-fx: bài thử hiệu ứng kỹ năng đầu game trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
 
 // Tiềm năng (data/tiem-nang.json, src/game/tiem-nang.js): tỉ lệ tộc, khoảng quay, các tộc ngang sức, bản lưu sửa tay không vượt luật (bài thử thuần Node)
 {

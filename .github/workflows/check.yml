@@ -99,6 +99,9 @@ jobs:
       # Săn rải (26/11/2026): thẻ nhiệm vụ ghi nơi đang nhắm, quái gục trong vòng mới tính, Tự hành đánh trong vòng, số từng nơi còn sau khi tải lại, đủ mọi nơi thì sang bước kế
       - run: node ../tools/kiem/san-rai.thu.mjs
         working-directory: _site
+      # Ba kỹ năng đầu game (26/11/2026): bấm ba nút kỹ năng cho cả bảy kỹ năng, mỗi cái có màn diễn riêng vẽ thật, kêu tiếng riêng, quái mất máu, không khựng hình
+      - run: node ../tools/kiem/ky-nang-ve.thu.mjs
+        working-directory: _site
       # Quái chung (đã bật 21/11/2026): hai máy cùng tinh cầu qua phòng giả chạy đúng mã cloud/src/quai.js: máu chung, chia công, hồi sinh
       - run: node ../tools/quai-chung.thu.mjs
         working-directory: _site

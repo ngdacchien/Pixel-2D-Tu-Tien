@@ -41,7 +41,7 @@ Phần này nói thiết kế đã chốt, số đang dùng, chỗ code, việc 
 
 **Vị trí trong lối đánh.** Đánh thường liên tục; kỹ năng hồi 9–14 giây, mỗi phát bằng khoảng 2–3 nhát chém; pháp bảo hồi 60–150 giây là đòn lớn. Ba ô kỹ năng tròn xếp dọc sát mép phải, ngay trên khung dưới; có kỹ năng thì Lướt, Tự đánh, nút việc lùi sang trái nhường chỗ. Chạm: tự ngắm; vuốt: chọn hướng. Tự đánh tự ra kỹ năng đã hồi. Vào được Sắp xếp giao diện (nhóm "Kỹ năng").
 
-**Bộ kỹ năng theo truyện** (`data/ky-nang.json → chieu`). Mỗi kỹ năng do một người trong truyện dạy. Bộ máy ra chiêu và hiệu ứng dùng lại của game; kỹ năng nào cũng mượn hiệu ứng, biểu tượng, tiếng của một chiêu có sẵn (`hinh`). Không ghi vào `data/skills.json`: lúc nạp game `knNap` đưa vào bảng chiêu, nên bảng cấu hình máy chủ không đổi và đợt xoá 48 chiêu cũ chỉ cần giữ lại phần bộ máy.
+**Bộ kỹ năng theo truyện** (`data/ky-nang.json → chieu`). Mỗi kỹ năng do một người trong truyện dạy. Bộ máy ra chiêu và hiệu ứng dùng lại của game; kỹ năng mượn hiệu ứng, biểu tượng, tiếng của một chiêu có sẵn (`hinh`), trừ kỹ năng đã có màn diễn riêng (`ve`, xem đoạn "Màn diễn riêng" bên dưới). Không ghi vào `data/skills.json`: lúc nạp game `knNap` đưa vào bảng chiêu, nên bảng cấu hình máy chủ không đổi và đợt xoá 48 chiêu cũ chỉ cần giữ lại phần bộ máy.
 
 | Nhiệm vụ | Ai dạy | Kỹ năng |
 |---|---|---|
@@ -51,6 +51,20 @@ Phần này nói thiết kế đã chốt, số đang dùng, chỗ code, việc 
 | 65 Về cội (Thanh Mộc, 23/11/2026) | Thanh Diệp, thức Diệp Nương dạy cô từ thuở bé | Mẫu Thụ Tán: vùng tán Cây mẹ quanh mình 5 giây, mỗi 0,5 giây quái bên dưới mất máu (0,14) và bị níu chân, mình đứng dưới tán hồi 1,2% máu tối đa mỗi nhịp; kiểu `zone` (`src/game/zones.js`), mượn hình và tiếng Thanh Mộc Lĩnh Vực. Khảm được Tốc Kích, Tiết Linh, Trọng Kích, Khoáng Vực (không Chấn Ý: vùng đánh mỗi 0,5 giây thành choáng mãi) |
 | 79 Vạn kiếm về mộ (Thiên Kim, 26/11/2026) | Thiết Lan, nhịp búa ông nội (Lão Thiết) dạy cô | Lạc Chùy: một búa lửa lò giáng xuống chỗ trước mặt (0,95, bán kính 34), choáng 0,8 giây; kiểu `aoe`, mượn hình và tiếng Lôi Đình Nhất Kích |
 | 82 Dải vải trắng (Thiên Kim, 26/11/2026) | Kiếm Lão, trận giữ mộ sáu mươi năm | Trấn Trủng Kiếm Trận: vòng kiếm quang bán kính 34 đi theo người 5 giây, mỗi 0,33 giây chém quái trong vòng (0,16 mỗi nhịp, cả vòng chừng 2,4); kiểu `zone` có `follow`, mượn hình và tiếng Kim Luân Trảm |
+
+**Màn diễn riêng của ba kỹ năng đầu game (26/11/2026).** Chủ dự án 16:22: "nhiều người chê 3 kỹ năng đầu game yếu, nhìn không đẹp và nhỏ, không đủ lực chưa đủ đã"; bảng chọn: **"Chỉ làm hiệu ứng"** (hình, tiếng, rung; số sát thương và vùng trúng giữ nguyên). Trước đó Phá Vân Thức, năm kỹ năng theo hệ của Lão Thiết, Liệp Phong Bộ mượn hình chiêu cũ nên chỉ là một viên đạn chừng 12 điểm hay một cụm nổ nhỏ. Nay kỹ năng nào khai `ve` trong `data/ky-nang.json` thì có màn diễn vẽ bằng code (luật "ai làm hình gì": hiệu ứng chiêu do AI làm bằng code, không tốn credit), không mượn hình của `hinh` nữa (vẫn mượn biểu tượng):
+
+| `ve` | Kỹ năng | Màn diễn |
+|---|---|---|
+| `pha-van` | Phá Vân Thức | lưỡi kiếm khí trắng lam dài chừng 56 điểm, vành lưỡi liềm ở mũi, hai vệt gió rẽ ra phía sau; mỗi con bị xuyên một vệt chém; hết đường tan thành vòng sáng |
+| `viem` | Viêm Nhận | lưỡi lửa lưỡi liềm kéo đuôi lửa; trúng thì nổ: quả cầu lửa, cột lửa bật lên, lưỡi lửa toả, vòng sóng đúng bán kính nổ thật, tàn lửa, khói, vết cháy |
+| `han` | Hàn Nhận | mũi băng sáu cạnh kéo dải sương; trúng thì vỡ thành bảy mảnh băng toả ra, vòng sương, hoa tuyết dưới chân quái, tuyết rơi |
+| `dang` | Đằng Nhận | trận xanh hai vành xoay ngược đúng bán kính trúng, mười dây leo có gai trồi lên đung đưa rồi rút xuống, lá bay; mỗi con trúng bị dây quấn quanh thân (dây bám theo con quái) |
+| `kim` | Kim Nhận | quạt kim quang lúc tung, ba lưỡi thoi vàng kéo vệt sáng dài, tia loé ở mũi; mỗi con trúng một dấu chém chéo |
+| `thach` | Thạch Nhận | đất nứt, sóng chấn, mười sáu gai đá trồi lần lượt từ trước mặt vòng ra sau (có đà vọt lên) rồi sụp xuống, bụi đá |
+| `liep` | Liệp Phong Bộ | dải gió dọc đường lướt, bóng mờ nối đuôi, vòng gió ở chỗ xuất phát, nhát chém chéo ở cuối đường; mỗi con trúng một vệt chém |
+
+Luật của màn diễn: hình vẽ trung thực với vùng trúng (vòng nổ, trận, vòng gai vẽ đúng bán kính trong data; đạn to hơn bề rộng trúng nhưng đi đúng đường); không khựng hình, chỉ rung nhẹ và chỉ ở máy người ra chiêu; hạt tối đa 240 (máy đã tự hạ mức thì 120), màn diễn tối đa 70, tự hết sau chừng 1 giây; đổi bản đồ thì dọn. Tiếng riêng `kn.*` (9 tiếng, `tools/sfx_chieu.py`): thân là gió xé và tiếng nện, không dùng kim loại ngân, pha lê cao; nay cả lúc quái trúng Đằng Nhận, Thạch Nhận, Liệp Phong Bộ cũng có tiếng. Người khác cùng tinh cầu thấy đủ (đi chung đường tin chiêu; máy họ vẽ đường lướt theo hướng và quãng lướt vì tin tới lúc người kia còn ở đầu đường). Thêm màn diễn cho một kỹ năng khác: khai `ve`, thêm một mục ở `TUNG` (và nhánh trong `knHit` / `knMobHit`) trong `src/game/kn-fx.js`, bộ vẽ ở `src/render/draw-kn-fx.js` (`DAN` đạn đang bay, `VE` màn tung / trúng), tiếng ở bảng `BY` của `tools/sfx_chieu.py`; `tools/kn-fx.test.mjs` sẽ báo thiếu chỗ nào.
 
 **Sách, ghép sách.** Mỗi kỹ năng là những cuốn sách có cấp (`save.knSach { mã: [số cuốn cấp 1, cấp 2, ...] }`). Truyện phát cuốn đầu. Xong mỗi 5 nhiệm vụ chính (5, 10, 15...) nhận 1 **sách trống** (`save.knTrong`, `save.knMoc` số mốc đã nhận), chép vào kỹ năng nào đã học cũng được; người đã qua mốc nhận bù ngay khi vào game (người đang ở nhiệm vụ 23 nhận 4 cuốn). Hai cuốn cùng cấp ghép thành một cuốn cấp trên ("cứ gấp đôi lên": cấp n cần 2^(n−1) cuốn cấp 1), tối đa cấp 10. Mỗi cấp trên 1: sát thương +8%.
 
@@ -73,7 +87,8 @@ Phần này nói thiết kế đã chốt, số đang dùng, chỗ code, việc 
 
 - Tiềm năng: `data/tiem-nang.json`; `src/game/tiem-nang.js` (quay, kẹp, điểm, thiên phú), `src/game/le-toc.js` (lễ), `src/ui/le-toc.js` + `.css` (màn lễ), `src/ui/tiem-nang-view.js` + `tiem-nang.css` (mục Tiềm năng); nối vào `stats.js` / `he-chien.js` (`ext.tiem`), `player.js` (Lướt, thiên phú), `len-tang.js` (dòng điểm khi đột phá).
 - Kỹ năng: `data/ky-nang.json`; `src/game/ky-nang.js` (nạp, sách, khảm, số liệu ra chiêu); `src/ui/ky-nang-hud.js` + `ky-nang-hud.css` (ba nút, mục Kỹ năng), `src/ui/ky-nang-view.js` (mục Kỹ năng); nối vào `player.js` (lệnh `sk0–sk2`, `player.knCd`), `auto.js`, `draw-aim.js`, `skills.js castSkill(game, id, def)`, `mana.js`, `index.html` (`#btn-k0..2`), `self-panel.js`, `self-bag.js`, `story.js` (lệnh `ky_nang`).
-- Bài thử: `tools/tiem-nang.test.mjs`, phần Kỹ năng trong `tools/truyen.test.mjs`; cả hai chạy trong `tools/check.mjs`.
+- Màn diễn riêng (`ve`): `src/game/kn-fx.js` (trạng thái `game.knFx`: màn đang diễn, hạt; nối qua ba cửa `vfxCast`, `vfxHit`, `vfxMobHit` của `src/game/vfx.js`, công thức `{ kn }` do `knNap` đặt), `src/render/draw-kn-fx.js` (vẽ ở lớp trên cùng, cạnh Thân pháp; không nhập gì của trình duyệt để bài thử Node chạy được).
+- Bài thử: `tools/tiem-nang.test.mjs`, phần Kỹ năng trong `tools/truyen.test.mjs`; `tools/kn-fx.test.mjs` (số sát thương, vùng trúng của bảy kỹ năng đầu game được ghim; mỗi kiểu `ve` đủ màn tung, màn trúng, bộ vẽ; không đưa số hỏng vào khung vẽ); cả ba chạy trong `tools/check.mjs`. Trình duyệt: `tools/kiem/ky-nang-ve.thu.mjs` (bấm ba nút cho cả bảy kỹ năng; chạy trong CI).
 
 ## 5. Còn chờ chủ dự án
 

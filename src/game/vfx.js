@@ -7,6 +7,7 @@ import { hitSfx } from './skill-sfx.js';
 import { updateJuice } from './juice.js';
 import { updateKiemVu } from './skill-kiem-vu.js';
 import { updatePhapBao } from './phap-bao-run.js';
+import { knCast, knHit, knMobHit, updateKnFx } from './kn-fx.js';   // ba kỹ năng đầu game: màn diễn riêng vẽ bằng code (công thức { kn } do src/game/ky-nang.js knNap đặt)
 import { pxOf, pxCast, pxMobHit, pxHit, updatePx } from './pfx.js';   // hiệu ứng điểm ảnh PixelFX (13/11/2026): có công thức px thì dùng, không thì hiệu ứng cũ bên dưới
 
 export const vfxOf = (game, id) => (id && game.data.vfx?.skills?.[id]) || null;
@@ -37,6 +38,7 @@ const fx = (game, o) => st(game).fx.push({ t: 0, life: 0.6, ...o });
 export function vfxCast(game, id, s, who, info = {}) {
   const V = vfxOf(game, id);
   if (!V) return false;
+  if (V.kn) return knCast(game, id, s, who, info);
   if (pxCast(game, id, s, who, info)) return true;
   const color = V.color || s.color, cx = info.cx ?? who.x, cy = info.cy ?? who.y;
   if (V.cast) fx(game, { k: 'flash', img: V.cast, x: who.x + (who.face?.x || 0) * 8, y: who.y - 10, size: V.cast_size || 26, color, life: 0.5, sk: id });
@@ -74,6 +76,7 @@ export function vfxCast(game, id, s, who, info = {}) {
 export function vfxMobHit(game, id, m) {
   const V = vfxOf(game, id);
   if (!V) return false;
+  if (V.kn) return knMobHit(game, id, m);
   if (pxMobHit(game, id, m)) return true;
   spray(game, V.part || V.trail, m.x, m.y - 6, Math.ceil((V.hit_n || 6) / 3), 40, { size: 5 });
   hitSfx(game, id, 0.5);
@@ -85,6 +88,7 @@ export function vfxMobHit(game, id, m) {
 export function vfxHit(game, b, x, y, big = 0) {
   const V = vfxOf(game, b.sk);
   if (!V) return false;
+  if (V.kn) return knHit(game, b, x, y, big);
   if (pxHit(game, b, x, y, big)) return true;
   const size = Math.max(V.hit_size || 14, big * 1.8);
   hitSfx(game, b.sk, big ? 0.9 : 0.7);
@@ -102,6 +106,7 @@ export function updateVfx(game, dt) {
   updatePhapBao(game, dt);   // Hệ Pháp Bảo (src/game/phap-bao-run.js)   // Vạn Kiếm Thiên Lâm (src/game/skill-kiem-vu.js)
   const S = st(game);
   updatePx(game, dt);
+  updateKnFx(game, dt);
   for (const f of S.fx) {
     f.t += dt;
     if (f.k === 'drop' && !f.landed && f.t >= f.land) {   // núi, tháp chạm đất: nổ, tóe

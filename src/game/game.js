@@ -174,7 +174,7 @@ export function createGame(data, screen, input, ui, audio) {
     const def = data.maps[id];
     game.map = buildMap(def, data.tiles, cfg.tile, data);
     if (game.player) { game.player.flying = false; game.player.landTo = null; }   // sang bản đồ khác thì đáp (src/game/fly.js)
-    game.mobs = []; game.bullets = []; game.pickups = []; game.loot = []; game.npcs = []; game.fx = []; game.numbers = []; game.strikes = []; game.zones = []; game.vfx = null;
+    game.mobs = []; game.bullets = []; game.pickups = []; game.loot = []; game.npcs = []; game.fx = []; game.numbers = []; game.strikes = []; game.zones = []; game.vfx = null; game.knFx = null;
     const sp = def.spawns[spawnName || 'vao'] || (spawnName === 'phap-tran' && def.phap_tran?.at) || def.spawns.vao;   // phap-tran: giữa pháp trận (truyen-tong.js)
     let c = game.map.center(sp[0], sp[1]);
     if (game.map.blocked(c.x, c.y, game.player?.r || 5)) c = game.map.freeNear(sp[0], sp[1], 0, game.player?.r || 5);   // chỗ ra rơi vào chân cột, nhà: dời sang ô trống gần nhất (chủ dự án 12/11/2026 11:29: ra bí cảnh kẹt ở cổng Thiên Kiếm Phong)

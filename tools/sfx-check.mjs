@@ -13,7 +13,7 @@ import { renderSfx } from '../src/core/synth.js';
 const ROOT = new URL('..', import.meta.url).pathname, J = f => JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8'));
 const args = process.argv.slice(2), opt = k => (args.includes(k) ? args[args.indexOf(k) + 1] : null), wavDir = opt('--wav'), doFile = opt('--do'), onlyChieu = args.includes('--chieu');
 const pick = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--wav' && args[i - 1] !== '--do').flatMap(a => a.split(','));
-const sounds = J('sounds.json'), chieu = J('tieng-chieu.json'), skills = J('skills.json');
+const sounds = J('sounds.json'), chieu = J('tieng-chieu.json'), skills = { ...J('skills.json'), ...J('ky-nang.json').chieu };   // kỹ năng theo truyện cũng là chiêu (src/game/ky-nang.js knNap)
 const ALL = { ...sounds.sfx, ...chieu.sfx }, SR = 44100, N = 2048, HOP = 1024;
 
 // FFT cơ số 2 tại chỗ
@@ -71,7 +71,7 @@ const warn = (name, msg, soft) => { console.log(`  ! ${name}: ${msg}`); if (!sof
 
 // Bảng tiếng riêng từng chiêu: mã chiêu và tên tiếng phải có thật
 for (const [id, O] of Object.entries(chieu.by_skill || {})) {
-  if (!skills[id]) warn(id, 'by_skill có mã chiêu không có trong data/skills.json');
+  if (!skills[id]) warn(id, 'by_skill có mã chiêu không có trong data/skills.json, data/ky-nang.json');
   for (const [k, v] of Object.entries(O)) { const n = Array.isArray(v) ? v[0] : v; if (!ALL[n]) warn(id, `by_skill.${k} trỏ tới tiếng "${n}" không có`); }
 }
 for (const [id, s] of Object.entries(skills)) if (s && typeof s === 'object' && s.type && !chieu.by_skill?.[id]) warn(id, 'chiêu chưa có tiếng riêng trong data/tieng-chieu.json → by_skill', true);

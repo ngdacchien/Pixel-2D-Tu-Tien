@@ -501,6 +501,34 @@ S['tp.luyen_bua3'] = {'to': -16, 'jit': 0.4, 'rev': 0.5, 'L': [   # nhát thứ 
 S['tp.luyen_toi'] = {'to': -21, 'jit': 0.5, 'rev': 0.3, 'L': [   # tôi vào nước: xèo dài, hơi bốc
     N(0.7, 0.9, bp=1500, bp2=750, bq=0.8, lp=2400, a=0.01, c=1.3), N(0.5, 0.4, 0.02, hp=600, lp=2200, crackle=0.02, a=0.02, c=1.4)]}
 
+# Ba kỹ năng đầu game (chủ dự án 26/11/2026 16:22: "yếu, nhìn không đẹp và nhỏ, không đủ lực chưa đủ đã"): tiếng riêng, dày hơn tiếng chiêu cũ mà
+# chúng từng mượn (data/ky-nang.json → hinh). Thân là tiếng gió xé và tiếng nện; không dùng kim loại ngân, pha lê cao (chủ dự án chê "ting ting").
+S['kn.pha_van'] = {'to': -19.5, 'jit': 1, 'rev': 0.2, 'gap': 0.05, 'L': [   # Phá Vân Thức: lấy hơi ngắn rồi xé gió một đường dài, nện lúc rời tay
+    swish(0.08, 300, 900, 0.5, a=0.05, c=1.2), swish(0.34, 500, 2600, 1.0, 0.05, q=1.3, a=0.03, c=1.8), N(0.3, 0.35, 0.07, bp=1400, bp2=600, bq=0.7, a=0.02, c=1.6),
+    *thump(210, 70, 0.22, 0.6, 0.05), O(240, 0.25, 0.3, 0.05, w='tri', f2=130, g=0.18, lp=900, a=0.004, c=1.6)]}
+S['kn.h_pha_van'] = {'to': -23, 'jit': 2, 'gap': 0.05, 'rev': 0.12, 'L': [   # xuyên qua một con: xoẹt rồi nện
+    swish(0.1, 2600, 700, 1.0, q=1.2, a=0.002), crack(0.5, 0.0, 0.02, 1100), *thump(180, 65, 0.15, 0.5)]}
+S['kn.viem'] = {'to': -20.5, 'jit': 1.2, 'rev': 0.18, 'gap': 0.05, 'L': [   # Viêm Nhận: lửa phụt dày, ù lên
+    N(0.36, 1.0, bp=320, bp2=1500, bq=0.8, a=0.04, c=1.8, crackle=0.03), N(0.36, 0.55, 0.02, bp=800, bq=0.7, am=24, amd=0.6, a=0.04, c=1.6),
+    pops(0.35, 0.3, 0.05, 0.004), *thump(170, 70, 0.24, 0.5)]}
+S['kn.viem_no'] = {'to': -18.5, 'jit': 1, 'gap': 0.08, 'rev': 0.3, 'L': [   # nổ: bùm dày, cột lửa phụt lên, tàn lửa lách tách
+    *boom(0.0, 0.85), swish(0.4, 300, 1300, 0.5, 0.03, q=0.8, a=0.1, c=1.4), pops(0.7, 0.35, 0.06, 0.004), N(0.4, 0.35, 0.02, bp=340, bp2=800, bq=0.7, a=0.08)]}
+S['kn.han'] = {'to': -21.5, 'jit': 1.2, 'rev': 0.3, 'gap': 0.05, 'L': [   # Hàn Nhận: hơi lạnh rít, băng kết lách cách, phóng đi
+    swish(0.26, 800, 2400, 1.0, a=0.04, c=2.0), ice_ticks(0.2, 0.5, 0.0, 0.012, 2.0), glass(1175, 0.28, 0.12, 0.02, i=1.3, c=2.6),
+    N(0.22, 0.2, 0.02, hp=2200, lp=5000, a=0.04), *thump(200, 100, 0.14, 0.35)]}
+S['kn.han_vo'] = {'to': -22, 'jit': 1.5, 'gap': 0.06, 'rev': 0.25, 'L': [   # vỡ băng: rắc, mảnh băng văng, nện
+    crack(0.8, 0.0, 0.025, 1200), ice_ticks(0.34, 1.0, 0.0, 0.014, 1.8), N(0.2, 0.5, 0.0, bp=1800, bp2=900, bq=0.9, a=0.003, c=2.0),
+    glass(1319, 0.2, 0.1, 0.01, i=1.3, c=2.8), *thump(170, 65, 0.16, 0.45)]}
+S['kn.dang_troi'] = {'to': -25.5, 'jit': 2, 'gap': 0.06, 'L': [   # dây leo quấn một con: siết kẽo kẹt, gai tách
+    O(140, 0.16, 0.6, w='saw', f2=220, g=0.12, lp=1200, hp=200, am=30, amd=0.6, a=0.01, c=1.8), crack(0.5, 0.05, 0.02, 1400),
+    N(0.16, 0.4, 0.0, bp=2000, bq=0.9, lp=4600, crackle=0.1, c=2.0), *thump(160, 80, 0.1, 0.3)]}
+S['kn.kim_phong'] = {'to': -20.5, 'jit': 1, 'rev': 0.18, 'gap': 0.05, 'L': [   # Kim Nhận: ba lưỡi rời tay sát nhau, mỗi lưỡi một tiếng vút; một tiếng keng trầm rất khẽ
+    *[swish(0.16, 900 + 150 * k, 2800 + 200 * k, 0.9, 0.035 * k, q=1.8, a=0.012, c=2.0) for k in range(3)],
+    F(MI, 0.2, 0.12, 0.0, r=2.76, i=1.6, c=2.4, lp=3600), *thump(220, 100, 0.14, 0.45)]}
+S['kn.liep'] = {'to': -20, 'jit': 1, 'rev': 0.15, 'gap': 0.05, 'L': [   # Liệp Phong Bộ: gió giật một hơi, lướt vụt qua, nhát chém chéo ở cuối đường
+    swish(0.2, 400, 3000, 1.0, q=1.2, a=0.02, c=1.6), N(0.2, 0.4, 0.0, bp=700, bp2=1600, bq=0.7, a=0.02, c=1.6),
+    swish(0.1, 2800, 800, 0.9, 0.11, q=1.3, a=0.003), swish(0.1, 2400, 700, 0.7, 0.16, q=1.3, a=0.003), *thump(190, 70, 0.16, 0.5, 0.11)]}
+
 # Pháp trận truyền tống (chủ dự án 23/11/2026 19:31; src/game/truyen-tong.js): trận khởi (đá trận nghiến, tám đá cổ tự sáng lần lượt như chuỗi
 # ngọc gõ lên ngũ cung, gió dâng), nhịp ngân lúc cột sáng chọc trời (ù trong, khẽ, lặp mỗi data/config.json → truyen_tong.vang giây, to dần),
 # bùng sáng rời đi (hít vào, nổ sáng, hợp âm ngọc vút lên), tới nơi (cột sáng giáng xuống: vút từ cao xuống, nện êm, hợp âm ngân, lấp lánh).
@@ -607,6 +635,14 @@ BY = {
     'vo-anh': {'c': 'sk.vo_anh_mo', 'k': ['sk.vo_anh_chem', 2.2], 'r': 'sk.vo_anh_ket'},   # k: game gọi với âm lượng 0,45 (tiếng vút cũ)
     'thiem-anh': {'c': 'sk.thiem_anh', 'k': ['sk.thiem_chem', 1.1]},
     'van-kiem-thien': {'c': 'sk.vkt_trieu', 'r': ['sk.vkt_bung', 1.25], 's': ['sk.vkt_bay', 2.0], 'k': ['sk.vkt_cam', 1.4]},   # game gọi 0,8 / 0,5 / 0,7
+    # Kỹ năng theo truyện (data/ky-nang.json → chieu) có màn diễn riêng (ve; src/game/kn-fx.js): tiếng riêng, không mượn qua `hinh` nữa
+    'pha-van-thuc': {'c': 'kn.pha_van', 'h': 'kn.h_pha_van'},
+    'viem-nhan': {'c': 'kn.viem', 'h': 'sk.h_lua', 'b': 'kn.viem_no'},
+    'han-nhan': {'c': 'kn.han', 'h': 'kn.han_vo'},
+    'dang-nhan': {'c': 'sk.dang_phuoc', 'h': 'kn.dang_troi'},
+    'kim-nhan': {'c': 'kn.kim_phong', 'h': 'sk.h_kiem'},
+    'thach-nhan': {'c': 'sk.dia_chan', 'h': 'sk.h_da'},
+    'liep-phong-bo': {'c': 'kn.liep', 'h': 'sk.h_kiem'},
 }
 
 # Đòn pháp bảo: loại → { c: lúc bấm, h: trúng quái (đòn không khảm hệ), r: mốc sau (ấn giáng, khiên vỡ, hồ lô phun), k: mỗi nhịp trận, ve: kiếm về tay };

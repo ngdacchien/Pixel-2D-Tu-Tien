@@ -177,7 +177,7 @@ export function drawVfx(ctx, game, t) {
   for (const f of fxs) if (f.k === 'circle' || f.k === 'ground') drawFx(ctx, game, art, C, t, f);
   drawSelf(ctx, game, art, C, t, game.player);
   for (const e of game.duel?.mob ? game.duel.foes : []) drawSelf(ctx, game, art, C, t, e);
-  for (const b of game.bullets) { const V = vfxOf(game, b.sk); if (V && !pxOf(game, b.sk)?.shot) drawBullet(ctx, game, art, C, t, b, V); }
+  for (const b of game.bullets) { const V = vfxOf(game, b.sk); if (V && !V.kn && !pxOf(game, b.sk)?.shot) drawBullet(ctx, game, art, C, t, b, V); }   // V.kn: đạn của kỹ năng vẽ bằng code (draw-kn-fx.js)
   for (const f of fxs) if (f.k !== 'circle' && f.k !== 'ground') drawFx(ctx, game, art, C, t, f);
   if (S?.parts.length) drawParts(ctx, art, S.parts);
   ctx.restore();

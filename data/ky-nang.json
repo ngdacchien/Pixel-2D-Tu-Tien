@@ -186,6 +186,7 @@
    "radius": 6,
    "pierce": true,
    "color": "#c8f6ff",
+   "ve": "pha-van",
    "desc": "Thức nhập môn của Thiên Kiếm Tông: một luồng kiếm khí xé thẳng, xuyên mọi quái trên đường."
   },
   "viem-nhan": {
@@ -202,6 +203,7 @@
    "radius": 5,
    "explode": 24,
    "color": "#ff7a3a",
+   "ve": "viem",
    "desc": "Linh căn Hỏa theo lửa lò vào lưỡi thép: chém ra một lưỡi lửa, nổ lan khi trúng."
   },
   "han-nhan": {
@@ -218,6 +220,7 @@
    "radius": 5,
    "slow": 2.5,
    "color": "#5ab8f0",
+   "ve": "han",
    "desc": "Linh căn Thủy theo lửa lò vào lưỡi thép: phóng một mũi băng, kẻ trúng bị chậm."
   },
   "dang-nhan": {
@@ -233,6 +236,7 @@
    "offset": 22,
    "slow": 3,
    "color": "#5fd07a",
+   "ve": "dang",
    "desc": "Linh căn Mộc theo lửa lò vào lưỡi thép: dây leo bật lên trói chân quái phía trước."
   },
   "kim-nhan": {
@@ -251,6 +255,7 @@
    "radius": 4,
    "pierce": true,
    "color": "#f2e27a",
+   "ve": "kim",
    "desc": "Linh căn Kim theo lửa lò vào lưỡi thép: ba lưỡi kim quang tỏa hình quạt, xuyên qua quái."
   },
   "thach-nhan": {
@@ -266,6 +271,7 @@
    "offset": 0,
    "stun": 1,
    "color": "#c08850",
+   "ve": "thach",
    "desc": "Linh căn Thổ theo lửa lò vào lưỡi thép: cắm lưỡi xuống đất, quái quanh mình choáng."
   },
   "liep-phong-bo": {
@@ -278,6 +284,7 @@
    "mult": 0.7,
    "dist": 72,
    "color": "#ffb060",
+   "ve": "liep",
    "desc": "Bước chân của A Lực, thợ săn Xích Diễm: lao tới, chém xuyên mọi quái trên đường."
   },
   "mau-thu-tan": {
