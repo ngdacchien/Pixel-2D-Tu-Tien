@@ -32,6 +32,16 @@
   box-shadow: 0 2px 0 #6b4a10, 0 0 18px color-mix(in srgb, var(--mau) 55%, transparent); }
 .la-nut:active { transform: translateY(1px); }
 
+@media (max-height: 760px) {   /* màn thấp (9:16): chữ gọn lại cho Nguyên Anh phía trên khỏi bị đè */
+  .la-duoi { gap: 4px; }
+  #le-anh .la-duoi > .la-an { font-size: 46px; }
+  .la-ten { font-size: 21px; }
+  .la-loi { font-size: 11px; line-height: 1.4; margin: 0 0 2px; }
+  .la-so { font-size: 10.5px; padding: 4px 9px; line-height: 1.35; }
+  .la-so b { font-size: 11px; }
+  .la-mot { margin-top: 2px; }
+  .la-nut { margin-top: 3px; padding: 8px 26px; }
+}
 @keyframes la-vao { from { opacity: 0; } to { opacity: 1; } }
 @keyframes la-tho { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 @keyframes la-rung { 0%, 100% { translate: 0 0; } 10% { translate: -9px 4px; } 22% { translate: 8px -5px; } 34% { translate: -7px -3px; } 46% { translate: 6px 4px; }

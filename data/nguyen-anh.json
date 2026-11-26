@@ -81,7 +81,7 @@
    "Thân thể ngươi mỏng, nên cái mầm này mọc khoẻ để gánh thay. Lúc ngươi lâm trận, nó sẽ rời thân ra đánh cùng, lâu hơn, mạnh hơn."
   ],
   "man": {
-   "_": "Màn thức tỉnh phẩm Nguyên Anh cả màn (src/ui/le-anh.js, le-anh.css; chủ dự án 27/11/2026 01:28: \"hiệu ứng phải đỉnh hơn cả thể phách và huyết mạch, âm thanh cũng thế\"). nhip (giây): tim các nhịp kim đan đập, nut các vết rạn, hit lúc hít vào (đan co), bung lúc vỡ, tam: tâm kim đan theo chiều cao màn, co: cỡ Nguyên Anh vàng so với nhân vật. phu_van: chữ trên vòng phù văn. dong: các dòng công dụng 'nhãn|lời', thay {ra} {k} {hoi} {giu} {phut} theo phẩm và data anh. sfx: tiếng từng nhịp (tools/sfx_chieu.py, mục Nguyên Anh).",
+   "_": "Màn thức tỉnh phẩm Nguyên Anh cả màn (src/ui/le-anh.js, le-anh.css; chủ dự án 27/11/2026 01:28: \"hiệu ứng phải đỉnh hơn cả thể phách và huyết mạch, âm thanh cũng thế\"). nhip (giây): tim các nhịp kim đan đập, nut các vết rạn, hit lúc hít vào (đan co), bung lúc vỡ, tam: tâm kim đan theo chiều cao màn (tam_thap: màn thấp dưới 760 điểm, như 9:16), co: cỡ Nguyên Anh vàng so với nhân vật. phu_van: chữ trên vòng phù văn. dong: các dòng công dụng 'nhãn|lời', thay {ra} {k} {hoi} {giu} {phut} theo phẩm và data anh. sfx: tiếng từng nhịp (tools/sfx_chieu.py, mục Nguyên Anh).",
    "nhip": {
     "tim": [
      0.9,
@@ -103,6 +103,7 @@
     "hit": 3.8,
     "bung": 4.15,
     "tam": 0.32,
+    "tam_thap": 0.24,
     "co": 3.6
    },
    "goi_dau": "Kim đan đang nứt…",

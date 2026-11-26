@@ -57,7 +57,7 @@ function nen(cv, S) {
   const khung = now => {
     raf = requestAnimationFrame(khung);
     if (cv.clientWidth !== W || cv.clientHeight !== H) co();
-    const dt0 = Math.min(0.05, (now - cu) / 1000), dt = dt0 * (bung ? 1 : S.toc), t = (S.t += dt), cx = W / 2, cy = H * (N.tam ?? 0.33); cu = now;
+    const dt0 = Math.min(0.05, (now - cu) / 1000), dt = dt0 * (bung ? 1 : S.toc), t = (S.t += dt), cx = W / 2, cy = H * (H < 760 ? N.tam_thap ?? 0.25 : N.tam ?? 0.33); cu = now;   // màn thấp (9:16): đẩy lên cho chữ bên dưới khỏi đè
     x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, W, H);
     x.globalCompositeOperation = 'lighter'; x.lineCap = 'round'; x.lineJoin = 'round';
     const B = N.bung ?? 4.15, HIT = N.hit ?? 3.8;
