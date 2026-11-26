@@ -14,6 +14,25 @@ import { pwCua } from './ho-tong.js';   // lực chiến đã nhân Hộ Tông g
 
 const pool = pw => Math.max(pw || 0, PVP.pw_min) * PVP.hp_k;
 
+// Nguyên Anh (chủ dự án 27/11/2026 01:09–01:16; data/pvp.json → server.na): tổng tầng tu thật (Supabase, a.tl) từ Nguyên Anh, lá chắn đã hồi
+// thì đòn hạ không tính là bị giết: hoá Nguyên Anh, miễn mọi đòn giu_s giây; bấm Tái tạo ('ta') thì chỉ còn an_s giây. Lá chắn giữ theo tài khoản
+// trong phòng (room.naHoi), nên vào lại cùng tuyến không hồi ngay được.
+const naSan = (room, b, now) => !!PVP.na && (b.tl ?? -1) >= PVP.na.tl && now >= ((room.naHoi ??= new Map()).get(b.id) || 0);
+function hoaAnh(room, ws, b, now) {
+  room.naHoi.set(b.id, now + PVP.na.hoi_s * 1000);
+  b.immune = now + PVP.na.giu_s * 1000; b.anh = now;
+  ws.serializeAttachment(b);
+}
+// Máy khách hoá Nguyên Anh vì gục ngoài PvP (quái, trùm): phòng cũng coi như đang là Nguyên Anh (miễn đòn, dùng lá chắn)
+export function pvpAnh(room, ws, a) { const now = Date.now(); if (naSan(room, a, now)) hoaAnh(room, ws, a, now); }
+// Bấm Tái tạo: hết miễn đòn (còn an_s giây cho thân vừa dựng lại)
+export function pvpTaiTao(room, ws, a) {
+  const now = Date.now();
+  if (!a.anh || !(a.immune > now)) return;
+  a.immune = Math.min(a.immune, now + (PVP.na.an_s ?? 1) * 1000); delete a.anh;
+  ws.serializeAttachment(a);
+}
+
 // Tắt khiên ở đâu cũng được (chủ dự án 06/11/2026 10:56). Bật lại: ở Ngoại Vực chỉ khi chết hồi sinh (06/11 10:49); nơi khác khi đã
 // reshield_s giây không giao chiến (19/11 16:25), tính từ lúc tắt khiên hoặc đòn PvP cuối (a.pvpAt, giữ ở Mang cùng khiên).
 // Trạng thái khiên giữ ở lõi Mang theo tài khoản (mang.js pk), nên đổi tuyến, ra vào bản đồ, mất mạng vào lại vẫn y như cũ.
@@ -115,6 +134,7 @@ export async function pvpHit(room, ws, a, id) {
   for (const x of [a, b]) if (now - (x.pkSaved || 0) > 30000) { x.pkSaved = now; mang(room).pkSet(x.id, !!x.pk, x.immune || 0, now, x.ma || 0).catch(() => {}); }   // giữ lúc giao chiến ở Mang (vào lại không né được hẹn bật khiên), 30 giây một lần
   ws.serializeAttachment(a); tw.serializeAttachment(b);
   if (left > 0) { hp.set(id, { hp: left, at: now }); room.all({ t: 'ph', from: a.id, to: id, n, r: +(left / max).toFixed(3) }); return; }
+  if (naSan(room, b, now)) { hp.delete(id); hoaAnh(room, tw, b, now); room.all({ t: 'pa', from: a.id, to: id, n }); return; }   // lần đầu: hoá Nguyên Anh, không tính là bị giết
   // gục: về điểm hồi sinh (máy người đó), miễn PvP immune_s giây (đặt ngay: đòn tới trong lúc chờ lõi Mang / Supabase bị bỏ)
   hp.delete(id); room.vet?.delete(id);
   b.immune = now + PVP.immune_s * 1000;

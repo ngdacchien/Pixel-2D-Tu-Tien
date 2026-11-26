@@ -491,6 +491,11 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   const f = join('supabase', 'migrations', '20261125060000_p2d_the_chat.sql'), g = spawnSync('python3', [join('tools', 'the-chat-sql.py')], { encoding: 'utf8' });
   if (g.status !== 0 || !existsSync(f) || readFileSync(f, 'utf8') !== g.stdout) errors.push('the-chat: migration 20261125060000_p2d_the_chat.sql khác bản sinh từ data/ (đổi số thì thêm migration mới bằng tools/the-chat-sql.py)');
 }
+// Nguyên Anh (27/11/2026; docs/21-NGUYEN-ANH.md): phẩm ngược thể chất, kiếp Kết Anh gấp đôi sét / gấp ba thời gian, màn thức tỉnh đủ tiếng, chữ, bản dịch
+{
+  const r = spawnSync(process.execPath, [join('tools', 'nguyen-anh.test.mjs')], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`nguyen-anh: bài thử trượt — ${(r.stderr || r.stdout).trim().split('\n').filter(l => /Assertion|Error|message/.test(l)).slice(0, 3).join(' | ')}`);
+}
 // Thu chiến lợi phẩm sau khi hạ người (src/game/pvp-thu.js, 22/11/2026): báo lúc hạ, nhận thư người gục trả, báo của ai, hết lượt, không có thư
 {
   const r = spawnSync(process.execPath, [join('tools', 'pvp-thu.test.mjs')], { encoding: 'utf8' });

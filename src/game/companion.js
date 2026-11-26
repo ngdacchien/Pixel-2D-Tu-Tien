@@ -2,6 +2,7 @@
 // (save.companion, save.companion2), đánh như linh thú, có cấp riêng; mua bán ở Ngự Thú Sư (src/game/beast-shop.js),
 // chỉ số và tẩy luyện ở src/game/beast.js (holder là save.comps[id]).
 import { updateFollower } from './pets.js';
+import { updateNguyenAnh } from './nguyen-anh.js';   // Nguyên Anh xuất khiếu: cũng là kẻ đánh cùng, chạy ngay sau khôi lỗi
 import { curOutfit } from './fashion.js';
 
 const C = game => game.data.companions;
@@ -22,6 +23,7 @@ export function spawnCompanion(game) {
 }
 
 export function updateCompanion(game, dt) {
+  updateNguyenAnh(game, dt);
   if (game.comp && away(game, game.comp.id)) { game.save.companion = null; game.comp = null; }
   const c = C(game);
   if (game.comp) updateFollower(game, game.comp, 1 + (compLevel(game) - 1) * c.lv_bonus, c.follow, dt, c.lift, c.side || 0);   // đi sau lưng, lệch lên: không chắn trước mặt

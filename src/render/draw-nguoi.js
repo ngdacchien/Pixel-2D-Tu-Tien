@@ -38,10 +38,12 @@ import { drawMaKhi } from './draw-ma.js';
 import { drawMaKhiNgoi } from './draw-co-thu.js';   // ma sám hối dưới Cổ Thụ: ma khí bốc lên (vẽ trước tên)
 import { maCua, toiMa } from '../game/pvp-ma.js';   // hóa ma: điểm ma của mình ở game.pvp (không phải bản lưu), của người khác ở hồ sơ phòng
 import { phongHaoNguoi } from '../game/phong-hao.js';   // phong hào trước tên (hạng bảng Sức mạnh + tộc huyết mạch / Ma)
-import { tenTongToi } from '../game/guild.js';   // tên tông môn của mình (người khác: h.tong do máy chủ phòng gắn)
+import { tenTongToi } from '../game/guild.js';
+import { veAnhThe } from './draw-nguyen-anh.js';   // thân hủy, đang là Nguyên Anh (game/anh-the.js): vẽ chính họ bằng vàng, trong suốt   // tên tông môn của mình (người khác: h.tong do máy chủ phòng gắn)
 
 export function drawNguoi(ctx, game, e, h, t) {
   const toi = e === game.player, D = game.data;
+  if (h?.st === 'anh') return veAnhThe(ctx, game, e, h, t);
   if (toi) {
     if (game.ghost) return drawGhost(ctx, game, t);   // gục chờ hồi sinh: bong bóng linh hồn (draw-ghost.js)
     if (e.domain && domainVis(game, e) <= 0.01) return;   // ẩn trong lĩnh vực Vô Ảnh: cả vũ khí, danh hiệu (draw-domain.js)

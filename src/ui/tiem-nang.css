@@ -31,6 +31,12 @@
 /* Hai ô cạnh nhau: Huyết mạch | Thể chất (25/11/2026). Cột chi tiết của bảng Nhân vật hẹp (~140 điểm) nên mỗi ô xếp dọc: ấn trên, nhãn, tên, độ hiếm /
    phẩm dưới. --m: màu tộc / màu phẩm thể chất; .on: ô đang xem; .khoa: chưa thức tỉnh */
 .tn-hai { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.tn-hai.ba { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tn-hai.ba .tn-oc small { font-size: 7px; letter-spacing: 0; text-transform: none; white-space: normal; line-height: 1.05; }
+.tn-anh-cv { display: block; width: 132px; height: 112px; margin: 2px auto -4px; }
+.tn-anh-so { display: flex; flex-direction: column; gap: 1px; padding: 4px 8px; border-radius: 5px; font-size: 10.5px; line-height: 1.35; color: #e6dfd0;
+  background: color-mix(in srgb, var(--mau) 12%, rgba(0, 0, 0, .5)); border: 1px solid color-mix(in srgb, var(--mau) 42%, transparent); }
+.tn-anh-so b { color: var(--mau); font-size: 11px; }
 .tn-o { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 5px 2px 4px; border-radius: 6px; text-align: center; font: inherit; color: #efe9dc;
   border: 1px solid color-mix(in srgb, var(--m) 35%, #3a3346); background: rgba(0, 0, 0, .32); }
 .tn-o.on { border-color: var(--m); background: color-mix(in srgb, var(--m) 16%, rgba(0, 0, 0, .5)); box-shadow: 0 0 8px color-mix(in srgb, var(--m) 40%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--m) 30%, transparent); }

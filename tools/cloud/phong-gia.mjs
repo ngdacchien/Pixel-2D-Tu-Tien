@@ -84,7 +84,7 @@ export async function taoPhongGia({ khDs } = {}) {
     route.onClose(code => { dong = true; if (may?.readyState === 1) { may.readyState = 3; room.webSocketClose(may, code || 1000).catch(() => {}); } });
     const cua = day = { send: s => { const t = s[0] === '{' ? JSON.parse(s).t : s; dem.xuong[t] = (dem.xuong[t] || 0) + 1; if (!dong) route.send(s); }, close: (code, reason) => { try { route.close({ code, reason }); } catch { /* đã đóng */ } } };
     const h = new Map([['x-uid', uid], ['x-kind', r.kind], ['x-cap', String(r.cap)], ['x-map', r.kind === 'dao' ? r.room.slice(4) : ''], ['x-name', ten ? encodeURIComponent(ten) : ''],
-      ['x-tl', '30'], ...Object.entries(them || {})]);   // tổng tầng tu: máy thử coi như đã qua Luyện Khí tầng 5 (hóa ma được, ma đánh được)
+      ['x-tl', '20'], ...Object.entries(them || {})]);   // tổng tầng tu: máy thử coi như Kim Đan (hóa ma được, ma đánh được; chưa có lá chắn Nguyên Anh, từ 27)
     return room.fetch({ headers: { get: k => h.get(k) || null } }).then(() => {
       may = ctx.list.find(w => w.day === cua) || null;   // đúng đầu máy chủ của kết nối này; phòng đầy thì không có (phòng đã đóng mã 4009)
       if (!may) return;

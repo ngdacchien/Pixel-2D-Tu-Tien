@@ -48,8 +48,9 @@ function phongMoi() {
       return { ma: m, cd: cd.get(ke), no: true };
     } }) } };
   let r = new Phong(ctx, env);
-  // tl: tổng tầng tu (Supabase gắn x-tl; 4 = Luyện Khí tầng 5). Mặc định đủ tầng; null: không gắn (Supabase lỗi) → coi như người mới
-  const hh = (uid, pw, map, tl = 30) => new Map([['x-uid', uid], ['x-kind', 'dao'], ['x-cap', '40'], ['x-map', map], ['x-name', encodeURIComponent('N' + uid)], ['x-power', String(pw)], ['x-co', '0'], ...(tl === null ? [] : [['x-tl', String(tl)]])]);
+  // tl: tổng tầng tu (Supabase gắn x-tl; 4 = Luyện Khí tầng 5, 27 = Nguyên Anh tầng 1). Mặc định 20 (Kim Đan: đủ tầng cho hóa ma, chưa có lá chắn
+  // Nguyên Anh, mục cuối thử riêng); null: không gắn (Supabase lỗi) → coi như người mới
+  const hh = (uid, pw, map, tl = 20) => new Map([['x-uid', uid], ['x-kind', 'dao'], ['x-cap', '40'], ['x-map', map], ['x-name', encodeURIComponent('N' + uid)], ['x-power', String(pw)], ['x-co', '0'], ...(tl === null ? [] : [['x-tl', String(tl)]])]);
   const vao = async (uid, pw, map = C.PVP.map, tl) => { await r.fetch({ headers: hh(uid, pw, map, tl) }); return ctx.list.at(-1); };
   const gui = (w, o) => r.webSocketMessage(w, JSON.stringify(o));
   return { get r() { return r; }, ctx, kills, pks, maDb, cd, maEv, st, vao, gui, ngu() { timers.length = 0; r = new Phong(ctx, env); } };
@@ -365,5 +366,58 @@ const trung = w => w.out.filter(o => o.t === 'ph');   // tin "trúng đòn" kế
   const pd3 = wn.out.find(o => o.t === 'pd');
   assert.ok(pd3 && pd3.k === 'giet' && pd3.loot === 0 && pd3.ma === 1, JSON.stringify(pd3));
   assert.equal(wm.deserializeAttachment().ma, 1);
+}
+
+// N. Nguyên Anh (chủ dự án 27/11/2026 01:09–01:16; data/pvp.json → server.na): tổng tầng tu thật từ Nguyên Anh, lá chắn đã hồi → đòn hạ không tính là
+// bị giết ('pa': không 'pd', không báo Mang, khiên giữ nguyên), miễn mọi đòn giu_s giây; 'ta' (Tái tạo) → chỉ còn an_s giây; hạ tiếp trong lúc lá chắn hồi
+// → 'pd' như cũ; hết hoi_s → lá chắn lại có. Dưới mức tầng hay Supabase không báo tầng: gục ngay. 'an' (gục vì quái): dùng lá chắn, miễn đòn.
+{
+  const NA = C.PVP.na, { kills, vao, gui } = phongMoi();
+  assert.ok(NA && NA.tl === 27 && NA.giu_s > 0 && NA.hoi_s > NA.giu_s, 'thiếu data/pvp.json → server.na');
+  const k = await vao('kna', 1e6, 'thanh-khe'), v = await vao('vna', 100, 'thanh-khe', NA.tl);
+  await gui(k, { t: 'm', x: 100, y: 100 }); await gui(v, { t: 'm', x: 150, y: 100 });
+  await gui(k, { t: 'bv', off: true }); await gui(v, { t: 'bv', off: true }); T += 1000;
+  await gui(k, { t: 'h', to: 'vna', x: 100, y: 100 });
+  const pa = v.out.find(o => o.t === 'pa');
+  assert.ok(pa && pa.to === 'vna' && pa.from === 'kna' && pa.n > 0, JSON.stringify(v.out.slice(-3)));
+  assert.ok(k.out.some(o => o.t === 'pa' && o.to === 'vna'), 'người đánh không được báo đối phương hoá Nguyên Anh');
+  assert.ok(!v.out.some(o => o.t === 'pd'), 'hoá Nguyên Anh mà vẫn tính là bị giết');
+  assert.deepEqual(kills, [], 'hoá Nguyên Anh mà vẫn báo lõi Mang rơi đồ');
+  assert.equal(v.deserializeAttachment().pk, true, 'hoá Nguyên Anh mà khiên bị bật lại');
+  const dem = () => v.out.filter(o => (o.t === 'ph' || o.t === 'pd' || o.t === 'pa') && o.to === 'vna').length;
+  let n0 = dem(); T += 2000; await gui(k, { t: 'h', to: 'vna', x: 100, y: 100 });
+  assert.equal(dem(), n0, 'đang là Nguyên Anh mà vẫn trúng đòn');
+  await gui(v, { t: 'ta' }); T += (NA.an_s ?? 1) * 1000 + 100;   // tái tạo: hết miễn đòn
+  await gui(k, { t: 'h', to: 'vna', x: 100, y: 100 });
+  const pd = v.out.find(o => o.t === 'pd' && o.to === 'vna');
+  assert.ok(pd, 'tái tạo rồi bị hạ tiếp (lá chắn đang hồi) mà không tính là chết');
+  assert.deepEqual(kills, [['kna', 'vna', 'thuong']]);
+  // hết hoi_s: lá chắn lại có
+  T += NA.hoi_s * 1000 + C.PVP.immune_s * 1000; await gui(v, { t: 'bv', off: true }); T += 1000;
+  n0 = v.out.filter(o => o.t === 'pa').length; await gui(k, { t: 'h', to: 'vna', x: 100, y: 100 });
+  assert.equal(v.out.filter(o => o.t === 'pa').length, n0 + 1, 'hết thời gian hồi mà lá chắn Nguyên Anh không có lại');
+  // 'ta' khi không phải Nguyên Anh: không làm gì
+  const att = v.deserializeAttachment(); await gui(v, { t: 'ta' }); await gui(v, { t: 'ta' });
+  // dưới mức tầng (Kim Đan) và Supabase không báo tầng: gục ngay như cũ
+  for (const tl of [NA.tl - 1, null]) {
+    const s = phongMoi(), a1 = await s.vao('a1', 1e6, 'thanh-khe'), b1 = await s.vao('b1', 100, 'thanh-khe', tl);
+    await s.gui(a1, { t: 'm', x: 100, y: 100 }); await s.gui(b1, { t: 'm', x: 150, y: 100 });
+    await s.gui(a1, { t: 'bv', off: true }); await s.gui(b1, { t: 'bv', off: true }); T += 1000;
+    await s.gui(a1, { t: 'h', to: 'b1', x: 100, y: 100 });
+    if (tl !== null) assert.ok(b1.out.some(o => o.t === 'pd') && !b1.out.some(o => o.t === 'pa'), 'chưa tới Nguyên Anh mà có lá chắn');
+    else assert.ok(!b1.out.some(o => o.t === 'pa'), 'Supabase không báo tầng mà vẫn có lá chắn');
+  }
+  // 'an': gục vì quái ở máy mình → phòng dùng lá chắn, miễn đòn; lá chắn đang hồi thì 'an' không cho miễn đòn nữa
+  const s = phongMoi(), a2 = await s.vao('a2', 1e6, 'thanh-khe'), b2 = await s.vao('b2', 100, 'thanh-khe', NA.tl + 5);
+  await s.gui(a2, { t: 'm', x: 100, y: 100 }); await s.gui(b2, { t: 'm', x: 150, y: 100 });
+  await s.gui(a2, { t: 'bv', off: true }); await s.gui(b2, { t: 'bv', off: true });
+  await s.gui(b2, { t: 'an' });
+  assert.ok(b2.deserializeAttachment().immune > T + (NA.giu_s - 1) * 1000, "'an' không cho miễn đòn");
+  T += 1000; await s.gui(a2, { t: 'h', to: 'b2', x: 100, y: 100 });
+  assert.ok(!b2.out.some(o => o.t === 'ph' || o.t === 'pd' || o.t === 'pa'), 'Nguyên Anh (gục vì quái) vẫn trúng đòn PvP');
+  await s.gui(b2, { t: 'ta' }); T += 2000; await s.gui(b2, { t: 'an' });
+  assert.ok(!(b2.deserializeAttachment().immune > T), "lá chắn đang hồi mà 'an' vẫn cho miễn đòn");
+  await s.gui(a2, { t: 'h', to: 'b2', x: 100, y: 100 });
+  assert.ok(b2.out.some(o => o.t === 'pd' && o.to === 'b2'), 'lá chắn đã dùng (gục vì quái) mà người chơi hạ vẫn không tính');
 }
 console.log('pvp.test: ok');

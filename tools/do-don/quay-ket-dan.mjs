@@ -4,14 +4,16 @@
 // KHUNG="1,3.5,8": chỉ chụp ảnh ở các giây đó (soát từng nhịp); bỏ trống: quay cả đoạn, FPS (mặc định 30) ảnh mỗi giây.
 // MAU=<phần máu lúc bắt đầu, mặc định 1> (0.3: xem cảnh thất bại) · PT=<mã pháp tượng đeo sẵn, vd pt-hoa-long> · BO=<mã trang phục, vd tp-06> ·
 // DX, DY=<dời nhân vật bao nhiêu đơn vị bản đồ trước khi quay, tới ô trống gần đó> · XEM=1: quay ở máy NGƯỜI XEM (dựng một người chơi khác đứng cạnh làm nghi lễ, nhận qua đúng đường tin chiêu) · MAN=<rộng>x<cao> (mặc định 390x844) ·
-// DONG_LUC=<giây bấm nút Tiếp tục của bảng chúc mừng>. Ra: f-0001.jpg… + sfx.json (ghép tiếng: ghep-tieng.py).
+// DONG_LUC=<giây bấm nút Tiếp tục của bảng chúc mừng>. CANH=2: quay kiếp Kết Anh (Kim Đan tầng 9 → Nguyên Anh, 18 đạo, data/config.json → ket_anh);
+// BAT_TU=1: máu không xuống dưới 30% suốt lúc quay (cảnh khoe hiệu ứng: vẫn thấy mất máu từng đạo; nhân vật thử không uống đan nên kiếp Kết Anh đau như
+// Kết Đan làm gục giữa chừng). Ra: f-0001.jpg… + sfx.json (ghép tiếng: ghep-tieng.py).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { serve } from './may-chu.mjs';
 const PORT = +(process.env.CONG_MAY || 8797);
 const { chromium } = await import('playwright'); const stop = serve(PORT);
 const [out, name, secs = '30', dpr = '2'] = process.argv.slice(2), E = process.env, FPS = +(E.FPS || 30), dir = `${out}/${name}`;
 const stills = E.KHUNG ? E.KHUNG.split(',').map(Number) : null, closeAt = E.DONG_LUC ? +E.DONG_LUC : null;
-const O = { hp: +(E.MAU ?? 1), pt: E.PT || '', bo: E.BO || '', xem: E.XEM === '1', dx: +(E.DX || 0), dy: +(E.DY || 0) };
+const O = { hp: +(E.MAU ?? 1), pt: E.PT || '', bo: E.BO || '', xem: E.XEM === '1', dx: +(E.DX || 0), dy: +(E.DY || 0), canh: +(E.CANH || 1), batTu: E.BAT_TU === '1' };
 mkdirSync(dir, { recursive: true });
 const b = await chromium.launch();
 const [MW, MH] = (E.MAN || '390x844').split('x').map(Number);
@@ -31,7 +33,7 @@ const info = await p.evaluate(async O => {
   await wait(800);
   const toast = g.toast; g.toast = () => {};   // dòng báo do việc dựng cảnh gây ra: không cho hiện
   const s = g.save, R = g.data.realms, ST = await import('/src/game/stats.js');
-  s.weapon = 'kiem'; s.realm = 1; s.layer = R.layers; s.giftAt = null;
+  s.weapon = 'kiem'; s.realm = O.canh; s.layer = R.layers; s.giftAt = null;
   if (O.bo) { s.outfits = { ...(s.outfits || {}), [O.bo + ':' + s.look]: true }; s.outfit = O.bo; }
   if (O.pt) { const M = await import('/src/game/items.js'), it = M.rollItem(g.data, s, { base: O.pt, rarity: 'thien', lvl: 10 }); M.addItem(g.data, s, it); M.equip(s, g.data, it.uid); }
   g.refreshStats(); g.checkUnlocks(); g.powerSeen = null;
@@ -42,7 +44,7 @@ const info = await p.evaluate(async O => {
   g.__log = []; g.__sim = 0;
   const sf = g.sfx; g.sfx = (n, v) => { if (n === 'pickup' && new Error().stack.includes('/ui/he-thong.js')) return; if (n) g.__log.push([+g.__sim.toFixed(3), n, v ?? 1]); return sf(n, v); };
   const up = g.update; g.__q = 0; g.__n = 0; g.__live = true;
-  g.update = dt => { if (g.__live) return up(dt); if (g.__q > 0) { g.__q--; up(1 / 60); g.__sim += 1 / 60; g.__n++; } };
+  g.update = dt => { if (g.__live) return up(dt); if (g.__q > 0) { g.__q--; up(1 / 60); g.__sim += 1 / 60; g.__n++; if (O.batTu && g.player) g.player.hp = Math.max(g.player.hp, g.player.maxHp * 0.3); } };
   g.__step = async (k = 1) => { for (let j = 0; j < k; j++) { const n0 = g.__n; g.__q = 1; for (let i = 0; i < 120 && g.__n === n0; i++) await new Promise(r => requestAnimationFrame(r)); } await new Promise(r => requestAnimationFrame(r)); };
   g.__live = false;
   for (let i = 0; i < 30; i++) await g.__step();
@@ -51,9 +53,10 @@ const info = await p.evaluate(async O => {
     const pl = g.player, id = 'nguoi-thu';
     g.others.presence([{ id, name: 'Đạo hữu', element: s.element, realm: 'Trúc Cơ tầng 9', look: s.look, outfit: O.bo || s.outfit || null, mount: null, pt: null }]);
     g.others.move({ id, x: pl.x + 44, y: pl.y - 6, fx: 0, fy: 1 });
-    g.__bd = () => g.others.cast({ id, k: 'kd-bd', x: pl.x + 44, y: pl.y - 6, fx: 0.45, fy: 0 });
+    const dao = g.data.realms.tribulation.by_realm[O.canh]?.waves || 9;
+    g.__bd = () => g.others.cast({ id, k: 'kd-bd', x: pl.x + 44, y: pl.y - 6, fx: dao / 20, fy: 0 });
     g.__ok = () => g.others.cast({ id, k: 'kd-ok', x: pl.x + 44, y: pl.y - 6, fx: 0, fy: 0 });
-    g.__T = (m => m.kdTimes(g.data.config.ket_dan, m.kdPlan(g.data.config.ket_dan, 9, 0)))(await import('/src/game/ket-dan.js'));
+    g.__T = (m => { const K = m.kdCfg(g, dao); return m.kdTimes(K, m.kdPlan(K, dao, 0)); })(await import('/src/game/ket-dan.js'));
   }
   return { tu: `${s.realm}/${s.layer}`, look: s.look, bo: s.outfit, map: g.map.id, hp: `${g.player.hp}/${g.player.maxHp}`, others: g.others.count() };
 }, O);

@@ -3,10 +3,13 @@
 // dòng có nút cộng; thanh dưới cùng là nút tẩy điểm (chạm hai lần). Tính toán ở src/game/tiem-nang.js, số và chữ ở data/tiem-nang.json. Kiểu: tiem-nang.css.
 // Thể chất (chủ dự án 25/11/2026: "thêm 1 mục thể chất ngay bên cạnh ô huyết mạch trong mục huyết mạch"): trên cùng là hai ô cạnh nhau, Huyết mạch và
 // Thể chất (ấn, tên, độ hiếm / phẩm; chưa thức tỉnh thì ô mờ ghi mốc thức tỉnh). Chạm ô nào thì phần dưới hiện chi tiết ô đó (st.tnO).
+// Nguyên Anh (chủ dự án 27/11/2026 01:21: "nguyên anh sẽ nằm chung mục với thể phách và huyết mạch"): ô thứ ba, chi tiết ở src/ui/tiem-anh.js.
 import { goc } from '../core/build.js';
 import { TN, tocCua, gocCua, congCua, diemCo, diemCon, tranCua, motDiem, gocPct, congDiem, giaTay, tayDiem } from '../game/tiem-nang.js';
 import { TC, tcOn, theCua, phamThe, thePct } from '../game/the-chat.js';
 import { addCoins, coins } from '../game/shop.js';
+import { naOn } from '../game/nguyen-anh.js';
+import { oAnh, chiTietAnh } from './tiem-anh.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
@@ -17,10 +20,10 @@ function css() { if (cssOn) return; cssOn = true; const l = el('link'); l.rel = 
 export function renderTiem(game, st, mid, bar, changed) {
   css();
   const D = game.data, T = TN(D), X = T.text, s = game.save, t = tocCua(s, D), H = D['he-chien'], wrap = el('div', 'tn'), ten = k => X.ngan?.[k] || H.ten?.[k] || k;
-  const C = TC(D), CX = C?.text || {}, tc = theCua(s, D), tab = tcOn(D) && st.tnO === 'the' ? 'the' : 'toc';
+  const C = TC(D), CX = C?.text || {}, tc = theCua(s, D), co3 = tcOn(D) && naOn(D), tab = tcOn(D) && st.tnO === 'the' ? 'the' : co3 && st.tnO === 'anh' ? 'anh' : 'toc';
   mid.classList.remove('sheet');
   if (tcOn(D)) {   // hai ô cạnh nhau: Huyết mạch | Thể chất
-    const hai = el('div', 'tn-hai'), XAM = '#8d8599';
+    const hai = el('div', 'tn-hai' + (co3 ? ' ba' : '')), XAM = '#8d8599';
     const o = (id, nhan, an, tenO, phu, mau, khoa) => {
       const b = el('button', 'tn-o' + (tab === id ? ' on' : '') + (khoa ? ' khoa' : '')), c = el('span', 'tn-oc');
       b.type = 'button'; b.style.setProperty('--m', mau); c.append(el('small', '', nhan), el('b', '', tenO), el('i', '', phu)); b.append(el('em', 'tn-oa', an), c);
@@ -30,8 +33,10 @@ export function renderTiem(game, st, mid, bar, changed) {
     const pt = tc && phamThe(D, tc);
     hai.append(o('toc', X.title, t ? t.han : '?', t ? t.ten : '···', t ? T.hiem[t.hiem].ten : CX.toc_chua_ngan, t ? t.mau : XAM, !t),
       o('the', CX.title, tc ? tc.han : '?', tc ? tc.ten : '···', tc ? pt.ten : CX.chua_ngan, tc ? pt.mau : XAM, !tc));
+    if (co3) hai.append(o('anh', ...oAnh(game, XAM)));
     wrap.append(hai);
   }
+  if (tab === 'anh') { chiTietAnh(game, wrap); const keep = mid.scrollTop; mid.replaceChildren(wrap); mid.scrollTop = keep; bar.replaceChildren(); bar.hidden = true; return; }
   if (tab === 'the') {   // chi tiết Thể chất
     if (!tc) wrap.append(el('div', 'tn-chua', CX.chua));
     else {

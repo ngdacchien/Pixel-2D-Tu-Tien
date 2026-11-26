@@ -12,6 +12,7 @@ import { matInfo } from './cave.js';
 import { canTrade } from './market.js';
 import { danhDuoc, toiMa, maCua, maPkToi, maPkNguoi, maPd, maTra } from './pvp-ma.js';   // hóa ma (22/11/2026)
 import { thuSauHa, nhanChienLoi } from './pvp-thu.js';
+import { hoaAnh } from './anh-the.js';   // Nguyên Anh: đòn hạ đầu không tính (tin 'pa', cloud/src/pvp.js naSan)
 import { kemMinh, honMinh } from './pvp-yeu.js';   // hạ người kém một đại cảnh giới: không ai mất, được gì (23/11/2026)   // thu chiến lợi phẩm sau khi hạ người (22/11/2026 11:09)
 import { thienPhatTick, tpTin } from './thien-phat.js';   // ma ở Thiên Kiếm Tinh: thiên phạt, phòng làm trọng tài (22/11/2026 11:4x, 16:14)
 import { tuiTick, tuiTin, tuiMoi } from './tui-lt.js';   // túi Linh Thạch trên đất (22/11/2026 16:14)
@@ -118,8 +119,14 @@ export function onPvp(game, m) {
     if (was !== !!m.on && !maCu && !toiMa(game)) game.toast(m.on ? T.turned_off : T.turned_on, m.on ? 3.5 : 1.6);   // hóa ma / hết ma có chữ riêng (pvp-ma.js)
     return;
   }
-  if ((m.t === 'ph' || m.t === 'pd') && (m.to === me || m.from === me)) game.pvp.at = Date.now();   // giao chiến: hẹn bật khiên tính lại
+  if ((m.t === 'ph' || m.t === 'pd' || m.t === 'pa') && (m.to === me || m.from === me)) game.pvp.at = Date.now();   // giao chiến: hẹn bật khiên tính lại
+  if (m.t === 'pd' && m.to === me) game.chetThatT = game.time;   // phòng đã tính là chết thật (lá chắn Nguyên Anh đang hồi, thiên phạt): không hoá Nguyên Anh (anh-the.js)
   const o = game.others.list.get(m.to);
+  if (m.t === 'pa') {   // Nguyên Anh: đòn hạ đầu không tính là bị giết
+    if (m.to === me) hoaAnh(game, { pvp: true });
+    else if (m.from === me) game.toast(fill(T.anh_ke, { name: o?.def?.name || o?.name || 'Đạo hữu' }), 3);
+    return;
+  }
   if (m.t === 'ph') {
     if (m.to === me) {
       p.hp = Math.min(p.hp, Math.max(1, Math.round(p.maxHp * m.r)));

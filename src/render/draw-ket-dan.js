@@ -27,6 +27,7 @@ function rings(ctx, st, front) {
   const suck = e > T.b ? smooth((e - T.b) / K.t.hut_in) : 0, cx = w.x, cy0 = w.y - K.dan_y - (w.kdLift || 0);
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   K.rings.forEach(([R, q, tilt, om, up, born], j) => {
+    const P = K.pals?.[j % K.pals.length] || K.pal_khi;   // Kết Anh: mỗi vòng một màu (data/config.json → ket_anh.pals)
     const age = e - T.a - born;
     if (age <= 0) return;
     const grow = smooth(age / 1.1), r = R * (1.55 - 0.55 * grow) * (1 - suck * suck), cy = cy0 - up * (1 - suck);
@@ -76,6 +77,7 @@ export function drawKdBack(ctx, game, w, t) {
 function parts(ctx, st) {
   const P = st.K.pal_khi, near = st.t >= st.T.in ? 13 : 4;   // lúc đã bay lên khí đổ vào rất dày: tan sớm hơn quanh người cho thấy rõ thân và dòng điện
   for (const q of st.parts) {
+    const P = st.K.pals?.[q.pal] || st.K.pal_khi;   // Kết Anh: hạt nhiều màu
     if (q.d <= near && !q.tan) continue;   // hạt linh khí: đầu trắng, đuôi xanh kéo ngược hướng bay; sát đan điền thì mờ dần (khỏi che người)
     const dx = q.x - (q.ox ?? q.x), dy = q.y - (q.oy ?? q.y), len = Math.hypot(dx, dy) || 1, ux = -dx / len, uy = -dy / len, a = (q.tan ? 1 - q.life / q.max : Math.min(1, q.life / 0.35) * Math.min(1, Math.max(0, (q.d - near) / (near * 2.2)))), big = q.s > 0.72;
     const n = len > 1.6 ? 9 : 6;

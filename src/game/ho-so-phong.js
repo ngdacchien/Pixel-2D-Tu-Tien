@@ -17,7 +17,7 @@ export const LAY = {
   pt: game => game.data.items.bases[mon(game, 'ngoc-boi')?.base]?.pt,   // pháp tượng đang đeo (ô ngoc-boi, data/items.json → bases.*.pt)
   vk: game => mon(game, 'vu-khi')?.base,
   vkl: game => weaponId(game.save, game.data),
-  st: game => (game.ghost ? 'guc' : game.player?.flying ? 'bay' : game.player?.meditating ? (toaVongCon(game) > 0 ? 'tv' : 'toa') : game.fish || game.tuCau ? 'cau' : null),   // cau: đang câu cá (render/draw-fish.js vẽ cần, dây, phao)
+  st: game => (game.anh ? 'anh' : game.ghost ? 'guc' : game.player?.flying ? 'bay' : game.player?.meditating ? (toaVongCon(game) > 0 ? 'tv' : 'toa') : game.fish || game.tuCau ? 'cau' : null),   // cau: đang câu cá (render/draw-fish.js vẽ cần, dây, phao)
   ri: game => game.save.realm ?? 0,
   title: game => (titleOf(game) ? game.save.title : null),   // danh hiệu tuần hết hạn thì thôi
 };

@@ -128,7 +128,7 @@ function heroBody(ctx, game, p, t, flash, save) {
   const H = game.data.heroes, m = ctx.getTransform();
   const { n0, n } = heroScale(game, look, m), wide = build(H, look);
   p.top = look.body * n / (Math.abs(m.d) || 1);   // cao thân đang vẽ (đơn vị bản đồ): danh hiệu đặt trên đầu theo số này
-  if (!p.riding && !heo) drawPhapTuong(ctx, game, p, t, save, look, name, p.x, p.y);   // pháp tượng sau lưng (cưỡi thú thì vẽ trước thú, src/render/draw.js)
+  if (!p.riding && !heo && !p.na) drawPhapTuong(ctx, game, p, t, save, look, name, p.x, p.y);   // pháp tượng sau lưng (cưỡi thú thì vẽ trước thú, src/render/draw.js)
   ctx.save();
   const fly = game.data.heroes.fly, lunge = fly && !own ? fly.lean : look.lunge;   // động tác đánh của nhân vật: nhún như cũ; không có thì nhún nhẹ vận lực
   const dx = atk != null && lunge ? (p.lookX || 1) * lunge * Math.sin(Math.PI * atk) : 0;   // đòn đánh: nhún người tới trước rồi lùi về
@@ -145,7 +145,7 @@ function heroBody(ctx, game, p, t, flash, save) {
   const hx = heo ? 1 - (Hg.hep ?? 0.14) * heo : 1, hy = heo ? 1 - (Hg.co ?? 0.42) * heo : 1, nghieng = heo ? -side * n * (Hg.nghieng ?? 0.22) * heo : 0;   // héo: thấp, hẹp, gục nghiêng (chân giữ trên đất)
   ctx.setTransform(n * wide * side * P.sx * hx, 0, nghieng, n * P.sy * hy, Math.round(m.a * px + m.e), Math.round(m.d * (p.y + P.dy + (jo ? p.jolt.y * jo : 0)) + m.f - breath));
   ctx.imageSmoothingEnabled = n0 !== Math.round(n0);
-  if (!p.riding && !p.kdLift) drawShadowFrame(ctx, spr, im, f);   // bóng đổ theo dáng; đang cưỡi thì bóng của thú (bóng người đè lên yên trông như chân hở, chủ dự án 04/11/2026 19:01)
+  if (!p.riding && !p.kdLift && !p.na) drawShadowFrame(ctx, spr, im, f);   // bóng đổ theo dáng; đang cưỡi thì bóng của thú (bóng người đè lên yên trông như chân hở, chủ dự án 04/11/2026 19:01)
   drawHitFrame(ctx, spr, im, f, flash ? Math.min(1, p.flash / 0.12) : 0, !!game.hurt2);   // bản bị đánh mới: loé trắng hẳn, giữ viền mực
   if (heo) drawDenFrame(ctx, spr, im, f, Math.min(1, heo * 1.3) * (Hg.den ?? 0.93), Hg.mau);   // bị hạ: thân hoá đen dần
   if (name === 'ngoi' && look.orb && look.mau && !heo) drawOrb(ctx, look.orb[0] - spr.anchor[0], look.orb[1] - spr.anchor[1], look.mau, t);   // khí cầu giữa hai tay
