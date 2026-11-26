@@ -183,6 +183,8 @@ try {
   const tuples = (sql, table) => { const m = sql.match(new RegExp(`insert into public\\.${table} [^;]*?values([\\s\\S]*?)on conflict`)); return m ? [...m[1].matchAll(/\(([^()]*)\)/g)].map(x => x[1].split(',').map(v => v.trim().replace(/^'|'$/g, ''))) : []; };
   const tnRows = Object.fromEntries(tuples(lastWith(/insert into public\.p2d_tn_gia/), 'p2d_tn_gia').map(([k, v]) => [k, +v]));
   for (const x of tp.shop) need(tnRows[x.id] === x.tn, `topup/${x.id}: giá ${x.tn} khác giá trên máy chủ (p2d_tn_gia: ${tnRows[x.id]})`);
+  need(tnRows._doi_ten_tong === read('guild.json').rename?.tn, `guild.rename.tn khác giá trên máy chủ (p2d_tn_gia _doi_ten_tong: ${tnRows._doi_ten_tong})`);
+  for (const [n, v] of Object.entries(read('items.json').bo_do?.gia || {})) need(tnRows['_bo_do_' + n] === v, `items.bo_do.gia[${n}] khác giá trên máy chủ (p2d_tn_gia _bo_do_${n}: ${tnRows['_bo_do_' + n]})`);
   need(tnRows._qua_ra_mat === tp.starter && tnRows._the_ngay === tp.card.daily.tn && tnRows._the_ngay_lt === (tp.card.daily.give.coins || 0), 'topup: quà ra mắt / quà thẻ tháng khác số trên máy chủ (p2d_tn_gia)');
   const csRows = Object.fromEntries(tuples(lastWith(/insert into public\.p2d_chi_so/), 'p2d_chi_so').map(([k, a, b, c]) => [k, [+a, +b, c === 'true']]));
   for (const [k, d] of Object.entries(items.stats)) {

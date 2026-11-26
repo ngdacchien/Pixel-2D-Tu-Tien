@@ -112,3 +112,11 @@ body .ld-sl { padding: 4px 6px 6px; }
 .hn .sv-bbtn.hn-b.gold small { color: #5a2c00; }
 .hn-duoi { display: flex; justify-content: flex-end; gap: 6px; }
 .hn .sv-bbtn.hn-b.nho { width: auto; align-items: center; padding: 3px 14px; }
+/* Hàng ô Bộ 1–4 trên lưới Trang bị (src/ui/bo-do-hang.js; chủ dự án 27/11/2026 00:16) */
+.bd-hang { display: flex; gap: 3px; margin: 0 0 4px; }
+.bd-hang .bd-o { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.15; padding: 3px 2px; }
+.bd-hang .bd-o.trong:not(.on) { opacity: .6; }
+.bd-hang .bd-o.khoa { color: #c8c0e0; background: #2a2742; }
+.bd-hang .bd-o.khoa small { font-size: 7px; font-weight: 400; white-space: nowrap; }
+.bd-hang .bd-o:disabled { opacity: .45; cursor: default; }
+.bd-hang .bd-luu { flex: 0 0 auto; }

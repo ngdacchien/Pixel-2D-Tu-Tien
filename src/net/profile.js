@@ -241,6 +241,7 @@ export const topupCalls = {
     throw e;
   }),
   card: () => rpc('p2d_nhan_the'),
+  boDo: n => rpc('p2d_mo_bo_do', { p_o: n }),   // mở ô bộ trang bị thứ n (data/items.json → bo_do)
 };
 
 async function rpc(fn, args) {

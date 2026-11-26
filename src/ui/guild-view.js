@@ -1,6 +1,6 @@
 // Hai tab của bảng Tông môn: "Tông môn" (thông tin, việc tuần: điểm danh, góp Linh Thạch, thưởng mốc; Tông chủ/Phó sửa giới thiệu,
 // đóng mở cửa; rời tông môn) và "Đồng môn" (lời xin vào, danh sách, đổi chức, mời ra, nhường chức). Chữ ở data/guild.json.
-import { guildState, guildAct, donate, claimMilestone } from '../game/guild.js';
+import { guildState, guildAct, donate, claimMilestone, renameGuild } from '../game/guild.js';
 import { coins } from '../game/shop.js';
 import { realmLabel } from '../game/stats.js';
 
@@ -35,6 +35,15 @@ export function renderHome(ctx) {
     const row = el('div', 'card-acts wrap');
     row.append(mini(T.edit, () => run(() => guildAct(game, 'edit', inp.value, null), () => { form.motto = undefined; return ''; })),
       mini(fill(T.toggle_open, { state: b.mo ? T.closed : T.open }), () => run(() => guildAct(game, 'edit', null, !b.mo), '')));
+    box.append(inp, row); list.append(box);
+  }
+  if (m.chuc === 'chu' && G.rename) {   // đổi tên tông môn bằng Tiên Ngọc (chủ dự án 27/11/2026 00:16)
+    const box = card('#c08aff', T.rename, [fill(T.rename_need, { tn: G.rename.tn })]);
+    const inp = el('input', 'guild-input'); inp.maxLength = 16; inp.value = form.rename ?? ''; inp.placeholder = b.ten;
+    inp.oninput = () => { form.rename = inp.value; };
+    const row = el('div', 'card-acts wrap');
+    row.append(twice('rename', T.rename, fill(T.rename_ask, { tn: G.rename.tn }),
+      () => run(() => renameGuild(game, inp.value), r => { form.rename = undefined; return fill(T.renamed, { ten: r.ten }); })));
     box.append(inp, row); list.append(box);
   }
   const alone = m.tv.length === 1;

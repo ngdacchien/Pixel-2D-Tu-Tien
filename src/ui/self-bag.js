@@ -18,6 +18,7 @@ import { moTile } from './bag-mo.js';
 import { grade } from '../game/tiers.js';
 import { renderQuick } from './bag-quick.js';
 import { coins } from '../game/shop.js';
+import { boDoHang } from './bo-do-hang.js';
 
 // Hàng mục trên kho theo từng trang: [mục, hình, tên]
 const GROUPS = { all: null, vk: ['vu-khi'], pc: ['mu', 'giap', 'giay'], ts: ['ngoc-boi', 'nhan'], pb: ['phap-bao'] };
@@ -100,7 +101,7 @@ export function renderStore(game, st, changed, refresh) {
       if (!st.quick) renderQuick(game, el('div'), st, () => {});
       st.quick.open = true; renderQuick(game, wrap, st, full => (full ? changed() : refresh()));
     }
-    else { gearGrid(game, st, grid, refresh); wrap.append(grid); }
+    else { if (st.sub === 'all') wrap.append(boDoHang(game, changed, refresh)); gearGrid(game, st, grid, refresh); wrap.append(grid); }   // hàng Bộ 1–4 (src/ui/bo-do-hang.js)
     const n = el('span', 'sv-cnt', `${save.bag.length}/${bagCap(data, save)}`);
     const sort = btn('', 'sv-bbtn ico', () => {   // nút xếp chỉ có hình cho gọn, bấm thì báo đang xếp theo gì
       st.sort = SORTS[(SORTS.findIndex(x => x[0] === st.sort) + 1) % SORTS.length][0];

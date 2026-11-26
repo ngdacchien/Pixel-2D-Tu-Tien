@@ -51,6 +51,16 @@ export async function createGuild(game, ten, moTa) {
   return game.cloud.run(() => c.create(ten, moTa), r => { addCoins(game, -r.gia, 'tong-mon'); game.persist(); });
 }
 
+// Tông chủ đổi tên tông môn: máy chủ trừ Tiên Ngọc (data/guild.json → rename.tn; p2d_bang_doi_ten), máy này lấy số dư máy chủ trả
+export async function renameGuild(game, ten) {
+  const c = await net();
+  return game.cloud.run(() => c.rename(ten), r => {
+    game.save.tn = r.tn;
+    const m = guildState(game).mine; if (m?.bang) m.bang.ten = r.ten;
+    game.persist();
+  });
+}
+
 export async function donate(game, lt) {
   const c = await net();
   return game.cloud.run(() => c.donate(lt), r => { addCoins(game, -r.lt, 'tong-mon'); game.persist(); });
