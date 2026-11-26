@@ -96,7 +96,8 @@ await p.mouse.click(v.l + v.w * 0.5, v.t + v.h * 0.04); await p.waitForTimeout(2
     if (v.x > x0 + v.w * 0.6) break;
   }
   thu(v.x > x0 + v.w * 0.6, `chạm mũi tên mép trái: lướt sang trái ${Math.round(v.x - x0)} điểm`); }
-await keo(900); await keo(900);
+// Máy chậm (27/11/2026: CI PR #832 và máy làm việc trượt ở đây cả trên main): vuốt chưa tới mép thì vuốt thêm, chờ khung hình theo kịp (tối đa 5 lần)
+for (let i = 0; i < 5; i++) { await keo(900); for (let j = 0; j < 6; j++) { v = await xem(); if (Math.abs(v.x - v.ex) < 2) break; await p.waitForTimeout(200); } if (Math.abs(v.x - v.ex) < 2) break; }
 v = await xem();
 thu(Math.abs(v.x - v.ex) < 2 && trong(v, 'sun') && trong(v, 'ma-vuong') && !trong(v, 'sun2'), 'vuốt hết sang phải: hệ cũ, thấy Linh Nhật và Ma Vương Tinh');
 if (ANH) await p.screenshot({ path: `${ANH}/tinh-do-trai.png` });
