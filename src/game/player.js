@@ -273,8 +273,12 @@ export function updatePlayer(game, dt) {
   if (p.invT < -3 && p.hp > 0 && p.hp < p.maxHp) p.hp = Math.min(p.maxHp, p.hp + cfg.player.regen * dt * (p.meditating ? 6 : 1));
   if (p.st.regen && p.hp < p.maxHp && p.hp > 0) p.hp = Math.min(p.maxHp, p.hp + p.st.regen * dt);
 
+  // Đả tọa đếm theo giờ thật (CSKH #298 26/11/2026): khung hình bị kẹp 0,05 giây (src/main.js), máy yếu dưới 20 khung mỗi giây thì
+  // đếm theo khung chậm hơn giờ thật (2 phút thật chỉ được khoảng 30 giây). Mỗi khung tính tối đa 1 giây: trang ẩn rồi hiện lại không cộng dồn.
+  const medNow = performance.now(), medReal = p.meditating && p.medAt ? Math.min(1, (medNow - p.medAt) / 1000) : 0;
+  p.medAt = p.meditating ? medNow : 0;
   if (p.meditating) {
-    p.medT = (p.medT || 0) + dt;
-    if (p.medT >= 0.5) { p.medT -= 0.5; const q = medPerSec(game) * 0.5 * game.eventMul('qi'); noteQi(game, game.gainQi(q, p.x, p.y, true, false, true)); toaVongTick(game, 0.5); dailyEvent(game, 'meditate', null, 0.5); bump(game, 'sit', 0.5 / 60); }   // đả tọa mọi nơi theo vòng tinh hệ, trần 1/2 chém quái (src/game/da-toa.js)
+    p.medT = (p.medT || 0) + Math.max(dt, medReal);
+    while (p.medT >= 0.5) { p.medT -= 0.5; const q = medPerSec(game) * 0.5 * game.eventMul('qi'); noteQi(game, game.gainQi(q, p.x, p.y, true, false, true)); toaVongTick(game, 0.5); dailyEvent(game, 'meditate', null, 0.5); bump(game, 'sit', 0.5 / 60); }   // đả tọa mọi nơi theo vòng tinh hệ, trần 1/2 chém quái (src/game/da-toa.js)
   }
 }

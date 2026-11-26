@@ -4,7 +4,7 @@ import { canTrade, errText, goodsName, sellItem, sellMat, buy, cancel, claimMail
 import { coins } from '../game/shop.js';
 import { isEquipped } from '../game/items.js';
 import { matInfo } from '../game/cave.js';
-import { itemStats } from './item-stats.js';
+import { mkCss, oCho, luoiCho, tamCho } from './market-luoi.js';   // lưới như Kho, chạm ô mới xem và mua (26/11/2026)
 
 const $ = id => document.getElementById(id);
 const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
@@ -18,21 +18,10 @@ function el(tag, cls, text) {
 
 export function createMarketPanel(game) {
   const M = game.data.market;
-  let tab = 'buy', rows = [], note = '', pick = null, busy = false, lock = null, drawn = null;   // lock: chợ chưa mở cho tài khoản mới (data/market.json → mo_khoa)
+  let tab = 'buy', rows = [], note = '', pick = null, xem = null, busy = false, lock = null, drawn = null;   // xem: mã hàng đang mở chi tiết (Mua, Của tôi)   // lock: chợ chưa mở cho tài khoản mới (data/market.json → mo_khoa)
 
   function sub() {
     $('market-sub').textContent = note || `${game.data.shop.name} ${coins(game.save).toLocaleString('vi-VN')} · ${M.sub.replace('{tax}', Math.round(M.tax * 100)).replace('{h}', M.hours)}`;
-  }
-
-  function goodsRow(g, price, btn, item) {
-    const d = el('div', 'mk-row'), info = el('div');
-    const name = el('b', null, g.name); if (g.color) name.style.color = g.color;
-    info.append(name, el('small', null, g.sub));
-    if (item) try { info.append(itemStats(game, item)); } catch { /* món lạ: chỉ hiện tên */ }   // chỉ số đầy đủ cho người mua xem rõ
-    d.append(info);
-    if (price != null) d.append(el('span', 'mk-price', price.toLocaleString('vi-VN')));
-    if (btn) d.append(btn);
-    return d;
   }
 
   function button(text, fn, disabled) {
@@ -57,17 +46,21 @@ export function createMarketPanel(game) {
     render();
   }
 
+  const dong = (t, o) => el('div', 'mk-tam-dong', fill(t, o));
+
   function renderSell(box) {
     const s = game.save, list = [];
-    for (const it of s.bag.filter(i => !isEquipped(s, i.uid) && !game.data.items.bases[i.base]?.dv)) list.push({ key: `i${it.uid}`, loai: 'mon', it, g: goodsName(game, 'mon', it), price: M.price.item[it.rarity] });
-    for (const [id, n] of Object.entries(s.mats)) if (n > 0 && matInfo(game.data, id) && id !== game.data.daovan.reroll.mat && matInfo(game.data, id).loai !== 'can') list.push({ key: `m${id}`, loai: 'nl', id, n, g: { name: `${matInfo(game.data, id).name} ×${n}`, sub: 'Nguyên liệu' }, price: M.price.mat });
-    if (!list.length) box.append(el('div', 'empty', M.empty_sell));
-    for (const x of list) {
-      const r = goodsRow(x.g, null, null);
-      if (pick?.key === x.key) r.classList.add('sel');
-      r.onclick = () => { pick = x; $('market-price').value = x.price; $('market-n').value = x.loai === 'nl' ? 1 : ''; render(); };
-      box.append(r);
-    }
+    for (const it of s.bag.filter(i => !isEquipped(s, i.uid) && !game.data.items.bases[i.base]?.dv)) list.push({ key: `i${it.uid}`, loai: 'mon', mon: it, it, price: M.price.item[it.rarity] });
+    for (const [id, n] of Object.entries(s.mats)) if (n > 0 && matInfo(game.data, id) && id !== game.data.daovan.reroll.mat && matInfo(game.data, id).loai !== 'can') list.push({ key: `m${id}`, loai: 'nl', id, n, mon: { id, n }, price: M.price.mat });
+    if (!list.length) { box.append(el('div', 'empty', M.empty_sell)); return; }
+    if (pick && !list.some(x => x.key === pick.key)) pick = null;
+    if (pick) box.append(tamCho(game, pick, goodsName(game, pick.loai, pick.mon), [], [], () => { pick = null; render(); }));
+    else box.append(el('div', 'empty', M.luoi.chon_ban));
+    box.append(luoiCho(list.map(x => oCho(game, x, pick?.key === x.key, () => {
+      if (pick?.key === x.key) pick = null;
+      else { pick = x; drawn = null; $('market-price').value = x.price; $('market-n').value = x.loai === 'nl' ? 1 : ''; }
+      render();
+    }))));
   }
 
   function render() {
@@ -84,15 +77,17 @@ export function createMarketPanel(game) {
         el('p', null, h > 0 ? fill(K.wait_day, { h }) : K.ok_day), el('p', null, fill(K.played, { a: (lock.giay / 3600).toFixed(1), b: K.gio })));
       box.append(w); return;
     }
+    box.classList.add('luoi');
     if (tab === 'sell') { renderSell(box); updateForm(); return; }
-    const list = rows.filter(r => (tab === 'mine') === r.la_toi);
-    if (!list.length) box.append(el('div', 'empty', tab === 'mine' ? M.empty_mine : M.empty_buy));
-    for (const r of list) {
-      const g = goodsName(game, r.loai, r.mon);
-      g.sub = `${g.sub} · ${r.ten}`;
+    const list = rows.filter(r => (tab === 'mine') === r.la_toi).map(r => ({ ...r, key: 'r' + r.id }));
+    if (!list.length) { box.append(el('div', 'empty', tab === 'mine' ? M.empty_mine : M.empty_buy)); return; }
+    const r = list.find(x => x.key === xem);
+    if (!r) xem = null;
+    else {
       const btn = tab === 'mine' ? button(M.cancel_btn, () => cancel(game, r.id)) : button(M.buy_btn, () => buy(game, r), coins(game.save) < r.gia);
-      box.append(goodsRow(g, r.gia, btn, r.loai === 'mon' ? r.mon : null));
+      box.append(tamCho(game, r, goodsName(game, r.loai, r.mon), [dong(M.luoi.nguoi_ban, { ten: r.ten }), dong(M.luoi.gia, { gia: r.gia.toLocaleString('vi-VN') })], [btn], () => { xem = null; render(); }));
     }
+    box.append(luoiCho(list.map(x => oCho(game, x, x.key === xem, () => { xem = x.key === xem ? null : x.key; if (xem) drawn = null; render(); }))));
   }
 
   function updateForm() {
@@ -104,7 +99,7 @@ export function createMarketPanel(game) {
 
   function open() {
     if (!game.save || game.dialog.open) return;
-    game.uiOpen = true; $('market').hidden = false; note = ''; pick = null;
+    game.uiOpen = true; $('market').hidden = false; note = ''; pick = null; xem = null; mkCss();
     render();
     if (canTrade(game)) { import('../net/market.js').then(N => N.marketLock()).then(r => { lock = r; render(); }).catch(() => {}); run(() => claimMail(game)); }
   }
@@ -118,7 +113,7 @@ export function createMarketPanel(game) {
   $('market-price').oninput = updateForm;
   for (const b of document.querySelectorAll('#market-tabs [data-tab]')) {
     b.textContent = M.tabs[b.dataset.tab];
-    b.onclick = () => { tab = b.dataset.tab; pick = null; note = ''; load(); };
+    b.onclick = () => { tab = b.dataset.tab; pick = null; xem = null; note = ''; load(); };
   }
   $('market-form').onsubmit = ev => {
     ev.preventDefault();

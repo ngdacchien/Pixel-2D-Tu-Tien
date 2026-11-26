@@ -89,7 +89,14 @@ export function createStory(game) {
   // (src/net/save-diff.js). until.phut + in: đánh quái trên bản đồ in đủ chừng ấy phút; chỉ tính lúc vừa hạ một con trong DANH_S giây trước (treo
   // máy đứng yên không tính, Tự đánh thì tính).
   const DANH_S = 30;
-  const luuDem = (u, k) => { game.save.nvDem = { s: u.id, c: { [k]: Math.floor(st.counters[k] || 0) } }; };
+  // Xong một nấc (mỗi phút với nhiệm vụ theo phút, mỗi 1/20 số quái với nhiệm vụ đếm quái) thì lưu lên máy chủ NGAY, không chờ nhịp chậm
+  // 30 giây: đổi máy (app sang web) giữa chừng không bị lùi số (CSKH #245 26/11/2026)
+  const luuDem = (u, k) => {
+    const n = Math.floor(st.counters[k] || 0), buoc = k === 'phut' ? 60 : Math.max(1, Math.floor((u.until?.n || 20) / 20)), cu = game.save.nvDem;
+    const nac = Math.floor(n / buoc), nacCu = cu?.s === u.id && cu.c?.[k] != null ? Math.floor(cu.c[k] / buoc) : nac;
+    game.save.nvDem = { s: u.id, c: { [k]: n } };
+    if (nac !== nacCu) { game.persist?.(); game.cloud?.flush?.(); }
+  };
   async function runStep() {
     const s = step(), u = unit();
     if (!s) return;
@@ -241,7 +248,8 @@ export function createStory(game) {
       const s = unit();
       if (!s || st.busy || !game.save.stepDone || game.traveling) return;
       if (s.until?.phut && st.xong == null) {   // nhiệm vụ đánh quái theo phút: cộng giây lúc đang đứng trên bản đồ ấy và vừa hạ quái
-        const now = game.time || 0, dt = Math.min(1, Math.max(0, now - (st.tPhut ?? now)));
+        // Đếm theo giờ thật (performance.now), không theo game.time: game.time đi theo khung hình bị kẹp 0,05 giây, máy yếu đếm chậm hơn giờ thật (CSKH #298)
+        const now = performance.now() / 1000, dt = Math.min(1, Math.max(0, now - (st.tPhut ?? now)));
         st.tPhut = now;
         if (game.map.id === s.until.in && now - (st.danhT ?? -1e9) < DANH_S) {
           st.counters.phut = (st.counters.phut || 0) + dt;
@@ -272,7 +280,7 @@ export function createStory(game) {
       if (type === 'collect') st.counters[id] = (st.counters[id] || 0) + 1;
       else if (type === 'kill') {   // until.kill '*': con nào cũng tính; until.in: chỉ tính quái hạ ở bản đồ đó (bậc "Dọn hai phòng quái": lỡ ra ngoài hạ quái bãi thì không tính)
         if (un?.in && game.map.id !== un.in) return;
-        st.danhT = game.time || 0;   // nhiệm vụ đánh theo phút: vừa hạ một con
+        st.danhT = performance.now() / 1000;   // nhiệm vụ đánh theo phút: vừa hạ một con (giờ thật, cùng đồng hồ với update)
         st.counters['kill:' + id] = (st.counters['kill:' + id] || 0) + 1; st.counters['kill:*'] = (st.counters['kill:*'] || 0) + 1;
         if (un?.kill && un.n >= 20 && game.save.stepDone && st.xong == null) luuDem(u, 'kill:' + un.kill);   // nhiệm vụ farm nhiều con: số đã hạ ghi vào bản lưu
       }

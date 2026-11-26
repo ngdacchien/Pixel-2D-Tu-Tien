@@ -4797,6 +4797,10 @@
 "Cây Thế Giới đang gọi tên huyết mạch của ngươi": "世界樹正在呼喚你的血脈之名",
 "Huyết mạch": "血脈",
 "Trời cho": "天賜",
+"Túi đồ {n}/{max} ô": "背包 {n}/{max} 格",
+"từ lúc tắt màn +{mon} món, +{lt} Linh Thạch": "關閉螢幕後 +{mon} 件，+{lt} 靈石",
+"Luyện thành công đan nào một lần thì đan đó hiện ở đây và mới mua được đan phương của nó.": "成功煉成某種丹藥一次後，該丹藥會顯示在這裡，才能購買其丹方。",
+"Không phá nổi": "未能突破",
 "Nhận huyết mạch": "接受血脈",
 "Một đời chỉ một lần gọi tên. Trời cho gì, nhận nấy.": "一生只呼喚一次。天給什麼，就收下什麼。",
 "Khoan đã, con. Rễ còn rung. Cây chưa gọi xong đâu, còn một cái tên nữa.": "等等，孩子。樹根還在顫。樹還沒喚完，還有一個名字。",
@@ -5873,5 +5877,8 @@
 "Thể chất: chưa thức tỉnh": "體質：未覺醒",
 "Rời trận": "離開戰場",
 "Bấm lần nữa để rời trận. Tông chủ rời thì trận tính thua.": "再按一次離開。宗主離開則此戰判負。",
-"Đã rời trận Khai Tinh.": "已離開開星之戰。"
+"Đã rời trận Khai Tinh.": "已離開開星之戰。",
+"Người bán: {ten}": "賣家：{ten}",
+"Giá: {gia}": "價格：{gia}",
+"Chạm một món để rao bán": "點一件物品來上架出售"
 }

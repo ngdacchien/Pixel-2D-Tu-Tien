@@ -29,6 +29,9 @@
 /* Lúc ra kết quả: tháp thu nhỏ nhường chỗ, bậc chưa phá mờ đi, ấn thể chất nở ra */
 #le-the.ra .lh-thap { transform: scale(.56); margin: 8px 0 -118px; }
 #le-the.ra .lh-bac:not(.sang) { opacity: .22; }
+/* Bậc trên không phá nổi (CSKH #276 26/11/2026): bậc tối lại, gạch ngang, chữ đỏ nhỏ "Không phá nổi" để không ai tưởng đã lên bậc đó */
+.lh-bac.hong { opacity: .55 !important; color: #8a7d7d; border-color: #5a4a4a; text-decoration: line-through; }
+.lh-bac .lh-hong { position: absolute; right: 18px; font: 600 9px/1 inherit; font-style: normal; color: #ff8a8a; text-decoration: none; letter-spacing: .02em; }
 .lh-an { position: relative; display: none; width: 100px; height: 100px; margin: 4px 0 8px; flex: none; border-radius: 50%; align-items: center; justify-content: center;
   border: 3px double var(--mau); background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--mau) 28%, #100a0a), #0a0707 78%); box-shadow: 0 0 20px color-mix(in srgb, var(--mau) 55%, transparent); }
 #le-the.ra .lh-an { display: flex; animation: lh-no .7s cubic-bezier(.2, 1.5, .4, 1) both !important; }

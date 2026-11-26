@@ -30,6 +30,7 @@ export function renderTasks(game, body, api) {
   const H = game.data['he-thong'], X = H.text, ht = api.ht;
   if (api.say) { const s = el('div', 'ht-say'), t = el('div'); t.append(el('b', null, H.name), el('p', null, api.say)); if (api.face) s.append(api.face.node); s.append(t); body.append(s); }
   body.append(el('div', 'ht-pts', fill(X.points, { p: ht.diem })));
+  const allBtn = el('button', 'ht-btn big ht-nhan-het'); allBtn.type = 'button'; allBtn.hidden = true; body.append(allBtn);   // Nhận hết, ô trên cùng (đề xuất #279, chủ dự án 26/11/2026): gắn việc ở cuối hàm
   // Nhiệm vụ chính của truyện (src/game/story.js goal / list; thẻ trên màn chơi src/ui/nv-hud.js): số, tên, việc đang làm, nút Dẫn đường (Tự hành đi làm);
   // "Hành trình" mở danh sách các nhiệm vụ đã qua theo số thứ tự. Truyện đi theo nhiệm vụ 1 → N, không chia chương (chủ dự án 21/11/2026).
   const nv = game.story?.goal?.(), ds = game.story?.list?.() || [];
@@ -119,6 +120,7 @@ export function renderTasks(game, body, api) {
   }
   // Nhiệm vụ ngày
   const N = H.ngay, day = dailyList(game, ht)?.sort((x, y) => rank(x) - rank(y));
+  nhanHet(game, allBtn, list.filter(m => m.ok && !m.hoi), (day || []).filter(d => d.ok && !d.got), day || [], { ht, api, claim, err, X, H });
   body.append(el('div', 'ht-sub', N.head));
   { const L = game.data.pets.thu_lenh; if (L && day) body.append(el('p', 'ht-line ht-muted', `${L.name}: ${ht?.thu_lenh ?? game.thuLenh ?? 0}/${L.per_mount} · mỗi ngày xong ${L.daily_need} việc được 1, đủ ${L.per_mount} đổi 1 thú cưỡi ở Ngự Thú Sư`)); }   // chủ dự án 16/11/2026
   if (!day) body.append(el('p', 'ht-line ht-muted', N.locked));
@@ -143,4 +145,34 @@ function dayQi(game, last) {
   if (!big) return;
   game.gainQi(big, game.player.x, game.player.y, false, true, true, true);   // cộng ngay, màn mừng chỉ để xem (tải lại giữa chừng không mất)
   game.rewardGive?.({ qua: { ray: '#9fe8ff', ink: '#bff4ff', lvl: 2, name: `+${big.toLocaleString('vi-VN')} ${N.all_name}`, tag: N.all_tag, sub: '', spr: { id: 'ui.ic-tu-luyen' } } });
+}
+
+// Nhận hết (đề xuất #279, chủ dự án 26/11/2026 "thêm tính năng nhận toàn bộ ở mục nhiệm vụ ngay ô trên cùng"): nhận lần lượt mọi nhiệm vụ Hệ Thống
+// (trừ câu hỏi lựa chọn) và việc ngày đã xong; máy chủ vẫn xét từng việc như bấm Nhận từng dòng. Một việc báo chưa xong thì bỏ qua, nhận tiếp.
+function nhanHet(game, b, mis, ngay, day, o) {
+  const { ht, api, claim, err, X, H } = o, n = mis.length + ngay.length;
+  if (n < 2 || !game.cloud) return;
+  b.hidden = false; b.textContent = `${H.moc?.claim_all || X.claim} (${n})`;
+  b.onclick = async () => {
+    b.disabled = true;
+    const N = await import('../net/he-thong.js'), acc = { diem: ht.diem, xong: ht.xong, ngay_xong: ht.ngay_xong }, got = new Set(day.filter(d => d.got).map(d => d.id));
+    let pts = 0, ok = 0, loi = null, dau = true;
+    const goi = fn => { if (!dau) return fn(); dau = false; return claim(fn); };   // đẩy bản lưu lên máy chủ một lần ở việc đầu, các việc sau gọi thẳng
+    for (const m of mis) {
+      try { const r = await goi(() => N.htClaim(m.id)); if (r) { acc.diem = r.diem; acc.xong = r.xong ?? acc.xong; pts += r.them || 0; ok++; } } catch (e) { loi = e; }
+    }
+    for (const d of ngay) {
+      try {
+        const r = await goi(() => N.htDaily(d.id));
+        if (!r) continue;
+        got.add(d.id); acc.diem = r.diem; acc.ngay_xong = r.ngay_xong ?? acc.ngay_xong; pts += r.them || 0; ok++;
+        if (r.thu_lenh_them) { const L = game.data.pets.thu_lenh; game.thuLenh = r.thu_lenh; game.toast(`+1 ${L.name} (đang có ${r.thu_lenh}/${L.per_mount}). Đủ ${L.per_mount} thì đổi thú cưỡi ở Ngự Thú Sư.`, 4); }
+        dayQi(game, day.every(x => got.has(x.id)));
+      } catch (e) { loi = e; }
+    }
+    if (!ok) { if (loi) err(loi); b.disabled = false; return; }
+    api.setHt({ ...ht, ...acc }, H.ngay.xong);
+    game.toast(fill(X.claimed, { p: pts }), 2); game.sfx?.('levelup'); game.htFace?.react('xong');
+    takeMail(game);
+  };
 }

@@ -38,7 +38,7 @@ export function createLeTheUI(game) {
       });
     };
     const thuPha = () => {   // đã ở bậc của mình: xung bậc trên mà không phá nổi (bậc Tiên: bùng sáng luôn)
-      if (t.pham >= N - 1 || xung >= (L.xung ?? 2)) { ra(); return; }
+      if (t.pham >= N - 1 || xung >= (L.xung ?? 2)) { if (t.pham < N - 1) { const b = bac[t.pham + 1]; b.classList.remove('thu'); b.classList.add('hong'); if (L.hong) b.append(el('em', 'lh-hong', L.hong)); } ra(); return; }   // bậc trên không phá nổi: ghi rõ, kẻo tưởng đã lên bậc đó (CSKH #276 26/11)
       xung++; bac[t.pham + 1].classList.remove('thu'); void thap.offsetWidth; bac[t.pham + 1].classList.add('thu');
       thap.classList.remove('rung'); void thap.offsetWidth; thap.classList.add('rung'); sfx('xung');
       cho((L.xung_s ?? 0.42) * 1000 * (1 + xung * 0.35), thuPha);
