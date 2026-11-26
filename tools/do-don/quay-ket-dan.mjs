@@ -5,8 +5,7 @@
 // MAU=<phần máu lúc bắt đầu, mặc định 1> (0.3: xem cảnh thất bại) · PT=<mã pháp tượng đeo sẵn, vd pt-hoa-long> · BO=<mã trang phục, vd tp-06> ·
 // DX, DY=<dời nhân vật bao nhiêu đơn vị bản đồ trước khi quay, tới ô trống gần đó> · XEM=1: quay ở máy NGƯỜI XEM (dựng một người chơi khác đứng cạnh làm nghi lễ, nhận qua đúng đường tin chiêu) · MAN=<rộng>x<cao> (mặc định 390x844) ·
 // DONG_LUC=<giây bấm nút Tiếp tục của bảng chúc mừng>. CANH=2: quay kiếp Kết Anh (Kim Đan tầng 9 → Nguyên Anh, 18 đạo, data/config.json → ket_anh);
-// BAT_TU=1: máu không xuống dưới 30% suốt lúc quay (cảnh khoe hiệu ứng: vẫn thấy mất máu từng đạo; nhân vật thử không uống đan nên kiếp Kết Anh đau như
-// Kết Đan làm gục giữa chừng). Ra: f-0001.jpg… + sfx.json (ghép tiếng: ghep-tieng.py).
+// BAT_TU=1: đầy máu trước mỗi khung (cảnh khoe hiệu ứng; nhân vật thử không uống đan, mỗi đạo Kết Anh đau như Kết Đan nên giữ sàn 30% vẫn gục ở đạo 3). Ra: f-0001.jpg… + sfx.json (ghép tiếng: ghep-tieng.py).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { serve } from './may-chu.mjs';
 const PORT = +(process.env.CONG_MAY || 8797);
@@ -44,7 +43,7 @@ const info = await p.evaluate(async O => {
   g.__log = []; g.__sim = 0;
   const sf = g.sfx; g.sfx = (n, v) => { if (n === 'pickup' && new Error().stack.includes('/ui/he-thong.js')) return; if (n) g.__log.push([+g.__sim.toFixed(3), n, v ?? 1]); return sf(n, v); };
   const up = g.update; g.__q = 0; g.__n = 0; g.__live = true;
-  g.update = dt => { if (g.__live) return up(dt); if (g.__q > 0) { g.__q--; up(1 / 60); g.__sim += 1 / 60; g.__n++; if (O.batTu && g.player) g.player.hp = Math.max(g.player.hp, g.player.maxHp * 0.3); } };
+  g.update = dt => { if (g.__live) return up(dt); if (g.__q > 0) { g.__q--; if (O.batTu && g.player) g.player.hp = g.player.maxHp; up(1 / 60); g.__sim += 1 / 60; g.__n++; } };
   g.__step = async (k = 1) => { for (let j = 0; j < k; j++) { const n0 = g.__n; g.__q = 1; for (let i = 0; i < 120 && g.__n === n0; i++) await new Promise(r => requestAnimationFrame(r)); } await new Promise(r => requestAnimationFrame(r)); };
   g.__live = false;
   for (let i = 0; i < 30; i++) await g.__step();
