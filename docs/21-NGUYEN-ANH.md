@@ -69,6 +69,7 @@ Chưa đo trong trận thật; đo lại quái Nguyên Anh khi chủ dự án ch
 
 - `node tools/nguyen-anh.test.mjs` (trong `tools/check.mjs`): phẩm ngược thể chất, mức tầng, kiếp Kết Anh 18 đạo và dài gấp 3 (145,5 / 49,4 giây), nhịp
   màn thức tỉnh, tiếng có thật, bản dịch en / zh-Hant.
+- `node tools/hai-may.mjs` mục 4c: A hoá Nguyên Anh thì máy B thấy dạng Nguyên Anh, Tái tạo thì về thân thường (50/50 đạt 27/11/2026).
 - `node tools/cloud/pvp.test.mjs`: khối Nguyên Anh (lá chắn, tái tạo, lần hai là gục, cảnh giới thấp không có).
 - Quay: `CANH=2 BAT_TU=1 node tools/do-don/quay-ket-dan.mjs <ra> <tên> 152` (kiếp Kết Anh; `XEM=1` máy người xem; BAT_TU giữ máu ≥ 30%).
 

@@ -212,6 +212,17 @@ for (const k of truongGui.filter(k => H[k].kieu === 'chon')) for (const gt of H[
   ok('Cưỡi thú đánh thường lúc tắt khiên: cũng gửi đòn PvP', noi.trongVong ? !thuDanh : !!thuDanh && cuoi === true, `đang cưỡi: ${cuoi}, tin đòn gửi thêm: ${(phong.dem.len.h || 0) - h1}`);
 }
 
+// 4c. Nguyên Anh (docs/21-NGUYEN-ANH.md): A gục lần đầu thì hoá Nguyên Anh, máy B thấy A ở dạng Nguyên Anh (hồ sơ st 'anh', vẽ vàng trong suốt);
+// A Tái tạo thì B thấy A về thân thường. Hàm gọi đúng hàm game dùng (src/game/anh-the.js) qua window.__thu.
+{
+  const vao = await A.p.evaluate(() => { const g = window.__game; g.save.realm = 3; (g.save.flags ||= {})['na-thuc'] = true; return window.__thu.hoaAnh(g); });
+  const thayAnh = vao && await cho(async () => (await thay(B, 'may-a'))?.st === 'anh', 4000);
+  ok('A hoá Nguyên Anh: máy B thấy A ở dạng Nguyên Anh', !!thayAnh, `A hoá: ${vao}, B thấy st = ${(await thay(B, 'may-a'))?.st}`);
+  await A.p.evaluate(() => { const g = window.__game; g.anh.t = 9; window.__thu.taiTao(g); });
+  const ve = await cho(async () => (await thay(B, 'may-a'))?.st !== 'anh', 4000);
+  ok('A Tái tạo: máy B thấy A về thân thường', !!ve && await A.p.evaluate(() => !window.__game.anh && window.__game.player.hp >= window.__game.player.maxHp - 1), `B thấy st = ${(await thay(B, 'may-a'))?.st}`);
+}
+
 // 5. Nhịp mạng không bị bảng chặn: A mở bảng, đứng yên; máy C vào SAU vẫn phải thấy A có toạ độ và nhận hồ sơ A đổi lúc đang mở bảng
 await A.p.evaluate(() => { const g = window.__game; g.uiOpen = 'thu-bang'; });
 const C = await moMay('may-c');
