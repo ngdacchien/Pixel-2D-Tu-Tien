@@ -20,6 +20,7 @@
  "list_btn": "Rao bán",
  "buy_btn": "Mua",
  "cancel_btn": "Thu về",
+ "luoi": {"_note": "Chợ dạng lưới (src/ui/market-luoi.js, chủ dự án 26/11/2026 08:56): chạm ô mới xem chi tiết và mua", "nguoi_ban": "Người bán: {ten}", "gia": "Giá: {gia}", "chon_ban": "Chạm một món để rao bán"},
  "you_get": "Bán được nhận {v} Linh Thạch.",
  "err": {
   "khong_co": "Máy chủ chưa thấy món này trong túi. Đợi vài giây rồi thử lại.",

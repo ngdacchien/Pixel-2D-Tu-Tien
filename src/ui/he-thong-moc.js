@@ -23,7 +23,7 @@ export function renderMoc(game, body, api) {
     const N = await import('../net/he-thong.js');
     game.persist?.(); await game.cloud?.flush?.();
     const r = await N.htClaim(m.id);
-    for (const q of m.qua) if (q.qi_pct) game.gainQi(Math.round(qiNeed(game.save, game.data.realms) * q.qi_pct), game.player.x, game.player.y, false, true, true);
+    for (const q of m.qua) if (q.qi_pct) game.gainQi(Math.round(qiNeed(game.save, game.data.realms) * q.qi_pct), game.player.x, game.player.y, false, true, true, true);   // đúng số ghi (gainQi thuan)
     return r;
   };
   const finish = (r, n) => {

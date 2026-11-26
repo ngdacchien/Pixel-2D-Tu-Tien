@@ -124,4 +124,5 @@ body.perf-calm .sv .ld-lo.ld-chay .ld-lo-img { animation: ld-rung .12s linear in
 .ld-biet .ld-mat.chon { outline: 2px solid #ffd86b; outline-offset: -2px; }
 .ld-biet .ld-mat.phuong { position: relative; }
 .ld-biet .ld-mat.phuong::after { content: ''; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: #ffd86b; box-shadow: 0 0 4px #ffb84a; }
-
+/* Ghi chú dưới Đan đã biết: luyện thành một lần mới mua được đan phương (CSKH #268 26/11/2026) */
+.ld-ghi { color: #b9a77e; font-size: 10px; line-height: 1.35; margin: 1px 0 3px; opacity: .9; }

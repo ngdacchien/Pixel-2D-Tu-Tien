@@ -25,7 +25,8 @@ export function chonInfo(game, ld) {
 
 export function renderBiet(game, ld, col, refresh, askQty, ico) {
   const D = game.data, T = D.cave.lo.text, ids = bietDan(game);
-  if (!ids.length) return;
+  const ghi = T.biet_ghi ? el('div', 'ld-ghi', T.biet_ghi) : null;   // luyện thành một lần mới mua được đan phương (CSKH #268 26/11/2026)
+  if (!ids.length) { if (ghi) { const h0 = el('div', 'ld-h'); h0.append(el('span', null, T.biet)); col.append(h0, ghi); } return; }
   const head = el('div', 'ld-h'); head.append(el('span', null, T.biet));
   const row = el('div', 'ld-kho ld-biet');
   for (const id of ids) {
@@ -35,7 +36,7 @@ export function renderBiet(game, ld, col, refresh, askQty, ico) {
     b.onclick = () => { if (!ld.busy) hoi(game, ld, id, refresh, askQty, ico); };
     row.append(b);
   }
-  col.append(head, row);
+  col.append(head, ...(ghi ? [ghi] : []), row);
 }
 
 async function hoi(game, ld, id, refresh, askQty, ico) {

@@ -18,3 +18,5 @@ body:has(.panel:not([hidden])) #btn-man-toi, body:has(#bag:not([hidden])) #btn-m
 
 /* Đang tắt màn: mọi thứ bên dưới thôi vẽ */
 body.man-toi #game, body.man-toi #hud, body.man-toi #buttons { visibility: hidden; }
+#man-toi .mt-box .mt-day { color: #5a2626; }   /* túi đầy: chữ đỏ tối (CSKH #308) */
+#man-toi.mt-ro .mt-box .mt-day { color: #e07a7a; }

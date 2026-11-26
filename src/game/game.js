@@ -137,8 +137,8 @@ export function createGame(data, screen, input, ui, audio) {
     const p = game.map.center(tx, ty);
     game.pickups.push({ item, x: p.x, y: p.y });
   };
-  game.gainQi = (amount, x, y, quiet, raw, real) => {   // raw: không nhân đôi theo Thăng Linh Đan (đan linh khí); real: số đã là số thật (quái lk, đan), không nhân qi_rate
-    amount = Math.round(amount * (game.player?.st.qiMul || 1) * (!raw && (game.save.qiX2 || 0) > Date.now() ? 2 : 1) * (game.daoLuMul?.() || 1) * (game.suDoQiMul?.() || 1) * 10) / 10;   // đạo lữ +5% (src/game/daolu.js), sư phụ chỉ điểm +10% (su-do.js)
+  game.gainQi = (amount, x, y, quiet, raw, real, thuan) => {   // raw: không nhân đôi Thăng Linh Đan; real: số thật (quái lk, đan), không nhân qi_rate; thuan: thưởng theo % tầng (việc ngày, Mốc quà) nhận ĐÚNG số ghi, không nhân Hấp thu linh khí / linh căn / đạo lữ / sư đồ (máy chủ chỉ cho hạn mức phần quà + 10%, nhân thêm là bị cờ linh_khi oan, 26/11/2026; docs/03 mục chống hack)
+    if (!thuan) amount = Math.round(amount * (game.player?.st.qiMul || 1) * (!raw && (game.save.qiX2 || 0) > Date.now() ? 2 : 1) * (game.daoLuMul?.() || 1) * (game.suDoQiMul?.() || 1) * 10) / 10;   // đạo lữ +5% (src/game/daolu.js), sư phụ chỉ điểm +10% (su-do.js)
     const got = Math.round(amount * (real ? 1 : data.realms.qi_rate ?? 1) * 100) / 100, broke = addQi(game.save, data.realms, got);   // qi_rate: mọi nguồn linh khí (data/realms.json); công pháp, linh thú, bạn đồng hành vẫn nhận kinh nghiệm theo số gốc
     gainTechExp(game, amount);
     gainPetExp(game, amount);

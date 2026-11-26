@@ -8,6 +8,7 @@ import './ui/ban-phim.js';   // bàn phím ảo bật lên khi đang gõ trong b
 import { loadData } from './core/data.js';
 import { createScreen } from './core/screen.js';
 import { createPerf } from './core/perf.js';
+import { createDoKhung } from './game/do-khung.js';
 import { createInput } from './core/input.js';
 import { createGame } from './game/game.js';
 import { startBayCanh } from './ui/bay-canh-start.js';
@@ -199,6 +200,7 @@ async function boot() {
   login.start();
 
   let last = performance.now(), lastErr = '', lastUi = 0;
+  const doKhung = createDoKhung(game, data.config.do_khung);
   function frame(now) {
     requestAnimationFrame(frame);   // xếp khung sau trước: một lỗi trong khung này không làm đứng hình cả game
     if (!perf.tick(now, game)) return;   // màn 120 Hz, đang mở bảng: bỏ bớt khung cho mát máy
@@ -206,12 +208,13 @@ async function boot() {
     last = now;
     const bao = e => { if (e.message !== lastErr) { lastErr = e.message; setTimeout(() => { throw e; }); } };   // báo một lần (core/catch-errors.js gửi về máy chủ)
     try {
-      game.update(dt);
+      const tU = performance.now(); game.update(dt); const tV = performance.now();
       try {
         if (game.manToi || !screen.coVe()) { /* đang tắt màn (src/ui/man-toi.js) hoặc máy chưa cấp được khung vẽ: game vẫn chạy, không vẽ gì */ }
         else if (game.trip) drawTrip(game, screen);
         else { drawWorld(game, screen, now / 1000); drawOverlay(game, screen, input); }
       } catch (e) { screen.lamSach(); bao(e); }   // vẽ lỗi: dọn lớp vẽ treo (không thì khung sau trắng xoá), chữ HUD vẫn chạy tiếp
+      doKhung.mark(now, tV - tU, performance.now() - tV);   // đo khung lúc đông người (src/game/do-khung.js, CSKH #288)
       if (now - lastUi >= (game.manToi ? 1000 : data.config.perf.hud_ms)) { lastUi = now; ui.update(game); }   // chữ, thanh máu HUD: 15 lần mỗi giây là đủ (tắt màn: mỗi giây một lần)
     } catch (e) { bao(e); }
   }
