@@ -18,6 +18,7 @@
 // boss thế giới ở mang.js), không vượt máu còn lại, phải đứng trong tầm tam của con quái. Linh khí, Linh Thạch, đồ rơi vẫn do Supabase
 // kẹp như cũ (hạn mức theo giờ online), phòng chỉ quyết AI được tính công.
 import { QUAI } from './quai-cfg.js';
+import { pwCua } from './ho-tong.js';   // Hộ Tông gia trì: ngân sách sát thương nhân theo chức vụ trên tinh cầu tông môn mình (26/11/2026)
 
 const O = 64, TIN_MAX = 24, CONG_MAX = 12, HOI_MIN = 500, DG_MS = 20000;
 const so = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
@@ -99,7 +100,7 @@ export function quaiTin(room, ws, a, msg, now) {
   // 2) đòn đánh
   const me = room.pos.get(a.id), tra = [];
   if (Array.isArray(msg.h) && me) {
-    const K = Math.max(1000, a.pw || 0) * QUAI.dps_k;
+    const K = Math.max(1000, pwCua(a)) * QUAI.dps_k;
     let bu = Q.bud.get(a.id);
     if (!bu) Q.bud.set(a.id, bu = { b: K * 2, at: now });
     bu.b = Math.min(K * QUAI.bud_s, bu.b + K * Math.max(0, now - bu.at) / 1000); bu.at = now;

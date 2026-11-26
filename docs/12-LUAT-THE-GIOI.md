@@ -91,3 +91,22 @@ Chủ dự án 24/11/2026 00:29 "mở rộng map và thêm khu cho mọi ng farm
 **Bảy tinh cầu farm rộng thêm khoảng 40%** (`tools/the-gioi/vanh_ngoai.py`, chạy một lần: bản đồ đã có `planet.vanh` thì bỏ qua): Xích Diễm, Hàn Băng 92 → 128 ô; Hắc Phong 50 → 70; Thanh Mộc 54 → 76; Thiên Kim 58 → 82; Hậu Thổ 60 → 84; Ngoại Vực 62 → 86. Bản đồ cũ đặt giữa, mọi toạ độ dịch theo (bản đồ, truyện `data/story.json`, dấu truyện, NPC đồ cũ, lễ hội Hàn Băng, đầu boss cũ `cloud/src/mang-cfg.js`). Vành ngoài mới: sông nối tiếp, hồ câu có bờ, núi, cụm cây đá của chính tinh cầu đó, đường mòn, mép tinh cầu; bãi quái mới ở vành ngoài nhân ×4 (vành trong ×1, vành giữa ×2 như cũ). Chỗ đứng nhớ trong máy (`p2d-vi-tri`) tự dịch theo `planet.vanh.tu` / bề rộng đã lưu (`src/game/vi-tri.js`). **Không dịch**: túi Linh Thạch đang nằm đất trên máy chủ (`p2d_lt_dat`), chờ chủ dự án.
 
 **Bách Luyện Tinh** (`bach-luyen`, `tools/the-gioi/bach_luyen.py`, đĩa 96 ô): vòng quỹ đạo 4,5 (giữa Hắc Phong và Thanh Mộc; số vòng lẻ nên không đổi nhịp bay, đả tọa của tinh cầu nào), ai cũng tới (cổng bay ở mép nam vành pháp trận Thiên Kiếm Tinh, không cần cờ, không có trong `realms.map_open`). Bảy vùng đất của bảy tinh cầu farm xếp quanh pháp trận, từ phía bắc theo chiều kim đồng hồ quái mạnh dần; mỗi vùng bãi gần ×1 và bãi xa ×2, đúng loài của tinh cầu đó, quái chung. Hình Tinh đồ `tv.bach-luyen` ghép bảy lát từ hình bảy tinh cầu (`tools/art/tv_bach_luyen.py`), 0 credit.
+
+## Sáu tinh cầu farm mới và hệ mặt trời thứ hai (26/11/2026)
+
+Chủ dự án 26/11/2026 00:17: "mở rộng tinh cầu và thêm 1 số tinh cầu mới… đừng có giống cái đợt vừa làm vừa rồi, ghép mấy loại đấy vào nhau, nhìn chả ra sao. Ước lượng xem bao nhiêu khách thì mở thêm bấy nhiêu tinh cầu"; bảng chọn 00:3x: "giống loại băng diễm mộc như 9 tinh cầu kia đều đc, sắp xếp khác và đổi tên là thành tinh cầu mới rồi, k cần phải mua thêm". Luật rút ra: **mỗi tinh cầu MỘT loại đất, một bộ hình đang có, không ghép loại; khác nhau ở bố cục và tên; không tốn credit SpriteCook**.
+
+Số tinh cầu theo số người (7 ngày tới 26/11: Luyện Khí 76%, Trúc Cơ 20%, Kim Đan 3%, Nguyên Anh dưới 1%; 151 người cùng lúc lúc 00:20): ba cho Luyện Khí, hai cho Trúc Cơ, một cho Kim Đan. Máy sinh `tools/the-gioi/tinh_cau_moi.py` (ghi `data/maps/tc-*.json` và đăng ký vào config, realms, weather, sounds, wildlife, starmap, i18n; chạy lại không ghi trùng):
+
+| Tinh cầu | Loại | Bố cục | Mở từ (`realms.map_open`) |
+|---|---|---|---|
+| Lục Dã Tinh `tc-luc-da` | đồng cỏ (bộ Thiên Kiếm Tinh) | sông bắc–nam, ba chỗ lội | Luyện Khí |
+| Viêm Dương Tinh `tc-viem-duong` | hỏa | hào dung nham vòng quanh, bốn cầu đất | Luyện Khí |
+| Chu Tước Tinh `tc-chu-tuoc` | hỏa | chữ thập dung nham chia bốn phương | Luyện Khí |
+| Sương Nguyệt Tinh `tc-suong-nguyet` | băng | hồ băng lưỡi liềm | Trúc Cơ |
+| Huyền Phong Tinh `tc-huyen-phong` | phong | xoắn ốc | Trúc Cơ tầng 5 |
+| Thúy Lâm Tinh `tc-thuy-lam` | mộc | năm ao giữa ba vòng bãi | Kim Đan |
+
+Mỗi tinh cầu 22 bãi quái của đúng một loài (7 bãi thường, 7 bãi ×2, 8 bãi ×4; quanh pháp trận yếu, ra xa mạnh dần, có biển "→ Quái mạnh"), quái chung giữa mọi người (`config.quai_chung.maps`). Ai đủ tu vi là tới bằng pháp trận, không cần đã ghé (`"mo": 1` trên Tinh đồ, `src/game/starmap.js whyNot`); không có cổng giẫm. Bài thử `tools/kiem/tinh-cau-moi.thu.mjs`.
+
+**Hình trên Tinh đồ** (`tools/art/tv_he_hai.py`, không tốn credit): hình tinh cầu cùng loại đang có, xoay màu bảng màu (sắc độ, độ đậm, độ sáng) và lật ngang, cho hai tinh cầu cùng loại không trông y hệt; mặt trời thứ hai **Huyền Nhật** là Linh Nhật xoay sang lam lạnh.

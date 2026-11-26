@@ -8,6 +8,7 @@ import { power } from '../game/achieve.js';
 import { el } from './bag-detail.js';
 import { gearCell, buffCell, uiIco } from './self-gear.js';
 import { pbRow } from './self-pb.js';
+import { hoTongLuc } from '../game/ho-tong.js';
 import { tranTag } from './tran-chu.js';   // chỉ số % đã chạm trần: chữ "trần" cạnh số (23/11/2026)
 
 export const vn = n => Math.round(n || 0).toLocaleString('vi-VN');
@@ -47,7 +48,7 @@ export function leftCard(game, stt, h) {
   const buffs = el('div', 'sv-buffs');
   if (!pbRow(game, buffs, h)) for (const k of FABAO) buffs.append(k === 'spare' ? buffCell(game, k, h.openExtra) : gearCell(game, k, 'b', h.pick));   // hệ pháp bảo mới: 3 món đang mặc (self-pb.js)
   const cp = el('button', 'sv-cpbar');   // chạm: đủ chỉ số ở khung phải
-  cp.append(uiIco(d, 'ui.nv-luc-chien', 'sv-cpico'), el('span', null, 'Lực Chiến'), el('b', null, vn(h.cp ?? power(game))), el('small', null, '›'));
+  cp.append(uiIco(d, 'ui.nv-luc-chien', 'sv-cpico'), el('span', null, 'Lực Chiến'), el('b', null, vn(h.cp ?? hoTongLuc(game, power(game)))), el('small', null, '›'));
   cp.onclick = h.stats;
   const grid = el('div', 'sv-grid');
   const row = (ic, k, v, cls, tk) => { const r = el('div', 'sv-row ' + cls), b = el('b', null, v), t = tk && tranTag(d, stt, tk); if (t) b.append(t); r.append(uiIco(d, 'ui.nv-' + ic, 'sv-sico'), el('span', null, k), b); grid.append(r); };
@@ -66,11 +67,12 @@ export function statsSheet(game, stt, box, close, cp) {
   head.append(el('div', 'd-name', 'Tổng quan chỉ số'), x);
   const d = game.data, list = el('div', 'sv-allstats');
   const row = (ic, k, v, tk) => { const r = el('div', 'sv-row'), b = el('b', null, v), t = tk && tranTag(d, stt, tk); if (t) b.append(t); r.append(uiIco(d, 'ui.nv-' + ic, 'sv-sico'), el('span', null, k), b); list.append(r); };
-  row('luc-chien', 'Lực chiến', vn(cp ?? power(game))); row('hp', 'Sinh lực', p ? `${vn(p.hp)}/${vn(stt.maxHp)}` : vn(stt.maxHp)); if (p) row('linh-luc', 'Linh lực', `${vn(p.mp)}/${vn(p.mpMax)}`);
+  row('luc-chien', 'Lực chiến', vn(cp ?? hoTongLuc(game, power(game)))); row('hp', 'Sinh lực', p ? `${vn(p.hp)}/${vn(stt.maxHp)}` : vn(stt.maxHp)); if (p) row('linh-luc', 'Linh lực', `${vn(p.mp)}/${vn(p.mpMax)}`);
   row('cong', 'Công', vn(stt.atk)); row('thu', 'Phòng ngự', vn(stt.def)); row('bao', 'Bạo kích', pct(stt.crit), 'crit'); row('st-bao', 'Sát thương bạo', pct(stt.critMult), 'crit_dmg');
   row('hoi-chieu', 'Giảm hồi chiêu', pct(stt.cdr), 'cdr'); row('toc', 'Tốc chạy', pct(stt.speedMul)); row('tu-luyen', 'Tốc tu', `×${stt.qiMul.toFixed(2)}`);
   row('hut-mau', 'Hút máu', pct(stt.lifesteal), 'lifesteal'); row('phan-don', 'Phản đòn', pct(stt.thorns), 'thorns'); row('hoi-mau', 'Hồi máu', `${vn(stt.regen)}/giây`);
   row('giam-st', 'Giảm sát thương', pct(stt.dr)); row('linh-luc', 'Hồi linh lực', `${Math.round((d.config.mana.regen_pct + stt.mpRegen) * 1000) / 10}%/giây`);
+  if (p && stt.hoTong) row('luc-chien', d.guild.ho_tong.text.row, d.guild.ho_tong.text.row_v.replace('{pct}', stt.hoTong));   // Hộ Tông gia trì đang có (src/game/ho-tong.js)
   box.replaceChildren(head, list);
   return true;
 }

@@ -8,6 +8,7 @@ export const REF = 180; // size trong data tính theo điểm ảnh khi nửa b�
 // Danh sách phẳng: mặt trời, tinh cầu, mặt trăng (có parent)
 export function bodiesOf(sm, maps) {
   const out = [{ ...sm.sun, id: 'sun', sun: true }];
+  if (sm.sun2) out.push({ ...sm.sun2, id: 'sun2', sun: true });   // mặt trời của hệ thứ hai (26/11/2026)
   for (const b of sm.bodies) {
     const p = { ...b, id: b.id || b.map, name: b.name || maps[b.map]?.name };
     out.push(p);
@@ -54,7 +55,7 @@ export function whyNot(game, b) {
   if (b.kind === 'soon' || !def) return t.soon;
   if (def.demon) return demonWhy(game);
   const gate = mapGate(game, b.map); if (gate) return gate;   // mở theo tu vi (data/realms.json map_open)   // Phương Thiên Địa: mở theo cảnh giới, mỗi tuần một lần
-  if (!b.kh && !game.save.visited?.[b.map] && !flyOpen(game, b.map)) return t.locked;   // tinh cầu khai hoang: công khai, ai cũng bay tới
+  if (!b.kh && !b.mo && !game.save.visited?.[b.map] && !flyOpen(game, b.map)) return t.locked;   // tinh cầu khai hoang: công khai, ai cũng bay tới; mo: tinh cầu farm mở cho mọi người (26/11/2026), chỉ còn chặn theo tu vi
   if (!def.world) return t.moon.replace('{parent}', b.parent?.name || '');
   return null;
 }

@@ -69,8 +69,9 @@ function moi(map = TK, ma = 3) {
   for (let i = 0; i < 50; i++) { const id = maNoiDen(yeu, () => i / 50); tq.set(id, (tq.get(id) || 0) + 1); }
   for (const id of tq.keys()) { const need = data.realms.map_open?.[id]; assert.ok(need == null || need <= 4, `ma Luyện Khí tầng 5 bị đẩy tới ${id} (cần tổng tầng ${need})`); }
   const chuaBay = moi(); chuaBay.save.flags = {};   // chưa học ngự kiếm, chưa mở tinh cầu nào khác: về làng đầu, không hồi sinh trên Thiên Kiếm Tinh
-  const moSan = new Set([data.config.start.map, ...Object.values(data.maps).flatMap(m => m.portals.filter(pt => pt.fly && !pt.need && !data.realms.map_open?.[pt.to] && pt.to !== TK).map(pt => pt.to))]);   // Bách Luyện Tinh (24/11/2026): ai cũng tới được
-  assert.ok(moSan.has(maNoiDen(chuaBay)), 'ma chưa mở tinh cầu nào khác gục ở Thiên Kiếm Tinh mà không về làng đầu hay tinh cầu mở sẵn');
+  const moSan = new Set([data.config.start.map, ...Object.values(data.maps).flatMap(m => m.portals.filter(pt => pt.fly && !pt.need && !data.realms.map_open?.[pt.to] && pt.to !== TK).map(pt => pt.to)),
+    ...data.starmap.bodies.filter(b => b.mo && !((data.realms.map_open?.[b.map] || 0) > chuaBay.save.realm * data.realms.layers + (chuaBay.save.layer - 1))).map(b => b.map)]);   // Bách Luyện Tinh (24/11/2026), tinh cầu farm mới có cờ mo (26/11/2026): ai cũng tới được
+  { const noi = maNoiDen(chuaBay); assert.ok(moSan.has(noi), `ma chưa mở tinh cầu nào khác gục ở Thiên Kiếm Tinh mà không về làng đầu hay tinh cầu mở sẵn (về ${noi}; mở sẵn: ${[...moSan]})`); }
   assert.equal(maNoiDen(moi(TK, 0)), null, 'người thường gục ở Thiên Kiếm Tinh: hồi sinh tại chỗ như cũ');
   assert.equal(maNoiDen(moi('dao-xich-dien')), null, 'ma gục ở tinh cầu khác: hồi sinh trên chính tinh cầu đó như cũ');
 }

@@ -58,12 +58,14 @@ function khImage(spr, im, b) {
 
 // Vẽ hình thiên thể: đường kính D trên màn; khung theo giờ (8 khung/giây như SpriteCook, chậm lại còn 4)
 export function sprite(ctx, art, b, x, y, D, t, dim) {
-  const s = art[b.kh ? 'tv.kh.' + (b.ground || 'co') : b.parent ? 'tv.trang.' + b.map : 'tv.' + (b.sun ? 'sun' : b.id)];
+  const s = art[b.kh ? 'tv.kh.' + (b.ground || 'co') : b.parent ? 'tv.trang.' + b.map : 'tv.' + (art['tv.' + b.id] ? b.id : b.sun ? 'sun' : b.hinh || b.id)];   // hình riêng (hệ thứ hai: tools/art/tv_he_hai.py), không có thì hinh: dùng lại hình tinh cầu gốc cùng loại (26/11/2026)
   const im = s && spriteImage(s);
   if (!im) return false;
   const src = b.kh ? khImage(s, im, b) : im, f = b.kh ? 0 : Math.floor(t * 4) % s.frames, k = D / s.w * 1.1;
   if (dim) ctx.globalAlpha = 0.35;
-  ctx.drawImage(src, b.kh ? 0 : f * s.w, 0, s.w, s.h, Math.round(x - s.w * k / 2), Math.round(y - s.h * k / 2), Math.round(s.w * k), Math.round(s.h * k));
+  const dw = Math.round(s.w * k), dh = Math.round(s.h * k);
+  if (b.lat) { ctx.save(); ctx.translate(Math.round(x), 0); ctx.scale(-1, 1); ctx.drawImage(src, f * s.w, 0, s.w, s.h, -Math.round(dw / 2), Math.round(y - dh / 2), dw, dh); ctx.restore(); }   // lat: lật ngang cho khác tinh cầu gốc
+  else ctx.drawImage(src, b.kh ? 0 : f * s.w, 0, s.w, s.h, Math.round(x - s.w * k / 2), Math.round(y - s.h * k / 2), dw, dh);
   ctx.globalAlpha = 1;
   return true;
 }

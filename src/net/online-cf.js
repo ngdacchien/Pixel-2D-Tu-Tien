@@ -22,6 +22,7 @@ export function createOnline(me, handlers, opts = {}) {
     push();
     for (const u of w.l || []) if (u.x !== undefined) handlers.onMove({ id: u.id, x: u.x, y: u.y, fx: u.fx, fy: u.fy });
     handlers.onQuai?.({ t: 'w', q: w.q, me: w.me || me.id, map: mapId });   // quái chung của bản đồ (cloud/src/quai.js, src/game/quai-chung.js)
+    dispatchEvent(new CustomEvent('p2d-ho-tong', { detail: { pct: w.ht | 0, map: mapId } }));   // Hộ Tông gia trì phòng báo cho mình (cloud/src/ho-tong.js, src/game/ho-tong.js)
   }
 
   function onMsg(m) {
@@ -51,6 +52,7 @@ export function createOnline(me, handlers, opts = {}) {
     if (conn) { if (nowConn === conn) nowConn = null; conn.close(); conn = null; }
     people.clear();
     handlers.onClear(); handlers.onQuai?.({ t: 'x' });
+    dispatchEvent(new CustomEvent('p2d-ho-tong', { detail: { pct: 0, map: null } }));   // rời phòng: hết gia trì (mất mạng giữa chừng thì giữ tới khi rời bản đồ)
   }
 
   async function join(id, profile) {

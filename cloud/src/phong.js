@@ -12,6 +12,7 @@ import { ltNhat, ltMoi } from './tui.js';   // túi Linh Thạch trên đất: n
 import { nhipVao, nhipGom } from './nhip.js';
 import { quaiChao, quaiTin, quaiLo, quaiRoi } from './quai.js';
 import { laKh, khNap } from './quai-kh.js';
+import { hoTongPct } from './ho-tong.js';   // Hộ Tông gia trì: % lực chiến khi đứng trên tinh cầu của tông môn mình (26/11/2026)
 import { BATCH_MS, MSG_MAX, RATE, KICK_DROPS, cleanProf, cleanMove, cleanSay, cleanCast, bucket, take, makeBatch } from './proto.js';
 
 export class Phong extends DurableObject {
@@ -33,6 +34,7 @@ export class Phong extends DurableObject {
     const map = req.headers.get('x-map') || '';
     const nm = req.headers.get('x-name') ? decodeURIComponent(req.headers.get('x-name')) : '', pw = Number(req.headers.get('x-power')) || 0, co = req.headers.get('x-co') === '1';
     const tg = req.headers.get('x-tong') ? decodeURIComponent(req.headers.get('x-tong')).slice(0, 20) : '';   // tên tông môn thật (Supabase), src/ma.js ganHoSo gắn vào hồ sơ
+    const ht = kind === 'dao' ? hoTongPct(map.toLowerCase(), req.headers.get('x-chuc') || '', req.headers.get('x-tinh') || '') : 0;   // chức vụ, tinh cầu tông môn do Supabase báo (ho-so.js)
     const tlh = req.headers.get('x-tl'), tl = tlh != null && tlh !== '' && Number.isFinite(+tlh) ? +tlh : undefined;   // tổng tầng tu (Supabase), che người mới khỏi ma (src/ma.js)
     if (!uid || !kind) return new Response('thiếu', { status: 400 });
     // cùng tài khoản vào lại (mở hai thẻ, mạng chập chờn): đóng kết nối cũ
@@ -49,7 +51,7 @@ export class Phong extends DurableObject {
     if (kind === 'dao') await khNap(this, map, Date.now());   // tinh cầu tông môn: đọc bảng quái chung trước khi chào (src/quai-kh.js)
     this.ctx.acceptWebSocket(server, [uid]);
     const at = Date.now();   // giờ vào phòng: tổ đội lấy người vào sớm nhất làm đội trưởng
-    const att = { id: uid, kind, at, ip: req.headers.get('cf-connecting-ip') || '', nm, pw, co, map, tl, tg, ma: pk?.ma || 0, pk: !!pk?.off || (pk?.ma || 0) > 0, immune: pk?.immune || 0, pvpAt: pk?.at || 0, p: { name: nm || 'Đạo hữu' } };
+    const att = { id: uid, kind, at, ip: req.headers.get('cf-connecting-ip') || '', nm, pw, co, map, tl, tg, ma: pk?.ma || 0, pk: !!pk?.off || (pk?.ma || 0) > 0, immune: pk?.immune || 0, pvpAt: pk?.at || 0, ...(ht ? { ht } : {}), p: { name: nm || 'Đạo hữu' } };
     ganHoSo(att);   // khiên, điểm ma, người mới vào hồ sơ phát cho người khác
     server.serializeAttachment(att);
     if (att.ma > 0) this.maAt = at;
@@ -57,7 +59,7 @@ export class Phong extends DurableObject {
     if (kind === 'dao') tpTin(this, server, att, at);
     if (kind === 'dao') coTin(this, server, att, at);   // ma vào Thiên Kiếm Tinh: bắt đầu đếm thiên phạt (đang miễn thì chờ hết miễn)
     const q = kind === 'dao' ? quaiChao(this, map, at) : undefined;   // quái chung của bản đồ (src/quai.js): chữ ký bảng + ô nào đang chết, mất máu
-    server.send(JSON.stringify({ t: 'w', me: uid, at, l: here.map(m => ({ id: m.a.id, joined: m.a.at, ...m.a.p, ...(this.pos.has(m.a.id) ? xy(this.pos.get(m.a.id)) : {}) })), q }));
+    server.send(JSON.stringify({ t: 'w', me: uid, at, l: here.map(m => ({ id: m.a.id, joined: m.a.at, ...m.a.p, ...(this.pos.has(m.a.id) ? xy(this.pos.get(m.a.id)) : {}) })), q, ...(ht ? { ht } : {}) }));   // ht: % Hộ Tông gia trì của chính người này (máy họ nhân Công, Sinh lực, Thủ)
     return new Response(null, { status: 101, webSocket: client, headers: { 'Sec-WebSocket-Protocol': 'p2d' } });
   }
 

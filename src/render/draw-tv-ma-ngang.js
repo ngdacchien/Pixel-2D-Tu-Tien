@@ -11,27 +11,31 @@ let cv = null, lastF = -1, sets = [];
 
 const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
-// W, H: cỡ tấm nhỏ; e(x, y): khoảng cách elip tới kết giới (1 = đúng vòng); dx: độ lệch khung thiết kế (màn rộng hơn 16:9)
-export function maNgang(art, W, H, cx, cy, rx, ry, t, dx) {
+// W, H: cỡ tấm nhỏ; e(x, y): khoảng cách elip tới kết giới (1 = đúng vòng); dx: độ lệch khung thiết kế (màn rộng hơn 16:9).
+// Tinh đồ hai hệ (26/11/2026) rộng gấp đôi: tấm chỉ là một Ô CỬA rộng W của thế giới rộng Wt, mép trái ô ở X0 (đều tính theo điểm tấm nhỏ);
+// mọi thứ vẫn tính theo toạ độ thế giới nên kéo ngang không trôi hình, mà mỗi lần vẽ chỉ tốn như Tinh đồ một hệ. cx tính theo thế giới.
+export function maNgang(art, W, H, cx, cy, rx, ry, t, dx, X0 = 0, Wt = W, L = 0) {   // L: nửa đoạn thẳng của kết giới viên thuốc (src/render/tv-vien.js)
   const f = Math.floor(t * 12);
-  if (cv && cv.width === W && cv.height === H && f === lastF) return cv;
+  if (cv && cv.width === W && cv.height === H && f === lastF && cv.x0 === X0 && cv.khoa === cx + rx * 7 + L * 13) return cv;
   if (!cv) cv = document.createElement('canvas');
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-  lastF = f;
-  const c = cv.getContext('2d'), a = TAU * ((f % 288) / 288), ng = (x, y) => Math.hypot((x - cx) / rx, (y - cy) / ry) > 1.03;
+  lastF = f; cv.x0 = X0; cv.khoa = cx + rx * 7 + L * 13;
+  const X1 = X0 + W, c = cv.getContext('2d'), a = TAU * ((f % 288) / 288), ng = (x, y) => Math.hypot(Math.max(0, Math.abs(x - cx) - L) / rx, (y - cy) / ry) > 1.03;
   c.imageSmoothingEnabled = false;
+  c.setTransform(1, 0, 0, 1, 0, 0);
   c.fillStyle = NEN; c.fillRect(0, 0, W, H);
+  c.setTransform(1, 0, 0, 1, -X0, 0);   // từ đây vẽ theo toạ độ thế giới
   // Biển ma vân: hai lớp trôi ngang (vân rộng gấp đôi khung nên nối liền)
   for (const [id, toc] of [['tv.van-1', 0.25], ['tv.van-2', 0.5]]) {
     const s = art[id], im = s && spriteImage(s); if (!im) continue;
     const o = Math.floor(f * toc) % s.w;
-    for (let x = -o; x < W; x += s.w) c.drawImage(im, x, 0, s.w, H);
+    for (let x = -o; x < X1; x += s.w) if (x + s.w > X0) c.drawImage(im, x, 0, s.w, H);
   }
   // Vòng xoáy ma khí ở mép phải (theo video: tâm 0,97 W gốc, bán kính 0,55 H)
-  const vx = W - 640 * 0.03, vy = H / 2 - 360 * 0.04, vr = 360 * 0.55, x0 = Math.max(0, Math.floor(vx - vr)), y0 = Math.max(0, Math.floor(vy - vr / 1.4));
-  const x1 = Math.min(W, Math.ceil(vx + vr)), y1 = Math.min(H, Math.ceil(vy + vr / 1.4));
+  const vx = Wt - 640 * 0.03, vy = H / 2 - 360 * 0.04, vr = 360 * 0.55, x0 = Math.max(X0, Math.floor(vx - vr)), y0 = Math.max(0, Math.floor(vy - vr / 1.4));
+  const x1 = Math.min(X1, Math.ceil(vx + vr)), y1 = Math.min(H, Math.ceil(vy + vr / 1.4));
   if (x1 > x0 && y1 > y0) {
-    const id = c.getImageData(x0, y0, x1 - x0, y1 - y0), d = id.data;
+    const id = c.getImageData(x0 - X0, y0, x1 - x0, y1 - y0), d = id.data;
     for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
       if (!ng(x, y)) continue;
       const ddx = x - vx, ddy = (y - vy) * 1.4, r = Math.hypot(ddx, ddy);
@@ -44,14 +48,14 @@ export function maNgang(art, W, H, cx, cy, rx, ry, t, dx) {
       if (Math.abs(r - vr * 0.12) < 1.2) col = [214, 120, 255];
       if (col) { d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; }
     }
-    c.putImageData(id, x0, y0);
+    c.putImageData(id, x0 - X0, y0);
   }
   // Dòng ma khí: 5 dải uốn lượn hiện từng khúc, điện chạy dọc
   const R = rnd(9);
   for (let n = 0; n < 5; n++) {
     const y00 = H * (0.1 + 0.8 * n / 4) + R() * 20, fq = 0.4 + R() * 0.6, ph = R() * TAU, A = 12 + R() * 14;
     const yAt = x => y00 + A * Math.sin((x - dx) * 0.02 * fq + a + ph) + 0.5 * A * Math.sin((x - dx) * 0.05 + 2 * a);
-    for (let x = 0; x < W; x++) {
+    for (let x = X0; x < X1; x++) {
       const day = Math.sin((x - dx) * 0.012 + ph * 3 + a), y = Math.floor(yAt(x));
       if (day < 0 || (day < 0.35 && (x + f) % 2) || !ng(x, y)) continue;
       const b = Math.floor(1 + 4 * Math.min(1, day * 2));
@@ -61,17 +65,18 @@ export function maNgang(art, W, H, cx, cy, rx, ry, t, dx) {
       }
     }
     for (let s = 0; s < 3; s++) {
-      const xh = Math.floor(((t / 24 * fq * 1.5 + s / 3 + ph) % 1) * W);
+      const xh = Math.floor(((t / 24 * fq * 1.5 + s / 3 + ph) % 1) * Wt);
       for (let j = 0; j < 14; j++) {
-        const x = (xh - j + W) % W, y = Math.floor(yAt(x)) + ((j + f) % 4 < 2 ? 1 : -1);
-        if (!ng(x, y)) continue;
+        const x = (xh - j + Wt) % Wt, y = Math.floor(yAt(x)) + ((j + f) % 4 < 2 ? 1 : -1);
+        if (x < X0 || x >= X1 || !ng(x, y)) continue;
         c.fillStyle = j < 2 ? DIEN[2] : j < 6 ? DIEN[1] : DIEN[0]; c.fillRect(x, y, 1, 1);
       }
     }
   }
   // Cột ma khí bốc lên từ đáy
   for (const [fx, ph] of [[0.04, 1.0], [0.075, 2.7], [0.9, 0.3], [0.955, 1.9], [0.62, 4.0], [0.3, 5.2]]) {
-    const x0c = fx < 0.5 ? fx * 640 : W - (1 - fx) * 640, w = 9 + 3 * Math.sin(a + ph);
+    const x0c = fx < 0.5 ? fx * 640 : Wt - (1 - fx) * 640, w = 9 + 3 * Math.sin(a + ph);
+    if (x0c < X0 - 20 || x0c > X1 + 20) continue;   // cột nằm ngoài ô cửa
     for (let y = 0; y < H; y++) {
       const cao = (H - y) / 360; if (cao > 0.55 + 0.1 * Math.sin(a + ph)) continue;
       const cc = x0c + 3 * Math.sin(y * 0.08 + a * 2 + ph), hw = w * (1 - cao);
@@ -82,7 +87,8 @@ export function maNgang(art, W, H, cx, cy, rx, ry, t, dx) {
   // Khe nứt không gian ở bốn góc, mở rồi khép
   for (const [fx, fy, ph] of [[0.035, 0.2, 1.1], [0.93, 0.9, 2.3], [0.1, 0.86, 0.4], [0.84, 0.07, 3.0]]) {
     const mo = (Math.sin(a + ph) + 1) / 2, r2 = rnd(Math.floor(fx * 640 * 7 + fy * 360) + 1);
-    let x = fx < 0.5 ? fx * 640 : W - (1 - fx) * 640, y = fy * H;
+    let x = fx < 0.5 ? fx * 640 : Wt - (1 - fx) * 640, y = fy * H;
+    if (x < X0 - 90 || x > X1 + 90) continue;   // khe nứt nằm ngoài ô cửa
     for (let j = 0; j < 40; j++) {
       x += Math.floor(r2() * 5) - 2; y += (1 + Math.floor(r2() * 2)) * (j % 2 ? 1 : -1) * 0.5 + 1;
       const b = 2 * mo * (1 - Math.abs(j - 20) / 20);
@@ -96,7 +102,7 @@ export function maNgang(art, W, H, cx, cy, rx, ry, t, dx) {
   sets = sets.filter(s => f - s.f < 3);
   for (const s of sets) {
     const r3 = rnd(s.seed), mau = f === s.f ? DIEN[2] : DIEN[1];
-    let x = [r3() * W * 0.08, W - r3() * W * 0.1, r3() * W][s.vung], y = 0;
+    let x = [r3() * Wt * 0.08, Wt - r3() * Wt * 0.1, X0 + r3() * W][s.vung], y = 0;   // tia thứ ba rơi trong phần đang thấy
     const het = H * (0.4 + r3() * 0.5);
     while (y < het) {
       const nx = x + Math.floor(r3() * 9) - 4, ny = y + 2 + Math.floor(r3() * 4);
@@ -108,11 +114,12 @@ export function maNgang(art, W, H, cx, cy, rx, ry, t, dx) {
   c.fillStyle = NEN;
   for (let y = 0; y < H; y++) {
     const q = ((y - cy) / ry) ** 2;
+    if (L && q >= 1 && q < 1.1236) for (let x = Math.max(X0, Math.ceil(cx - L)), xe = Math.min(X1 - 1, cx + L); x <= xe; x++) if (BAYER[(y & 3) * 4 + (x & 3)] < 0.5) c.fillRect(x, y, 1, 1);   // sát hai đoạn thẳng
     for (const sg of [-1, 1]) {
       const a1 = q < 1 ? Math.sqrt(1 - q) : 0, a2 = q < 1.1236 ? Math.sqrt(1.1236 - q) : -1;
       if (a2 < 0) continue;
-      const xa = cx + sg * a1 * rx, xb = cx + sg * a2 * rx;
-      for (let x = Math.floor(Math.min(xa, xb)); x <= Math.max(xa, xb); x++) if (BAYER[(y & 3) * 4 + (x & 3)] < 0.5) c.fillRect(x, y, 1, 1);
+      const xa = cx + sg * (L + a1 * rx), xb = cx + sg * (L + a2 * rx);
+      for (let x = Math.max(X0, Math.floor(Math.min(xa, xb))), xe = Math.min(X1 - 1, Math.max(xa, xb)); x <= xe; x++) if (BAYER[(y & 3) * 4 + (x & 3)] < 0.5) c.fillRect(x, y, 1, 1);
     }
   }
   return cv;

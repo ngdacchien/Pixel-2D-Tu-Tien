@@ -1,5 +1,5 @@
 // Bảng linh khí THẬT của 81 tầng theo đúng công thức máy khách (src/game/stats.js qiNeed), để so với máy chủ
-// (p2d_lk_can_that, migration 20261126020000_p2d_lk_tang_that: bộ hãm linh khí tính mỗi lần lên tầng theo bảng này).
+// (p2d_lk_can_that, migration 20261126040000_p2d_lk_tang_that: bộ hãm linh khí tính mỗi lần lên tầng theo bảng này).
 //   node tools/lk-that.mjs            in bảng (dán vào phần tự kiểm tra của migration mới khi đổi need_mul / need_layer)
 //   node tools/lk-that.mjs --thu 400  in SQL các lần lưu ngẫu nhiên của người chơi thật cho tools/may-chu-thu/lk-that.sh
 // tools/check.mjs gọi bangLkThat để so data/realms.json với bảng trong migration mới nhất có dấu "lk_that_81".

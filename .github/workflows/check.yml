@@ -84,6 +84,15 @@ jobs:
       # Hình sai cỡ (26/11/2026): tấm nhân vật tải về khác cỡ hai lần đầu; game phải tự tải lại, nhân vật hiện lại, sổ hình ghi đúng
       - run: node ../tools/kiem/hinh-sai-co.thu.mjs
         working-directory: _site
+      # Sáu tinh cầu farm mới (26/11/2026, tools/the-gioi/tinh_cau_moi.py): vào được, nền vẽ được, 22 bãi một loại, Tự đánh hạ được quái, Tinh đồ cho tới
+      - run: node ../tools/kiem/tinh-cau-moi.thu.mjs
+        working-directory: _site
+      # Tinh đồ hai hệ mặt trời (26/11/2026): canh chỗ đứng, vuốt kéo ngang, chạm chọn sau khi vuốt, mũi tên mép
+      - run: node ../tools/kiem/tinh-do-hai-he.thu.mjs
+        working-directory: _site
+      # Hộ Tông gia trì (26/11/2026): ba máy qua phòng giả chạy đúng mã cloud/src (ho-tong.js): tông chủ +60%, đệ tử +20% ở tinh cầu tông môn, người ngoài không
+      - run: node ../tools/kiem/ho-tong.thu.mjs
+        working-directory: _site
       # Quái chung (đã bật 21/11/2026): hai máy cùng tinh cầu qua phòng giả chạy đúng mã cloud/src/quai.js: máu chung, chia công, hồi sinh
       - run: node ../tools/quai-chung.thu.mjs
         working-directory: _site

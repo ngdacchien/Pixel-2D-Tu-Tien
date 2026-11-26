@@ -66,7 +66,8 @@ export async function taoPhongGia({ khDs } = {}) {
 
   // Nối một kết nối trình duyệt (WebSocketRoute của Playwright) vào phòng nó xin (địa chỉ ...?r=<phòng>&l=<tuyến>) với mã người chơi uid.
   // Nghe tin ngay từ đầu (tin tới trước lúc vào phòng xong thì xếp hàng), kẻo rơi mất tin đầu của máy khách.
-  function noi(route, uid, ten = '') {
+  // them: header máy chủ gắn thêm cho người này (bài thử Hộ Tông gia trì: x-chuc, x-tinh, x-power như cloud/src/index.js gắn từ Supabase)
+  function noi(route, uid, ten = '', them = null) {
     const u = new URL(route.url()), r = P.parseRoom(u.searchParams.get('r'), u.searchParams.get('l'));
     if (!r) { route.close({ code: 1008, reason: 'phong_sai' }); return; }
     const { room, ctx } = lay(r.name), cho = [];
@@ -83,7 +84,7 @@ export async function taoPhongGia({ khDs } = {}) {
     route.onClose(code => { dong = true; if (may?.readyState === 1) { may.readyState = 3; room.webSocketClose(may, code || 1000).catch(() => {}); } });
     const cua = day = { send: s => { const t = s[0] === '{' ? JSON.parse(s).t : s; dem.xuong[t] = (dem.xuong[t] || 0) + 1; if (!dong) route.send(s); }, close: (code, reason) => { try { route.close({ code, reason }); } catch { /* đã đóng */ } } };
     const h = new Map([['x-uid', uid], ['x-kind', r.kind], ['x-cap', String(r.cap)], ['x-map', r.kind === 'dao' ? r.room.slice(4) : ''], ['x-name', ten ? encodeURIComponent(ten) : ''],
-      ['x-tl', '30']]);   // tổng tầng tu: máy thử coi như đã qua Luyện Khí tầng 5 (hóa ma được, ma đánh được)
+      ['x-tl', '30'], ...Object.entries(them || {})]);   // tổng tầng tu: máy thử coi như đã qua Luyện Khí tầng 5 (hóa ma được, ma đánh được)
     return room.fetch({ headers: { get: k => h.get(k) || null } }).then(() => {
       may = ctx.list.find(w => w.day === cua) || null;   // đúng đầu máy chủ của kết nối này; phòng đầy thì không có (phòng đã đóng mã 4009)
       if (!may) return;

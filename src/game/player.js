@@ -34,6 +34,7 @@ import { startStrike, updateFlyWeapon, weaponPoint } from './flyweapon.js';
 import { mobTake } from './he-chien.js';
 import { luotNhanh, tiemTick } from './tiem-nang.js';
 import { knOn, knO, knDef } from './ky-nang.js';
+import { hoTongAp } from './ho-tong.js';
 import { pvpUuTien } from './pvp.js';   // ma tu / người đánh được: chiêu, đòn thường quay về phía họ trước (23/11/2026)
 
 export function createPlayer(game, x, y) {
@@ -52,7 +53,7 @@ export function createPlayer(game, x, y) {
 export function refreshStats(game) {
   ensureWornLines(game);   // dòng chỉ số thú cưỡi, thời trang (src/game/beast.js)
   if (openAllSocket4(game)) game.persist?.();   // ô khảm thứ 4 cho phẩm Tiên / Thượng Cổ (src/game/socket4.js)
-  const p = game.player, st = playerStats(game.save, game.data);
+  const p = game.player, st = hoTongAp(game, playerStats(game.save, game.data));   // Hộ Tông gia trì: nhân Công, Sinh lực, Thủ khi ở tinh cầu tông môn mình (src/game/ho-tong.js)
   const grow = st.maxHp - p.maxHp;
   p.maxHp = st.maxHp; p.atk = st.atk; p.st = st; p.hp = Math.min(p.maxHp, p.hp + Math.max(0, grow));
 }

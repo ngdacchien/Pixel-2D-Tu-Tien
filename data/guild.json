@@ -16,6 +16,18 @@
   {"pts": 1200, "coins": 6000, "stones": 3}
  ],
  "roles": {"chu": "Tông chủ", "pho": "Phó tông chủ", "lao": "Trưởng lão", "de": "Đệ tử"},
+ "ho_tong": {
+  "_note": "Hộ Tông gia trì (chủ dự án 26/11/2026 00:19, thông báo Zalo: \"thành viên của tông môn khi ở tông môn của bản thân tông chủ buff 60% sức mạnh, trưởng lão 40, thành viên 20%\", \"để họ có thể bảo về tông môn, cũng như dễ farm hơn\"; bảng chọn 00:3x: \"Phó tông 50%\"). Đứng trên CHÍNH tinh cầu của tông môn mình (tinh cầu Khai Hoang đang sống của tông môn) thì lực chiến +pct% theo chức vụ. Cách tính (chủ dự án chưa chọn, AI đề xuất): Công, Sinh lực, Thủ của mình cùng nhân (1 + pct%) khi đánh quái lẫn bị quái đánh; máy chủ phòng nhân lực chiến của mình cùng bằng ấy cho máu và đòn PvP, cho ngân sách sát thương quái chung. Ai quyết: máy chủ phòng Cloudflare (cloud/src/ho-tong.js, bản sao số ở cloud/src/mang-cfg.js HO_TONG) hỏi Supabase chức vụ và tinh cầu của tông môn (p2d_bang_vai_toi) lúc vào phòng, báo pct trong tin chào (ht); máy khách chỉ nhân theo số phòng báo (src/game/ho-tong.js), không tự suy. Không vào được phòng thì không có gia trì. Lực chiến lưu trên máy chủ, bảng xếp hạng, thành tựu KHÔNG đổi (chỉ số gốc). on: false = tắt cả hai bên.",
+  "on": true,
+  "pct": {"chu": 60, "pho": 50, "lao": 40, "de": 20},
+  "text": {
+   "on": "Hộ Tông gia trì: {chuc} +{pct}% Công, Sinh lực, Thủ khi ở tinh cầu tông môn.",
+   "off": "Rời tinh cầu tông môn: hết Hộ Tông gia trì.",
+   "hud": "Hộ Tông +{pct}%",
+   "row": "Hộ Tông gia trì",
+   "row_v": "+{pct}% Công, Sinh lực, Thủ"
+  }
+ },
  "tabs": {"home": "Tông môn", "members": "Đồng môn", "chat": "Trò chuyện", "kh": "Tinh cầu", "find": "Tìm tông môn"},
  "text": {
   "offline": "Đăng nhập để vào tông môn cùng đạo hữu khác.",

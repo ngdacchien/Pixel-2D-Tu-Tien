@@ -24,12 +24,14 @@ import { drawHero } from '../render/draw-hero.js';
 import { renderDetail } from '../ui/bag-detail.js';   // bài thử hỏi lại món phẩm Thiên (tools/kiem/hoi-thien.thu.mjs): dựng tấm chi tiết món
 import { nenReady } from '../world/draw-nen.js';   // bài thử hình tải hỏng (tools/kiem/hinh-hong.thu.mjs): nền đã đủ hình để vẽ chưa
 import { soHinh } from '../core/hinh-so.js';   // bài thử hình sai cỡ (tools/kiem/hinh-sai-co.thu.mjs): sổ hình hỏng máy sẽ báo về
+import { bodiesOf, whyNot } from './starmap.js';
 
 export function mocThu() {
   const q = new URLSearchParams(location.search);
   if (!q.has('thu')) return;
   window.__thu = { usePill, togglePilot, dropLoot, updateLoot, phat, kiepWave, dien, cacHieuUng, demXem, hoSoCuaToi, epHoSo, togglePvp, hoaMa, hitMob, khState, khRebuild, tpDien, tranCua, trongTran, batDauTruyen, guideTarget, renderDetail,
     nenSan: () => nenReady(window.__game, window.__game.map), soHinh,
+    tinhDo: () => bodiesOf(window.__game.data.starmap, window.__game.data.maps).filter(x => x.map).map(x => ({ map: x.map, chan: whyNot(window.__game, x) })),   // bài thử tinh cầu mới: Tinh đồ cho tới / chặn
     phongHaoThu: (luc, ma) => { window.__game.phongHao = { luc: docBang(luc), ma: docBang(ma) }; }, phongHaoNguoi, phongHaoToi,
     veNhan: (ctx, game, o) => drawNameShield(ctx, game, o, 20, 1, '#000', '#fff'),
     // Thân mình vẽ vào khung riêng 96 × 96 (không nền, không đèn): k = null thân thường, k = 0..1 thân bị hạ; trả độ sáng trung bình các điểm có màu

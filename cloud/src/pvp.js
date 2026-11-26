@@ -10,6 +10,7 @@
 import { PVP } from './mang-cfg.js';
 import { quyen, laMa, ganHoSo, maGuc } from './ma.js';   // hóa ma (22/11/2026): ai đánh được ai, gục thì tính điểm ma / công đức
 import { trongCo } from './co-thu.js';   // vòng sáng Cổ Thụ Ngàn Năm (23/11/2026)
+import { pwCua } from './ho-tong.js';   // lực chiến đã nhân Hộ Tông gia trì (26/11/2026): máu PvP và đòn của người đứng trên tinh cầu tông môn mình
 
 const pool = pw => Math.max(pw || 0, PVP.pw_min) * PVP.hp_k;
 
@@ -106,9 +107,9 @@ export async function pvpHit(room, ws, a, id) {
   if (now - last < (PVP.gap_s - PVP.gap_tol_s) * 1000) return;
   hp.set('t:' + a.id, now);
   const dt = Math.min(PVP.dt_max, (now - (last || now - PVP.gap_s * 1000)) / 1000);
-  const max = pool(b.pw), cur = hp.get(id);
+  const max = pool(pwCua(b)), cur = hp.get(id);
   let left = cur && now - cur.at < PVP.regen_s * 1000 ? cur.hp : max;   // lâu không trúng đòn PvP thì đầy lại
-  const n = Math.max(1, Math.round(Math.max(a.pw || 0, PVP.pw_min) * PVP.dps_k * dt));
+  const n = Math.max(1, Math.round(Math.max(pwCua(a), PVP.pw_min) * PVP.dps_k * dt));
   left -= n;
   a.pvpAt = now; b.pvpAt = now;
   for (const x of [a, b]) if (now - (x.pkSaved || 0) > 30000) { x.pkSaved = now; mang(room).pkSet(x.id, !!x.pk, x.immune || 0, now, x.ma || 0).catch(() => {}); }   // giữ lúc giao chiến ở Mang (vào lại không né được hẹn bật khiên), 30 giây một lần

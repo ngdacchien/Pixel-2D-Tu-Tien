@@ -409,6 +409,10 @@ errors.push(...(await import('./quai-chung.mjs')).soat());
   if (tp.status !== 0) { const out = (tp.stderr || tp.stdout).trim().split('\n'); errors.push(`cloud: bài thử thiên phạt / túi Linh Thạch trượt — ${(out.filter(l => /Error|at file|message/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
   const ct = spawnSync(process.execPath, [join('tools', 'cloud', 'co-thu.test.mjs')], { encoding: 'utf8' });   // Cổ Thụ Ngàn Năm: sám hối, chia linh khí, vòng an toàn (cloud/src/co-thu.js; 23/11/2026)
   if (ct.status !== 0) { const out = (ct.stderr || ct.stdout).trim().split('\n'); errors.push(`cloud: bài thử Cổ Thụ Ngàn Năm trượt — ${(out.filter(l => /Error|at file|message/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
+  const htg = spawnSync(process.execPath, [join('tools', 'cloud', 'ho-tong.test.mjs')], { encoding: 'utf8' });   // Hộ Tông gia trì: % theo chức vụ trên tinh cầu tông môn mình (cloud/src/ho-tong.js; 26/11/2026)
+  if (htg.status !== 0) { const out = (htg.stderr || htg.stdout).trim().split('\n'); errors.push(`cloud: bài thử Hộ Tông gia trì trượt — ${(out.filter(l => /Error|at file|message/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
+  const htk = spawnSync(process.execPath, [join('tools', 'ho-tong.test.mjs')], { encoding: 'utf8' });   // phần máy khách (src/game/ho-tong.js)
+  if (htk.status !== 0) { const out = (htk.stderr || htk.stdout).trim().split('\n'); errors.push(`ho-tong: bài thử máy khách trượt — ${(out.filter(l => /Error|at file|message/.test(l)).slice(0, 3).join(' | ') || out.slice(0, 3).join(' | '))}`); }
   const n = spawnSync(process.execPath, [join('tools', 'cloud', 'nhip.test.mjs')], { encoding: 'utf8' });   // nhịp sống qua phòng (cloud/src/nhip.js)
   if (n.status !== 0) errors.push(`cloud: bài thử nhịp sống trượt — ${(n.stderr || n.stdout).trim().split('\n').slice(0, 3).join(' | ')}`);
   // Ba trận giả trên ĐÚNG mã máy chủ phòng (tools/cloud/tai-chien.mjs), có mạng giả (trễ, chập chờn) và mắt máy khách giả (hình người khác đi

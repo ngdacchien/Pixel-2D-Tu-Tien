@@ -30,3 +30,7 @@ Không có khoá bí mật nào trong kho (Supabase chỉ cần địa chỉ cô
 
 Mỗi phòng thức cả ngày ≈ 324.000 GB-giây ≈ 4 đô/tháng sau phần miễn phí 400.000 GB-giây. 1.000 người online giờ cao điểm (khoảng 25 tuyến)
 + ~200 người các giờ khác: ≈ 2,7 triệu GB-giây + ~20 triệu yêu cầu ≈ 35–40 đô/tháng tổng. Vài chục người: gần như chỉ 5 đô.
+
+## Hộ Tông gia trì (26/11/2026)
+
+`src/ho-tong.js`: người đứng trên tinh cầu của tông môn mình được nhân lực chiến theo chức vụ (số ở `mang-cfg.js HO_TONG`, bản sao `data/guild.json → ho_tong`). Chức vụ và tinh cầu tông môn do Supabase báo qua `p2d_bang_vai_toi` (`ho-so.js`), cổng vào gắn `x-chuc`, `x-tinh`; phòng báo phần trăm cho chính người đó trong tin chào (`ht`). Chi tiết: docs/03-CAU-TRUC.md mục Hộ Tông gia trì.
