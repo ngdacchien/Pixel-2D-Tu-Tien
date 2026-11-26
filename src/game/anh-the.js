@@ -8,6 +8,7 @@
 import { NA, naThuc, naPham, st } from './nguyen-anh.js';
 import { hieuUng, dien } from './dien.js';
 import { flyMove } from './fly.js';
+import { huyTruyen } from './truyen-tong.js';
 
 const A = data => NA(data)?.anh || {};
 
@@ -22,6 +23,7 @@ export function hoaAnh(game, o = {}) {
   if (!o.pvp && !anhSan(game)) return false;
   if (game.anh) return true;
   const p = game.player, C = A(game.data);
+  huyTruyen(game);   // thân vỡ giữa lúc pháp trận truyền tống đang chạy: trận tan như lúc gục (truyen-tong.js)
   game.anh = { t: 0, map: game.map?.id, pvp: !!o.pvp };
   st(game).anhHoi = game.time + (C.hoi_s ?? 300);
   p.hp = Math.max(1, p.hp); p.invT = 0.5; p.kx = p.ky = 0; p.dashT = 0; p.meditating = false; p.hitQ = null; p.swingT = 0;
