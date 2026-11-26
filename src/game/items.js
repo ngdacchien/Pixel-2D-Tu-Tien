@@ -34,6 +34,16 @@ export function baseForSlot(data, slot, weapon, rnd = Math.random) {
   return pool.length ? pool[Math.floor(rnd() * pool.length)] : undefined;
 }
 
+// Trọng số rơi từng món (data/items.json → roi_o): ô có ghi thì cả ô chia đều tổng trọng số đó, ô khác mỗi món 1.
+// Thêm món vào một ô (16 vũ khí hệ sói 26/11/2026) không làm các ô khác rơi thưa đi.
+export function roiW(items, keys) {
+  const O = items.roi_o || {}, n = {};
+  for (const k of keys) { const s = items.bases[k].slot; n[s] = (n[s] || 0) + 1; }
+  const w = {};
+  for (const k of keys) { const s = items.bases[k].slot; w[k] = typeof O[s] === 'number' ? O[s] / n[s] : 1; }
+  return k => w[k];
+}
+
 // Tạo một món mới. minRarity: độ hiếm thấp nhất (boss rơi từ Linh trở lên)
 // Hệ của món (Đạo Vận mới 02/11/2026): mọi trang bị mới có một hệ ngẫu nhiên; đồ cũ chưa có hệ thì lấy theo uid (cố định)
 export const elIds = data => Object.keys(data.elements).filter(k => !k.startsWith('_'));
@@ -44,7 +54,7 @@ export function rollItem(data, save, { base: baseId, lvl = 0, minRarity, rarity,
   ensureInv(save);
   const items = data.items;
   const baseKeys = Object.keys(items.bases).filter(k => !items.bases[k].set && !items.bases[k].dv && !(data['phap-bao']?.all && items.bases[k].slot === 'phap-bao')); // đồ bộ chỉ rơi ở boss, đồ Đạo Vận chỉ có ở Con Đường Đạo Vận; pháp bảo cũ thôi rơi (hệ Pháp Bảo Luyện Chế)
-  const id = baseId || baseKeys[Math.floor(rnd() * baseKeys.length)];
+  const id = baseId || pickWeighted(baseKeys, roiW(items, baseKeys), rnd);
   const base = items.bases[id];
   const minIdx = minRarity ? items.rarities.findIndex(r => r.id === minRarity) : 0;
   const rar = rarity ? rarityOf(items, rarity) : pickWeighted(items.rarities.slice(minIdx), r => r.weight, rnd);

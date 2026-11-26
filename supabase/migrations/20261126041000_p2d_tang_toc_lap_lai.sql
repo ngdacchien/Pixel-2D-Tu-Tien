@@ -1,4 +1,5 @@
 -- Thư "Cảnh báo vi phạm" tăng tốc chỉ gửi khi cờ LẶP LẠI (chủ dự án 26/11/2026 01:5x, bảng chọn "Chỉ gửi khi lặp lại").
+-- (Tệp đổi số từ 20261126040000 sang 20261126041000 vì trùng số với p2d_vu_khi_lang của tab khác; dấu trong hàm p2d_luu trên máy chủ vẫn ghi 20261126040000.)
 -- Vì sao: soát 80 cờ tang_toc của 7 ngày (56 người): 70 cờ là một lần lưu tới máy chủ trễ khoảng 30 giây (mốc đồng hồ ghi lúc bản
 -- lưu trễ tới nơi, lần lưu sau đó thấy đồng hồ máy đi 63 giây trong 32 giây máy chủ: đúng một nhịp lưu chậm); 74 cờ không lặp lại
 -- trong 10 phút sau; không ai quá 4 cờ trong 7 ngày. Người chạy phần mềm tăng tốc thật thì cứ mỗi lần xét (30 giây trở lên) dính

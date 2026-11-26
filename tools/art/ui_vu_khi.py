@@ -44,6 +44,7 @@ LUOI = {
     'icon-a.png': (4, 'thiet-gioi linh-ngoc-gioi xich-diem-gioi han-bang-gioi hac-phong-gioi thanh-moc-gioi kim-cang-gioi hau-tho-gioi dao-van-gioi thai-hu-gioi manh-vo-tinh-cau ui.ic-thu-lenh ui.ic-qtv keo-gay bao-li-xi keo-bi'),
     'icon-b.png': (4, 'pha-van-thuc viem-nhan han-nhan dang-nhan kim-nhan thach-nhan liep-phong-bo mau-thu-tan'),   # kỹ năng: 4 cột × 2 hàng
     'icon-c.png': (4, 'pb-phi-kiem pb-linh-chau pb-bao-phien pb-dai-an pb-ho-thuan pb-dong-chung pb-tran-ky pb-ho-lo'),   # 8 pháp bảo (icon ô, ảnh GPT 25/11/2026), 4 cột × 2 hàng
+    'icon-vu-khi-lang.png': (4, 'lang-nha-kiem khieu-nguyet-dao lang-hon-kich tuyet-lang-phien huyen-nguyet-liem u-nguyet-luan phe-lang-phu lang-ngam-cam truy-nguyet-cung song-lang-chuy tinh-nguyet-truong phe-hon-ho-lo lang-vuong-chuy am-nguyet-tan song-phong-nhan lang-than-thu'),   # 16 vũ khí hệ sói tím vàng (ảnh GPT 26/11/2026), 4 × 4
 }
 
 

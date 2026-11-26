@@ -29,6 +29,15 @@ const phong = await taoPhongGia({ khDs: KH ? [KH] : null }), trinh = await chrom
 const kq = [], loi = [];
 const ok = (ten, dat, them = '') => { kq.push(dat); console.log(`${dat ? '✅' : '❌'} ${ten}${them ? ' — ' + them : ''}`); };
 const cho = async (f, ms = 8000, nhip = 100) => { const het = Date.now() + ms; let v; while (Date.now() < het) { v = await f(); if (v) return v; await new Promise(r => setTimeout(r, nhip)); } return v; };
+// Chờ theo đồng hồ GAME của máy chậm nhất trong Xs. Giờ quái mọc lại máy khách hẹn bằng game.time (quai-chung.js hen), mà máy thử bận thì game.time
+// chạy chậm hơn giờ thật (đo 26/11/2026: ba bài chạy cùng lúc trên máy 2 nhân, 25 giây thật game mới qua 9–12 giây, con quái "chưa mọc").
+// Giờ thật chặn trên gấp 4 lần.
+const choGame = async (Xs, f, ms) => {
+  const dong = () => Promise.all(Xs.map(X => X.p.evaluate(() => window.__game.time))), t0 = await dong(), het = Date.now() + ms * 4;
+  let v;
+  while (Date.now() < het) { v = await f(); if (v) return v; const t = await dong(); if (Math.min(...t.map((x, i) => x - t0[i])) * 1000 >= ms) break; await new Promise(r => setTimeout(r, 100)); }
+  return v || f();
+};
 
 // Một máy khách (như tools/hai-may.mjs): khách không tài khoản, mã thử `id`, vào phòng giả. bat: bật công tắc quái chung cho máy này.
 async function moMay(id, bat = true) {
@@ -53,6 +62,13 @@ async function moMay(id, bat = true) {
     d.open = false; const box = document.getElementById('dialog'); if (box) box.hidden = true;
     g.closeAll?.(); g.auto = false; g.khoaBo = true; g.noDeath = true;
     window.__ha = [];   // mỗi lần hạ quái: ô, phần công máy này nhận
+    // Bảng / hộp thoại tự mở lúc không ai bấm là game của máy đó đứng lại (game.js blocked: không gửi đòn, quái không mọc lại), các mục sau trượt
+    // dây chuyền. Ghi lại lần đầu mỗi kiểu để lần trượt in ra được gốc (26/11/2026 gặp một lần trong máy, chưa bắt được là bảng nào).
+    window.__chan = [];
+    setInterval(() => {
+      const u = g.uiOpen, d = !!g.dialog.open, k = `${u || ''}|${d}`;
+      if ((u || d) && !g.auto && !window.__chan.some(c => c.k === k)) window.__chan.push({ k, t: +g.time.toFixed(1), mo: [...document.body.children].filter(e => !e.hidden && e.tagName !== 'CANVAS' && e.offsetHeight > innerHeight * 0.3).map(e => e.id || e.className).slice(0, 8) });
+    }, 250);
     const goc = g.onKill; g.onKill = m => { window.__ha.push({ o: m.qc ?? null, cong: m.cong ? { ...m.cong } : null }); return goc(m); };
     if (kh) { window.__thu.khState(g).list.push(kh); window.__thu.khRebuild(g, kh.id, kh.bay); }   // tinh cầu tông môn giả: dựng như khai-hoang.js khLoad
     await g.travel(map, 'vao', false, { force: true });
@@ -158,7 +174,7 @@ const dB = await danh(B, O1, 6);
   // respawn × số con, chia số người góp đòn vào bãi trong 20 giây; chờ trường hợp chậm nhất (còn một người) cộng 5 giây, kẻo trượt sát nút
   // (23/11/2026 01:11: chờ respawn + 5 giây đúng bằng lúc hai người cùng đánh, trượt chừng hai phần ba số lần).
   const hoiMax = Math.max(500, Math.round(bai1[2] * bai1[1]));
-  const moc = await cho(async () => { const [x, y] = [await soQuai(A), await soQuai(B)]; return x.song[O1] && y.song[O1] ? [x.song[O1], y.song[O1]] : null; }, hoiMax + 5000);
+  const moc = await choGame([A, B], async () => { const [x, y] = [await soQuai(A), await soQuai(B)]; return x.song[O1] && y.song[O1] ? [x.song[O1], y.song[O1]] : null; }, hoiMax + 5000);
   ok('Tới giờ hồi: mọc lại trên cả hai máy, cùng chỗ, cùng loại (thường / dị chủng), đầy máu', !!moc && moc[0][0] === moc[1][0] && moc[0][1] === moc[1][1] && moc[0][4] === moc[1][4] && moc[0][2] === moc[0][3], moc ? `(${moc[0][0]}, ${moc[0][1]})${moc[0][4] ? ' dị chủng' : ''}` : 'chưa mọc');
 }
 
@@ -190,9 +206,16 @@ const dB = await danh(B, O1, 6);
 {
   const O3 = O1 + 3;
   await cho(async () => (await soQuai(A)).song[O3] && (await soQuai(B)).song[O3], bai1[2] + 5000);
+  // B ra khỏi bãi trước đã. Con quái chỉ theo máy đang giữ nó, và máy giữ là máy có người lọt vào tầm nó trước: sau mục 7b cả hai còn đứng
+  // trong bãi, con này đi dạo lại gần B trước thì máy B giữ, A đánh nhẹ không giành lại được vì B vẫn đứng trong tầm (CI 26/11/2026, bản kh:
+  // "A [… do máy khác giữ 1 …], B [… 0 …]", trượt luôn mục kéo quái). B sang bãi xa nhất (xa hơn leash) thì quái thôi nhắm B; chờ máy A hết
+  // thấy nó do máy khác giữ (quá own_ms không có tin vị trí) rồi A mới đánh.
+  const cach = r => Math.hypot(r[4] - bai1[4], r[5] - bai1[5]), xa = B0.s.reduce((a, r) => cach(r) > cach(a) ? r : a);
+  await dat(B, xa[4], xa[5]);
+  await cho(async () => (await soQuai(A)).song[O3]?.[5] === 0, CFG.quai_chung.own_ms + (CFG.mob_cp.aggro.leash_sec + 3) * 1000);
   await danh(A, O3, 1);   // đánh nhẹ một đòn: nó quay sang A
   const theo = await cho(async () => { const [x, y] = [(await soQuai(A)).song[O3], (await soQuai(B)).song[O3]]; return x && y && y[5] === 1 && x[5] === 0 && Math.hypot(x[6] - y[6], x[7] - y[7]) < 24 ? [x, y] : null; });
-  ok('Con quái đang đuổi A: máy A chạy AI, máy B thấy nó ở đúng chỗ máy A báo', !!theo, theo ? `A (${theo[0][6]}, ${theo[0][7]}), B (${theo[1][6]}, ${theo[1][7]})` : `A ${JSON.stringify((await soQuai(A)).song[O3])}, B ${JSON.stringify((await soQuai(B)).song[O3])}`);
+  ok('Con quái đang đuổi A: máy A chạy AI, máy B thấy nó ở đúng chỗ máy A báo', !!theo, theo ? `A (${theo[0][6]}, ${theo[0][7]}), B (${theo[1][6]}, ${theo[1][7]})` : `A ${JSON.stringify((await soQuai(A)).song[O3])}, B ${JSON.stringify((await soQuai(B)).song[O3])}, B đứng cách bãi ${Math.round(cach(xa))}`);
   // A kéo nó đi xa: máy B thấy nó đi theo
   const g0 = (await soQuai(A)).song[O3];
   if (g0) await dat(A, g0[6] + 120, g0[7]);
@@ -224,6 +247,11 @@ const dB = await danh(B, O1, 6);
   for (const X of [A, B]) await X.p.evaluate(([x, y]) => { const g = window.__game; g.player.x = x; g.player.y = y; g.player.hp = g.player.maxHp; g.auto = true; g.autoTgt = null; g.autoPath = null; g.autoBoss = false; g.autoHome = { x, y }; g.autoHomeMap = g.map.id; window.__ha.length = 0; }, [bai[4], bai[5]]);
   await A.p.waitForTimeout(GIAY * 1000);
   for (const X of [A, B]) await X.p.evaluate(() => { window.__game.auto = false; });
+  // Dừng tay rồi vẫn còn đòn đang bay (đòn gom chưa gửi, đòn chờ phòng đáp, thức đang ra dở): chờ cả hai máy hết đòn chờ và phòng thôi báo
+  // hạ quái 0,6 giây rồi mới đếm. Đếm ngay thì con bị hạ đúng lúc đang đọc số chỉ lọt vào số của máy đọc sau (26/11/2026, chạy trong máy:
+  // "tổng phần 11.483 / 11 con", A có phần ở 11 con, B 12 con).
+  const lang = X => X.p.evaluate(() => { const q = window.__game.qc; return !!q && q.don.size === 0 && q.gui.length === 0; });
+  await cho(async () => { const n = phong.dem.xuong.qk || 0; if (!(await lang(A)) || !(await lang(B))) return false; await new Promise(r => setTimeout(r, 600)); return (phong.dem.xuong.qk || 0) === n && await lang(A) && await lang(B); }, 8000, 50);
   const qk = (phong.dem.xuong.qk || 0) / 2 - qk0 / 2;   // tin hạ quái phát cho cả hai máy: chia đôi ra số con
   const [ha, hb] = [await A.p.evaluate(() => window.__ha.filter(k => k.cong?.k > 0)), await B.p.evaluate(() => window.__ha.filter(k => k.cong?.k > 0))];
   const sau = [await soQuai(A), await soQuai(B)];
@@ -259,6 +287,7 @@ const dB = await danh(B, O1, 6);
 }
 
 ok('Không lỗi JavaScript ở máy nào', loi.length === 0, loi.slice(0, 3).join(' | '));
+if (kq.includes(false)) for (const X of [A, B]) console.log(`Từng chặn game trên ${X.id}: ${JSON.stringify(await X.p.evaluate(() => ({ dang: [window.__game.uiOpen || null, !!window.__game.dialog.open], tung: window.__chan })).catch(e => String(e)))}`);
 console.log(`Tin qua phòng giả — lên: ${JSON.stringify(phong.dem.len)}; xuống: ${JSON.stringify(phong.dem.xuong)}`);
 const dat0 = kq.filter(Boolean).length;
 console.log(`${dat0 === kq.length ? '✅' : '❌'} Bài thử quái chung hai máy: đạt ${dat0}/${kq.length}`);

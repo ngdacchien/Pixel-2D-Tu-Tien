@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { kyCfg, bcCfg, tnCfg, maCfg, tcCfg, sameJson } from './ky-cfg.mjs';
+import { bangLkThat } from './lk-that.mjs';
 
 const errors = [];
 const SKIP = new Set(['.git', 'node_modules']);
@@ -278,6 +279,11 @@ try {
     need(Object.entries(rl.need_layer || {}).every(([r, a]) => rl.names[+r] && Array.isArray(a) && a.length === rl.layers
       && a.every((v, i) => v > 0 && (i === 0 || v > a[i - 1]) && v * (rl.need_mul?.[+r] ?? 1) >= goc(+r * rl.layers + i))),
     'realms.need_layer: mỗi cảnh giới phải đủ số tầng, tăng dần, không tầng nào thấp hơn công thức gốc (qi_base × qi_growth^n) mà máy chủ đang tính'); }
+  // Từ 26/11/2026 bộ hãm linh khí trên máy chủ tính mỗi lần lên tầng theo linh khí THẬT (p2d_lk_can_that, đã nhân need_mul). Bảng 81 tầng máy chủ
+  // tự kiểm lúc áp (dấu lk_that_81 trong migration mới nhất có nó) phải đúng công thức máy khách: đổi need_mul / need_layer / qi_* ở data mà
+  // chưa có migration sửa máy chủ thì người chơi thật lên tầng bị cắt và ghi cờ (máy chủ cần nhiều hơn máy khách), hoặc lại hở (cần ít hơn).
+  { const m = lastWith(/-- lk_that_81/).match(/array\[([\d,\s]+)\];\s*-- lk_that_81/), srv = m && m[1].split(',').map(Number);
+    need(srv && sameJson(srv, bangLkThat(rl)), 'realms: linh khí thật mỗi tầng (need_mul, need_layer, qi_base…) khác bảng lk_that_81 trong migration mới nhất; đổi số thì thêm migration sửa p2d_lk_can_that kèm bảng tự kiểm mới (node tools/lk-that.mjs)'); }
   need(['chu', 'pho', 'lao', 'de'].every(r => gdd.roles[r]) && ['home', 'members', 'chat', 'find'].every(t => gdd.tabs[t]), 'guild: thiếu tên chức vụ hoặc tên tab');
   const pt = read('party.json');
   need(read('npcs.json')[pt.npc] && maps[pt.home] && maps[pt.home].npcs.some(n => n.id === pt.npc) && pt.max >= 2, 'party: npc, đảo về hoặc số người sai');

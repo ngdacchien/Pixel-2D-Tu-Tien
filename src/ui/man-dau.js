@@ -5,6 +5,7 @@
 import { laKhungNgoai } from '../core/khung-doc.js';   // máy tính: trang ngoài chỉ là khung dọc, game chạy trong khung (23/11/2026)
 import { startXoayDoc } from './xoay-doc.js';
 import { createCskhSom } from './cskh.js';   // nút CSKH có ngay từ màn tải (chủ dự án 25/11/2026)
+import { canhAnhCss } from '../core/anh-css.js';   // hình khung trong CSS tải hỏng thì tự tải lại (26/11/2026)
 import '../core/i18n.js';   // tải từ điển sớm nhất có thể (chữ màn tải, màn đăng nhập)
 const $ = id => document.getElementById(id);
 const PX = 3;   // mỗi điểm ảnh hiệu ứng = 3 điểm màn hình, cho cùng độ thô với nền
@@ -121,6 +122,6 @@ async function start() {
 }
 
 if (laKhungNgoai) { /* trang ngoài: không có màn tải */ } else {
-  const batDau = () => { startXoayDoc(); start(); createCskhSom(); };   // điện thoại, máy tính bảng cầm ngang: báo xoay dọc (src/ui/xoay-doc.js)
+  const batDau = () => { startXoayDoc(); start(); createCskhSom(); canhAnhCss(); };   // điện thoại, máy tính bảng cầm ngang: báo xoay dọc (src/ui/xoay-doc.js)
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', batDau); else batDau();
 }

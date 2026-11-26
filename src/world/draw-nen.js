@@ -34,7 +34,12 @@ const img = (game, id) => { const s = game.data.art.sprites[id]; return s ? spri
 // Hình nền của bản đồ này đã tải đủ chưa (màn che lúc tải, src/render/world-veil.js)
 export function nenReady(game, map) {
   const n = map.def.nen;
-  return !!n && LAYERS.every(k => !n[k] || img(game, n[k])) && kyOf(n).them.every(t => img(game, t[0])) && (map.hoi || []).every(it => !it.foot.bake || spriteImage(it.spr));
+  if (!n) return false;
+  let du = true;   // gọi HẾT các tấm một lượt, không dừng ở tấm đầu chưa có (26/11/2026): tải song song; tấm hỏng thì các tấm kia vẫn tải, tấm hỏng tự tải lại (sprites.js)
+  for (const k of LAYERS) if (n[k] && !img(game, n[k])) du = false;
+  for (const t of kyOf(n).them) if (!img(game, t[0])) du = false;
+  for (const it of map.hoi || []) if (it.foot.bake && !spriteImage(it.spr)) du = false;
+  return du;
 }
 
 function piece(g, im, f, x, y) {

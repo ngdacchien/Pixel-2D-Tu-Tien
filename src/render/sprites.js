@@ -1,11 +1,37 @@
 // Tải tấm hình trong data/art.json một lần. file?v=<mã nội dung>: đổi hình là đổi đường dẫn, máy không dùng lại tấm cũ còn lưu tạm.
 // Tấm tải về không đúng cỡ data/art.json thì coi như chưa có. Tấm lưới nhiều hàng (hình hiệu ứng pfx.*: rows hàng) thì cao h × rows.
 import { khoCanvas, traCanvas, canvasNhap, coHinh } from './canvas-kho.js';
+import { ghiHinh, boHinh } from '../core/hinh-so.js';
 const imgs = {};
+
+// Tấm tải HỎNG (mạng chập, GitHub đang đổi bản lúc trang tự tải lại) thì tự tải lại: 1,5 giây, 3, 6… tối đa 30 giây một lần, không giới hạn số
+// lần (26/11/2026 00:40: máy chủ dự án tải lại đúng lúc đưa bản mới, vài tấm nền hỏng, trước đây không bao giờ thử lại nên cả nền vẽ khối màu
+// tới khi mở lại game). Lần thử lại thêm &l=<lần> để khỏi dính bản hỏng trình duyệt còn lưu tạm.
+// 26/11/2026 02:2x (iPhone chủ dự án, tắt mở lại vẫn mất hình nhân vật): hai kiểu "tải được mà không vẽ" trước đây không bao giờ thử lại:
+// tải xong mà cỡ 0 (Safari không giải mã được, thường lúc thiếu bộ nhớ) và tấm SAI CỠ (bản cũ còn lưu tạm: service worker lúc mạng hỏng
+// trả bản lưu bất kể ?v=, hoặc bộ nhớ đệm trình duyệt). Nay cỡ 0 tính như hỏng; sai cỡ thì tải lại có &l= tối đa SAI_CO lần rồi thôi.
+// Mọi lần hỏng ghi vào src/core/hinh-so.js để máy báo về bảng lỗi (src/game/hinh-bao.js).
+const SAI_CO = 3;
+function taiAnh(src, spr, lan = 0, sai = 0) {
+  const im = new Image();
+  const lai = (sai2, cho) => setTimeout(() => { imgs[src] = taiAnh(src, spr, lan + 1, sai2); }, cho);
+  im.onerror = () => { ghiHinh('hong', src); lai(sai, Math.min(30000, 1500 * 2 ** lan) + Math.random() * 800); };
+  im.onload = () => {
+    if (!im.naturalWidth) { ghiHinh('rong', src); lai(sai, Math.min(30000, 1500 * 2 ** lan) + Math.random() * 800); return; }
+    if (spr && (im.naturalWidth !== spr.w * spr.frames || im.naturalHeight !== spr.h * (spr.rows || 1))) {
+      ghiHinh('saiCo', src, `${im.naturalWidth}x${im.naturalHeight}`);
+      if (sai < SAI_CO) lai(sai + 1, 1500 * (sai + 1));
+      return;
+    }
+    if (lan) { boHinh('hong', src); boHinh('rong', src); boHinh('saiCo', src); }
+  };
+  im.src = lan ? `${src}${src.includes('?') ? '&' : '?'}l=${lan}` : src;
+  return im;
+}
 
 export function spriteImage(spr) {
   const src = spr.v ? `${spr.file}?v=${spr.v}` : spr.file;
-  if (!imgs[src]) { const im = new Image(); im.src = src; imgs[src] = im; }
+  if (!imgs[src]) imgs[src] = taiAnh(src, spr);
   const im = imgs[src];
   return im.complete && im.naturalWidth === spr.w * spr.frames && im.naturalHeight === spr.h * (spr.rows || 1) ? im : null;
 }
