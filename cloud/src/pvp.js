@@ -75,8 +75,8 @@ function segDist(px, py, x0, y0, x1, y1) {
 // (src/game/others.js). Xét theo vị trí mới nhất thì đuổi đánh người đang chạy là trượt gần hết dù trên màn hình rõ ràng trong tầm (đo
 // 20/11/2026, tools/cloud/tai-chien.mjs --kieu duoi: 0% đòn được tính). Nên: trong lag_s giây vừa qua mục tiêu TỪNG ở trong tầm là tính,
 // xét cả quãng đường nối các lần báo vị trí, cắt đúng lag_s giây. range_tol: phần dư cho hình đi mượt cắt góc cua và làm tròn toạ độ.
-function inRange(room, id, pa, pb, now) {
-  const R = PVP.range + PVP.range_tol;
+function inRange(room, id, pa, pb, now, tam = PVP.range) {
+  const R = tam + PVP.range_tol;
   if (Math.hypot(pa[0] - pb[0], pa[1] - pb[1]) <= R) return true;
   const v = room.vet?.get(id), from = now - PVP.lag_s * 1000;
   for (let i = (v?.length || 0) - 1; i > 0; i--) {
@@ -89,27 +89,55 @@ function inRange(room, id, pa, pb, now) {
   return false;
 }
 
-// a đánh người id. Hợp lệ khi: cùng phòng, được phép đánh nhau (ma.js quyen: hai người thường cùng tắt khiên; ma với người không phải ma,
-// trừ người mới), không ai vừa hồi sinh (immune), cả hai có vị trí, không ai đứng trong vòng pháp trận (xét theo vị trí MỚI NHẤT: đã bước
-// vào vòng là an toàn, không bù trễ), trong tầm (inRange), đủ nhịp.
-export async function pvpHit(room, ws, a, id) {
-  if (typeof id !== 'string' || id === a.id) return;
+// Xét một mục tiêu: được phép đánh nhau (ma.js quyen: hai người thường cùng tắt khiên; ma với người không phải ma, trừ người mới), không ai
+// vừa hồi sinh (immune), cả hai có vị trí, không ai đứng trong vòng pháp trận / vòng Cổ Thụ (xét theo vị trí MỚI NHẤT: đã bước vào vòng là an
+// toàn, không bù trễ), trong tầm R (inRange). Trả { tw, b, kieu } hoặc null.
+function xet(room, a, id, R, now) {
+  if (typeof id !== 'string' || id === a.id) return null;
   const tw = room.ctx.getWebSockets(id).find(w => w.readyState === 1), b = tw?.deserializeAttachment();
   const kieu = b && quyen(a, b);
-  if (!kieu || Date.now() < (a.immune || 0) || Date.now() < (b.immune || 0)) return;
+  if (!kieu || now < (a.immune || 0) || now < (b.immune || 0)) return null;
   const pa = room.pos.get(a.id) || a.xy, pb = room.pos.get(id) || b.xy;   // phòng vừa ngủ dậy thì quên this.pos: lấy chỗ ghi trong phần đính kèm
-  if (!pa || !pb || inSafe(a.map, pa) || inSafe(a.map, pb) || trongCo(a.map, pa) || trongCo(a.map, pb)) return;   // vòng sáng Cổ Thụ: không ai đánh ai (23/11/2026)
+  if (!pa || !pb || inSafe(a.map, pa) || inSafe(a.map, pb) || trongCo(a.map, pa) || trongCo(a.map, pb)) return null;   // vòng sáng Cổ Thụ: không ai đánh ai (23/11/2026)
+  if (!inRange(room, id, pa, pb, now, R)) return null;
+  return { tw, b, kieu };
+}
+
+// a đánh người id bằng đòn thường / kỹ năng: một mục tiêu, tầm PVP.range, đủ nhịp.
+export async function pvpHit(room, ws, a, id) {
   const now = Date.now(), hp = (room.php ??= new Map());
-  if (!inRange(room, id, pa, pb, now)) return;
+  const t = xet(room, a, id, PVP.range, now);
+  if (!t) return;
   // Nhịp: máy khách gửi cách nhau ít nhất gap_s, nhưng mạng chập chờn làm hai tin tới phòng sát nhau hơn lúc gửi; nới gap_tol_s kẻo bỏ oan.
   // Không ai đánh nhanh hơn được nhờ thế: sát thương mỗi đòn tỉ lệ với số giây từ đòn được tính trước (dt), gửi dày thì mỗi đòn nhỏ lại.
   const last = hp.get('t:' + a.id) || 0;
   if (now - last < (PVP.gap_s - PVP.gap_tol_s) * 1000) return;
   hp.set('t:' + a.id, now);
   const dt = Math.min(PVP.dt_max, (now - (last || now - PVP.gap_s * 1000)) / 1000);
+  await danh(room, ws, a, t, id, Math.max(1, Math.round(Math.max(pwCua(a), PVP.pw_min) * PVP.dps_k * dt)), now);
+}
+
+// a tung pháp bảo trúng người (CSKH #359 #395, 27/11/2026): trước đây pháp bảo chỉ tính như một nhát đánh thường vào người gần nhất trong tầm
+// 160 nên Đại Ấn (rơi xa tới 210) không bao giờ trúng người, và đòn vùng chỉ trúng một người. Nay: tầm PVP.pb.range, tối đa PVP.pb.max người
+// (máy khách gửi danh sách ids, đòn bắn thẳng một người), mỗi người nhận như PVP.pb.dt giây đánh thường; nhịp riêng PVP.pb.gap_s (pháp bảo
+// hồi 60–150 giây, mang 3–4 món) nên không ai lấy đòn này thay đánh thường được, và không ăn vào nhịp đánh thường.
+export async function pvpPb(room, ws, a, ids) {
+  const P = PVP.pb, now = Date.now(), hp = (room.php ??= new Map());
+  if (!P || !Array.isArray(ids)) return;
+  const last = hp.get('pb:' + a.id) || 0;
+  if (now - last < P.gap_s * 1000) return;
+  const ds = [...new Set(ids.slice(0, 8))].slice(0, P.max).map(id => [id, xet(room, a, id, P.range, now)]).filter(([, t]) => t);
+  if (!ds.length) return;
+  hp.set('pb:' + a.id, now);
+  const n = Math.max(1, Math.round(Math.max(pwCua(a), PVP.pw_min) * PVP.dps_k * P.dt));
+  for (const [id, t] of ds) await danh(room, ws, a, t, id, n, now);
+}
+
+// Trừ máu PvP n của người id (t từ xet); gục thì về điểm hồi sinh, Mang ghi Supabase.
+async function danh(room, ws, a, t, id, n, now) {
+  const hp = room.php, { tw, b, kieu } = t;
   const max = pool(pwCua(b)), cur = hp.get(id);
   let left = cur && now - cur.at < PVP.regen_s * 1000 ? cur.hp : max;   // lâu không trúng đòn PvP thì đầy lại
-  const n = Math.max(1, Math.round(Math.max(pwCua(a), PVP.pw_min) * PVP.dps_k * dt));
   left -= n;
   a.pvpAt = now; b.pvpAt = now;
   for (const x of [a, b]) if (now - (x.pkSaved || 0) > 30000) { x.pkSaved = now; mang(room).pkSet(x.id, !!x.pk, x.immune || 0, now, x.ma || 0).catch(() => {}); }   // giữ lúc giao chiến ở Mang (vào lại không né được hẹn bật khiên), 30 giây một lần

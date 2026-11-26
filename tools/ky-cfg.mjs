@@ -25,7 +25,11 @@ export function kyCfg(read) {
     ngoc: {
       types: Object.keys(I.gems.types), max: I.gems.max_level, merge: I.gems.merge, phi: [I.gems.merge_fee.base, I.gems.merge_fee.r],
       lo: { max_lv: gs.max_lv, toc_phut: gs.toc_phut, tran: gs.tran },
-      truyen: S.steps.flatMap((st, i) => (st.do || []).filter(a => a.gem).map(a => [i, a.gem])),
+      // quà ngọc cốt truyện: mỗi bước có gem, cộng bản thay của chặng leo bậc (story.json → bac.thay[mã bước]: quà Hoàng Ngọc cấp 5 dời từ
+      // bước nv-4 sang bước bi-canh), tính ở số bước của mã đó. 27/11/2026: thiếu phần bac.thay làm máy chủ cắt Hoàng Ngọc cấp 5 của người mới, cờ ngoc_lo
+      truyen: [...S.steps.flatMap((st, i) => (st.do || []).filter(a => a.gem).map(a => [i, a.gem])),
+        ...Object.entries(S.bac?.thay || {}).flatMap(([id, ds]) => { const i = S.steps.findIndex(st => st.id === id); return i < 0 ? [] : (ds || []).filter(a => a?.gem).map(a => [i, a.gem]); })]
+        .filter((x, j, a) => a.findIndex(y => y[0] === x[0] && y[1] === x[1]) === j).sort((a, b) => a[0] - b[0]),
       zalo: C.zalo.gem_level,
     },
     pb_max: rf.max,
@@ -124,8 +128,16 @@ export function maCfg(read) {
     co_thu: { tu_vi: P.ma.co_thu.tu_vi, share: P.ma.co_thu.share, farm_h: read('config.json').meditate.farm_h } };   // co_thu: Cổ Thụ Ngàn Năm (23/11/2026, p2d_pvp_tra 'ma_sh', p2d_co_thu_hap); tui: túi Linh Thạch (22/11/2026 16:14, p2d_lt_nhat)
 }
 
+// Bộ hãm linh khí (migration 20261126090000_p2d_thung_lk_theo_tang.sql, bảng p2d_ky_cfg dòng 'lk'): data/realms.json → lk_may_chu
+export function lkCfg(read) { const L = read('realms.json').lk_may_chu; return { toc: L.toc, tran_x: L.tran_x, tran_min: L.tran_min, tran_max: L.tran_max, dau: L.dau, co_min: L.co_min }; }
+
 // Thể chất (migration 20261125060000_p2d_the_chat.sql sinh bằng tools/the-chat-sql.py, bảng p2d_ky_cfg dòng 'tc'): máy chủ quay thể chất đúng
 // tỉ lệ máy khách (src/game/the-chat.js quayThe) và chỉ nhận mã có trong bảng; chỉ số của từng thể chất không nằm ở máy chủ (bản lưu chỉ giữ mã)
+// Bảng xếp hạng Câu cá (data/fishing.json → bxh): điểm theo phẩm, phẩm từng loài, trần thêm con mỗi lần lưu
+export function cauCfg(read) {
+  const F = read('fishing.json'), M = read('cave.json').materials, B = F.bxh;
+  return { diem: B.diem, giay: B.giay, du: B.du, pham: Object.fromEntries(Object.keys(F.fish).filter(k => !(B.bo_nhom || []).includes(F.fish[k].nhom)).sort().map(k => [k, M[k]?.pham ?? 0])) };
+}
 export function tcCfg(read) {
   const C = read('the-chat.json');
   return { mo: C.mo, pham: C.pham.map(p => p.w), the: Object.fromEntries(Object.entries(C.the).map(([id, t]) => [id, t.pham])) };
@@ -138,4 +150,4 @@ export const sameJson = (a, b) => {
 };
 
 // node tools/ky-cfg.mjs: chuỗi JSON dòng 'cfg' · node tools/ky-cfg.mjs bi_canh: dòng 'bi_canh' · node tools/ky-cfg.mjs tn: dòng 'tn' · node tools/ky-cfg.mjs ma: dòng 'ma' · node tools/ky-cfg.mjs tc: dòng 'tc'
-if (process.argv[1]?.endsWith('ky-cfg.mjs')) { const read = f => JSON.parse(readFileSync(join('data', f), 'utf8')); console.log(JSON.stringify(process.argv[2] === 'bi_canh' ? bcCfg(read) : process.argv[2] === 'tn' ? tnCfg(read) : process.argv[2] === 'ma' ? maCfg(read) : process.argv[2] === 'tc' ? tcCfg(read) : kyCfg(read))); }
+if (process.argv[1]?.endsWith('ky-cfg.mjs')) { const read = f => JSON.parse(readFileSync(join('data', f), 'utf8')); console.log(JSON.stringify(process.argv[2] === 'bi_canh' ? bcCfg(read) : process.argv[2] === 'tn' ? tnCfg(read) : process.argv[2] === 'ma' ? maCfg(read) : process.argv[2] === 'tc' ? tcCfg(read) : process.argv[2] === 'lk' ? lkCfg(read) : process.argv[2] === 'cau' ? cauCfg(read) : kyCfg(read))); }

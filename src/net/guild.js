@@ -18,6 +18,7 @@ export const guildCalls = {
   kick: k => rpc('p2d_bang_duoi', { p_k: k }),
   leave: () => rpc('p2d_bang_roi'),
   edit: (moTa, mo) => rpc('p2d_bang_sua', { p_mo_ta: moTa, p_mo: mo }),
+  rename: ten => rpc('p2d_bang_doi_ten', { p_ten: ten }),   // Tông chủ đổi tên, trừ Tiên Ngọc (data/guild.json → rename)
   checkin: () => rpc('p2d_bang_diem_danh'),
   donate: lt => rpc('p2d_bang_gop', { p_lt: lt }),
   claim: i => rpc('p2d_bang_nhan', { p_moc: i }),

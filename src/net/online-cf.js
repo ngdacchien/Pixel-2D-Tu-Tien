@@ -84,6 +84,8 @@ export function createOnline(me, handlers, opts = {}) {
   // Đòn PvP kèm vị trí mình lúc ra đòn (20/11/2026): máy chủ phòng xét tầm theo đó. Trước đây nó xét theo lần gửi vị trí gần nhất, cũ tới
   // 0,2 giây + trễ mạng: vừa lao vào tầm mà đánh là bị bỏ oan (thử thật hai tài khoản: 9/16 đòn được tính).
   function pvpHit(to, p) { conn?.send({ t: 'h', to, ...(p ? { x: Math.round(p.x), y: Math.round(p.y) } : {}) }); }
+  // Đòn pháp bảo trúng người (27/11/2026, cloud/src/pvp.js pvpPb): danh sách người trong vùng, tầm và nhịp riêng
+  function pvpPb(ids, p) { conn?.send({ t: 'h', pb: 1, to: ids, ...(p ? { x: Math.round(p.x), y: Math.round(p.y) } : {}) }); }
   // Hóa ma (22/11/2026, cloud/src/ma.js): kèm chỗ đang đứng như lúc tắt khiên. false: chưa nối được phòng
   function pvpMa(p) { if (!conn?.ready()) return false; conn.send({ t: 'mh', ...(p ? { x: Math.round(p.x), y: Math.round(p.y) } : {}) }); return true; }
   // Túi Linh Thạch (22/11/2026, cloud/src/tui.js): nhặt túi id kèm chỗ mình đứng (phòng gửi lõi Mang ký, Supabase xét gần đủ chưa); báo túi mới cho người khác
@@ -96,5 +98,5 @@ export function createOnline(me, handlers, opts = {}) {
   const line = () => conn?.line() || 0;
   const ready = () => !!conn?.ready();   // đã nối phòng bản đồ đang ở (tin gửi trước lúc nối là mất: pháp trận truyền tống gửi tin lúc tới sau khi nối)
 
-  return { me, join, leave, send, say, cast, bossDmg, pvpOff, pvpHit, pvpMa, ltNhat, ltMoi, quai, rename, setProfile, line, ready };
+  return { me, join, leave, send, say, cast, bossDmg, pvpOff, pvpHit, pvpPb, pvpMa, ltNhat, ltMoi, quai, rename, setProfile, line, ready };
 }

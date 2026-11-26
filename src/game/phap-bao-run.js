@@ -3,7 +3,7 @@
 //   shot (đạn: xuyên, nảy, đuổi, bay về), wave (quạt), ring (sóng vòng quanh người), blast (nổ tức thì), zone (vùng trận),
 //   seal (ấn rơi), orbit (cầu xoay), shield (khiên Hộ Thuẫn), suck (Hồ Lô hút), wait (Liên Phát chờ nhịp), zap / bolt / anim (chỉ để vẽ).
 import { dist } from './combat.js';
-import { pvpTryHit } from './pvp.js';
+import { pvpPbHit, pvpUuTien } from './pvp.js';
 import { juiceCast } from './juice.js';
 import { pbOn, pbWorn, PB } from './phap-bao.js';
 import { buildCast } from './phap-bao-build.js';
@@ -32,7 +32,8 @@ export function pbInput(game, inp) {
     const aim = inp.aim[key];
     const aimFn = () => {   // hướng bắn chốt lúc tụ linh xong (tu-linh.js): tự ngắm thì giữ, không thì quay về quái gần nhất lúc đó
       let dir = aim;
-      if (!dir) { const m = nearest(game, p.x, p.y, reach(T) + 30); if (m) { const a = Math.atan2(m.y - p.y, m.x - p.x); dir = { x: Math.cos(a), y: Math.sin(a) }; } }
+      if (!dir) { const m = pvpUuTien(game, reach(T) + 30) || nearest(game, p.x, p.y, reach(T) + 30); if (m)   // ma tu / người đánh được trong tầm: ngắm họ trước như kỹ năng (CSKH #359)
+        { const a = Math.atan2(m.y - p.y, m.x - p.x); dir = { x: Math.cos(a), y: Math.sin(a) }; } }
       if (dir) p.face = dir;
       return Math.atan2(p.face.y, p.face.x);
     };
@@ -53,7 +54,7 @@ export function pbCast(game, cast, ang) {
   pbPxCast(game, cast);
   pbSend(game, cast, ang);   // người cùng tinh cầu thấy đúng đòn này (pb-see.js)
   juiceCast(game, { grade: 'huyen', color: T.color, type: ['seal', 'zone'].includes(T.emit.kind) ? 'aoe' : 'projectile' });   // chỉ Đại Ấn, Trận Kỳ chớp màn + rung
-  pvpTryHit(game);
+  pvpPbHit(game, reach(T) + 20, T.emit.kind !== 'shot');   // trúng người: tầm của đòn, đòn vùng nhiều người (pvp.js)
   if (T.pre?.kind === 'shield') {
     const add = Math.round(p.maxHp * T.pre.pct);
     p.shield = Math.min(p.maxHp, (p.shieldT > 0 ? p.shield : 0) + add); p.shieldT = Math.max(p.shieldT || 0, T.pre.dur); p.shieldColor = T.color;
